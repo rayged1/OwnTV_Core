@@ -6871,8 +6871,11 @@
 1	file-path	player-core/src/main/java/tv/own/owntv/player/PlaybackErrorLog.kt	${Environment.DIRECTORY_DOWNLOADS}/$EXPORT_NAME
 1	sql	player-core/src/main/java/tv/own/owntv/player/PlaybackErrorLog.kt	${MediaStore.MediaColumns.DISPLAY_NAME}=? AND ${MediaStore.MediaColumns.RELATIVE_PATH}=?
 1	sql	player-core/src/main/java/tv/own/owntv/player/PlaybackErrorLog.kt	${MediaStore.MediaColumns._ID} DESC
+1	log	player-core/src/main/java/tv/own/owntv/player/PlaybackErrorLog.kt	--- environment ---
 1	technical	player-core/src/main/java/tv/own/owntv/player/PlaybackErrorLog.kt	--- last crash ---
 1	technical	player-core/src/main/java/tv/own/owntv/player/PlaybackErrorLog.kt	--- live diagnostics (most recent) ---
+1	log	player-core/src/main/java/tv/own/owntv/player/PlaybackErrorLog.kt	--- playing now ---
+1	log	player-core/src/main/java/tv/own/owntv/player/PlaybackErrorLog.kt	--- summary ---
 1	protocol	player-core/src/main/java/tv/own/owntv/player/PlaybackErrorLog.kt	:direct
 1	protocol	player-core/src/main/java/tv/own/owntv/player/PlaybackErrorLog.kt	:gpu
 2	protocol	player-core/src/main/java/tv/own/owntv/player/PlaybackErrorLog.kt	:hardware
@@ -6995,6 +6998,68 @@
 1	log	player-core/src/main/java/tv/own/owntv/player/PlayerDiagnostics.kt	timed out
 1	log	player-core/src/main/java/tv/own/owntv/player/PlayerDiagnostics.kt	timeout
 1	log	player-core/src/main/java/tv/own/owntv/player/PlayerDiagnostics.kt	unrecognized file format
+4	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	\0
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	$it%
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	$rewinds rewinds · $rejoins rejoins
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	$stalls freezes after the feed fell to $worst% of realtime — the connection under it, not the provider's picture
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	$stalls freezes while the feed kept up at realtime — look at the player, not the network
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	$stalls freezes with only small dips (worst $worst%) — borderline, either side
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	${info.versionName} ($code)
+3	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	%.1f
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	%d:%02d
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	%d:%02d:%02d
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	'
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	->
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	DEPRECATION
+1	regex	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	^(\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2})
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	app: $version · core: ${tv.own.owntv.core.BuildConfig.CORE_VERSION}
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	buffer: ${it.substringAfter("timeshift:").trim()}
+1	regex	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	bufferMs=(\\d+)
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	channel: $tune${engine?.let { " · engine: ${it.trim()}" } ?: ""}
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	copy:
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	copy: $percent% of realtime
+1	regex	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	copy: (\\d+)% of realtime
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	critical
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	device: ${Build.MANUFACTURER} ${Build.MODEL} · Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	emergency
+3	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	engine: tune '
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	feed: min ${sorted.first()}% · median $median% · below realtime in $below of ${rates.size} samples
+1	regex	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	first frame after (\\d+)ms
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	health posMs=
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	landscape
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	light
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	memory: ${info.availMem / 1_048_576} MB system free · ${heapMb} MB heap · low memory ${info.lowMemory}
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	moderate
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	no stalls; the feed held ${rates.minOrNull() ?: 0}% or better
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	none
+2	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	opened on
+1	regex	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	piece (\\d+)
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	playback: $stalls stalls · ${"%.1f".format(Locale.ROOT, frozenMs / 1000.0)}s frozen ·
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	portrait
+1	regex	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	posMs=(\\d+)
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	power: battery ${battery?.let { "$it%" } ?: "unknown"}
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	rejoining
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	rewinding its saved copy
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	screen: ${config.screenWidthDp}x${config.screenHeightDp}dp $orientation · locale ${localeOf(config)}
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	severe
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	shutdown
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	span: ${stamps.first()}–${stamps.last()} device clock
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	stallWatchdog armed
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	state: ${state.lowercase(Locale.US)}
+2	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	state_changed state=
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	stopped playing (state=
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	timeshift drive: ${"%.1f".format(Locale.ROOT, free / 1_073_741_824.0)} GB free
+2	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	timeshift:
+4	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	unknown
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	verdict:
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	verdict: $stalls freezes with no copy-rate samples — the copy line needs Detailed playback logging on
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	verdict: nothing to explain — no stalls recorded
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	· ahead ${"%.1f".format(Locale.ROOT, it / 1000.0)}s
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	· engine: ${it.trim()}
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	· piece $it
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	· position ${clockOf(it)}
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	· power save on
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	· thermal $it
 1	technical	player-core/src/main/java/tv/own/owntv/player/ResolutionLabel.kt	${height}p
 1	technical	player-core/src/main/java/tv/own/owntv/player/ResolutionLabel.kt	1080p
 1	technical	player-core/src/main/java/tv/own/owntv/player/ResolutionLabel.kt	1440p

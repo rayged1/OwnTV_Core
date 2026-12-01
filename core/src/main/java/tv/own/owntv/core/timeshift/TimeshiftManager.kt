@@ -82,6 +82,21 @@ class TimeshiftManager(
     @Volatile var lastRefusal: String? = null
         private set
 
+    /**
+     * Where this manager's own verdicts go, besides Logcat: the app's playback report.
+     *
+     * Set by the player. Logcat is not available to the app itself (READ_LOGS is signature-only), so
+     * without this the only record of *why* a copy stopped — a refused address, a dropped connection,
+     * giving up after three tries — was a dialer dump that Ray has to produce by hand at the roadside.
+     */
+    @Volatile var onDiagnostic: ((String) -> Unit)? = null
+
+    /** One line to Logcat and, if the player asked for it, to the report. */
+    private fun trace(line: String) {
+        android.util.Log.i(TAG, line)
+        onDiagnostic?.invoke(line)
+    }
+
     private fun refusalOf(result: TimeshiftDownloader.Result): String = when (result) {
         is TimeshiftDownloader.Result.Unsupported -> result.why
         is TimeshiftDownloader.Result.Refused -> result.why
@@ -139,7 +154,7 @@ class TimeshiftManager(
         if (!TimeshiftRules.canStart(space)) {
             val why = "only ${space / (1024 * 1024)} MB free"
             lastRefusal = why
-            android.util.Log.i(TAG, "not buffering: $why")
+            trace("not buffering: $why")
             return null
         }
         val token = UUID.randomUUID().toString().replace("-", "")
@@ -164,7 +179,7 @@ class TimeshiftManager(
         }
         val why = if (result.isCompleted) refusalOf(result.await()) else "no data in ${firstPieceTimeoutMs}ms"
         lastRefusal = why
-        android.util.Log.i(TAG, "not buffering: $why")
+        trace("not buffering: $why")
         closeBuffer(buffer)
         return null
     }
@@ -209,7 +224,7 @@ class TimeshiftManager(
             session = buffer.session,
             request = buffer.target,
             windowMs = { buffer.windowMs },
-            log = { android.util.Log.i(TAG, it) },
+            log = ::trace,
             clock = clock,
         )
         buffer.download = scope.launch {
@@ -251,7 +266,7 @@ class TimeshiftManager(
             delay(TimeshiftRules.PARKED_GRACE_MS)
             closeBuffer(buffer)
         }
-        android.util.Log.i(TAG, "buffer parked")
+        trace("buffer parked")
         scheduleReplaceLocked()
     }
 
@@ -288,7 +303,7 @@ class TimeshiftManager(
                     startDownloadLocked(buffer)
                     active = buffer
                     watchingKey = buffer.session.channelKey
-                    android.util.Log.i(TAG, "buffer resumed by a returning player")
+                    trace("buffer resumed by a returning player")
                 }
                 readers > 0 -> buffer.idleJob?.cancel()
                 active === buffer -> {

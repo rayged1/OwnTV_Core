@@ -9,6 +9,14 @@
 > in one bolded line of its own (e.g. **Database v46 · Backup v24 · Breaking**). The detail — what,
 > why, files and verification — belongs in the commit message, never here.
 
+## core-1.0.72-rayge.19 — 2026-12-01
+
+### ✨ New features
+
+- **The playback report names its core, the phone and what was playing**
+- **The report ends with a verdict: stalls, frozen seconds and the feed's realtime rate**
+- **Timeshift failures reach the report, not only Logcat**
+
 ## core-1.0.72-rayge.17 — 2026-11-27
 
 ### 🐛 Fixes
