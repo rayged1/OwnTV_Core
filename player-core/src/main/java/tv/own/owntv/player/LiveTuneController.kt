@@ -1230,7 +1230,12 @@ class LiveTuneController(
         override fun onBackToLiveEdge() = backToLiveEdge()
 
         override val timeshift: TimeshiftManager? by lazy {
-            org.koin.core.context.GlobalContext.getOrNull()?.getOrNull<TimeshiftManager>()
+            org.koin.core.context.GlobalContext.getOrNull()?.getOrNull<TimeshiftManager>()?.also { manager ->
+                // The downloader's own verdicts, into the same ring as the engine's. Logcat is
+                // signature-only, so this is the difference between a report that says "the copy
+                // stopped" and one that says "address refused".
+                manager.onDiagnostic = { line -> LiveDiagnosticsLog.event(line) }
+            }
         }
 
         override suspend fun timeshiftWindowMinutes(): Int? =

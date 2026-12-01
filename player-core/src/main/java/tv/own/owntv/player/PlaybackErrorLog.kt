@@ -295,18 +295,30 @@ object PlaybackErrorLog {
         val stamp = java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss", java.util.Locale.US)
         val live = LiveDiagnosticsLog.snapshot()
         val liveLines = live.lines().filter { it.isNotBlank() }
-        // Self-describing window: the ring's first and last stamp say WHICH session a follow-up
-        // export carries (Ray, 2026-11-17 — exports kept being mistaken for fresher than they are).
-        val covered: String? = when {
-            liveLines.isEmpty() -> null
-            else -> "Session covered: ${liveLines.first().take(8)}–${liveLines.last().take(8)} device clock"
-        }
+        // The session window is stated by the summary block, which parses the stamps properly: the
+        // old `Session covered: <first 8 chars>` line read "12-01 18–12-01 18" because eight
+        // characters of a timestamp stop at the hour.
         val text = buildString {
             appendLine("OwnTV playback report")
             appendLine("${Build.MANUFACTURER} ${Build.MODEL} · Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})")
             appendLine("Exported ${stamp.format(java.util.Date())}")
-            covered?.let(::appendLine)
             appendLine()
+            ReportInsights.summary(liveLines).takeIf { it.isNotEmpty() }?.let { lines ->
+                appendLine("--- summary ---")
+                lines.forEach(::appendLine)
+                appendLine()
+            }
+            // What the phone was, before what happened on it.
+            ReportInsights.environment(appContext).takeIf { it.isNotEmpty() }?.let { lines ->
+                appendLine("--- environment ---")
+                lines.forEach(::appendLine)
+                appendLine()
+            }
+            ReportInsights.session(liveLines).takeIf { it.isNotEmpty() }?.let { lines ->
+                appendLine("--- playing now ---")
+                lines.forEach(::appendLine)
+                appendLine()
+            }
             // The crash comes first: it is the only part of this report that survives the process
             // dying, and it is the reason most people are asked to export at all.
             tv.own.owntv.core.util.CrashRecorder.read(appContext)?.let {

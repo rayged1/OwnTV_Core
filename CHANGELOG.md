@@ -9,6 +9,27 @@
 > in one bolded line of its own (e.g. **Database v46 · Backup v24 · Breaking**). The detail — what,
 > why, files and verification — belongs in the commit message, never here.
 
+## core-1.0.72-rayge.21 — 2026-12-01
+
+### 🐛 Fixes
+
+- **The report's session window is a real time range, not the first eight characters twice**
+- **A clean run with slow early samples no longer reads as a contradiction**
+
+## core-1.0.72-rayge.20 — 2026-12-01
+
+### 🐛 Fixes
+
+- **The report's frozen-time total counts from the stall, not from the reopen**
+
+## core-1.0.72-rayge.19 — 2026-12-01
+
+### ✨ New features
+
+- **The playback report names its core, the phone and what was playing**
+- **The report ends with a verdict: stalls, frozen seconds and the feed's realtime rate**
+- **Timeshift failures reach the report, not only Logcat**
+
 ## core-1.0.72-rayge.17 — 2026-11-27
 
 ### 🐛 Fixes
