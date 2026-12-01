@@ -43,6 +43,8 @@ class TimeshiftDownloader(
     private val windowMs: () -> Long,
     private val log: (String) -> Unit = {},
     private val clock: () -> Long = System::currentTimeMillis,
+    /** Waiting, so a test can prove the spacing without spending it. */
+    private val sleep: suspend (Long) -> Unit = { delay(it) },
 ) {
     /** Where and how to connect. [url] is asked again on every reconnect (a Stalker link is single-use). */
     class Target(
@@ -68,7 +70,7 @@ class TimeshiftDownloader(
     @Volatile var started = false
         private set
 
-    private class Failure(val why: String) : Exception(why)
+    private class Failure(val why: String, val code: Int? = null) : Exception(why)
     private class NotSupported(val why: String) : Exception(why)
 
     /** Runs until cancelled (the normal end) or until it has to give up. */
@@ -87,6 +89,7 @@ class TimeshiftDownloader(
 
     private suspend fun loop(): Result {
         var failures = 0
+        var refreshes = 0
         while (true) {
             currentCoroutineContext().ensureActive()
             val attemptStart = clock()
@@ -100,6 +103,26 @@ class TimeshiftDownloader(
                 log("timeshift: not buffered — ${e.why}")
                 return Result.Unsupported(e.why)
             } catch (e: Failure) {
+                // A 403 (or 401) is a dead link, not a dead stream: the address is single-use, so ask for
+                // the next one. It is not a drop — nothing was lost — so it costs neither the drop budget
+                // nor a gap in the buffer. But it is not free either: a refusal that survives a fresh
+                // address is the provider's connection limit or a lapsed account, and hammering it makes
+                // that worse, so each retry waits longer and the fourth gives up.
+                if (e.code == 401 || e.code == 403) {
+                    refreshes++
+                    if (refreshes > TimeshiftRules.MAX_AUTH_REFRESHES) {
+                        val reason = "the provider refused the stream address (HTTP ${e.code})"
+                        log("timeshift: giving up — $reason")
+                        return if (started) Result.GaveUp(reason) else Result.Refused(reason)
+                    }
+                    val pause = TimeshiftRules.authRefreshDelayMs(refreshes)
+                    log(
+                        "timeshift: address refused (HTTP ${e.code}) — asking again in ${pause}ms " +
+                            "($refreshes/${TimeshiftRules.MAX_AUTH_REFRESHES})"
+                    )
+                    sleep(pause)
+                    continue
+                }
                 e.why
             } catch (e: Exception) {
                 offline = TimeshiftRules.isOffline(e)
@@ -119,7 +142,10 @@ class TimeshiftDownloader(
                 continue
             }
             // Earned back by a long run of good downloading, as the live engines' reconnect budget is.
-            if (clock() - attemptStart >= TimeshiftRules.HEALTHY_MS) failures = 0
+            if (clock() - attemptStart >= TimeshiftRules.HEALTHY_MS) {
+                failures = 0
+                refreshes = 0
+            }
             failures++
             // The piece the drop cut short is closed on the wall clock; the next one follows a hole.
             session.endPiece(durationMs = null)
@@ -137,7 +163,7 @@ class TimeshiftDownloader(
     private suspend fun attempt() {
         val url = request.url() ?: throw Failure("no stream address")
         call(url).use { response ->
-            if (!response.isSuccessful) throw Failure("HTTP ${response.code}")
+            if (!response.isSuccessful) throw Failure("HTTP ${response.code}", response.code)
             val peek = response.peekBody(PEEK_BYTES).string()
             val type = response.header("Content-Type")
             val finalUrl = response.request.url.toString()
@@ -337,12 +363,12 @@ class TimeshiftDownloader(
     }
 
     private fun fetchText(url: String): String = call(url).use { response ->
-        if (!response.isSuccessful) throw Failure("HTTP ${response.code}")
+        if (!response.isSuccessful) throw Failure("HTTP ${response.code}", response.code)
         response.body.string()
     }
 
     private fun fetchBytes(url: String): ByteArray = call(url).use { response ->
-        if (!response.isSuccessful) throw Failure("HTTP ${response.code}")
+        if (!response.isSuccessful) throw Failure("HTTP ${response.code}", response.code)
         response.body.bytes()
     }
 

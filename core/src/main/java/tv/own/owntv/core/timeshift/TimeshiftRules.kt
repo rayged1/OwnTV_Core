@@ -71,6 +71,19 @@ object TimeshiftRules {
     fun reconnectDelayMs(attempt: Int): Long = (1_000L shl (attempt - 1).coerceIn(0, 3))
 
     /**
+     * A refused address is asked for again this many times before the buffer gives up and the channel
+     * plays live. Three: one is a race, two is a hiccup, the fourth refusal is the answer.
+     */
+    const val MAX_AUTH_REFRESHES = 3
+
+    /**
+     * Longer than a dropped connection's backoff, not shorter. A 403 that survives a fresh single-use
+     * address is usually the provider's simultaneous-connection limit, and an immediate retry presses
+     * exactly the limit that was just hit.
+     */
+    fun authRefreshDelayMs(attempt: Int): Long = 5_000L * attempt.coerceIn(1, MAX_AUTH_REFRESHES)
+
+    /**
      * The device has no network (the provider's name cannot be looked up, or there is no route), as
      * opposed to a provider that drops the stream. Such a failure does not spend the reconnect budget:
      * the buffer waits the outage out, as the live engines do, instead of giving the channel up.
