@@ -25,6 +25,9 @@ android {
     defaultConfig {
         minSdk = 26
         consumerProguardFiles("consumer-rules.pro")
+        // The playback report says which core produced it: a report that cannot name its core has cost
+        // whole debugging rounds, and the app only ever sees the resolved AAR version.
+        buildConfigField("String", "CORE_VERSION", "\"${rootProject.extra["coreVersion"]}\"")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 

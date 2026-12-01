@@ -307,6 +307,22 @@ object PlaybackErrorLog {
             appendLine("Exported ${stamp.format(java.util.Date())}")
             covered?.let(::appendLine)
             appendLine()
+            ReportInsights.summary(liveLines).takeIf { it.isNotEmpty() }?.let { lines ->
+                appendLine("--- summary ---")
+                lines.forEach(::appendLine)
+                appendLine()
+            }
+            // What the phone was, before what happened on it.
+            ReportInsights.environment(appContext).takeIf { it.isNotEmpty() }?.let { lines ->
+                appendLine("--- environment ---")
+                lines.forEach(::appendLine)
+                appendLine()
+            }
+            ReportInsights.session(liveLines).takeIf { it.isNotEmpty() }?.let { lines ->
+                appendLine("--- playing now ---")
+                lines.forEach(::appendLine)
+                appendLine()
+            }
             // The crash comes first: it is the only part of this report that survives the process
             // dying, and it is the reason most people are asked to export at all.
             tv.own.owntv.core.util.CrashRecorder.read(appContext)?.let {
