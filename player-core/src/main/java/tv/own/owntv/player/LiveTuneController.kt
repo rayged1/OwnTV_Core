@@ -121,6 +121,8 @@ class LiveTuneController(
     /** The piece the engine's stream starts at; null is the live edge. */
     private var tsFromIndex: Long? = null
     private var tsRequest: LiveRequest? = null
+    /** One re-open of a live address mpv failed to start, per tune — see [watchMpv]. */
+    private var mpvOpenRetried = false
     private var tsWindowSec = 0
     private val _localTimeshift = MutableStateFlow<LocalTimeshift?>(null)
 
@@ -495,7 +497,30 @@ class LiveTuneController(
             maxVideoHeight = host.maxVideoHeight(),
             sourceId = channel.sourceId,
         )
-        val opened = manager.open(key, target, window, TIMESHIFT_FIRST_PIECE_MS, leavingWallMs)
+        var opened: TimeshiftManager.Opened? = null
+        var attempt = 1
+        while (opened == null && attempt <= TIMESHIFT_OPEN_ATTEMPTS) {
+            opened = manager.open(
+                key,
+                target,
+                window,
+                TIMESHIFT_FIRST_PIECE_MS,
+                if (attempt == 1) leavingWallMs else null,
+            )
+            if (opened == null && attempt < TIMESHIFT_OPEN_ATTEMPTS) {
+                // A copy that never starts is the difference between a tower drop costing 3 s and costing
+                // a minute: with no copy there is nothing to rewind, so the same outage has to be ridden
+                // out on the live feed. Measured 2026-12-02 — the provider reset the first connection at
+                // 16:16, the channel played direct for six minutes, and the next outage was 52 s of black;
+                // that morning the same shape, with a copy, cost 3.1 s. The retry only ever runs after a
+                // failure, so a healthy tune pays nothing.
+                engineLog(
+                    "timeshift: '${channel.name}' first connection failed (${manager.lastRefusal ?: "unknown"}) — retrying",
+                )
+                delay(TIMESHIFT_OPEN_RETRY_MS)
+            }
+            attempt++
+        }
         if (opened == null) {
             // The reason matters to more than logcat: it is the whole answer to "no rewind on this
             // channel", and a television has no log reader. The app mirrors it into its error log.
@@ -932,6 +957,21 @@ class LiveTuneController(
                 }
                 else -> "mpv couldn't play it: ${outcome.error}"
             }
+            // Nowhere left to go used to mean the error screen, even though the address it just failed
+            // on came back seconds later. Measured 2026-12-02 16:22: mpv was stopped after its 10s silent
+            // open bound, "no fallback left" went up, and the identical URL opened on the next tune in
+            // 4.35s. One more open of the same address is cheap next to a black screen, and the tune
+            // budget still bounds the total.
+            if (localUrl() == null && !mpvOpenRetried && !ladder.expired(host.nowMs())) {
+                mpvOpenRetried = true
+                engineLog("'${channel.name}' — mpv could not open it (${outcome?.error}); trying the same address once more")
+                // Detached: startOnMpv cancels this job at its first suspension point.
+                scope.launch {
+                    delay(MPV_OPEN_RETRY_MS)
+                    if (isStillMpv(channel) && ladder.owns(channel.streamUrl)) startOnMpv(channel, source, reason)
+                }
+                return@launch
+            }
             advance(channel, source, reason)
         }
     }
@@ -942,6 +982,7 @@ class LiveTuneController(
         forceTsFor = null
         starvedRewinds = 0
         lastRewindPiece = null
+        mpvOpenRetried = false
         val secs = SourceOverrides.liveTuneTimeoutSecsOf(source) ?: host.globalBudgetSecs()
         armedBudgetMs = if (secs <= 0) LiveLadder.NO_BUDGET else secs * 1000L
         ladder.arm(channel.streamUrl, preference, budgetMs = armedBudgetMs, nowMs = host.nowMs()) {
@@ -1262,6 +1303,11 @@ class LiveTuneController(
 
         /** How long a new saved copy gets to receive its first bytes before the channel plays directly. */
         const val TIMESHIFT_FIRST_PIECE_MS = 12_000L
+        /** One re-open of the copy when its very first connection fails, and how long to wait first. */
+        const val TIMESHIFT_OPEN_ATTEMPTS = 2
+        const val TIMESHIFT_OPEN_RETRY_MS = 1_500L
+        /** One re-open of a live address mpv could not start, before the ladder gives up on it. */
+        const val MPV_OPEN_RETRY_MS = 3_000L
 
         /** Behind the copy's edge by more than this is not live any more (the rewind counter's own slack). */
         const val LIVE_SLACK_MS = 8_000L

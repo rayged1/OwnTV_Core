@@ -41,6 +41,8 @@ class TimeshiftSession(
         val gapBefore: Boolean,
     ) {
         @Volatile var bytes: Long = 0
+        /** How much of [bytes] the session's running total has already accounted for. */
+        @Volatile var countedBytes: Long = 0
         @Volatile var durationMs: Long = 0
         @Volatile var complete: Boolean = false
     }
@@ -55,6 +57,14 @@ class TimeshiftSession(
 
     @Volatile var container: Container = Container.TS
         private set
+    private val bytesPulled = java.util.concurrent.atomic.AtomicLong(0)
+
+    /**
+     * Every byte this session ever wrote, including pieces already pruned and bytes re-fetched after a
+     * rewind. The report's "data pulled" line prints it: on a hotspot, "412 MB in fourteen minutes" and
+     * "412 MB in three hours" are different stories and only this counter can tell them apart.
+     */
+    val totalBytesPulled: Long get() = bytesPulled.get()
     private var initFile: File? = null
     private var initBytes: ByteArray? = null
 
@@ -128,7 +138,7 @@ class TimeshiftSession(
         synchronized(lock) {
             val stream = out ?: return
             stream.flush()
-            pieces.lastOrNull()?.let { it.bytes = it.file.length() }
+            pieces.lastOrNull()?.let { it.bytes = it.file.length(); countBytesLocked(it) }
             lock.notifyAll()
         }
     }
@@ -145,9 +155,26 @@ class TimeshiftSession(
         out = null
         pieces.lastOrNull()?.let { piece ->
             piece.bytes = piece.file.length()
+            countBytesLocked(piece)
             // Closed without a measured length (a broken connection): the wall clock is all there is.
             piece.durationMs = durationMs ?: (clock() - piece.arrivedAtMs).coerceAtLeast(0)
             piece.complete = true
+        }
+    }
+
+    /**
+     * Add what [piece] has grown by to the session's running total.
+     *
+     * The report prints this as "data pulled": what the stream actually cost on a metered link. It only
+     * ever grows — a piece that rolls out of the window does not refund its bytes, and a piece re-fetched
+     * after a rewind is paid for twice, because it was. Called with [lock] held.
+     */
+    private fun countBytesLocked(piece: Piece) {
+        val now = piece.bytes
+        val counted = piece.countedBytes
+        if (now > counted) {
+            piece.countedBytes = now
+            bytesPulled.addAndGet(now - counted)
         }
     }
 

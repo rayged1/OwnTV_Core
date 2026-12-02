@@ -6077,8 +6077,9 @@
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveLadder.kt	ExoPlayer + TS
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveLadder.kt	mpv + HLS
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveLadder.kt	mpv + TS
-12	empty	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	\0
+13	empty	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	\0
 1	technical	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	$idx@${LiveStreamQuirks.hostKey(abs)}${HttpClient.redactUrl(abs.substringAfter("://").substringAfter('/')).takeLast(28)}
+1	log	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	$it
 1	technical	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	$kind codec: ${e.message ?: e.javaClass.simpleName}
 1	technical	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	$kind codec: ${it.diagnosticInfo}
 1	technical	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	$name=${v.second}
@@ -6086,7 +6087,7 @@
 1	technical	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	${buffered}ms buffered (needs ${startMs}ms) after ${waitedMs}ms, no frame,
 1	log	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	${error.errorCodeName} again after playing — this stream's content is unplayable on ExoPlayer
 1	log	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	${error.errorCodeName} while a reconnect waits — running it now
-1	technical	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	${f.width}x${f.height}
+2	technical	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	${f.width}x${f.height}
 1	log	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	${tune.flapCount} re-buffers in ${now - tune.flapWindowStartMs}ms, position advanced ${advancedMs}ms
 1	technical	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	${videoSize.height}p
 1	technical	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	%.1f Mbps
@@ -6158,6 +6159,7 @@
 1	log	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	audioWatchdog: $reason — forcing stereo for this session
 1	technical	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	av01
 1	technical	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	avc
+1	log	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	body="$failureText"
 1	technical	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	buffer stopped growing at ${buffered}ms
 1	technical	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	buffered but never started playing ($detail)
 2	log	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	buffering stalled
@@ -6170,6 +6172,8 @@
 1	log	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	decoder exhausted: no MediaCodec instance available
 1	log	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	decoder failed before first frame ($why) — rebuild ${tune.decoderRebuilds} in ${delayMs}ms
 1	log	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	decoder failure before first frame — rebuild ${tune.decoderRebuilds} in ${delayMs}ms
+1	log	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	decoder rebuild failed: ${it.message}
+1	log	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	default User-Agent refused — retrying once as ${HttpClient.FALLBACK_USER_AGENT}
 1	log	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	device
 1	technical	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	discontinuitySeq=${manifest.mediaPlaylist.discontinuitySequence}
 1	technical	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	distinct segments on this load
@@ -6198,6 +6202,8 @@
 1	log	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	http_response role=${HttpDiagnostics.requestRole(requested)} code=${response.code}
 1	url	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	https://
 1	technical	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	idle mid-live
+1	log	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	insufficient resource
+1	log	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	insufficientresources
 1	log	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	isLiveContent=$isLiveContent buffering=${_buffering.value} reconnect=${tune.retryCount}/$MAX_RECONNECTS
 1	technical	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	kind unknown
 1	log	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	knownHlsHost=$knownHls knownDashHost=$knownDashHost
@@ -6220,6 +6226,7 @@
 1	technical	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	network restored — resuming the channel the ladder gave up on
 1	log	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	network revalidated
 1	log	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	no data for ${failingSecs}s; gave up after ${tune.retryCount} reconnects
+1	log	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	no more instances
 1	log	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	no picture after ${now - tune.readySinceMs}ms
 1	log	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	no response from ${HttpClient.redactHost(host)} within ${RESPONSE_DEADLINE_MS}ms — request abandoned ($misses in a row)
 1	log	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	not built
@@ -6257,6 +6264,7 @@
 1	log	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	provider asked for ${secs}s (HTTP $HTTP_TOO_MANY_REQUESTS Retry-After) — waiting, then retrying the
 1	log	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	provider back-off elapsed — retrying the same URL on the same engine
 1	technical	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	provider refused $status on ${refusedSegments.size} signed segment URLs
+1	log	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	provider refused the default User-Agent — retrying as ${HttpClient.FALLBACK_USER_AGENT}
 1	technical	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	provider refused with HTTP 458 (account session still in use) uri=${HttpClient.redactUrl(uri)}
 1	technical	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	provider refuses its own signed segment URLs — ExoPlayer cannot re-sign them; handing this
 1	log	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	provider still refusing after ${tune.providerBackOffs} waits — letting the failure through
@@ -6264,6 +6272,7 @@
 1	technical	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	re-buffer flap ($detail) — this stream can't reach its pre-buffer, reopening without one
 1	technical	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	ready
 1	log	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	rebuilt decoder never started, video=false
+1	log	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	reclaim
 1	log	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	reconnect attempt ${tune.retryCount}/$MAX_RECONNECTS reason=$reason
 1	log	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	reconnect exhausted ($reason) at ${tune.retryCount}/$MAX_RECONNECTS after ${failingSecs}s — giving up
 1	technical	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	reconnect fresh-url failed: ${it.message}
@@ -6294,12 +6303,14 @@
 1	technical	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	state_changed state=$name playWhenReady=${p?.playWhenReady} isPlaying=${p?.isPlaying}
 1	technical	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	still ${buffered}ms after ${waitedMs}ms
 1	technical	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	stop() — intentional
+1	log	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	stream didn't open — trying the ${alt.substringBefore('?').substringAfterLast('.')} form of this channel
 1	technical	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	stream frozen — no progress ${noProgressMs}ms
 1	technical	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	targetDurSec=${playlist.targetDurationUs / 1_000_000.0} windowSec=${playlist.durationUs / 1_000_000.0}
 1	log	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	targetOffsetSec=${targetOffsetSecs ?: -1}
 1	technical	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	text
 1	log	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	the renderer fell back after the hardware one failed
 1	technical	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	tracks: audio=${audio.size} text=${text.size}
+1	log	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	trying alternate format: ${HttpClient.redactUrl(alt)}
 1	log	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	trying direct_source: ${HttpClient.redactUrl(target)}
 2	log	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	tunneled playback failed ($reason) — turned off on this device
 1	log	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	tunneled playback requested, active=${player?.isTunnelingEnabled == true}
@@ -6347,6 +6358,7 @@
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	'${channel.name}' — giving up: $detail
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	'${channel.name}' — its ExoPlayer preview had already failed; trying the next engine
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	'${channel.name}' — its saved copy lost the connection ($why); opening it again
+1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	'${channel.name}' — mpv could not open it (${outcome?.error}); trying the same address once more
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	'${channel.name}' — no fallback left ($detail)
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	'${channel.name}' — no fallback left ($detail); leaving ExoPlayer's own reconnects running
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	'${channel.name}' — the engine gave up on the decode itself ($reason), not on the feed;
@@ -6385,10 +6397,12 @@
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	the copy is closed
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	the engine reports no media
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	the last rewind already replayed it; opening the live feed
+1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	timeshift: '${channel.name}' cannot be saved ($why) — playing it directly
+1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	timeshift: '${channel.name}' first connection failed (${manager.lastRefusal ?: "unknown"}) — retrying
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	timeshift: '${channel.name}' plays from its saved copy
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	to replay and mpv reads the same copy; leaving ExoPlayer to reconnect
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	tune '${channel.name}' -> ${route.why} [${route.preference.name}]
-1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	unknown
+2	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	unknown
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	user chose compatibility mode
 1	log	player-core/src/main/java/tv/own/owntv/player/LogRepeats.kt	(repeated ×$held more)
 1	technical	player-core/src/main/java/tv/own/owntv/player/MpvAudioChannels.kt	,
@@ -6869,6 +6883,7 @@
 1	technical	player-core/src/main/java/tv/own/owntv/player/PlaybackErrorLog.kt	${Build.MANUFACTURER} ${Build.MODEL} · Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})
 1	file-path	player-core/src/main/java/tv/own/owntv/player/PlaybackErrorLog.kt	${Environment.DIRECTORY_DOWNLOADS}/
 1	file-path	player-core/src/main/java/tv/own/owntv/player/PlaybackErrorLog.kt	${Environment.DIRECTORY_DOWNLOADS}/$EXPORT_NAME
+1	log	player-core/src/main/java/tv/own/owntv/player/PlaybackErrorLog.kt	${MediaStore.MediaColumns.DISPLAY_NAME} LIKE ?
 1	sql	player-core/src/main/java/tv/own/owntv/player/PlaybackErrorLog.kt	${MediaStore.MediaColumns.DISPLAY_NAME}=? AND ${MediaStore.MediaColumns.RELATIVE_PATH}=?
 1	sql	player-core/src/main/java/tv/own/owntv/player/PlaybackErrorLog.kt	${MediaStore.MediaColumns._ID} DESC
 1	log	player-core/src/main/java/tv/own/owntv/player/PlaybackErrorLog.kt	--- environment ---
@@ -6917,6 +6932,7 @@
 3	json	player-core/src/main/java/tv/own/owntv/player/PlaybackErrorLog.kt	live
 2	json	player-core/src/main/java/tv/own/owntv/player/PlaybackErrorLog.kt	model
 1	technical	player-core/src/main/java/tv/own/owntv/player/PlaybackErrorLog.kt	owntv-errorlog
+1	log	player-core/src/main/java/tv/own/owntv/player/PlaybackErrorLog.kt	owntv-playback-report%
 1	file-path	player-core/src/main/java/tv/own/owntv/player/PlaybackErrorLog.kt	owntv-playback-report.txt
 1	log	player-core/src/main/java/tv/own/owntv/player/PlaybackErrorLog.kt	playback error log unreadable — starting a new one
 1	technical	player-core/src/main/java/tv/own/owntv/player/PlaybackErrorLog.kt	playback_errors.json
@@ -6997,21 +7013,29 @@
 1	log	player-core/src/main/java/tv/own/owntv/player/PlayerDiagnostics.kt	timed out
 1	log	player-core/src/main/java/tv/own/owntv/player/PlayerDiagnostics.kt	timeout
 1	log	player-core/src/main/java/tv/own/owntv/player/PlayerDiagnostics.kt	unrecognized file format
-2	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	\0
+4	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	\0
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	$it%
-1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	$rewinds rewinds · $rejoins rejoins
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	$stalls freezes after the feed fell to $worst% of realtime — the connection under it, not the provider's picture
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	$stalls freezes while the feed kept up at realtime — look at the player, not the network
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	$stalls freezes with no copy-rate sample at the time — the feed line above is from
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	$stalls freezes with only small dips (worst $worst%) — borderline, either side
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	$stalls freezes; the feed reached $worst% but only $sampled of them have a copy sample at the time, so the feed line does not cover the rest
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	${info.versionName} ($code)
-4	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	%.1f
+6	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	%.1f
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	%02d-%02d %02d:%02d:%02d.%03d
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	%d:%02d
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	%d:%02d:%02d
 2	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	' ->
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	(
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	(${rates.first().first.let(::stampOf)}–${rates.last().first.let(::stampOf)})
 1	regex	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	(\\d+)ms behind live
+1	regex	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	(\\d{3,4}x\\d{3,4})
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	(device
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	(hardware
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	(software
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	DEPRECATION
 1	regex	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	^(\\d{2})-(\\d{2}) (\\d{2}):(\\d{2}):(\\d{2})\\.(\\d{3})
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	another session, so it explains nothing about these
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	app: $version · core: ${tv.own.owntv.core.BuildConfig.CORE_VERSION}
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	behind live: ${"%.1f".format(Locale.ROOT, it.toLong() / 1000.0)}s at the last check
 1	regex	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	bufferMs=(\\d+)
@@ -7020,20 +7044,31 @@
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	copy: $percent% of realtime
 1	regex	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	copy: (\\d+)% of realtime
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	critical
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	data:
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	decoder: $name
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	device
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	device: ${Build.MANUFACTURER} ${Build.MODEL} · Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	emergency
-1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	feed: min ${sorted.first()}% · median $median% · below realtime in $below of ${rates.size} samples
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	feed: min ${sorted.first()}% · median $median% · below realtime in $below of ${sorted.size} samples
 1	regex	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	first frame after (\\d+)ms
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	giving up: no picture
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	hardware
+1	regex	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	health posMs=\\d+ bufferMs=(\\d+)
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	landscape
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	lead: min ${"%.1f".format(Locale.ROOT, sortedLeads.first() / 1000.0)}s ·
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	light
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	median ${"%.1f".format(Locale.ROOT, sortedLeads[sortedLeads.size / 2] / 1000.0)}s ahead of the playhead
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	memory: ${info.availMem / 1_048_576} MB system free · ${heapMb} MB heap · low memory ${info.lowMemory}
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	moderate
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	mpv live first position after
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	ms behind live
-1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	no stalls, though $below of ${rates.size} samples were below realtime and none cost a freeze
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	no fallback left
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	no stalls, though $below of $samples samples were below realtime and none cost a freeze
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	no stalls; the feed held realtime throughout
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	none
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	opened on mpv
 1	regex	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	piece (\\d+)
-1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	playback: $stalls stalls · ${"%.1f".format(Locale.ROOT, frozenMs / 1000.0)}s frozen ·
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	playback: $stalls stalls · ${ "%.1f".format(Locale.ROOT, frozenMs / 1000.0) }s frozen · $rewinds rewinds · $rejoins rejoins
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	portrait
 1	regex	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	posMs=(\\d+)
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	power: battery ${battery?.let { "$it%" } ?: "unknown"}
@@ -7041,18 +7076,21 @@
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	screen: ${config.screenWidthDp}x${config.screenHeightDp}dp $orientation · locale ${localeOf(config)}
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	severe
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	shutdown
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	software
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	span: ${stamped.first().first.let(::stampOf)}–${stamped.last().first.let(::stampOf)} device clock
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	stallWatchdog armed
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	state: ${stateName.lowercase(Locale.ROOT)}
 2	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	state_changed state=
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	state_changed state=READY
-1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	stopped playing (state=
+2	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	stopped playing (state=
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	timeshift drive: ${"%.1f".format(Locale.ROOT, free / 1_073_741_824.0)} GB free
-2	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	tune '
+3	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	tune '
 4	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	unknown
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	verdict:
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	verdict: $stalls freezes with no copy-rate samples — the copy line needs Detailed playback logging on
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	verdict: nothing to explain — no stalls recorded
+2	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	video decoder:
+2	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	· $it
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	· ahead ${"%.1f".format(Locale.ROOT, ahead / 1000.0)}s
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	· at ${clockOf(position)}
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	· piece $it

@@ -9,6 +9,19 @@
 > in one bolded line of its own (e.g. **Database v46 · Backup v24 · Breaking**). The detail — what,
 > why, files and verification — belongs in the commit message, never here.
 
+## core-1.0.72-rayge.22 — 2026-12-02
+
+### 🐛 Fixes
+
+- **The report's frozen time counts to the picture coming back, from either engine**
+- **A freeze is only blamed on the feed when a copy sample was taken at the time**
+- **The export writes one report file instead of a numbered pile**
+- **A saved copy whose first connection fails is retried once before the channel plays direct**
+- **mpv gets one more open of the same address before the ladder gives up on the channel**
+- **The report names the decoder, its resolution and the minimum picture in hand**
+- **Steady health ticks are thinned so a long session keeps its own opening**
+- **The saved copy counts every byte it pulled**
+
 ## core-1.0.72-rayge.21 — 2026-12-01
 
 ### 🐛 Fixes

@@ -148,6 +148,12 @@ class LiveTuneControllerTest {
         assertTrue(engines.log.contains("mpv:${channel(3).streamUrl}"))
         engines.mpvWatch!!.complete(MpvOutcome(opened = false, error = "nope"))
         runCurrent()
+        // mpv failing to open is not the end any more: one more open of the same address is tried
+        // before the ladder gives up, because the link that just refused often comes back in seconds.
+        advanceTimeBy(LiveTuneController.MPV_OPEN_RETRY_MS + 1)
+        assertEquals(2, engines.log.count { it.startsWith("mpv:") })
+        engines.mpvWatch!!.complete(MpvOutcome(opened = false, error = "nope"))
+        runCurrent()
         assertEquals("mpv-abandon", engines.log.last())
         assertEquals(
             listOf(PlayerFailureReason.LIVE_FALLBACK, PlayerFailureReason.LIVE_NO_FALLBACK),
@@ -312,6 +318,10 @@ class LiveTuneControllerTest {
         assertEquals(listOf(true), host.pins)
         assertTrue(engines.log.contains("mpv:${channel(9).streamUrl}"))
         engines.mpvWatch!!.complete(MpvOutcome(opened = false, error = "nope"))
+        runCurrent()
+        advanceTimeBy(LiveTuneController.MPV_OPEN_RETRY_MS + 1)
+        engines.mpvWatch!!.complete(MpvOutcome(opened = false, error = "nope"))
+        runCurrent()
         advanceTimeBy(5_000)
         // "mpv only" for this tune: no hand-back to ExoPlayer, the failure stays on screen.
         assertEquals("mpv-abandon", engines.log.last())

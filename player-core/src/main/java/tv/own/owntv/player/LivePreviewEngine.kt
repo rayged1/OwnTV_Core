@@ -247,6 +247,9 @@ class LivePreviewEngine(
     /** The exact rate from frame timestamps; preferred over [fpsSample], which cannot tell 59.94 from 60. */
     private val ptsRate = PtsFrameRate()
     private var dropsBaseline = 0
+    /** Health ticks since the last written one, and the drop count at that moment (see the watchdog). */
+    private var healthTick = 0
+    private var lastHealthDropped = -1
 
     // Every field the settings collectors below write is declared ABOVE this init: a collector can run
     // during construction (the snapshot is hot), and an initializer placed after it would then reset the
@@ -453,7 +456,10 @@ class LivePreviewEngine(
             LiveDiagnosticsLog.event(
                 "video decoder: $decoderName (" +
                     (when (hardware) { true -> "hardware"; false -> "software"; null -> "kind unknown" }) +
-                    ", init ${initializationDurationMs}ms)",
+                    ", init ${initializationDurationMs}ms)" +
+                    // The size the decoder was set up for, so the report can say what was on screen
+                    // without a second round trip to the phone.
+                    (videoSizeNow()?.let { " $it" } ?: ""),
             )
             // The silent-fallback signature. `setEnableDecoderFallback` keeps a channel playing when the
             // vendor decoder fails, so this is a rescue working as intended — but on TV silicon software
@@ -884,6 +890,12 @@ class LivePreviewEngine(
         fpsAttempts = 0
         mainHandler.postDelayed(fpsFastRefresh, FPS_BASELINE_MS)
     }
+    /** The picture size ExoPlayer is decoding right now, as `1920x1080`, or null when unknown. */
+    private fun videoSizeNow(): String? {
+        val f = player?.videoFormat ?: return null
+        return if (f.width > 0 && f.height > 0) "${f.width}x${f.height}" else null
+    }
+
     private val progressWatchdog = object : Runnable {
         override fun run() {
             val p = player
@@ -904,10 +916,18 @@ class LivePreviewEngine(
                 if (LiveDiagnosticsLog.enabled) {
                     val liveOffset = p.currentLiveOffset.takeUnless { it == C.TIME_UNSET }
                     val dropped = (currentDroppedFrames(p) - dropsBaseline).coerceAtLeast(0)
-                    LiveDiagnosticsLog.event(
-                        "health posMs=$pos bufferMs=${p.totalBufferedDuration} liveOffsetMs=${liveOffset ?: -1} " +
-                            "frames=$frames dropped=$dropped isPlaying=${p.isPlaying}",
-                    )
+                    // One tick in four, plus any tick where something changed. At 2.5s a ride wrote ~24
+                    // lines a minute into a ring of 1000, so a long session pushed its own opening tune
+                    // line out of the report exactly when it mattered. A steady tick says nothing the
+                    // previous three did not.
+                    healthTick++
+                    if (dropped != lastHealthDropped || !p.isPlaying || healthTick % HEALTH_TICK_EVERY == 0) {
+                        lastHealthDropped = dropped
+                        LiveDiagnosticsLog.event(
+                            "health posMs=$pos bufferMs=${p.totalBufferedDuration} liveOffsetMs=${liveOffset ?: -1} " +
+                                "frames=$frames dropped=$dropped isPlaying=${p.isPlaying}",
+                        )
+                    }
                 }
                 // Audio output health. Runs in EVERY surround mode including "Surround" — a user who asked
                 // for 5.1 did not ask for silence — and cannot be turned off. On a hit the session latches
@@ -3919,6 +3939,8 @@ class LivePreviewEngine(
         private const val PREROLL_STUCK_POLLS = 3
         private const val PREROLL_OPEN_GRACE_MS = 5_000L
         private const val FPS_BASELINE_MS = 500L
+        /** One health line in this many poll ticks (4 × 2.5s = 10s) unless something changed. */
+        private const val HEALTH_TICK_EVERY = 4
 
         /** One measurement window. Two seconds, not one: at 25fps a one-second window holds 25 frames, so
          *  a single frame of slack reads 24.x, snaps to the 24 next door and shows a 25fps channel as

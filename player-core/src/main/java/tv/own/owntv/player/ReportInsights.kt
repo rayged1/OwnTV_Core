@@ -86,6 +86,20 @@ internal object ReportInsights {
                 out += "copy: $percent% of realtime" + (piece?.let { " · piece $it" } ?: "")
             }
         }
+        // "video decoder: c2.qti.avc.decoder (hardware, init 74ms) 1920x1080"
+        lines.lastOrNull { it.contains("video decoder: ") }?.let { line ->
+            val name = line.substringAfter("video decoder: ").substringBefore(" (")
+            val kind = when {
+                line.contains("(hardware") -> "hardware"
+                line.contains("(software") -> "software"
+                line.contains("(device") -> "device"
+                else -> null
+            }
+            val resolution = RESOLUTION.find(line)?.value
+            out += "decoder: $name" + (kind?.let { " · $it" } ?: "") + (resolution?.let { " · $it" } ?: "")
+        }
+        // How much the copy cost — the counter core keeps on the session, printed by the app's sampler.
+        lines.lastOrNull { it.startsWith("data: ") }?.let { line -> out += line }
         return out
     }
 
@@ -105,32 +119,64 @@ internal object ReportInsights {
         }
 
         val stalls = lines.count { it.contains("stallWatchdog armed") }
-        // Frozen time is measured between the stall and the state line that says the picture is back.
-        // The "first frame after 76ms" line looks like the same number and is not: it is the time from
-        // the reopen to that frame, so it undercounts a 3.1s freeze by a factor of forty.
+        // Frozen time is measured between the stall and the line that says the picture is BACK — from
+        // whichever engine is playing it. ExoPlayer announces a picture with `state_changed state=READY`;
+        // mpv has no such line and announces its first position instead, so a hand-off that recovered
+        // perfectly used to run the counter on to the end of the ring (measured 2026-12-02: 4m40s of
+        // healthy mpv playback counted as 329s frozen and turned a 52s outage into a 332s headline).
+        // A stall whose engine never came back ends at the give-up or at the next tune — the moment the
+        // app stopped trying — and never at whatever the ring happens to end on.
         var frozenMs = 0L
         var stalledAt: Long? = null
+        val stallStamps = mutableListOf<Long>()
+        val rates = mutableListOf<Pair<Long, Int>>()
+        val leads = mutableListOf<Long>()
         for ((at, line) in stamped) {
-            if (line.contains("stopped playing (state=")) {
-                stalledAt = at
-            } else if (stalledAt != null && line.contains("state_changed state=READY")) {
-                frozenMs += at - stalledAt
-                stalledAt = null
+            COPY_PERCENT.find(line)?.groupValues?.get(1)?.toIntOrNull()?.let { rates += at to it }
+            // `bufferMs` on a health line is the duration ahead of the playhead, not an absolute end.
+            LEAD.find(line)?.groupValues?.get(1)?.toLongOrNull()?.let { leads += it }
+            when {
+                line.contains("stopped playing (state=") -> {
+                    val since = stalledAt
+                    if (since != null) frozenMs += at - since
+                    stalledAt = at
+                    stallStamps += at
+                }
+                stalledAt != null && pictureIsBack(line) -> {
+                    frozenMs += at - (stalledAt ?: at)
+                    stalledAt = null
+                }
+                stalledAt != null && engineStoppedTrying(line) -> {
+                    frozenMs += at - (stalledAt ?: at)
+                    stalledAt = null
+                }
             }
         }
-        if (stalledAt != null && stamped.isNotEmpty()) frozenMs += stamped.last().first - stalledAt
+        stalledAt?.let { since -> if (stamped.isNotEmpty()) frozenMs += stamped.last().first - since }
         val rewinds = lines.count { it.contains("rewinding its saved copy") }
         val rejoins = lines.count { it.contains("— rejoining") }
-        out += "playback: $stalls stalls · ${"%.1f".format(Locale.ROOT, frozenMs / 1000.0)}s frozen · " +
-            "$rewinds rewinds · $rejoins rejoins"
+        out += "playback: $stalls stalls · ${
+            "%.1f".format(Locale.ROOT, frozenMs / 1000.0)
+        }s frozen · $rewinds rewinds · $rejoins rejoins"
 
-        val rates = lines.mapNotNull { COPY_PERCENT.find(it)?.groupValues?.get(1)?.toIntOrNull() }
+        // How much picture was in hand at the playhead, which is what a stall eats first.
+        if (leads.isNotEmpty()) {
+            val sortedLeads = leads.sorted()
+            out += "lead: min ${"%.1f".format(Locale.ROOT, sortedLeads.first() / 1000.0)}s · " +
+                "median ${"%.1f".format(Locale.ROOT, sortedLeads[sortedLeads.size / 2] / 1000.0)}s ahead of the playhead"
+        }
+
         if (rates.isNotEmpty()) {
-            val sorted = rates.sorted()
+            val sorted = rates.map { it.second }.sorted()
             val median = sorted[sorted.size / 2]
-            val below = rates.count { it < HEALTHY_PERCENT }
-            out += "feed: min ${sorted.first()}% · median $median% · below realtime in $below of ${rates.size} samples"
-            out += "verdict: " + verdict(stalls, rates, below)
+            val below = sorted.count { it < HEALTHY_PERCENT }
+            out += "feed: min ${sorted.first()}% · median $median% · below realtime in $below of ${sorted.size} samples " +
+                "(${rates.first().first.let(::stampOf)}–${rates.last().first.let(::stampOf)})"
+            // A sample is only evidence about a stall if it was taken around that stall. Two sessions in
+            // one ring (morning and evening) made a verdict from the morning's samples read as if it
+            // explained the evening's freeze, so count what is actually covered and say so.
+            val sampled = stallStamps.count { st -> rates.any { kotlin.math.abs(it.first - st) <= 90_000L } }
+            out += "verdict: " + verdict(stalls, sorted.first(), below, sorted.size, sampled, stallStamps.size)
         } else if (stalls > 0) {
             out += "verdict: $stalls freezes with no copy-rate samples — the copy line needs Detailed playback logging on"
         } else {
@@ -139,17 +185,41 @@ internal object ReportInsights {
         return out
     }
 
-    private fun verdict(stalls: Int, rates: List<Int>, below: Int): String {
+    /**
+     * Whether [line] says a picture is on screen again, for either engine.
+     *
+     * ExoPlayer: the state machine reaching READY. mpv: its own first decoded position, or the controller
+     * reporting the hand-off complete. Both are the moment the black screen ended.
+     */
+    private fun pictureIsBack(line: String): Boolean =
+        line.contains("state_changed state=READY") ||
+            line.contains("mpv live first position after") ||
+            line.contains("opened on mpv")
+
+    /** The app stopped trying: a ladder give-up, the tune deadline, or a new tune replaces this one. */
+    private fun engineStoppedTrying(line: String): Boolean =
+        line.contains("no fallback left") ||
+            line.contains("giving up: no picture") ||
+            line.contains("stopped playing (state=") ||
+            line.contains("tune '")
+
+    private fun verdict(stalls: Int, worst: Int, below: Int, samples: Int, sampled: Int, of: Int): String {
         if (stalls == 0) {
             // A copy that fills from empty always starts below realtime; saying "held 90% or better"
             // next to "below realtime in 2 of 3 samples" reads as a contradiction.
             return if (below > 0) {
-                "no stalls, though $below of ${rates.size} samples were below realtime and none cost a freeze"
+                "no stalls, though $below of $samples samples were below realtime and none cost a freeze"
             } else {
                 "no stalls; the feed held realtime throughout"
             }
         }
-        val worst = rates.minOrNull() ?: 0
+        if (sampled == 0) {
+            return "$stalls freezes with no copy-rate sample at the time — the feed line above is from " +
+                "another session, so it explains nothing about these"
+        }
+        if (sampled < of) {
+            return "$stalls freezes; the feed reached $worst% but only $sampled of them have a copy sample at the time, so the feed line does not cover the rest"
+        }
         return when {
             below == 0 -> "$stalls freezes while the feed kept up at realtime — look at the player, not the network"
             worst >= HEALTHY_PERCENT - 5 -> "$stalls freezes with only small dips (worst $worst%) — borderline, either side"
@@ -241,6 +311,9 @@ internal object ReportInsights {
     private val STAMP = Regex("""^(\d{2})-(\d{2}) (\d{2}):(\d{2}):(\d{2})\.(\d{3})""")
     private val BEHIND = Regex("""(\d+)ms behind live""")
     private val COPY_PERCENT = Regex("""copy: (\d+)% of realtime""")
+    /** `health … bufferMs=…` — the duration of picture in hand ahead of the playhead. */
+    private val LEAD = Regex("""health posMs=\d+ bufferMs=(\d+)""")
+    private val RESOLUTION = Regex("""(\d{3,4}x\d{3,4})""")
     private val PIECE = Regex("""piece (\d+)""")
     private val POSITION = Regex("""posMs=(\d+)""")
     private val BUFFER = Regex("""bufferMs=(\d+)""")

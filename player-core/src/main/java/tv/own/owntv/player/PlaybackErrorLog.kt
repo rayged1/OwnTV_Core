@@ -398,7 +398,14 @@ object PlaybackErrorLog {
                 resolver.openOutputStream(existing, "wt")?.use { it.write(text.toByteArray()) }
                     ?: error("Could not open the existing playback report")
             }.isSuccess
-            if (replaced) return "$relativePath$EXPORT_NAME"
+            if (replaced) {
+                pruneDuplicates(resolver, collection, keep = existing)
+                return "$relativePath$EXPORT_NAME"
+            }
+            // MediaProvider refused the truncate. Delete it and write a fresh one rather than letting
+            // insert() pick the next name in the "(10)" series: twelve of those had piled up in Download
+            // because this fallback was silent and nothing ever cleaned up after it.
+            runCatching { resolver.delete(existing, null, null) }
         }
 
         val values = ContentValues().apply {
@@ -421,7 +428,31 @@ object PlaybackErrorLog {
             runCatching { resolver.delete(uri, null, null) }
             throw t
         }
+        pruneDuplicates(resolver, collection, keep = uri)
         return "$relativePath$EXPORT_NAME"
+    }
+
+    /**
+     * Deletes the duplicate reports earlier exports left in Download, keeping [keep].
+     *
+     * The reuse path in [writeToMediaStoreDownloads] never matched on this phone, so every export added
+     * a `owntv-playback-report (N).txt` next to the old ones — twelve of them, none of which was the
+     * current one the reader expected to find. Only files this app named are touched.
+     */
+    private fun pruneDuplicates(resolver: android.content.ContentResolver, collection: android.net.Uri, keep: android.net.Uri?) {
+        runCatching {
+            val selection = "${MediaStore.MediaColumns.DISPLAY_NAME} LIKE ?"
+            resolver.query(collection, arrayOf(MediaStore.MediaColumns._ID), selection, arrayOf("owntv-playback-report%"), null)
+                ?.use { cursor ->
+                    val ids = buildList {
+                        while (cursor.moveToNext()) add(cursor.getLong(0))
+                    }
+                    ids.forEach { id ->
+                        val row = ContentUris.withAppendedId(collection, id)
+                        if (row != keep) runCatching { resolver.delete(row, null, null) }
+                    }
+                }
+        }
     }
 }
 
