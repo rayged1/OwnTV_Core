@@ -100,6 +100,16 @@ internal object ReportInsights {
         }
         // How much the copy cost — the counter core keeps on the session, printed by the app's sampler.
         lines.lastOrNull { it.startsWith("data: ") }?.let { line -> out += line }
+        // The link itself — transport, speed, band — which needs no permission and is written
+        // whenever report details are on.
+        lines.lastOrNull { it.startsWith("network: ") }?.let { line -> out += line }
+        // The radio at the last sample, when the Wi-Fi switch was on: name, signal, link, band.
+        lines.lastOrNull { it.startsWith("wifi: ") }?.let { raw ->
+            WIFI.find(raw)?.let { m ->
+                out += "wifi: ${m.groupValues[4]} · ${m.groupValues[1]} dBm · " +
+                    "${m.groupValues[2]} Mbps · ${m.groupValues[3]}"
+            }
+        }
         return out
     }
 
@@ -129,6 +139,7 @@ internal object ReportInsights {
         var frozenMs = 0L
         var stalledAt: Long? = null
         val stallStamps = mutableListOf<Long>()
+        val windows = mutableListOf<Pair<Long, Long>>()
         val rates = mutableListOf<Pair<Long, Int>>()
         val leads = mutableListOf<Long>()
         for ((at, line) in stamped) {
@@ -138,21 +149,26 @@ internal object ReportInsights {
             when {
                 line.contains("stopped playing (state=") -> {
                     val since = stalledAt
-                    if (since != null) frozenMs += at - since
+                    if (since != null) {
+                        frozenMs += at - since
+                        windows += since to at
+                    }
                     stalledAt = at
                     stallStamps += at
                 }
-                stalledAt != null && pictureIsBack(line) -> {
+                stalledAt != null && (pictureIsBack(line) || engineStoppedTrying(line)) -> {
                     frozenMs += at - (stalledAt ?: at)
-                    stalledAt = null
-                }
-                stalledAt != null && engineStoppedTrying(line) -> {
-                    frozenMs += at - (stalledAt ?: at)
+                    (stalledAt ?: at).let { windows += it to at }
                     stalledAt = null
                 }
             }
         }
-        stalledAt?.let { since -> if (stamped.isNotEmpty()) frozenMs += stamped.last().first - since }
+        stalledAt?.let { since ->
+            if (stamped.isNotEmpty()) {
+                frozenMs += stamped.last().first - since
+                windows += since to stamped.last().first
+            }
+        }
         val rewinds = lines.count { it.contains("rewinding its saved copy") }
         val rejoins = lines.count { it.contains("— rejoining") }
         out += "playback: $stalls stalls · ${
@@ -164,6 +180,37 @@ internal object ReportInsights {
             val sortedLeads = leads.sorted()
             out += "lead: min ${"%.1f".format(Locale.ROOT, sortedLeads.first() / 1000.0)}s · " +
                 "median ${"%.1f".format(Locale.ROOT, sortedLeads[sortedLeads.size / 2] / 1000.0)}s ahead of the playhead"
+        }
+
+        // The radio, when the app was allowed to record it. Both lines are measurements; neither
+        // names a culprit, and a report without Wi-Fi samples simply has neither.
+        val wifi = stamped.mapNotNull { (at, line) ->
+            WIFI.find(line)?.let { m ->
+                WifiSample(
+                    at = at,
+                    dbm = m.groupValues[1].toIntOrNull() ?: return@let null,
+                    mbps = m.groupValues[2].toIntOrNull() ?: return@let null,
+                    band = m.groupValues[3],
+                    ssid = m.groupValues[4].trim(),
+                )
+            }
+        }
+        if (wifi.isNotEmpty()) {
+            val band = wifi.groupingBy { it.band }.eachCount().maxByOrNull { it.value }?.key ?: wifi.first().band
+            val best = wifi.maxByOrNull { it.dbm }?.dbm ?: 0
+            val worst = wifi.minByOrNull { it.dbm } ?: wifi.first()
+            out += "wifi: $band · signal $best to ${worst.dbm} dBm across ${wifi.size} samples" +
+                (if (worst.dbm < best) " · worst at ${clockStamp(worst.at)}" else "")
+            // The samples taken around a stall are the ones that answer the question it was
+            // exported to answer: did the air go, or did the provider?
+            val around = if (windows.isEmpty()) wifi else wifi.filter { s ->
+                windows.any { (a, b) -> s.at >= a - 5_000L && s.at <= b + 5_000L }
+            }
+            if (around.isNotEmpty()) {
+                val low = around.minByOrNull { it.dbm } ?: around.first()
+                val slow = around.minByOrNull { it.mbps } ?: around.first()
+                out += "wifi at the stalls: down to ${low.dbm} dBm at ${clockStamp(low.at)} · link down to ${slow.mbps} Mbps"
+            }
         }
 
         if (rates.isNotEmpty()) {
@@ -298,6 +345,21 @@ internal object ReportInsights {
         return minutes * 60_000L + second.toLong() * 1_000L + milli.toLong()
     }
 
+    /** One `wifi:` sample: when it was taken, the signal, the link, the band and the network name. */
+    private data class WifiSample(val at: Long, val dbm: Int, val mbps: Int, val band: String, val ssid: String)
+
+    /** Hour, minute and second of a stamp — the precision a stall timeline needs. */
+    private fun clockStamp(ms: Long): String {
+        val minutes = ms / 60_000L
+        return String.format(
+            Locale.ROOT,
+            "%02d:%02d:%02d",
+            (minutes / 60) % 24,
+            minutes % 60,
+            (ms % 60_000L) / 1000,
+        )
+    }
+
     private fun stampOf(ms: Long): String {
         val minutes = ms / 60_000L
         val milli = ms % 60_000L
@@ -313,6 +375,12 @@ internal object ReportInsights {
     private val COPY_PERCENT = Regex("""copy: (\d+)% of realtime""")
     /** `health … bufferMs=…` — the duration of picture in hand ahead of the playhead. */
     private val LEAD = Regex("""health posMs=\d+ bufferMs=(\d+)""")
+    /**
+     * `wifi: -58dBm 144Mbps 5GHz MyNetwork-5G` — written by the app every 30s when the report's
+     * Wi-Fi switch is on. Signal is the one measurement that separates "the provider dropped the
+     * channel" from "the car drove through a dead spot", and nothing else in this report can.
+     */
+    private val WIFI = Regex("""wifi: (-?\d+)dBm (\d+)Mbps (\S+) (.+)$""")
     private val RESOLUTION = Regex("""(\d{3,4}x\d{3,4})""")
     private val PIECE = Regex("""piece (\d+)""")
     private val POSITION = Regex("""posMs=(\d+)""")

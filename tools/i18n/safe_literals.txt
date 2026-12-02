@@ -7013,7 +7013,7 @@
 1	log	player-core/src/main/java/tv/own/owntv/player/PlayerDiagnostics.kt	timed out
 1	log	player-core/src/main/java/tv/own/owntv/player/PlayerDiagnostics.kt	timeout
 1	log	player-core/src/main/java/tv/own/owntv/player/PlayerDiagnostics.kt	unrecognized file format
-4	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	\0
+5	empty	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	\0
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	$it%
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	$stalls freezes after the feed fell to $worst% of realtime — the connection under it, not the provider's picture
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	$stalls freezes while the feed kept up at realtime — look at the player, not the network
@@ -7021,8 +7021,10 @@
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	$stalls freezes with only small dips (worst $worst%) — borderline, either side
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	$stalls freezes; the feed reached $worst% but only $sampled of them have a copy sample at the time, so the feed line does not cover the rest
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	${info.versionName} ($code)
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	${m.groupValues[2]} Mbps · ${m.groupValues[3]}
 6	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	%.1f
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	%02d-%02d %02d:%02d:%02d.%03d
+1	technical	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	%02d:%02d:%02d
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	%d:%02d
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	%d:%02d:%02d
 2	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	' ->
@@ -7062,6 +7064,7 @@
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	moderate
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	mpv live first position after
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	ms behind live
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	network:
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	no fallback left
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	no stalls, though $below of $samples samples were below realtime and none cost a freeze
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	no stalls; the feed held realtime throughout
@@ -7090,6 +7093,11 @@
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	verdict: $stalls freezes with no copy-rate samples — the copy line needs Detailed playback logging on
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	verdict: nothing to explain — no stalls recorded
 2	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	video decoder:
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	wifi at the stalls: down to ${low.dbm} dBm at ${clockStamp(low.at)} · link down to ${slow.mbps} Mbps
+1	technical	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	wifi:
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	wifi: $band · signal $best to ${worst.dbm} dBm across ${wifi.size} samples
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	wifi: ${m.groupValues[4]} · ${m.groupValues[1]} dBm ·
+1	regex	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	wifi: (-?\\d+)dBm (\\d+)Mbps (\\S+) (.+)$
 2	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	· $it
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	· ahead ${"%.1f".format(Locale.ROOT, ahead / 1000.0)}s
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	· at ${clockOf(position)}
@@ -7097,6 +7105,7 @@
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	· power save on
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	· started $it
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	· thermal $it
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	· worst at ${clockStamp(worst.at)}
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	— rejoining
 1	technical	player-core/src/main/java/tv/own/owntv/player/ResolutionLabel.kt	${height}p
 1	technical	player-core/src/main/java/tv/own/owntv/player/ResolutionLabel.kt	1080p
