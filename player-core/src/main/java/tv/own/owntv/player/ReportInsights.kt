@@ -99,19 +99,23 @@ internal object ReportInsights {
             out += "decoder: $name" + (kind?.let { " · $it" } ?: "") + (resolution?.let { " · $it" } ?: "")
         }
         // How much the copy cost — the counter core keeps on the session, printed by the app's sampler.
-        lines.lastOrNull { it.startsWith("data: ") }?.let { line -> out += line }
+        lines.lastOrNull { body(it).startsWith("data: ") }?.let { line -> out += body(line) }
         // The link itself — transport, speed, band — which needs no permission and is written
         // whenever report details are on.
-        lines.lastOrNull { it.startsWith("network: ") }?.let { line -> out += line }
+        lines.lastOrNull { body(it).matches(Regex("""network: (wifi|mobile) · .+""")) }?.let { line ->
+            out += body(line)
+        }
         // The radio at the last sample, when the Wi-Fi switch was on: name, signal, link, band.
-        lines.lastOrNull { it.startsWith("wifi: ") }?.let { raw ->
+        lines.lastOrNull { body(it).startsWith("wifi: ") }?.let { stamped ->
+            val raw = body(stamped)
             WIFI.find(raw)?.let { m ->
                 out += "wifi: ${m.groupValues[4]} · ${m.groupValues[1]} dBm · " +
                     "${m.groupValues[2]} Mbps · ${m.groupValues[3]}"
             }
         }
         // The cellular radio, on a phone that is playing over its own data.
-        lines.lastOrNull { it.startsWith("radio: ") }?.let { raw ->
+        lines.lastOrNull { body(it).startsWith("radio: ") }?.let { stamped ->
+            val raw = body(stamped)
             RADIO.find(raw)?.let { m ->
                 out += "radio: ${m.groupValues[1]} · ${m.groupValues[2]} dBm · " +
                     "level ${m.groupValues[3]} of 4 · ${m.groupValues[4]}" +
@@ -119,7 +123,8 @@ internal object ReportInsights {
             }
         }
         // The last connect to the provider's host: the only line that can say "them, not us".
-        lines.lastOrNull { it.startsWith("probe: ") }?.let { raw ->
+        lines.lastOrNull { body(it).startsWith("probe: ") }?.let { stamped ->
+            val raw = body(stamped)
             PROBE.find(raw)?.let { m ->
                 out += if (m.groupValues[1].isEmpty()) {
                     "probe: the provider's host did not answer within 3s"
@@ -224,7 +229,7 @@ internal object ReportInsights {
                 (if (worst.dbm < best) " · worst at ${clockStamp(worst.at)}" else "")
             // The samples taken around a stall are the ones that answer the question it was
             // exported to answer: did the air go, or did the provider?
-            val around = if (windows.isEmpty()) wifi else wifi.filter { s ->
+            val around = if (windows.isEmpty()) emptyList() else wifi.filter { s ->
                 windows.any { (a, b) -> s.at >= a - 5_000L && s.at <= b + 5_000L }
             }
             if (around.isNotEmpty()) {
@@ -254,7 +259,9 @@ internal object ReportInsights {
             out += "radio: $net on ${worst.carrier} · signal ${best.dbm} to ${worst.dbm} dBm" +
                 (if (worst.level < best.level) " · level ${worst.level} of 4 at the worst" else "") +
                 (if (radio.any { it.roaming }) " · roamed" else "")
-            val around = if (windows.isEmpty()) radio else radio.filter { r ->
+            // Only stalls that happened. With none, "at the stalls" is a sentence about nothing —
+            // 1.40 printed one anyway by falling back to the whole session.
+            val around = if (windows.isEmpty()) emptyList() else radio.filter { r ->
                 windows.any { (a, b) -> r.at >= a - 5_000L && r.at <= b + 5_000L }
             }
             if (around.isNotEmpty()) {
@@ -280,7 +287,7 @@ internal object ReportInsights {
             } else {
                 out += "probe: the provider's host never answered (${probes.size} tries)"
             }
-            val around = if (windows.isEmpty()) probes else probes.filter { p ->
+            val around = if (windows.isEmpty()) emptyList() else probes.filter { p ->
                 windows.any { (a, b) -> p.at >= a - 5_000L && p.at <= b + 5_000L }
             }
             val failed = around.filter { it.ms == null }
@@ -481,6 +488,16 @@ internal object ReportInsights {
      * provider stopped answering" and "the link went away" are not the same sentence any more.
      */
     private val PROBE = Regex("""probe: (?:(\d+)ms|timeout)$""")
+
+    /**
+     * Every line in the ring is stamped `MM-dd HH:mm:ss.SSS ` before the message, so `startsWith`
+     * against an unstamped prefix silently matched nothing — `data:` and every `wifi:`/`radio:` echo
+     * never reached `--- playing now ---` in 1.40 even though the summary block found them (it used
+     * `find`, which is not anchored). Strip the stamp once, then compare plainly.
+     */
+    private val STAMP_PREFIX = Regex("""^\d{2}-\d{2} \d{2}:\d{2}:\d{2}\.\d{3} """)
+
+    private fun body(line: String): String = line.replaceFirst(STAMP_PREFIX, "")
     private val RESOLUTION = Regex("""(\d{3,4}x\d{3,4})""")
     private val PIECE = Regex("""piece (\d+)""")
     private val POSITION = Regex("""posMs=(\d+)""")

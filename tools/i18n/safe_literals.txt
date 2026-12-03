@@ -7013,7 +7013,7 @@
 1	log	player-core/src/main/java/tv/own/owntv/player/PlayerDiagnostics.kt	timed out
 1	log	player-core/src/main/java/tv/own/owntv/player/PlayerDiagnostics.kt	timeout
 1	log	player-core/src/main/java/tv/own/owntv/player/PlayerDiagnostics.kt	unrecognized file format
-8	empty	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	\0
+9	empty	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	\0
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	$it%
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	$stalls freezes after the feed fell to $worst% of realtime — the connection under it, not the provider's picture
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	$stalls freezes while the feed kept up at realtime — look at the player, not the network
@@ -7038,6 +7038,7 @@
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	(software
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	DEPRECATION
 1	regex	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	^(\\d{2})-(\\d{2}) (\\d{2}):(\\d{2}):(\\d{2})\\.(\\d{3})
+1	regex	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	^\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}\\.\\d{3}
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	another session, so it explains nothing about these
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	app: $version · core: ${tv.own.owntv.core.BuildConfig.CORE_VERSION}
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	behind live: ${"%.1f".format(Locale.ROOT, it.toLong() / 1000.0)}s at the last check
@@ -7066,7 +7067,7 @@
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	moderate
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	mpv live first position after
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	ms behind live
-1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	network:
+1	regex	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	network: (wifi|mobile) · .+
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	no fallback left
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	no stalls, though $below of $samples samples were below realtime and none cost a freeze
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	no stalls; the feed held realtime throughout
