@@ -9,6 +9,12 @@
 > in one bolded line of its own (e.g. **Database v46 · Backup v24 · Breaking**). The detail — what,
 > why, files and verification — belongs in the commit message, never here.
 
+## core-1.0.72-rayge.29 — 2026-12-03
+
+### 🐛 Fixes
+
+- **A rejoin keeps following the live edge while the copy keeps skipping ahead, and waits out a burst instead of aiming at it**
+
 ## core-1.0.72-rayge.28 — 2026-12-03
 
 ### 🐛 Fixes

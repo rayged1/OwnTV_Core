@@ -5,46 +5,82 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import tv.own.owntv.player.LiveTuneController.Companion.CATCH_UP_BEHIND_MS
+import tv.own.owntv.player.LiveTuneController.Companion.CATCH_UP_KEEP_MS
+import tv.own.owntv.player.LiveTuneController.Companion.CATCH_UP_MIN_AHEAD_MS
 import tv.own.owntv.player.LiveTuneController.Companion.CATCH_UP_RECOVERED_RATE
+import tv.own.owntv.player.LiveTuneController.Companion.CATCH_UP_SEEKS
 import tv.own.owntv.player.LiveTuneController.Companion.catchUpEdgeRate
+import tv.own.owntv.player.LiveTuneController.Companion.catchUpStep
 
 /**
- * The catch-up's "is it done?" test.
+ * The catch-up's decision table, written by the two runs that exposed it.
  *
- * Measured 2026-12-03 7:54 AM (S22, 1.4c/core .27): the provider under-delivered for two minutes, the
- * copy's edge froze, and the one catch-up pass due then read **5.4 s of lead** — under the done-gate —
- * while the copy's newest byte was ~40 s behind the broadcast. The job returned, the copy then skipped
- * forward, and the playhead sat 75 s behind live for the last three minutes of the session with nothing
- * armed to walk it back. The gate therefore only counts as "done" when the copy's own edge is moving
- * again; a frozen edge is the one reading that must never end the job.
+ * 2026-12-03 7:54 AM (S22, 1.4c/core .27): the provider under-delivered for two minutes and the
+ * copy's edge froze, so the single pass due then read **5.4 s of lead** — under the done-gate — while
+ * the copy's newest byte was ~40 s behind the broadcast. The job returned, the copy skipped forward,
+ * and the playhead sat 75 s back for the last three minutes with nothing armed.
+ *
+ * 2026-12-03 5:47 PM (S22, 1.4d/core .28): the gate held and the rejoin fired — the first time it
+ * ever has — but the copy was mid-resync. It ran **1.25 pieces/s (~2.6x realtime)** right after the
+ * seek, so the 8 s rejoin was 30 s again within sixteen seconds, and the job had already returned.
  */
 class CatchUpGateTest {
 
-    /** What the pass decides, in the terms the controller uses. */
-    private fun done(behindMs: Long, rate: Double): Boolean =
-        behindMs <= CATCH_UP_BEHIND_MS && rate >= CATCH_UP_RECOVERED_RATE
+    private fun step(behindMs: Long, rate: Double, aheadMs: Long = 9_000L, seeks: Int = 0) =
+        catchUpStep(behindMs, rate, aheadMs, seeks)
 
     @Test
     fun `a frozen copy edge is not recovery, however close the playhead reads`() {
-        // The incident: 30 s of wall, the edge did not move at all.
+        // The 7:54 AM incident: 30 s of wall, the edge did not move at all.
         val rate = catchUpEdgeRate(from = 1_000_000L, to = 1_000_000L, fromAt = 0L, toAt = 30_000L)
         assertEquals(0.0, rate, 0.0001)
-        assertFalse("the job must stay armed: $rate", done(5_400L, rate))
+        assertEquals(CatchUpStep.WAIT_FROZEN, step(5_400L, rate))
     }
 
     @Test
     fun `a copy that is keeping up ends the job once the picture is close`() {
         val rate = catchUpEdgeRate(from = 1_000_000L, to = 1_030_000L, fromAt = 0L, toAt = 30_000L)
         assertEquals(1.0, rate, 0.0001)
-        assertTrue("rejoined at ${rate * 100}% of realtime", done(5_400L, rate))
+        assertEquals(CatchUpStep.DONE, step(5_400L, rate))
+    }
+
+    @Test
+    fun `a settled copy 30 s behind is rejoined`() {
+        // The 5:47 PM shape once the resync burst stops.
+        assertEquals(CatchUpStep.SEEK, step(30_000L, 0.9))
+    }
+
+    @Test
+    fun `the copy's own rate decides before the buffer does`() {
+        // A sprinting edge makes the buffer look thin too; the seek must wait for the sprint, not for
+        // the buffer, or it lands short again exactly as it did at 5:47 PM.
+        assertEquals(CatchUpStep.WAIT_RACING, step(30_000L, 2.6, aheadMs = 1_000L))
+    }
+
+    @Test
+    fun `a thin buffer holds the seek back`() {
+        assertEquals(CatchUpStep.WAIT_THIN, step(30_000L, 0.9, aheadMs = CATCH_UP_MIN_AHEAD_MS - 1))
+    }
+
+    @Test
+    fun `the gap reopening after a rejoin is joined again`() {
+        // A rejoin no longer ends the job: the next pass may seek again, up to the budget.
+        for (seeks in 0 until CATCH_UP_SEEKS) {
+            assertEquals("seek $seeks should still be allowed", CatchUpStep.SEEK, step(30_000L, 1.0, seeks = seeks))
+        }
+        assertEquals(CatchUpStep.GIVE_UP, step(30_000L, 1.0, seeks = CATCH_UP_SEEKS))
     }
 
     @Test
     fun `a copy still losing ground keeps the job armed`() {
-        // 6 s of media in 30 s of wall — yesterday's shape, and today's 7% sample.
+        // 6 s of media in 30 s of wall — yesterday's shape, and this morning's 7% sample.
         val rate = catchUpEdgeRate(from = 1_000_000L, to = 1_006_000L, fromAt = 0L, toAt = 30_000L)
         assertTrue(rate < CATCH_UP_RECOVERED_RATE)
-        assertFalse("2 s behind a copy that is 80% behind the broadcast is not live", done(2_000L, rate))
+        assertEquals(
+            "2 s behind a copy that is 80% behind the broadcast is not live",
+            CatchUpStep.WAIT_FROZEN,
+            step(2_000L, rate),
+        )
     }
 
     @Test
@@ -52,8 +88,8 @@ class CatchUpGateTest {
         // The first pass has a 30 s baseline, so it can already tell a frozen copy from a moving one.
         val frozen = catchUpEdgeRate(from = 500L, to = 500L, fromAt = 0L, toAt = 30_000L)
         val moving = catchUpEdgeRate(from = 500L, to = 30_500L, fromAt = 0L, toAt = 30_000L)
-        assertFalse(done(4_000L, frozen))
-        assertTrue(done(4_000L, moving))
+        assertEquals(CatchUpStep.WAIT_FROZEN, step(4_000L, frozen))
+        assertEquals(CatchUpStep.DONE, step(4_000L, moving))
     }
 
     @Test
@@ -65,16 +101,23 @@ class CatchUpGateTest {
             catchUpEdgeRate(from = 0L, to = 1_000L, fromAt = 0L, toAt = 1_000L),
             0.0001,
         )
-        assertFalse(done(0L, 0.0))
+        assertEquals(CatchUpStep.WAIT_FROZEN, step(0L, 0.0))
     }
 
     @Test
-    fun `a copy that skipped forward is a seek, not a rejoin`() {
-        // 50 pieces (~100 s of media) in 28 s of wall, as at 7:55 AM today.
+    fun `a copy that skipped forward never reads as a rejoin`() {
+        // 50 pieces (~100 s of media) in 28 s of wall, as at 7:55 AM.
         val rate = catchUpEdgeRate(from = 1_000_000L, to = 1_090_000L, fromAt = 0L, toAt = 28_000L)
         assertTrue("rate is capped, not absurd: $rate", rate <= 4.0)
         assertTrue(rate >= CATCH_UP_RECOVERED_RATE)
-        // ...and with the picture now 75 s back, the gap branch must seek rather than end the job.
-        assertFalse(done(75_000L, rate))
+        // ...and with the picture now 75 s back, the gap branch must wait for the sprint, not seek at it.
+        assertFalse(step(75_000L, rate) == CatchUpStep.DONE)
+        assertEquals(CatchUpStep.WAIT_RACING, step(75_000L, rate))
+    }
+
+    @Test
+    fun `the rejoin leaves a cushion behind the edge`() {
+        assertTrue("a zero cushion would re-stall instantly", CATCH_UP_KEEP_MS >= 5_000L)
+        assertTrue("the done-gate must sit above the cushion", CATCH_UP_BEHIND_MS > CATCH_UP_KEEP_MS)
     }
 }

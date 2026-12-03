@@ -701,6 +701,7 @@ class LiveTuneController(
             // playhead then sat 51–55 s behind live for eleven minutes. The single check 30 s later found
             // the buffer still filling (a re-open starts it empty), returned, and nothing ever tried again.
             // Now it retries — but only while the channel is still the one that was rewound.
+            var seeks = 0
             repeat(CATCH_UP_ATTEMPTS) { attempt ->
                 delay(if (attempt == 0) CATCH_UP_AFTER_MS else CATCH_UP_RETRY_MS)
                 if (!isStillExo(channel)) return@launch
@@ -714,28 +715,46 @@ class LiveTuneController(
                     lastEdge = edge
                     lastAt = now
                 }
-                if (behind <= CATCH_UP_BEHIND_MS) {
-                    if (rate >= CATCH_UP_RECOVERED_RATE) return@launch
+                val ahead = engines.exoBufferedAheadMs
+                when (catchUpStep(behind, rate, ahead, seeks)) {
+                    CatchUpStep.DONE -> return@launch
                     // The copy's edge is frozen, so "close to live" here is an artefact of the stall, not
                     // a picture near the broadcast — measured 2026-12-03 7:54 AM, and it is exactly when
                     // the viewer is furthest behind. Stay armed and look again.
-                    engineLog(
+                    CatchUpStep.WAIT_FROZEN -> engineLog(
                         "'${channel.name}' is ${behind / 1000}s behind live with the copy still at " +
                             "${(rate * 100).roundToInt()}% of realtime — keeping the catch-up armed",
                     )
-                    return@repeat
-                }
-                val ahead = engines.exoBufferedAheadMs
-                if (ahead < CATCH_UP_MIN_AHEAD_MS) {
-                    engineLog(
+                    // Aiming at an edge that is sprinting loses the ground again in seconds: measured
+                    // 2026-12-03 5:47 PM, the copy ran 1.25 pieces/s right after the seek and the 8 s
+                    // rejoin was 30 s again within sixteen seconds.
+                    CatchUpStep.WAIT_RACING -> engineLog(
+                        "'${channel.name}' is ${behind / 1000}s behind live and the copy is running at " +
+                            "${(rate * 100).roundToInt()}% of realtime — waiting for it to settle before rejoining",
+                    )
+                    CatchUpStep.WAIT_THIN -> engineLog(
                         "'${channel.name}' is still ${behind / 1000}s behind live and ${ahead.coerceAtLeast(0)}ms " +
                             "ahead — waiting for the buffer before rejoining the edge",
                     )
-                    return@repeat
+                    CatchUpStep.SEEK -> {
+                        seeks++
+                        engineLog(
+                            "'${channel.name}' has held ${behind / 1000}s behind live — rejoining " +
+                                "${CATCH_UP_KEEP_MS / 1000}s behind the edge",
+                        )
+                        seekTimeshift(edge - CATCH_UP_KEEP_MS)
+                        // Keep the loop running: a copy that skips forward again two seconds later used
+                        // to strand the picture for the rest of the session, because this job returned
+                        // here and nothing re-armed it.
+                    }
+                    CatchUpStep.GIVE_UP -> {
+                        engineLog(
+                            "'${channel.name}' was rejoined $seeks times and the copy keeps skipping ahead — " +
+                                "leaving it ${behind / 1000}s behind live",
+                        )
+                        return@launch
+                    }
                 }
-                engineLog("'${channel.name}' has held ${behind / 1000}s behind live — rejoining ${CATCH_UP_KEEP_MS / 1000}s behind the edge")
-                seekTimeshift(edge - CATCH_UP_KEEP_MS)
-                return@launch
             }
             engineLog("'${channel.name}' stayed behind live through ${CATCH_UP_ATTEMPTS} catch-up tries — leaving it where it is")
         }
@@ -1388,8 +1407,8 @@ class LiveTuneController(
         /** How often the catch-up retries while the buffer is too thin to seek from. */
         const val CATCH_UP_RETRY_MS = 15_000L
 
-        /** Tries per starved rewind: ~2 minutes at [CATCH_UP_AFTER_MS] + 7 × [CATCH_UP_RETRY_MS]. */
-        const val CATCH_UP_ATTEMPTS = 8
+        /** Tries per starved rewind: ~6 minutes at [CATCH_UP_AFTER_MS] + 23 × [CATCH_UP_RETRY_MS]. */
+        const val CATCH_UP_ATTEMPTS = 24
 
         /** Leave this much picture between the rejoined playhead and the live edge. */
         const val CATCH_UP_KEEP_MS = 8_000L
@@ -1406,6 +1425,30 @@ class LiveTuneController(
          * moment says nothing about where the picture sits against the broadcast.
          */
         const val CATCH_UP_RECOVERED_RATE = 0.5
+
+        /**
+         * Above this the copy's edge is sprinting — a provider burst or a resync after it fell behind.
+         * Seeking at an edge that is moving faster than playback is pointless: measured 2026-12-03
+         * 5:47 PM, the copy ran 1.25 pieces/s (~2.6× realtime) right after the seek and the 8 s
+         * rejoin was 30 s again sixteen seconds later.
+         */
+        const val CATCH_UP_BURST_RATE = 1.5
+
+        /** Rejoins per starved rewind. A copy that skips ahead this often is not going to stay put. */
+        const val CATCH_UP_SEEKS = 6
+
+        /**
+         * What the catch-up does on one pass. Pure so the whole decision table is testable, and so
+         * every branch that waits says why in the report rather than exiting silently.
+         */
+        internal fun catchUpStep(behindMs: Long, rate: Double, aheadMs: Long, seeksDone: Int): CatchUpStep = when {
+            behindMs <= CATCH_UP_BEHIND_MS && rate >= CATCH_UP_RECOVERED_RATE -> CatchUpStep.DONE
+            behindMs <= CATCH_UP_BEHIND_MS -> CatchUpStep.WAIT_FROZEN
+            rate > CATCH_UP_BURST_RATE -> CatchUpStep.WAIT_RACING
+            aheadMs < CATCH_UP_MIN_AHEAD_MS -> CatchUpStep.WAIT_THIN
+            seeksDone >= CATCH_UP_SEEKS -> CatchUpStep.GIVE_UP
+            else -> CatchUpStep.SEEK
+        }
 
         /** Two samples closer together than this measure noise, not a rate. */
         const val CATCH_UP_RATE_MIN_SPAN_MS = 5_000L
@@ -1424,4 +1467,28 @@ class LiveTuneController(
             return ((to - from).toDouble() / span).coerceIn(0.0, 4.0)
         }
     }
+}
+
+/**
+ * One catch-up pass's verdict. Every waiting branch exists so the exported report says *why* the
+ * picture was not walked back, instead of the job exiting in silence.
+ */
+internal enum class CatchUpStep {
+    /** Close to a copy that is delivering again — the picture is live, stop watching. */
+    DONE,
+
+    /** Close, but the copy's edge is frozen: that number is the stall talking, not the broadcast. */
+    WAIT_FROZEN,
+
+    /** The copy is sprinting (burst or resync); a seek at a moving edge lands short again. */
+    WAIT_RACING,
+
+    /** Not enough read-ahead to re-open from without an immediate stall. */
+    WAIT_THIN,
+
+    /** Re-open the copy [CATCH_UP_KEEP_MS] behind its edge. */
+    SEEK,
+
+    /** Rejoined often enough for one tune; leave the picture where it is and say so. */
+    GIVE_UP,
 }
