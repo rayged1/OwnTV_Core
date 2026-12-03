@@ -2,6 +2,7 @@ package tv.own.owntv.player
 
 import android.content.Context
 import kotlinx.coroutines.CoroutineScope
+import kotlin.math.roundToInt
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -691,6 +692,10 @@ class LiveTuneController(
      */
     private fun scheduleCatchUp(channel: ChannelEntity) {
         catchUpJob?.cancel()
+        // Sample the copy's own edge from the moment the job is armed: the first pass then measures
+        // how fast that edge moved, not merely where it sits (see the gate below).
+        var lastEdge = ts?.takeIf { !it.isClosed }?.playableEdgeWallMs()
+        var lastAt = System.currentTimeMillis()
         catchUpJob = scope.launch {
             // One shot was not enough: measured 2026-12-02 on a drive, the rewind fired at 21:20:39 and the
             // playhead then sat 51–55 s behind live for eleven minutes. The single check 30 s later found
@@ -703,8 +708,23 @@ class LiveTuneController(
                 val watching = timeshiftWatchingWallMs()
                 val edge = session.playableEdgeWallMs()
                 if (watching == null || edge == null) return@repeat
+                val now = System.currentTimeMillis()
                 val behind = edge - watching
-                if (behind <= CATCH_UP_BEHIND_MS) return@launch
+                val rate = catchUpEdgeRate(lastEdge, edge, lastAt, now).also {
+                    lastEdge = edge
+                    lastAt = now
+                }
+                if (behind <= CATCH_UP_BEHIND_MS) {
+                    if (rate >= CATCH_UP_RECOVERED_RATE) return@launch
+                    // The copy's edge is frozen, so "close to live" here is an artefact of the stall, not
+                    // a picture near the broadcast — measured 2026-12-03 7:54 AM, and it is exactly when
+                    // the viewer is furthest behind. Stay armed and look again.
+                    engineLog(
+                        "'${channel.name}' is ${behind / 1000}s behind live with the copy still at " +
+                            "${(rate * 100).roundToInt()}% of realtime — keeping the catch-up armed",
+                    )
+                    return@repeat
+                }
                 val ahead = engines.exoBufferedAheadMs
                 if (ahead < CATCH_UP_MIN_AHEAD_MS) {
                     engineLog(
@@ -1379,5 +1399,29 @@ class LiveTuneController(
 
         /** Only rejoin when the copy has refilled; a thin buffer is the stall's own signature. */
         const val CATCH_UP_MIN_AHEAD_MS = 6_000L
+
+        /**
+         * A copy whose own edge is moving at least this share of realtime is delivering again.
+         * Below it the edge is frozen or losing ground, and a small "behind live" figure at that
+         * moment says nothing about where the picture sits against the broadcast.
+         */
+        const val CATCH_UP_RECOVERED_RATE = 0.5
+
+        /** Two samples closer together than this measure noise, not a rate. */
+        const val CATCH_UP_RATE_MIN_SPAN_MS = 5_000L
+
+        /**
+         * How fast the copy's own edge moved between two passes, as a share of realtime.
+         *
+         * Zero — never negative — when there is nothing to compare or the samples are too close
+         * together: an unmeasured copy is treated as "not recovered", so the catch-up stays armed
+         * instead of declaring the picture rejoined on the strength of one frozen reading.
+         */
+        internal fun catchUpEdgeRate(from: Long?, to: Long, fromAt: Long, toAt: Long): Double {
+            if (from == null) return 0.0
+            val span = toAt - fromAt
+            if (span < CATCH_UP_RATE_MIN_SPAN_MS) return 0.0
+            return ((to - from).toDouble() / span).coerceIn(0.0, 4.0)
+        }
     }
 }

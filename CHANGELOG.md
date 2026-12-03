@@ -9,6 +9,12 @@
 > in one bolded line of its own (e.g. **Database v46 · Backup v24 · Breaking**). The detail — what,
 > why, files and verification — belongs in the commit message, never here.
 
+## core-1.0.72-rayge.28 — 2026-12-03
+
+### 🐛 Fixes
+
+- **The catch-up stays armed while the saved copy is still frozen, and rejoins once it delivers again**
+
 ## core-1.0.72-rayge.22 — 2026-12-02
 
 ### 🐛 Fixes
