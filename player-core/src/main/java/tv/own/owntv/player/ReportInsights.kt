@@ -230,7 +230,7 @@ internal object ReportInsights {
             // The samples taken around a stall are the ones that answer the question it was
             // exported to answer: did the air go, or did the provider?
             val around = if (windows.isEmpty()) emptyList() else wifi.filter { s ->
-                windows.any { (a, b) -> s.at >= a - 5_000L && s.at <= b + 5_000L }
+                windows.any { (a, b) -> s.at in (a - STALL_WINDOW_PAD_MS)..(b + STALL_WINDOW_PAD_MS) }
             }
             if (around.isNotEmpty()) {
                 val low = around.minByOrNull { it.dbm } ?: around.first()
@@ -262,7 +262,7 @@ internal object ReportInsights {
             // Only stalls that happened. With none, "at the stalls" is a sentence about nothing —
             // 1.40 printed one anyway by falling back to the whole session.
             val around = if (windows.isEmpty()) emptyList() else radio.filter { r ->
-                windows.any { (a, b) -> r.at >= a - 5_000L && r.at <= b + 5_000L }
+                windows.any { (a, b) -> r.at in (a - STALL_WINDOW_PAD_MS)..(b + STALL_WINDOW_PAD_MS) }
             }
             if (around.isNotEmpty()) {
                 val low = around.minByOrNull { it.dbm } ?: around.first()
@@ -288,13 +288,39 @@ internal object ReportInsights {
                 out += "probe: the provider's host never answered (${probes.size} tries)"
             }
             val around = if (windows.isEmpty()) emptyList() else probes.filter { p ->
-                windows.any { (a, b) -> p.at >= a - 5_000L && p.at <= b + 5_000L }
+                windows.any { (a, b) -> p.at in (a - STALL_WINDOW_PAD_MS)..(b + STALL_WINDOW_PAD_MS) }
             }
             val failed = around.filter { it.ms == null }
             if (failed.isNotEmpty()) {
                 out += "probe at the stalls: no answer at ${clockStamp(failed.first().at)}"
             }
         }
+
+        // Whether the picture came back to live after a recovery. On 2026-12-02 it did not: one 3.1 s
+        // stall, then 51–55 s behind live for the remaining eleven minutes, and nothing in the report
+        // said so. A late-but-smooth picture is still not live TV.
+        val behind = stamped.mapNotNull { (at, line) ->
+            BEHIND_AT_PLAYHEAD.find(line)?.groupValues?.get(1)?.toLongOrNull()?.let { at to it }
+        }
+        if (behind.size >= 2) {
+            val late = behind.filter { it.second > LATE_BEHIND_MS }
+            if (late.size >= 2 && late.size * 2 >= behind.size) {
+                val lo = late.minOf { it.second } / 1000
+                val hi = late.maxOf { it.second } / 1000
+                val first = clockStamp(late.first().first)
+                val minutes = (late.last().first - late.first().first) / 60_000
+                out += "late: $lo s to $hi s behind live from $first for ${if (minutes >= 1) "${minutes}m" else "under a minute"} — " +
+                    "the picture was smooth but never rejoined the broadcast"
+            }
+        }
+
+        // Two facts the verdict may use, null when they were never measured.
+        val radioOk: Boolean? = when {
+            wifi.isNotEmpty() -> wifi.minOf { it.dbm } >= -75
+            radio.isNotEmpty() -> radio.minOf { it.dbm } >= -105
+            else -> null
+        }
+        val probesOk: Boolean? = if (probes.isEmpty()) null else probes.none { it.ms == null }
 
         if (rates.isNotEmpty()) {
             val sorted = rates.map { it.second }.sorted()
@@ -306,7 +332,16 @@ internal object ReportInsights {
             // one ring (morning and evening) made a verdict from the morning's samples read as if it
             // explained the evening's freeze, so count what is actually covered and say so.
             val sampled = stallStamps.count { st -> rates.any { kotlin.math.abs(it.first - st) <= 90_000L } }
-            out += "verdict: " + verdict(stalls, sorted.first(), below, sorted.size, sampled, stallStamps.size)
+            out += "verdict: " + verdict(
+                stalls = stalls,
+                worst = sorted.first(),
+                below = below,
+                samples = sorted.size,
+                sampled = sampled,
+                of = stallStamps.size,
+                radioOk = radioOk,
+                probesOk = probesOk,
+            )
         } else if (stalls > 0) {
             out += "verdict: $stalls freezes with no copy-rate samples — the copy line needs Detailed playback logging on"
         } else {
@@ -333,7 +368,21 @@ internal object ReportInsights {
             line.contains("stopped playing (state=") ||
             line.contains("tune '")
 
-    private fun verdict(stalls: Int, worst: Int, below: Int, samples: Int, sampled: Int, of: Int): String {
+    /**
+     * [radioOk] = the Wi-Fi signal never fell below -75 dBm (or the cell signal stayed above -105
+     * dBm); [probesOk] = no probe timed out. Both null when the report has no such measurement,
+     * which is not the same as "the link was bad".
+     */
+    private fun verdict(
+        stalls: Int,
+        worst: Int,
+        below: Int,
+        samples: Int,
+        sampled: Int,
+        of: Int,
+        radioOk: Boolean?,
+        probesOk: Boolean?,
+    ): String {
         if (stalls == 0) {
             // A copy that fills from empty always starts below realtime; saying "held 90% or better"
             // next to "below realtime in 2 of 3 samples" reads as a contradiction.
@@ -347,13 +396,23 @@ internal object ReportInsights {
             return "$stalls freezes with no copy-rate sample at the time — the feed line above is from " +
                 "another session, so it explains nothing about these"
         }
+        val word = if (stalls == 1) "freeze" else "freezes"
         if (sampled < of) {
-            return "$stalls freezes; the feed reached $worst% but only $sampled of them have a copy sample at the time, so the feed line does not cover the rest"
+            return "$stalls $word; the feed reached $worst% but only $sampled of them have a copy sample at the time, so the feed line does not cover the rest"
         }
+        // What the radio and the provider's own host say, when the report has them. Without this the
+        // verdict blamed "the connection" on a drive where the link read -44 dBm and all 17 probes
+        // answered — a copy-rate dip is not evidence against the air.
+        val linkFine = radioOk == true && probesOk != false
+        val linkBad = radioOk == false || probesOk == false
         return when {
-            below == 0 -> "$stalls freezes while the feed kept up at realtime — look at the player, not the network"
-            worst >= HEALTHY_PERCENT - 5 -> "$stalls freezes with only small dips (worst $worst%) — borderline, either side"
-            else -> "$stalls freezes after the feed fell to $worst% of realtime — the connection under it, not the provider's picture"
+            below == 0 -> "$stalls $word while the feed kept up at realtime — look at the player, not the network"
+            worst >= HEALTHY_PERCENT - 5 -> "$stalls $word with only small dips (worst $worst%) — borderline, either side"
+            linkFine -> "$stalls $word after the feed fell to $worst% of realtime, while the link and the " +
+                "provider both answered — the feed's own delivery, not the air"
+            linkBad -> "$stalls $word after the feed fell to $worst% of realtime — the connection under it, not the provider's picture"
+            else -> "$stalls $word after the feed fell to $worst% of realtime — the connection under it, " +
+                "though nothing in this report measured the radio"
         }
     }
 
@@ -495,6 +554,20 @@ internal object ReportInsights {
      * never reached `--- playing now ---` in 1.40 even though the summary block found them (it used
      * `find`, which is not anchored). Strip the stamp once, then compare plainly.
      */
+    /**
+     * How far outside a stall window a sample still counts as "at the stall". The samplers run every
+     * 30 s and a stall can last 3 s, so ±5 s almost never caught one — on the 2026-12-02 drive the
+     * report had a stall and printed no `wifi at the stalls` line at all. One sample interval either
+     * side is the honest span: it says what the link was doing as the picture went, not long after.
+     */
+    private const val STALL_WINDOW_PAD_MS = 35_000L
+
+    /** `51710ms behind live at the playhead` — how far the picture sat from the broadcast. */
+    private val BEHIND_AT_PLAYHEAD = Regex("""(\d+)ms behind live at the playhead""")
+
+    /** Past this, the picture is not live TV any more; one sample interval of slack is not late. */
+    private const val LATE_BEHIND_MS = 15_000L
+
     private val STAMP_PREFIX = Regex("""^\d{2}-\d{2} \d{2}:\d{2}:\d{2}\.\d{3} """)
 
     private fun body(line: String): String = line.replaceFirst(STAMP_PREFIX, "")

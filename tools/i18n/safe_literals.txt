@@ -6351,9 +6351,11 @@
 1	technical	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	${channel.sourceId}:${channel.id}
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	'${channel.name}' falling back to $label ($reason)
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	'${channel.name}' has ${ahead}ms ahead of the playhead and is ${behind}ms behind live — the feed
-1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	'${channel.name}' has held ${CATCH_UP_AFTER_MS / 1000}s at ${behind / 1000}s behind live — rejoining ${CATCH_UP_KEEP_MS / 1000}s behind the edge
+1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	'${channel.name}' has held ${behind / 1000}s behind live — rejoining ${CATCH_UP_KEEP_MS / 1000}s behind the edge
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	'${channel.name}' is starved ($ahead ms ahead, ${behind}ms behind live) but not rewinding: $declined
+1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	'${channel.name}' is still ${behind / 1000}s behind live and ${ahead.coerceAtLeast(0)}ms
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	'${channel.name}' opened on mpv
+1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	'${channel.name}' stayed behind live through ${CATCH_UP_ATTEMPTS} catch-up tries — leaving it where it is
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	'${channel.name}' stayed starved — the saved copy has nothing older
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	'${channel.name}' — giving up: $detail
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	'${channel.name}' — its ExoPlayer preview had already failed; trying the next engine
@@ -6368,6 +6370,7 @@
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	'${pane.first.name}' — the pane's saved copy lost the connection ($why); previewing it directly
 1	technical	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	ExoPlayer
 1	technical	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	LiveEngine
+1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	ahead — waiting for the buffer before rejoining the edge
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	already at that piece
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	already rewound $starvedRewinds times
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	engine toggle '${channel.name}' -> ${if (goToMpv) "mpv" else "exoplayer"}
@@ -7015,14 +7018,17 @@
 1	log	player-core/src/main/java/tv/own/owntv/player/PlayerDiagnostics.kt	unrecognized file format
 9	empty	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	\0
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	$it%
-1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	$stalls freezes after the feed fell to $worst% of realtime — the connection under it, not the provider's picture
-1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	$stalls freezes while the feed kept up at realtime — look at the player, not the network
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	$stalls $word after the feed fell to $worst% of realtime — the connection under it,
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	$stalls $word after the feed fell to $worst% of realtime — the connection under it, not the provider's picture
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	$stalls $word after the feed fell to $worst% of realtime, while the link and the
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	$stalls $word while the feed kept up at realtime — look at the player, not the network
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	$stalls $word with only small dips (worst $worst%) — borderline, either side
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	$stalls $word; the feed reached $worst% but only $sampled of them have a copy sample at the time, so the feed line does not cover the rest
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	$stalls freezes with no copy-rate sample at the time — the feed line above is from
-1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	$stalls freezes with only small dips (worst $worst%) — borderline, either side
-1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	$stalls freezes; the feed reached $worst% but only $sampled of them have a copy sample at the time, so the feed line does not cover the rest
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	$timeouts of ${probes.size} did not answer in 3s
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	${info.versionName} ($code)
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	${m.groupValues[2]} Mbps · ${m.groupValues[3]}
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	${minutes}m
 6	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	%.1f
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	%02d-%02d %02d:%02d:%02d.%03d
 1	technical	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	%02d:%02d:%02d
@@ -7032,6 +7038,7 @@
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	(
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	(${rates.first().first.let(::stampOf)}–${rates.last().first.let(::stampOf)})
 1	regex	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	(\\d+)ms behind live
+1	regex	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	(\\d+)ms behind live at the playhead
 1	regex	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	(\\d{3,4}x\\d{3,4})
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	(device
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	(hardware
@@ -7055,10 +7062,13 @@
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	emergency
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	feed: min ${sorted.first()}% · median $median% · below realtime in $below of ${sorted.size} samples
 1	regex	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	first frame after (\\d+)ms
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	freeze
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	freezes
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	giving up: no picture
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	hardware
 1	regex	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	health posMs=\\d+ bufferMs=(\\d+)
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	landscape
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	late: $lo s to $hi s behind live from $first for ${if (minutes >= 1) "${minutes}m" else "under a minute"} —
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	lead: min ${"%.1f".format(Locale.ROOT, sortedLeads.first() / 1000.0)}s ·
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	level ${m.groupValues[3]} of 4 · ${m.groupValues[4]}
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	light
@@ -7085,6 +7095,7 @@
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	probe: median ${sorted[sorted.size / 2]}ms to the provider's host ·
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	probe: the provider's host did not answer within 3s
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	probe: the provider's host never answered (${probes.size} tries)
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	provider both answered — the feed's own delivery, not the air
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	radio at the stalls: down to ${low.dbm} dBm at ${clockStamp(low.at)} (level ${low.level} of 4)
 1	technical	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	radio:
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	radio: $net on ${worst.carrier} · signal ${best.dbm} to ${worst.dbm} dBm
@@ -7102,8 +7113,11 @@
 2	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	state_changed state=
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	state_changed state=READY
 2	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	stopped playing (state=
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	the picture was smooth but never rejoined the broadcast
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	though nothing in this report measured the radio
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	timeshift drive: ${"%.1f".format(Locale.ROOT, free / 1_073_741_824.0)} GB free
 3	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	tune '
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	under a minute
 4	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	unknown
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	verdict:
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	verdict: $stalls freezes with no copy-rate samples — the copy line needs Detailed playback logging on

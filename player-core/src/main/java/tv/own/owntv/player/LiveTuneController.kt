@@ -692,16 +692,32 @@ class LiveTuneController(
     private fun scheduleCatchUp(channel: ChannelEntity) {
         catchUpJob?.cancel()
         catchUpJob = scope.launch {
-            delay(CATCH_UP_AFTER_MS)
-            if (!isStillExo(channel)) return@launch
-            val session = ts?.takeIf { !it.isClosed } ?: return@launch
-            if (engines.exoBufferedAheadMs < CATCH_UP_MIN_AHEAD_MS) return@launch
-            val watching = timeshiftWatchingWallMs() ?: return@launch
-            val edge = session.playableEdgeWallMs() ?: return@launch
-            val behind = edge - watching
-            if (behind <= CATCH_UP_BEHIND_MS) return@launch
-            engineLog("'${channel.name}' has held ${CATCH_UP_AFTER_MS / 1000}s at ${behind / 1000}s behind live — rejoining ${CATCH_UP_KEEP_MS / 1000}s behind the edge")
-            seekTimeshift(edge - CATCH_UP_KEEP_MS)
+            // One shot was not enough: measured 2026-12-02 on a drive, the rewind fired at 21:20:39 and the
+            // playhead then sat 51–55 s behind live for eleven minutes. The single check 30 s later found
+            // the buffer still filling (a re-open starts it empty), returned, and nothing ever tried again.
+            // Now it retries — but only while the channel is still the one that was rewound.
+            repeat(CATCH_UP_ATTEMPTS) { attempt ->
+                delay(if (attempt == 0) CATCH_UP_AFTER_MS else CATCH_UP_RETRY_MS)
+                if (!isStillExo(channel)) return@launch
+                val session = ts?.takeIf { !it.isClosed } ?: return@launch
+                val watching = timeshiftWatchingWallMs()
+                val edge = session.playableEdgeWallMs()
+                if (watching == null || edge == null) return@repeat
+                val behind = edge - watching
+                if (behind <= CATCH_UP_BEHIND_MS) return@launch
+                val ahead = engines.exoBufferedAheadMs
+                if (ahead < CATCH_UP_MIN_AHEAD_MS) {
+                    engineLog(
+                        "'${channel.name}' is still ${behind / 1000}s behind live and ${ahead.coerceAtLeast(0)}ms " +
+                            "ahead — waiting for the buffer before rejoining the edge",
+                    )
+                    return@repeat
+                }
+                engineLog("'${channel.name}' has held ${behind / 1000}s behind live — rejoining ${CATCH_UP_KEEP_MS / 1000}s behind the edge")
+                seekTimeshift(edge - CATCH_UP_KEEP_MS)
+                return@launch
+            }
+            engineLog("'${channel.name}' stayed behind live through ${CATCH_UP_ATTEMPTS} catch-up tries — leaving it where it is")
         }
     }
 
@@ -1348,6 +1364,12 @@ class LiveTuneController(
 
         /** How long a rewound picture must hold before it is walked back toward the live edge. */
         const val CATCH_UP_AFTER_MS = 30_000L
+
+        /** How often the catch-up retries while the buffer is too thin to seek from. */
+        const val CATCH_UP_RETRY_MS = 15_000L
+
+        /** Tries per starved rewind: ~2 minutes at [CATCH_UP_AFTER_MS] + 7 × [CATCH_UP_RETRY_MS]. */
+        const val CATCH_UP_ATTEMPTS = 8
 
         /** Leave this much picture between the rejoined playhead and the live edge. */
         const val CATCH_UP_KEEP_MS = 8_000L
