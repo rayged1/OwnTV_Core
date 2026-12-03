@@ -2160,8 +2160,8 @@
     <string name="settings_export">Export</string>
     <!-- The playback report's Wi-Fi detail switch. Android treats a network name and its signal as
          location, so the switch asks for that once; without it the report keeps the link speed and band. -->
-    <string name="settings_report_wifi_details">Report Wi-Fi details</string>
-    <string name="settings_report_wifi_details_line">Adds the network name and signal strength to a report, so a stall can be traced to the air or to the provider. Needs Location, which Android requires for network names.</string>
+    <string name="settings_report_wifi_details">Report network details</string>
+    <string name="settings_report_wifi_details_line">Adds the network name, signal strength and provider response time to a report, so a stall can be traced to the air or to the provider. Asks for Location (Android requires it for network names) and Phone (for cell signal when this phone is on its own data).</string>
     <string name="settings_detailed_playback_logging_description">Keep a full trace of what the live engine does — every tune, fallback and reconnect — in Logcat and in the exported report. Leave it off unless you are chasing a problem; it never changes playback, only how much is written down.</string>
     <string name="settings_live_preroll_playlist_picker">Which playlist?</string>
     <string name="settings_live_preroll_follow">Follow setting</string>

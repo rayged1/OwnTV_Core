@@ -110,6 +110,24 @@ internal object ReportInsights {
                     "${m.groupValues[2]} Mbps · ${m.groupValues[3]}"
             }
         }
+        // The cellular radio, on a phone that is playing over its own data.
+        lines.lastOrNull { it.startsWith("radio: ") }?.let { raw ->
+            RADIO.find(raw)?.let { m ->
+                out += "radio: ${m.groupValues[1]} · ${m.groupValues[2]} dBm · " +
+                    "level ${m.groupValues[3]} of 4 · ${m.groupValues[4]}" +
+                    (if (m.groupValues[5] == "roaming") " · roaming" else "")
+            }
+        }
+        // The last connect to the provider's host: the only line that can say "them, not us".
+        lines.lastOrNull { it.startsWith("probe: ") }?.let { raw ->
+            PROBE.find(raw)?.let { m ->
+                out += if (m.groupValues[1].isEmpty()) {
+                    "probe: the provider's host did not answer within 3s"
+                } else {
+                    "probe: ${m.groupValues[1]}ms to the provider's host"
+                }
+            }
+        }
         return out
     }
 
@@ -157,8 +175,11 @@ internal object ReportInsights {
                     stallStamps += at
                 }
                 stalledAt != null && (pictureIsBack(line) || engineStoppedTrying(line)) -> {
-                    frozenMs += at - (stalledAt ?: at)
-                    (stalledAt ?: at).let { windows += it to at }
+                    // Smart-cast: the branch guard already proved it is not null, so the `?: at`
+                    // that used to sit here was dead weight and warned on every build.
+                    val since = stalledAt
+                    frozenMs += at - since
+                    windows += since to at
                     stalledAt = null
                 }
             }
@@ -210,6 +231,61 @@ internal object ReportInsights {
                 val low = around.minByOrNull { it.dbm } ?: around.first()
                 val slow = around.minByOrNull { it.mbps } ?: around.first()
                 out += "wifi at the stalls: down to ${low.dbm} dBm at ${clockStamp(low.at)} · link down to ${slow.mbps} Mbps"
+            }
+        }
+
+        // The cellular radio, when the phone was playing over its own data.
+        val radio = stamped.mapNotNull { (at, line) ->
+            RADIO.find(line)?.let { m ->
+                RadioSample(
+                    at = at,
+                    netType = m.groupValues[1],
+                    dbm = m.groupValues[2].toIntOrNull() ?: return@let null,
+                    level = m.groupValues[3].toIntOrNull() ?: return@let null,
+                    carrier = m.groupValues[4].trim(),
+                    roaming = m.groupValues[5] == "roaming",
+                )
+            }
+        }
+        if (radio.isNotEmpty()) {
+            val best = radio.maxByOrNull { it.dbm } ?: radio.first()
+            val worst = radio.minByOrNull { it.dbm } ?: radio.first()
+            val net = radio.groupingBy { it.netType }.eachCount().maxByOrNull { it.value }?.key ?: worst.netType
+            out += "radio: $net on ${worst.carrier} · signal ${best.dbm} to ${worst.dbm} dBm" +
+                (if (worst.level < best.level) " · level ${worst.level} of 4 at the worst" else "") +
+                (if (radio.any { it.roaming }) " · roamed" else "")
+            val around = if (windows.isEmpty()) radio else radio.filter { r ->
+                windows.any { (a, b) -> r.at >= a - 5_000L && r.at <= b + 5_000L }
+            }
+            if (around.isNotEmpty()) {
+                val low = around.minByOrNull { it.dbm } ?: around.first()
+                out += "radio at the stalls: down to ${low.dbm} dBm at ${clockStamp(low.at)} (level ${low.level} of 4)"
+            }
+        }
+
+        // How long the provider's host took to accept a connection. A stall with a fast probe points
+        // at the player or the stream; a timeout points at the provider or the route to it.
+        val probes = stamped.mapNotNull { (at, line) ->
+            PROBE.find(line)?.let { m ->
+                ProbeSample(at, m.groupValues[1].toLongOrNull())
+            }
+        }
+        if (probes.isNotEmpty()) {
+            val answered = probes.mapNotNull { it.ms }
+            val timeouts = probes.count { it.ms == null }
+            if (answered.isNotEmpty()) {
+                val sorted = answered.sorted()
+                out += "probe: median ${sorted[sorted.size / 2]}ms to the provider's host · " +
+                    "$timeouts of ${probes.size} did not answer in 3s"
+            } else {
+                out += "probe: the provider's host never answered (${probes.size} tries)"
+            }
+            val around = if (windows.isEmpty()) probes else probes.filter { p ->
+                windows.any { (a, b) -> p.at >= a - 5_000L && p.at <= b + 5_000L }
+            }
+            val failed = around.filter { it.ms == null }
+            if (failed.isNotEmpty()) {
+                out += "probe at the stalls: no answer at ${clockStamp(failed.first().at)}"
             }
         }
 
@@ -345,6 +421,19 @@ internal object ReportInsights {
         return minutes * 60_000L + second.toLong() * 1_000L + milli.toLong()
     }
 
+    /** One `radio:` sample: network type, signal, Android's own 0–4 level, carrier, roaming. */
+    private data class RadioSample(
+        val at: Long,
+        val netType: String,
+        val dbm: Int,
+        val level: Int,
+        val carrier: String,
+        val roaming: Boolean,
+    )
+
+    /** One `probe:` sample: null `ms` means the provider's host did not accept a connection in 3s. */
+    private data class ProbeSample(val at: Long, val ms: Long?)
+
     /** One `wifi:` sample: when it was taken, the signal, the link, the band and the network name. */
     private data class WifiSample(val at: Long, val dbm: Int, val mbps: Int, val band: String, val ssid: String)
 
@@ -381,6 +470,17 @@ internal object ReportInsights {
      * channel" from "the car drove through a dead spot", and nothing else in this report can.
      */
     private val WIFI = Regex("""wifi: (-?\d+)dBm (\d+)Mbps (\S+) (.+)$""")
+    /**
+     * `radio: LTE · -104dBm · level 2 of 4 · T-Mobile · home` — the cellular half, written by a phone
+     * that is playing over its own data. On a phone sharing a hotspot this line is absent, because the
+     * radio that matters there is the Wi-Fi link to the hotspot and `wifi:` already carries it.
+     */
+    private val RADIO = Regex("""radio: (\S+) · (-?\d+)dBm · level (\d) of 4 · (.+?) · (home|roaming)$""")
+    /**
+     * `probe: 41ms` or `probe: timeout` — a bare TCP connect to the provider's own host, so "the
+     * provider stopped answering" and "the link went away" are not the same sentence any more.
+     */
+    private val PROBE = Regex("""probe: (?:(\d+)ms|timeout)$""")
     private val RESOLUTION = Regex("""(\d{3,4}x\d{3,4})""")
     private val PIECE = Regex("""piece (\d+)""")
     private val POSITION = Regex("""posMs=(\d+)""")
