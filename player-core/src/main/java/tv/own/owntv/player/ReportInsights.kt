@@ -300,17 +300,30 @@ internal object ReportInsights {
         // stall, then 51–55 s behind live for the remaining eleven minutes, and nothing in the report
         // said so. A late-but-smooth picture is still not live TV.
         val behind = stamped.mapNotNull { (at, line) ->
-            BEHIND_AT_PLAYHEAD.find(line)?.groupValues?.get(1)?.toLongOrNull()?.let { at to it }
+            BEHIND_LIVE.find(line)?.groupValues?.get(1)?.toLongOrNull()?.let { at to it }
         }
         if (behind.size >= 2) {
             val late = behind.filter { it.second > LATE_BEHIND_MS }
             if (late.size >= 2 && late.size * 2 >= behind.size) {
-                val lo = late.minOf { it.second } / 1000
-                val hi = late.maxOf { it.second } / 1000
+                var lo = late.minOf { it.second } / 1000
+                var hi = late.maxOf { it.second } / 1000
+                // A single artifact — a re-open against a long copy reads the whole copy as lag —
+                // would otherwise turn "52 s" into "3 s to 869 s". When the spread is that wide,
+                // report the middle and say so.
+                val wild = hi > 0 && lo > 0 && hi > lo * 3
+                if (wild) {
+                    lo = late.map { it.second }.sorted()[late.size / 2] / 1000
+                    hi = lo
+                }
                 val first = clockStamp(late.first().first)
                 val minutes = (late.last().first - late.first().first) / 60_000
-                out += "late: $lo s to $hi s behind live from $first for ${if (minutes >= 1) "${minutes}m" else "under a minute"} — " +
-                    "the picture was smooth but never rejoined the broadcast"
+                out += if (wild) {
+                    "late: about $lo s behind live from $first for ${if (minutes >= 1) "${minutes}m" else "under a minute"} — " +
+                        "the picture was smooth but never rejoined the broadcast"
+                } else {
+                    "late: $lo s to $hi s behind live from $first for ${if (minutes >= 1) "${minutes}m" else "under a minute"} — " +
+                        "the picture was smooth but never rejoined the broadcast"
+                }
             }
         }
 
@@ -562,8 +575,13 @@ internal object ReportInsights {
      */
     private const val STALL_WINDOW_PAD_MS = 35_000L
 
-    /** `51710ms behind live at the playhead` — how far the picture sat from the broadcast. */
-    private val BEHIND_AT_PLAYHEAD = Regex("""(\d+)ms behind live at the playhead""")
+    /**
+     * How far the picture sat from the broadcast. Two wordings, both in the same ring: the sampler
+     * writes `51710ms behind live at the playhead`, the starved-copy path writes
+     * `has 72ms ahead of the playhead and is 3955ms behind live`. Anchoring on the first wording
+     * only meant the TV — which never writes it — could never report being behind live at all.
+     */
+    private val BEHIND_LIVE = Regex("""(\d+)ms behind live""")
 
     /** Past this, the picture is not live TV any more; one sample interval of slack is not late. */
     private const val LATE_BEHIND_MS = 15_000L

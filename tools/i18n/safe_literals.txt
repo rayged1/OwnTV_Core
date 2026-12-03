@@ -7028,7 +7028,7 @@
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	$timeouts of ${probes.size} did not answer in 3s
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	${info.versionName} ($code)
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	${m.groupValues[2]} Mbps · ${m.groupValues[3]}
-1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	${minutes}m
+2	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	${minutes}m
 6	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	%.1f
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	%02d-%02d %02d:%02d:%02d.%03d
 1	technical	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	%02d:%02d:%02d
@@ -7037,8 +7037,7 @@
 2	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	' ->
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	(
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	(${rates.first().first.let(::stampOf)}–${rates.last().first.let(::stampOf)})
-1	regex	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	(\\d+)ms behind live
-1	regex	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	(\\d+)ms behind live at the playhead
+2	regex	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	(\\d+)ms behind live
 1	regex	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	(\\d{3,4}x\\d{3,4})
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	(device
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	(hardware
@@ -7069,6 +7068,7 @@
 1	regex	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	health posMs=\\d+ bufferMs=(\\d+)
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	landscape
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	late: $lo s to $hi s behind live from $first for ${if (minutes >= 1) "${minutes}m" else "under a minute"} —
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	late: about $lo s behind live from $first for ${if (minutes >= 1) "${minutes}m" else "under a minute"} —
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	lead: min ${"%.1f".format(Locale.ROOT, sortedLeads.first() / 1000.0)}s ·
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	level ${m.groupValues[3]} of 4 · ${m.groupValues[4]}
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	light
@@ -7113,11 +7113,11 @@
 2	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	state_changed state=
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	state_changed state=READY
 2	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	stopped playing (state=
-1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	the picture was smooth but never rejoined the broadcast
+2	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	the picture was smooth but never rejoined the broadcast
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	though nothing in this report measured the radio
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	timeshift drive: ${"%.1f".format(Locale.ROOT, free / 1_073_741_824.0)} GB free
 3	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	tune '
-1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	under a minute
+2	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	under a minute
 4	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	unknown
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	verdict:
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	verdict: $stalls freezes with no copy-rate samples — the copy line needs Detailed playback logging on
