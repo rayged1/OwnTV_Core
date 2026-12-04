@@ -38,10 +38,25 @@ class CatchUpGateTest {
     }
 
     @Test
-    fun `a copy that is keeping up ends the job once the picture is close`() {
+    fun `a copy that is keeping up is held, not given up on`() {
         val rate = catchUpEdgeRate(from = 1_000_000L, to = 1_030_000L, fromAt = 0L, toAt = 30_000L)
         assertEquals(1.0, rate, 0.0001)
-        assertEquals(CatchUpStep.DONE, step(5_400L, rate))
+        assertEquals(CatchUpStep.HOLD, step(5_400L, rate))
+    }
+
+
+    @Test
+    fun `a rejoin that lands 8 s behind a sprinting edge is caught again`() {
+        // 2026-12-04 5:54 PM (S22, 1.4e/core .29), the run this table was extended by. The rejoin
+        // aimed 8 s behind the edge and the first pass read exactly that — but the copy then sprinted
+        // (300% of realtime, pieces 243 -> 304) and the picture was left 80 s back for three minutes
+        // with nothing armed. So the aim must hold the job, and the reopened gap must seek again.
+        val settledEdge = catchUpEdgeRate(from = 1_000_000L, to = 1_030_000L, fromAt = 0L, toAt = 30_000L)
+        assertEquals("the aim itself is not an exit", CatchUpStep.HOLD, step(8_000L, settledEdge, seeks = 1))
+        assertEquals("the gap reopening is", CatchUpStep.SEEK, step(77_000L, settledEdge, seeks = 1))
+        // And while the sprint is still running the seek waits for it, rather than aiming at a moving edge.
+        val sprint = catchUpEdgeRate(from = 1_000_000L, to = 1_024_000L, fromAt = 0L, toAt = 8_000L)
+        assertEquals(CatchUpStep.WAIT_RACING, step(77_000L, sprint, seeks = 1))
     }
 
     @Test
@@ -89,7 +104,7 @@ class CatchUpGateTest {
         val frozen = catchUpEdgeRate(from = 500L, to = 500L, fromAt = 0L, toAt = 30_000L)
         val moving = catchUpEdgeRate(from = 500L, to = 30_500L, fromAt = 0L, toAt = 30_000L)
         assertEquals(CatchUpStep.WAIT_FROZEN, step(4_000L, frozen))
-        assertEquals(CatchUpStep.DONE, step(4_000L, moving))
+        assertEquals(CatchUpStep.HOLD, step(4_000L, moving))
     }
 
     @Test
@@ -111,7 +126,7 @@ class CatchUpGateTest {
         assertTrue("rate is capped, not absurd: $rate", rate <= 4.0)
         assertTrue(rate >= CATCH_UP_RECOVERED_RATE)
         // ...and with the picture now 75 s back, the gap branch must wait for the sprint, not seek at it.
-        assertFalse(step(75_000L, rate) == CatchUpStep.DONE)
+        assertFalse(step(75_000L, rate) == CatchUpStep.HOLD)
         assertEquals(CatchUpStep.WAIT_RACING, step(75_000L, rate))
     }
 

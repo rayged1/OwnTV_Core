@@ -9,6 +9,13 @@
 > in one bolded line of its own (e.g. **Database v46 · Backup v24 · Breaking**). The detail — what,
 > why, files and verification — belongs in the commit message, never here.
 
+## core-1.0.72-rayge.30 — 2026-12-04
+
+### 🐛 Fixes
+
+- **The catch-up holds after a rejoin instead of ending.** A picture that lands 8 s behind a copy whose edge then sprints is re-aimed on the next pass.
+- **The report no longer blames the provider off the copy line.** A verdict needs the read-ahead floor, not the copy rate.
+
 ## core-1.0.72-rayge.29 — 2026-12-03
 
 ### 🐛 Fixes

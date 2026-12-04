@@ -702,6 +702,10 @@ class LiveTuneController(
             // the buffer still filling (a re-open starts it empty), returned, and nothing ever tried again.
             // Now it retries — but only while the channel is still the one that was rewound.
             var seeks = 0
+            // How many passes ended in HOLD, and the last gap measured: the closing line is only true
+            // when the picture really did stay behind.
+            var holdPasses = 0
+            var lastBehind = 0L
             repeat(CATCH_UP_ATTEMPTS) { attempt ->
                 delay(if (attempt == 0) CATCH_UP_AFTER_MS else CATCH_UP_RETRY_MS)
                 if (!isStillExo(channel)) return@launch
@@ -716,8 +720,14 @@ class LiveTuneController(
                     lastAt = now
                 }
                 val ahead = engines.exoBufferedAheadMs
+                lastBehind = behind
                 when (catchUpStep(behind, rate, ahead, seeks)) {
-                    CatchUpStep.DONE -> return@launch
+                    // Not an exit any more. Measured 2026-12-04 5:54 PM: the rejoin landed 8 s behind an
+                    // edge that then sprinted (300% of realtime), and because this pass read the aim as
+                    // success and returned, nothing was left watching while the picture drifted to 80 s
+                    // back for three minutes. Stay armed for the rest of the budget — the SEEK branch
+                    // re-aims the moment the gap reopens.
+                    CatchUpStep.HOLD -> holdPasses++
                     // The copy's edge is frozen, so "close to live" here is an artefact of the stall, not
                     // a picture near the broadcast — measured 2026-12-03 7:54 AM, and it is exactly when
                     // the viewer is furthest behind. Stay armed and look again.
@@ -756,7 +766,11 @@ class LiveTuneController(
                     }
                 }
             }
-            engineLog("'${channel.name}' stayed behind live through ${CATCH_UP_ATTEMPTS} catch-up tries — leaving it where it is")
+            if (lastBehind > CATCH_UP_BEHIND_MS) {
+                engineLog("'${channel.name}' stayed behind live through ${CATCH_UP_ATTEMPTS} catch-up tries — leaving it where it is")
+            } else if (holdPasses > 0) {
+                engineLog("'${channel.name}' is holding live after ${holdPasses} checks — catch-up done")
+            }
         }
     }
 
@@ -1442,7 +1456,7 @@ class LiveTuneController(
          * every branch that waits says why in the report rather than exiting silently.
          */
         internal fun catchUpStep(behindMs: Long, rate: Double, aheadMs: Long, seeksDone: Int): CatchUpStep = when {
-            behindMs <= CATCH_UP_BEHIND_MS && rate >= CATCH_UP_RECOVERED_RATE -> CatchUpStep.DONE
+            behindMs <= CATCH_UP_BEHIND_MS && rate >= CATCH_UP_RECOVERED_RATE -> CatchUpStep.HOLD
             behindMs <= CATCH_UP_BEHIND_MS -> CatchUpStep.WAIT_FROZEN
             rate > CATCH_UP_BURST_RATE -> CatchUpStep.WAIT_RACING
             aheadMs < CATCH_UP_MIN_AHEAD_MS -> CatchUpStep.WAIT_THIN
@@ -1474,8 +1488,9 @@ class LiveTuneController(
  * picture was not walked back, instead of the job exiting in silence.
  */
 internal enum class CatchUpStep {
-    /** Close to a copy that is delivering again — the picture is live, stop watching. */
-    DONE,
+    /** Close to a copy that is delivering again: hold the job, but keep watching. A copy that
+     *  sprints afterwards strands the picture, so this is not permission to stop. */
+    HOLD,
 
     /** Close, but the copy's edge is frozen: that number is the stall talking, not the broadcast. */
     WAIT_FROZEN,

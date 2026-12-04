@@ -354,6 +354,7 @@ internal object ReportInsights {
                 of = stallStamps.size,
                 radioOk = radioOk,
                 probesOk = probesOk,
+                minLeadMs = leads.minOrNull(),
             )
         } else if (stalls > 0) {
             out += "verdict: $stalls freezes with no copy-rate samples — the copy line needs Detailed playback logging on"
@@ -395,6 +396,7 @@ internal object ReportInsights {
         of: Int,
         radioOk: Boolean?,
         probesOk: Boolean?,
+        minLeadMs: Long?,
     ): String {
         if (stalls == 0) {
             // A copy that fills from empty always starts below realtime; saying "held 90% or better"
@@ -416,16 +418,25 @@ internal object ReportInsights {
         // What the radio and the provider's own host say, when the report has them. Without this the
         // verdict blamed "the connection" on a drive where the link read -44 dBm and all 17 probes
         // answered — a copy-rate dip is not evidence against the air.
-        val linkFine = radioOk == true && probesOk != false
         val linkBad = radioOk == false || probesOk == false
+        // And the copy line is not a delivery measure either. It tracks the app's own saved copy's edge,
+        // and it reads under realtime on a feed that is plainly keeping up: measured 2026-12-04 over
+        // eighteen minutes on a 98 Mbps link, 89% median while the read-ahead never fell below 8 s and
+        // nothing stalled. A dip therefore may only explain a freeze when the picture actually drained —
+        // the read-ahead floor is the one number that says whether it did.
+        val starved = minLeadMs != null && minLeadMs < HOLD_LEAD_MS
+        val held = minLeadMs != null && minLeadMs >= HOLD_LEAD_MS
         return when {
             below == 0 -> "$stalls $word while the feed kept up at realtime — look at the player, not the network"
             worst >= HEALTHY_PERCENT - 5 -> "$stalls $word with only small dips (worst $worst%) — borderline, either side"
-            linkFine -> "$stalls $word after the feed fell to $worst% of realtime, while the link and the " +
-                "provider both answered — the feed's own delivery, not the air"
+            held -> "$stalls $word while the read-ahead never fell below " +
+                "${"%.1f".format(Locale.ROOT, minLeadMs / 1000.0)}s — the copy line dipped to " +
+                "$worst% without starving the picture, so it does not explain these"
             linkBad -> "$stalls $word after the feed fell to $worst% of realtime — the connection under it, not the provider's picture"
-            else -> "$stalls $word after the feed fell to $worst% of realtime — the connection under it, " +
-                "though nothing in this report measured the radio"
+            starved -> "$stalls $word after the read-ahead drained to " +
+                "${"%.1f".format(Locale.ROOT, minLeadMs / 1000.0)}s — whatever starved it is the cause"
+            else -> "$stalls $word with the copy line dipping to $worst%, and nothing in this report " +
+                "measured the radio or the read-ahead against them — it cannot say which side"
         }
     }
 
@@ -491,6 +502,13 @@ internal object ReportInsights {
 
     /** Below this the copy is being written slower than it is being watched. */
     private const val HEALTHY_PERCENT = 95
+
+    /**
+     * Read-ahead below this means the picture was genuinely starved, whatever the copy line says.
+     * Measured 2026-12-04: a stall lands at 30-160 ms of lead, and a healthy run never went under 8 s,
+     * so anything in the seconds between is a drained buffer and not a bookkeeping wobble.
+     */
+    private const val HOLD_LEAD_MS = 4_000L
 
     /** "12-01 16:16:23.033" → milliseconds on a clock that only ever needs to be self-consistent. */
     private fun stampMs(line: String): Long? {
