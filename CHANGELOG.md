@@ -9,6 +9,12 @@
 > in one bolded line of its own (e.g. **Database v46 · Backup v24 · Breaking**). The detail — what,
 > why, files and verification — belongs in the commit message, never here.
 
+## core-1.0.72-rayge.31 — 2026-12-04
+
+### 🐛 Fixes
+
+- **One honest live edge.** The rewind counter clamps the copy's edge to the wall clock, so the player's badge, the report and the catch-up gate quote the same "behind live".
+
 ## core-1.0.72-rayge.30 — 2026-12-04
 
 ### 🐛 Fixes

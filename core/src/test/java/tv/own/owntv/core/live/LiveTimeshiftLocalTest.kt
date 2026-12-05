@@ -100,4 +100,33 @@ class LiveTimeshiftLocalTest {
         timeshift.scrub(channel, -30)
         assertEquals(1, liveEdge)
     }
+
+    @Test
+    fun `an edge running ahead of the wall clock is not read as a 70 second gap`() {
+        // 2026-12-04, on the drive: the report read 39.9s behind live while the catch-up gate —
+        // clamping the same piece's edge to now — read 10s, and the gate was right. The chain's
+        // wallStarts had drifted ahead of real time, so the raw edge invents the difference.
+        var clock = 4_000_000L
+        val clamped = LiveTimeshift(
+            scope = scope,
+            playback = object : LiveTimeshift.Playback {
+                override val positionMs = 0L
+                override val hasError = false
+                override val hasActiveStream = true
+            },
+            loadArchive = { _, start, _ -> start },
+            onLiveEdge = {},
+            nowMs = { clock },
+            coalesceMs = 1,
+            tickMs = 10,
+            local = local,
+        )
+        local.edge = clock + 30_000L // the chain says it holds half a minute of the future
+        local.watching = clock - 10_000L // the picture is ten seconds behind the clock
+        await("the counter") { clamped.offsetSec.value != null }
+        val behind = clamped.offsetSec.value
+        assertTrue("expected ~10s, read ${behind}s", behind != null && behind in 9..12)
+        clock += 5_000L
+        await("still ten behind") { clamped.offsetSec.value != null }
+    }
 }

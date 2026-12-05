@@ -281,7 +281,12 @@ class LiveTimeshift(
             delay(tickMs)
             if (archiveBaseWall != null) continue // the provider's archive is in charge
             val watching = l.watchingWallMs()
-            val edge = l.liveEdgeWallMs()
+            // The copy cannot hold an instant the wall clock has not reached yet. When the saved
+            // chain's wallStarts run ahead of real time the raw edge invents a gap: on 2026-12-04 a
+            // drive reported 39.9s behind live off this number while the catch-up gate, clamping to
+            // now, read 10s off the same piece and was right. Clamp here too, so the counter, the
+            // player's badge and the gate all quote one figure.
+            val edge = l.liveEdgeWallMs()?.coerceAtMost(nowMs())
             if (watching == null || edge == null) {
                 if (followingLocal) {
                     followingLocal = false
