@@ -9,6 +9,13 @@
 > in one bolded line of its own (e.g. **Database v46 · Backup v24 · Breaking**). The detail — what,
 > why, files and verification — belongs in the commit message, never here.
 
+## core-1.0.72-rayge.32 — 2026-12-05
+
+### 🐛 Fixes
+
+- **A short feed gap costs a short rewind: 10 s first, escalating to 20 s only if the feed dies again within 90 s.**
+- **A rejoin to the live edge is limited to one a minute, so a stall is one jump, not a storm.**
+
 ## core-1.0.72-rayge.31 — 2026-12-04
 
 ### 🐛 Fixes
