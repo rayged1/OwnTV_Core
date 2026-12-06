@@ -6395,9 +6395,7 @@
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	no playhead position
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	not playing the copy
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	not rewinding the saved copy
-1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	nothing saved ${STARVED_REWIND_MS / 1000}s back
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	picture frozen
-1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	rewinding its saved copy ${STARVED_REWIND_MS / 1000}s ($reason)
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	stalker reconnect re-resolve failed '${channel.name}'
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	stalker resolve failed
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	starting mpv for '${channel.name}' — reason=$reason
@@ -7266,3 +7264,7 @@
 1	log	player-core/src/main/java/tv/own/owntv/player/VolumeBoost.kt	volume boost failed: ${it.javaClass.simpleName}
 1	log	player-core/src/main/java/tv/own/owntv/player/VolumeBoost.kt	volume boost unavailable: ${it.javaClass.simpleName}
 1	log	player-core/src/main/java/tv/own/owntv/player/ZapTiming.kt	(zap key press to first frame ${it}ms)
+
+1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	nothing saved ${rewindDepthMs / 1000}s back
+1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	rewinding its saved copy ${depth / 1000}s ($reason)
+1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	'${channel.name}' has held ${behind / 1000}s behind live — holding: rejoined ${(now - lastRejoinAt) / 1000}s ago

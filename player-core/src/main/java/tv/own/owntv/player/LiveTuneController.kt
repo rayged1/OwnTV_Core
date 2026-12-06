@@ -168,6 +168,13 @@ class LiveTuneController(
 
     /** How many times this tune has rewound its saved copy because the feed ran dry. */
     private var starvedRewinds = 0
+    // How deep the next starved rewind goes. Ray, reading the S22's 2026-12-05 report: a feed gap of a
+    // couple of seconds was costing twenty seconds of delay every time, so the first rewind of a run is
+    // shallow and the depth only escalates if the feed stalls again within [REWIND_ESCALATE_WITHIN_MS].
+    private var rewindDepthMs = STARVED_REWIND_FIRST_MS
+    private var lastStarvedRewindAt = 0L
+    // When the picture was last walked back to the live edge, so one stall cannot become a seek storm.
+    private var lastRejoinAt = 0L
 
     /** The piece this tune's last accepted starved rewind re-opened. Accepting the same piece twice in
      *  a row is a replay loop, not a recovery: the copy only holds what it holds, so a second rewind
@@ -599,7 +606,7 @@ class LiveTuneController(
         // Where the playhead sits in the ring, or — when the engine has already dropped its reader — the
         // copy's own playable edge, which is where a starved playhead was sitting anyway.
         val watching = timeshiftWatchingWallMs() ?: session?.playableEdgeWallMs()
-        val piece = watching?.let { at -> session?.pieceAt(at - STARVED_REWIND_MS) }
+        val piece = watching?.let { at -> session?.pieceAt(at - rewindDepthMs) }
         // Re-opening the piece already on screen is not automatically a no-op: it restarts at that
         // piece's start, which is a real rewind once the playhead has moved on from there. Measured at a
         // cell hand-off — the first rewind lands on the copy's oldest piece, the feed stays dead, and
@@ -615,7 +622,7 @@ class LiveTuneController(
             ahead > STARVED_AHEAD_MS -> "still ${ahead}ms ahead"
             starvedRewinds >= MAX_STARVED_REWINDS -> "already rewound $starvedRewinds times"
             watching == null -> "no playhead position"
-            piece == null -> "nothing saved ${STARVED_REWIND_MS / 1000}s back"
+            piece == null -> "nothing saved ${rewindDepthMs / 1000}s back"
             piece == tsFromIndex && pieceGainMs < STARVED_REWIND_MIN_GAIN_MS -> "already at that piece"
             piece == lastRewindPiece -> REWIND_REPLAY_DECLINE
             else -> null
@@ -644,10 +651,20 @@ class LiveTuneController(
         starvedRewinds++
         lastRewindPiece = piece
         tsFromIndex = piece
+        val nowMs = System.currentTimeMillis()
+        val depth = rewindDepthMs
+        if (nowMs - lastStarvedRewindAt > REWIND_ESCALATE_WITHIN_MS) {
+            // A fresh stall after a quiet stretch: start shallow again.
+            rewindDepthMs = STARVED_REWIND_FIRST_MS
+        } else {
+            // The feed died again before the shallow rewind paid off — buy more cover next time.
+            rewindDepthMs = (rewindDepthMs * 2).coerceAtMost(STARVED_REWIND_MS)
+        }
+        lastStarvedRewindAt = nowMs
         engineLog(
             "'${channel.name}' has ${ahead}ms ahead of the playhead and is ${behind}ms behind live — the feed " +
                 "stopped, not the engine; " +
-                "rewinding its saved copy ${STARVED_REWIND_MS / 1000}s ($reason)",
+                "rewinding its saved copy ${depth / 1000}s ($reason)",
         )
         // Detached: re-opening the copy re-arms the watchers, and the watcher that called this would
         // cancel itself at its first suspension point.
@@ -672,7 +689,7 @@ class LiveTuneController(
         val ahead = engines.exoBufferedAheadAtStallMs.takeIf { it >= 0L } ?: engines.exoBufferedAheadMs
         if (ahead > STARVED_AHEAD_MS) return false
         val watching = timeshiftWatchingWallMs() ?: session.playableEdgeWallMs() ?: return false
-        val piece = session.pieceAt(watching - STARVED_REWIND_MS) ?: return false
+        val piece = session.pieceAt(watching - rewindDepthMs) ?: return false
         if (piece != tsFromIndex) return false
         val start = session.wallStartOf(piece) ?: return false
         return watching - start < STARVED_REWIND_MIN_GAIN_MS
@@ -747,7 +764,15 @@ class LiveTuneController(
                             "ahead — waiting for the buffer before rejoining the edge",
                     )
                     CatchUpStep.SEEK -> {
+                        if (now - lastRejoinAt < REJOIN_MIN_GAP_MS) {
+                            // One stall used to produce three or four edge jumps, each reopening the
+                            // player: measured 2026-12-05 on the S22, rejoins at 22:41:28, 22:41:58,
+                            // 22:42:13 and 22:42:28 — all chasing the same stall. Wait it out instead.
+                            engineLog("'${channel.name}' has held ${behind / 1000}s behind live — holding: rejoined ${(now - lastRejoinAt) / 1000}s ago")
+                            return@repeat
+                        }
                         seeks++
+                        lastRejoinAt = now
                         engineLog(
                             "'${channel.name}' has held ${behind / 1000}s behind live — rejoining " +
                                 "${CATCH_UP_KEEP_MS / 1000}s behind the edge",
@@ -769,6 +794,7 @@ class LiveTuneController(
             if (lastBehind > CATCH_UP_BEHIND_MS) {
                 engineLog("'${channel.name}' stayed behind live through ${CATCH_UP_ATTEMPTS} catch-up tries — leaving it where it is")
             } else if (holdPasses > 0) {
+                rewindDepthMs = STARVED_REWIND_FIRST_MS
                 engineLog("'${channel.name}' is holding live after ${holdPasses} checks — catch-up done")
             }
         }
@@ -1050,6 +1076,9 @@ class LiveTuneController(
     private suspend fun arm(channel: ChannelEntity, source: SourceEntity?, preference: EnginePreference) {
         forceTsFor = null
         starvedRewinds = 0
+        rewindDepthMs = STARVED_REWIND_FIRST_MS
+        lastStarvedRewindAt = 0L
+        lastRejoinAt = 0L
         lastRewindPiece = null
         mpvOpenRetried = false
         val secs = SourceOverrides.liveTuneTimeoutSecsOf(source) ?: host.globalBudgetSecs()
@@ -1389,8 +1418,25 @@ class LiveTuneController(
          */
         const val STARVED_AHEAD_MS = 750L
 
-        /** How far back a starved copy is re-opened. Twenty seconds of picture per attempt. */
+        /**
+         * How far back the FIRST rewind of a run goes. Ray, from the S22's 2026-12-05 report: a feed gap
+         * of two or three seconds was answered with a twenty-second rewind, which put the picture 24 s
+         * behind live and then needed a rejoin to recover — the cure cost more than the disease. Ten
+         * seconds still clears [STARVED_REWIND_MIN_GAIN_MS] on a 4 s piece while halving the delay.
+         */
+        const val STARVED_REWIND_FIRST_MS = 10_000L
+
+        /** Ceiling for the depth: a repeat stall doubles the rewind up to twenty seconds of picture. */
         const val STARVED_REWIND_MS = 20_000L
+
+        /** A stall further apart than this is a new event: the depth goes back to the shallow first step. */
+        const val REWIND_ESCALATE_WITHIN_MS = 90_000L
+
+        /**
+         * Minimum gap between two rejoins to the live edge. One stall must produce one jump, not a storm
+         * of them: on the S22 three rejoins chased the same stall inside a minute.
+         */
+        const val REJOIN_MIN_GAP_MS = 60_000L
 
         /**
          * Re-opening the piece that is already on screen only counts as a rewind if that would move the
