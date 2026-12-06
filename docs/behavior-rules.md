@@ -1,0 +1,77 @@
+# Behaviour rules — the player, the saved copy, and how a stall is allowed to end
+
+Ray, 2026-12-06: *"before we make any changes it is a must to check all past changes on myowntv and
+myownmobile, have a section for it so you can easily compare and decide which way to go."*
+
+This file is that section for everything **this repo implements** — the player, the timeshift ring,
+the stall ladder, the catch-up. Both apps inherit it, so a rule changed here changes on the TV and
+the phone at once. App-level behaviour (screens, lists, settings surfaces) lives in each app's own
+`docs/regression-contract.md`.
+
+## The gate (do this before changing any of it)
+
+1. `own-hist "<topic>"` — every past line about it, from both apps' changelogs and from here.
+2. Find the rule below. Read the capture that produced it, not just the rule.
+3. **A change that repeats a rule is a stop.** Either the rule is wrong (say which capture proves it
+   wrong) or the change does not ship.
+4. **A capture being contradicted by the field is the bug.** Write the failing test first, then fix.
+5. Afterwards: update the row, or add one with the capture named. A rule with no capture is a guess.
+
+## Rules
+
+| # | Rule | Guard |
+|---|------|-------|
+| CR1 | A live channel answers Left with its **own saved copy** first. The other engine is never the first answer to a freeze: an engine swap cannot produce a byte the ring does not have. | `test:` starved-copy tests |
+| CR2 | A stall with media **still buffered ahead** of the playhead is not a rewind — above 750 ms ahead the ladder owns it (`STARVED_AHEAD_MS`). | `read:` |
+| CR3 | A starved copy (≤750 ms ahead) is rewound **short and escalating**: 10 s first, ×2 up to 20 s, at most 6 per tune, and a quiet 90 s resets the depth. | `test:` |
+| CR4 | Once a rewind has replayed a piece, a give-up asking for **that same piece** never replays it: it opens `/live.ts` — the address the HUD's Live button opens. One dead feed costs one rewind, then live. | `test:` drained-copy guards |
+| CR5 | A **decoder that gave up** (saturation) is never rewound: the same heavy piece fails the same way ~20 s later. | `read:` `isDecoderSaturation` |
+| CR6 | A rewind that worked is walked back to **8 s behind the edge**, at most **one rejoin a minute**, and the job stays armed through a frozen or skipping copy (24 passes ≈ 6 min). | `test:` catch-up tests |
+| CR7 | A rejoin is only aimed at an edge that has **settled**: a frozen edge makes "close to live" a lie, and an edge sprinting at 120–300% of realtime loses the ground again within seconds. | `read:` `catchUpStep` |
+| CR8 | One honest "behind live": the badge, the playback report and the catch-up gate all **clamp the copy's edge to the wall clock**. | `test:` report tests |
+| CR9 | Pause and rewind need **384 MB free** + start margin. Below it the channel plays live and the reason is printed in More → Error log. | `test:` `TimeshiftRules` |
+| CR10 | A refused or dropped copy connection is **retried**, with the ring keeping what it already has; a gap in the ring is a gap, not a rewind target. | `test:` retry tests |
+| CR11 | The stall ladder escapes **forward**: tuning failure → retry, mid-stream failure → engine handover, exhausted budget → error. A give-up never re-opens the same dead address. | `test:` ladder tests |
+
+## Captures (why each rule exists)
+
+- **CR1/CR4 — 2026-11-15, 21:23, Ray's onn, NBC 4 NY.** A feed stopped at a piece wall and ExoPlayer
+  flapped 12 times in 771 ms. The ladder gave up three times and every give-up's rewind resolved back
+  onto `157.ts`, replaying the same 21.3 s in 48 s until Ray pressed Live. A rewind cannot carry new
+  bytes — so a repeat ask on the same piece now opens the live feed instead.
+- **CR2 — 2026-11-15, cell hand-off.** 31 ms buffered ahead, feed silent: the ladder handed to mpv,
+  which opened the *same* loopback URL and timed out after 10 s; the identical URL opened in 716 ms
+  once data returned.
+- **CR3 — 2026-12-05.** A 20 s rewind for a 3 s feed gap was more whiplash than the gap: a short gap
+  now costs a 10 s rewind, escalating only if the feed dies again.
+- **CR6 — 2026-12-02, drive.** The catch-up fired once, its single 30 s check found the buffer still
+  filling and returned, and the picture sat 51–55 s behind live for eleven minutes.
+- **CR6 — 2026-12-05, S22.** One stall produced four rejoins in a minute (22:41:28, :58, 22:42:13,
+  :28), each reopening the player.
+- **CR7 — 2026-12-03/04, drive.** A rejoin aimed at an edge running at 300% of realtime lost the
+  ground again in 16 s; a frozen edge reported "close to live" while the viewer was furthest behind.
+- **CR8 — 2026-12-04, drive.** The raw chain's wall starts ran ahead of the clock: the report read
+  39.9 s behind live while the gate read 10 s off the same piece.
+- **CR9 — 2026-11-26.** A nearly full box played the channel with every rewind setting On and no ⏪,
+  because the refusal was only in logcat.
+- **CR4 (repeat, read this one) — 2026-12-06 06:56, onn, USA CNN UHD\*.** The provider dropped the
+  copy's feed (timeout, then HTTP 404). The stall rewind went 10 s back — the badge read 22 s behind
+  live — replayed the 13 s of footage that ended at the gap, and CR4 opened the live feed 28 s
+  further on. Ray reported "a rewind 22 s, then it forwarded to live a few seconds later".
+  **This is the rule working, not a defect.** The provider had no bytes to give.
+
+## Rejected, so it is not proposed again
+
+- **"Decline the rewind when the copy's edge is frozen"** (proposed 2026-12-06, not shipped). At the
+  stall instant a frozen edge is indistinguishable from a two-second blip, and the rewind is the only
+  thing that keeps a picture on screen through a blip. CR4 already ends the dead-feed case with one
+  jump instead of a loop, so the change would remove the case that works and buy nothing visible.
+- **"Hand a starved copy to the other engine"** (rejected 2026-11-15): it opens the same loopback URL
+  and cannot fetch a byte the ring lacks.
+- **"Aim the rejoin straight at the live edge"** (rejected): no read-ahead at the edge, so the next
+  blip freezes the picture again. It aims 8 s back (CR6).
+- **"Rejoin on every catch-up pass"** (rejected 2026-12-05): four player re-opens inside a minute.
+- **"Trust the copy's raw edge for 'behind live'"** (rejected 2026-12-04): it invents a gap when the
+  chain's wall starts run ahead of the clock. Clamp to the wall clock (CR8).
+- **"Judge a rewind's gain by playhead position inside a piece"** (rejected 2026-11-15): watching
+  21.3 s of a replayed piece is not gain; the piece id is what matters (CR4).
