@@ -59,6 +59,13 @@ the phone at once. App-level behaviour (screens, lists, settings surfaces) lives
   live — replayed the 13 s of footage that ended at the gap, and CR4 opened the live feed 28 s
   further on. Ray reported "a rewind 22 s, then it forwarded to live a few seconds later".
   **This is the rule working, not a defect.** The provider had no bytes to give.
+- **Positive control — 2026-12-06 22:16–22:34, onn, USA: NBC 4 NY FHD.** The same box that stalled on
+  the MSG channels all evening held this channel with **zero** stalls twice: 10 minutes with
+  *Pause and rewind* off (direct from the provider) and 7 minutes with it **on** (playing the saved
+  copy), app CPU 30–31% both ways. So the copy path itself is not a starver — a healthy feed records
+  and plays fine. The MSG failures were that feed: the copy fetched its segments at 30–33 kB/s in
+  24 of 24 samples (~250 kbps) while this channel played. **Before blaming a rewind, run this A/B:**
+  same channel, rewind off then on, five minutes each. If both are clean, the channel is the problem.
 
 ## Rejected, so it is not proposed again
 
