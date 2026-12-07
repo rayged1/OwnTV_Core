@@ -68,6 +68,18 @@ the phone at once. App-level behaviour (screens, lists, settings surfaces) lives
   same channel, rewind off then on, five minutes each. If both are clean, the channel is the problem.
   Ray, same evening: *"MSG has issues at times"* — the MSG feeds are known to be flaky at this
   provider, so a stall loop there is not evidence about the player until the A/B says otherwise.
+- **Positive control — 2026-12-07 16:07–16:18, S22, MS NOW: PRO (mobile 1.4j, no VPN after AdGuard
+  was uninstalled).** 11½ minutes with **zero stalls, zero rewinds**, read-ahead floor **5.7 s**
+  (median 9.2 s), 0 dropped frames — while the **copy line read 81% median and stayed below 100% in
+  70 of 83 samples** (~2.5× per 8 s window). So the copy percentage is bookkeeping, exactly as
+  rayge.30 says: with the ring already at 9 s it can sit under 100% all day and never starve. The
+  provider host was slow that session (probes 90–596 ms, one at 1981 ms) and it still played.
+  AdGuard's fingerprint is gone: no `network: now vpn` line, no `Connection reset`, no blackout.
+- **Cold tune starves where steady playback does not — 2026-12-07 16:18:40, S22, MS NOW: PRO.** A
+  fresh tune (empty ring) on that same under-realtime feed drained the read-ahead to **208 ms** and
+  cost 3 stalls + 2 rewinds in 25 s, then rejoined at 16:19:50 and played 2 clean minutes at 9–11 s
+  ahead. A warm ring absorbs a feed running at 81%; a cold one cannot — so a stall cluster that
+  starts *at* the tune is the cold-ring case, not a mid-session failure.
 
 ## Rejected, so it is not proposed again
 
