@@ -66,6 +66,8 @@ the phone at once. App-level behaviour (screens, lists, settings surfaces) lives
   and plays fine. The MSG failures were that feed: the copy fetched its segments at 30–33 kB/s in
   24 of 24 samples (~250 kbps) while this channel played. **Before blaming a rewind, run this A/B:**
   same channel, rewind off then on, five minutes each. If both are clean, the channel is the problem.
+  Ray, same evening: *"MSG has issues at times"* — the MSG feeds are known to be flaky at this
+  provider, so a stall loop there is not evidence about the player until the A/B says otherwise.
 
 ## Rejected, so it is not proposed again
 
