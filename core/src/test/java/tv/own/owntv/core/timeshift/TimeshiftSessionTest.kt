@@ -32,6 +32,44 @@ class TimeshiftSessionTest {
     }
 
     @Test
+    fun `a reader that walks over a gap is told how much the hole swallowed`() {
+        piece(byteArrayOf(1, 2), 2_000)
+        session.markGap()
+        now.set(1_030_000L) // 28 s of feed went missing
+        piece(byteArrayOf(3, 4), 2_000)
+
+        val reported = mutableListOf<Long>()
+        session.onGapCrossed = { reported += it }
+        val got = mutableListOf<Byte>()
+        val buf = ByteArray(1)
+        session.open(0).use { input ->
+            val deadline = System.currentTimeMillis() + 5_000
+            while (got.size < 4 && System.currentTimeMillis() < deadline) {
+                val n = input.read(buf, 0, 1)
+                if (n > 0) got += buf[0] else Thread.sleep(10)
+            }
+        }
+        assertEquals(listOf<Byte>(1, 2, 3, 4), got)
+        assertEquals(listOf(28_000L), reported)
+    }
+
+    @Test
+    fun `a reader that starts after a gap has nothing to report`() {
+        piece(byteArrayOf(1, 2), 2_000)
+        session.markGap()
+        now.set(1_030_000L)
+        piece(byteArrayOf(3, 4), 2_000)
+
+        val reported = mutableListOf<Long>()
+        session.onGapCrossed = { reported += it }
+        val buf = ByteArray(1)
+        session.open(null).use { input -> // the live edge: it begins on the far side of the hole
+            while (input.read(buf, 0, 1) > 0) break
+        }
+        assertTrue("a fresh reader on the live edge did not cross anything", reported.isEmpty())
+    }
+
+    @Test
     fun `pieces follow each other on the wall clock, re-anchored after a gap`() {
         piece(byteArrayOf(1), 2_000)
         now.addAndGet(500) // a burst: the second piece arrives early, but starts where the first ended

@@ -58,6 +58,15 @@ class LiveTimeshift(
         fun liveEdgeWallMs(): Long?
         /** Show the copy from [wallMs], or from its live edge when null. */
         fun seek(wallMs: Long?)
+
+        /**
+         * Ask to be told when a player on this copy walks over a hole in it — the feed dropped and the
+         * bytes past the gap are live, so the picture leaps forward by the hole.
+         *
+         * The copy's own reader reports it; the app wires [report] to whichever session is on screen.
+         * Default no-op so an implementation without a buffer still compiles.
+         */
+        fun onHole(report: (lostMs: Long) -> Unit) {}
     }
 
     /** The three things the counters need from whatever is playing. */
@@ -266,7 +275,35 @@ class LiveTimeshift(
     private var followingLocal = false
 
     init {
-        if (local != null) scope.launch { followLocal(local) }
+        if (local != null) {
+            // The copy leapt a hole: state the offset that is true now, at once. The follower below
+            // would get there on its next tick, but until it does the badge claims a rewind that the
+            // picture has already lost — and it is the badge the viewer is reading when the leap happens.
+            local.onHole { reanchor() }
+            scope.launch { followLocal(local) }
+        }
+    }
+
+    /**
+     * The copy stepped over a hole, so the picture is no longer where the offset said. Measure it again
+     * against the copy's own edge and say so — [clear] and the follower would otherwise leave the HUD
+     * showing "30 s behind live" over a picture at the edge.
+     */
+    private fun reanchor() {
+        val l = local ?: return
+        val watching = l.watchingWallMs()
+        val edge = l.liveEdgeWallMs()?.coerceAtMost(nowMs())
+        if (watching == null || edge == null) return
+        val behind = ((edge - watching) / 1000).toInt()
+        if (behind > LOCAL_LIVE_SLACK_SEC) {
+            followingLocal = true
+            _offsetSec.value = behind
+            _watchingWallMs.value = watching
+        } else {
+            followingLocal = false
+            _offsetSec.value = null
+            _watchingWallMs.value = null
+        }
     }
 
     /**

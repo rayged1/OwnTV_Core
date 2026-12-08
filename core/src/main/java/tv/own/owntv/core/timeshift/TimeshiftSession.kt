@@ -77,6 +77,18 @@ class TimeshiftSession(
     /** Called on the reader threads when the count changes, so the manager can react without polling. */
     @Volatile var onReadersChanged: (() -> Unit)? = null
 
+    /**
+     * Called on a reader's thread when that reader steps over a hole in the chain: the feed dropped, the
+     * writer marked a gap, and the only bytes past it are live. [lostMs] is how much broadcast the hole
+     * swallowed.
+     *
+     * This is a report, not a decision — the reader carries on, because the bytes after a hole are the
+     * only ones that exist. Without it the picture simply jumps forward by the whole hole with nothing
+     * in the log to say why: on 2026-12-08 a 28 s leap took a deliberate 30 s rewind back to the live
+     * edge and the exported report still read "0 rejoins · never rejoined the broadcast".
+     */
+    @Volatile var onGapCrossed: ((lostMs: Long) -> Unit)? = null
+
     init {
         dir.mkdirs()
     }
@@ -278,6 +290,11 @@ class TimeshiftSession(
         }
         private var input: FileInputStream? = null
         private var readInPiece = 0L
+        /** Whether this reader has been given any picture yet — a reader that STARTS after a hole is not
+         *  crossing one, it simply begins on the far side of it. */
+        private var readAny = false
+        /** A piece opened under [lock] whose hole is reported on the next loop turn, outside the lock. */
+        private var justOpened: Piece? = null
         private var init: ByteArray? = synchronized(lock) { if (container == Container.FMP4) initBytes else null }
         private var initPos = 0
         private var done = false
@@ -302,10 +319,16 @@ class TimeshiftSession(
                 return n
             }
             while (!done) {
+                justOpened?.let { piece ->
+                    // Outside the lock on purpose: the handler reads the session back.
+                    justOpened = null
+                    reportHole(piece)
+                }
                 val stream = input ?: openPiece() ?: return -1
                 val n = stream.read(b, off, len)
                 if (n > 0) {
                     readInPiece += n
+                    readAny = true
                     return n
                 }
                 // At the end of what is on disk: the next piece, or wait for this one to grow.
@@ -331,6 +354,7 @@ class TimeshiftSession(
                 val piece = pieces.firstOrNull { it.index == index }
                 if (piece != null) {
                     readInPiece = 0
+                    justOpened = piece
                     val stream = runCatching { FileInputStream(piece.file) }.getOrNull()
                     if (stream != null) {
                         input = stream
@@ -348,6 +372,19 @@ class TimeshiftSession(
             runCatching { input?.close() }
             input = null
             index++
+        }
+
+        /**
+         * This reader has just stepped into a piece that follows a hole: say how much broadcast the hole
+         * swallowed. Called outside [lock] so the handler can read the session back.
+         */
+        private fun reportHole(piece: Piece) {
+            if (!readAny || !piece.gapBefore) return
+            val lost = synchronized(lock) {
+                val previous = pieces.lastOrNull { it.index < piece.index } ?: return
+                (piece.wallStartMs - (previous.wallStartMs + durationOfLocked(previous))).coerceAtLeast(0L)
+            }
+            if (lost > 0) onGapCrossed?.invoke(lost)
         }
 
         override fun close() {

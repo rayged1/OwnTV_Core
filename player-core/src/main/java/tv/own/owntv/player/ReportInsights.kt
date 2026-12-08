@@ -197,9 +197,21 @@ internal object ReportInsights {
         }
         val rewinds = lines.count { it.contains("rewinding its saved copy") }
         val rejoins = lines.count { it.contains("— rejoining") }
-        out += "playback: $stalls stalls · ${
-            "%.1f".format(Locale.ROOT, frozenMs / 1000.0)
-        }s frozen · $rewinds rewinds · $rejoins rejoins"
+        // A hole is neither a stall nor a rewind: the picture never stopped, it jumped forward. Counting
+        // it here is what stops "0 stalls · 0 rewinds" from reading as "nothing happened at all".
+        val holes = stamped.mapNotNull { (at, line) ->
+            COPY_HOLE.find(line)?.groupValues?.get(1)?.toLongOrNull()?.let { at to it }
+        }
+        val playback = StringBuilder(
+            "playback: $stalls stalls · ${"%.1f".format(Locale.ROOT, frozenMs / 1000.0)}s frozen · " +
+                "$rewinds rewinds · $rejoins rejoins",
+        )
+        when (holes.size) {
+            1 -> playback.append(" · 1 hole (${holes.first().second}s skipped)")
+            in 2..Int.MAX_VALUE ->
+                playback.append(" · ${holes.size} holes (${holes.joinToString("+") { "${it.second}s" }} skipped)")
+        }
+        out += playback.toString()
 
         // How much picture was in hand at the playhead, which is what a stall eats first.
         if (leads.isNotEmpty()) {
@@ -317,12 +329,20 @@ internal object ReportInsights {
                 }
                 val first = clockStamp(late.first().first)
                 val minutes = (late.last().first - late.first().first) / 60_000
-                out += if (wild) {
-                    "late: about $lo s behind live from $first for ${if (minutes >= 1) "${minutes}m" else "under a minute"} — " +
-                        "the picture was smooth but never rejoined the broadcast"
+                // A hole is the other way a late window can end without a rejoin: the picture did not
+                // catch up, it skipped. Saying "never rejoined" over a picture that IS back at the edge
+                // is the opposite of what happened — 2026-12-08's drive read exactly that way.
+                val holeAfter = holes.lastOrNull { it.first > late.last().first }
+                val ending = if (holeAfter != null) {
+                    "the picture was smooth, then the copy took a ${holeAfter.second}s hole at " +
+                        "${clockStamp(holeAfter.first)} and it went back to live"
                 } else {
-                    "late: $lo s to $hi s behind live from $first for ${if (minutes >= 1) "${minutes}m" else "under a minute"} — " +
-                        "the picture was smooth but never rejoined the broadcast"
+                    "the picture was smooth but never rejoined the broadcast"
+                }
+                out += if (wild) {
+                    "late: about $lo s behind live from $first for ${if (minutes >= 1) "${minutes}m" else "under a minute"} — $ending"
+                } else {
+                    "late: $lo s to $hi s behind live from $first for ${if (minutes >= 1) "${minutes}m" else "under a minute"} — $ending"
                 }
             }
         }
@@ -603,6 +623,17 @@ internal object ReportInsights {
 
     /** Past this, the picture is not live TV any more; one sample interval of slack is not late. */
     private const val LATE_BEHIND_MS = 15_000L
+
+    /**
+     * `timeshift: the saved copy lost 28s at a hole — the picture is back at the live edge`, written by
+     * the copy's reader the moment the picture walks over a gap the feed left behind.
+     *
+     * Without this line a hole is invisible in a report: the picture simply stops being late (the
+     * sampler has nothing to print once it is back at the edge), which reads exactly like a rewind that
+     * never ended. 2026-12-08, S22: a 28 s leap took a deliberate 30 s cushion back to live over a feed
+     * timeout, and the export said `0 rejoins · never rejoined the broadcast`.
+     */
+    private val COPY_HOLE = Regex("""lost (\d+)s at a hole""")
 
     private val STAMP_PREFIX = Regex("""^\d{2}-\d{2} \d{2}:\d{2}:\d{2}\.\d{3} """)
 

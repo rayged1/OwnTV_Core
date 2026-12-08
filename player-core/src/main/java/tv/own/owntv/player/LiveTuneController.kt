@@ -119,6 +119,8 @@ class LiveTuneController(
     private val recall = ChannelRecall()
 
     private var ts: TimeshiftSession? = null
+    /** What the rewind UI wants told when a player walks over a hole in that copy (see [LiveTimeshift.Local.onHole]). */
+    private var copyHoleListener: ((lostMs: Long) -> Unit)? = null
     /** The piece the engine's stream starts at; null is the live edge. */
     private var tsFromIndex: Long? = null
     private var tsRequest: LiveRequest? = null
@@ -447,6 +449,9 @@ class LiveTuneController(
         override fun watchingWallMs(): Long? = if (current == null) null else timeshiftWatchingWallMs()
         override fun liveEdgeWallMs(): Long? = ts?.playableEdgeWallMs()
         override fun seek(wallMs: Long?) = seekTimeshift(wallMs)
+        override fun onHole(report: (lostMs: Long) -> Unit) {
+            copyHoleListener = report
+        }
     }
 
     /** The "Resume from buffer / Go live" question has been answered (or ignored). */
@@ -539,6 +544,13 @@ class LiveTuneController(
             return false
         }
         ts = opened.session
+        // A reader that walks over a hole in this copy leaps forward by it; that is invisible on screen
+        // and used to be invisible in the log too. Say it, once per crossing, and let the rewind UI
+        // re-state its offset in the same breath instead of waiting for its next tick.
+        opened.session.onGapCrossed = { lostMs ->
+            reportCopyHole(opened.session, lostMs)
+            copyHoleListener?.invoke(lostMs)
+        }
         val resumeAt = opened.resumeAtWallMs
         val mode = if (resumeAt == null) SettingsRepository.ResumeMode.ASK else host.timeshiftResumeMode()
         // AUTO opens the copy where the user was; NEVER plays it from the live edge. Neither asks.
@@ -560,9 +572,32 @@ class LiveTuneController(
     }
 
     private fun clearTimeshift() {
+        ts?.onGapCrossed = null
         ts = null
         tsRequest = null
         _localTimeshift.value = null
+    }
+
+    /**
+     * The copy on screen has just walked over a hole: the feed dropped, and the bytes on the far side are
+     * live, so the picture has skipped forward by the hole. Nothing else exists to play, so the skip is
+     * right — but it is not something the viewer or the next report should have to infer.
+     *
+     * The offset is measured here rather than assumed: it is what the rewind follower will show within a
+     * second anyway, and quoting the hole's own length keeps the two numbers honest (they are not equal —
+     * the reconnected stream also carries whatever lag the provider's edge had).
+     */
+    private fun reportCopyHole(session: TimeshiftSession, lostMs: Long) {
+        if (ts !== session) return
+        val watching = timeshiftWatchingWallMs()
+        val edge = session.playableEdgeWallMs()
+        val behind = if (watching == null || edge == null) null else ((edge - watching) / 1000).coerceAtLeast(0)
+        val where = when {
+            behind == null -> "the picture moved forward with it"
+            behind <= COPY_HOLE_LIVE_SLACK_SEC -> "the picture is back at the live edge"
+            else -> "the picture is ${behind}s behind live"
+        }
+        engineLog("timeshift: the saved copy lost ${(lostMs / 1000).coerceAtLeast(1)}s at a hole — $where")
     }
 
     private fun publishTimeshift(resumeAtWallMs: Long?) {
@@ -1409,6 +1444,9 @@ class LiveTuneController(
 
         /** Behind the copy's edge by more than this is not live any more (the rewind counter's own slack). */
         const val LIVE_SLACK_MS = 8_000L
+
+        /** Behind the copy's edge by no more than this after a hole read as "back at the live edge". */
+        const val COPY_HOLE_LIVE_SLACK_SEC = 8
 
         /**
          * At or below this much buffered ahead of the playhead, a saved copy has nothing to read: the

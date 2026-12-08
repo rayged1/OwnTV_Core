@@ -6354,6 +6354,7 @@
 1	technical	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	${channel.sourceId}:${channel.id}
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	'${channel.name}' falling back to $label ($reason)
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	'${channel.name}' has ${ahead}ms ahead of the playhead and is ${behind}ms behind live — the feed
+1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	'${channel.name}' has held ${behind / 1000}s behind live — holding: rejoined ${(now - lastRejoinAt) / 1000}s ago
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	'${channel.name}' has held ${behind / 1000}s behind live — rejoining
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	'${channel.name}' is ${behind / 1000}s behind live and the copy is running at
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	'${channel.name}' is ${behind / 1000}s behind live with the copy still at
@@ -6395,7 +6396,9 @@
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	no playhead position
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	not playing the copy
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	not rewinding the saved copy
+1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	nothing saved ${rewindDepthMs / 1000}s back
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	picture frozen
+1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	rewinding its saved copy ${depth / 1000}s ($reason)
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	stalker reconnect re-resolve failed '${channel.name}'
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	stalker resolve failed
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	starting mpv for '${channel.name}' — reason=$reason
@@ -6406,9 +6409,13 @@
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	the copy is closed
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	the engine reports no media
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	the last rewind already replayed it; opening the live feed
+1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	the picture is ${behind}s behind live
+1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	the picture is back at the live edge
+1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	the picture moved forward with it
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	timeshift: '${channel.name}' cannot be saved ($why) — playing it directly
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	timeshift: '${channel.name}' first connection failed (${manager.lastRefusal ?: "unknown"}) — retrying
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	timeshift: '${channel.name}' plays from its saved copy
+1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	timeshift: the saved copy lost ${(lostMs / 1000).coerceAtLeast(1)}s at a hole — $where
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	to replay and mpv reads the same copy; leaving ExoPlayer to reconnect
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	tune '${channel.name}' -> ${route.why} [${route.preference.name}]
 2	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	unknown
@@ -7024,6 +7031,7 @@
 1	log	player-core/src/main/java/tv/own/owntv/player/PlayerDiagnostics.kt	unrecognized file format
 9	empty	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	\0
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	$it%
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	$rewinds rewinds · $rejoins rejoins
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	$stalls $word after the feed fell to $worst% of realtime — the connection under it, not the provider's picture
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	$stalls $word after the read-ahead drained to
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	$stalls $word while the feed kept up at realtime — look at the player, not the network
@@ -7036,7 +7044,9 @@
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	$worst% without starving the picture, so it does not explain these
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	${"%.1f".format(Locale.ROOT, minLeadMs / 1000.0)}s — the copy line dipped to
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	${"%.1f".format(Locale.ROOT, minLeadMs / 1000.0)}s — whatever starved it is the cause
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	${clockStamp(holeAfter.first)} and it went back to live
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	${info.versionName} ($code)
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	${it.second}s
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	${m.groupValues[2]} Mbps · ${m.groupValues[3]}
 2	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	${minutes}m
 8	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	%.1f
@@ -7052,6 +7062,7 @@
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	(device
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	(hardware
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	(software
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	+
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	DEPRECATION
 1	regex	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	^(\\d{2})-(\\d{2}) (\\d{2}):(\\d{2}):(\\d{2})\\.(\\d{3})
 1	regex	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	^\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}\\.\\d{3}
@@ -7077,11 +7088,12 @@
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	hardware
 1	regex	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	health posMs=\\d+ bufferMs=(\\d+)
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	landscape
-1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	late: $lo s to $hi s behind live from $first for ${if (minutes >= 1) "${minutes}m" else "under a minute"} —
-1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	late: about $lo s behind live from $first for ${if (minutes >= 1) "${minutes}m" else "under a minute"} —
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	late: $lo s to $hi s behind live from $first for ${if (minutes >= 1) "${minutes}m" else "under a minute"} — $ending
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	late: about $lo s behind live from $first for ${if (minutes >= 1) "${minutes}m" else "under a minute"} — $ending
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	lead: min ${"%.1f".format(Locale.ROOT, sortedLeads.first() / 1000.0)}s ·
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	level ${m.groupValues[3]} of 4 · ${m.groupValues[4]}
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	light
+1	regex	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	lost (\\d+)s at a hole
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	measured the radio or the read-ahead against them — it cannot say which side
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	median ${"%.1f".format(Locale.ROOT, sortedLeads[sortedLeads.size / 2] / 1000.0)}s ahead of the playhead
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	memory: ${info.availMem / 1_048_576} MB system free · ${heapMb} MB heap · low memory ${info.lowMemory}
@@ -7095,7 +7107,7 @@
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	none
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	opened on mpv
 1	regex	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	piece (\\d+)
-1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	playback: $stalls stalls · ${ "%.1f".format(Locale.ROOT, frozenMs / 1000.0) }s frozen · $rewinds rewinds · $rejoins rejoins
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	playback: $stalls stalls · ${"%.1f".format(Locale.ROOT, frozenMs / 1000.0)}s frozen ·
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	portrait
 1	regex	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	posMs=(\\d+)
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	power: battery ${battery?.let { "$it%" } ?: "unknown"}
@@ -7123,7 +7135,8 @@
 2	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	state_changed state=
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	state_changed state=READY
 2	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	stopped playing (state=
-2	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	the picture was smooth but never rejoined the broadcast
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	the picture was smooth but never rejoined the broadcast
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	the picture was smooth, then the copy took a ${holeAfter.second}s hole at
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	timeshift drive: ${"%.1f".format(Locale.ROOT, free / 1_073_741_824.0)} GB free
 3	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	tune '
 2	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	under a minute
@@ -7138,6 +7151,8 @@
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	wifi: ${m.groupValues[4]} · ${m.groupValues[1]} dBm ·
 1	regex	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	wifi: (-?\\d+)dBm (\\d+)Mbps (\\S+) (.+)$
 2	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	· $it
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	· ${holes.size} holes (${holes.joinToString("+") { "${it.second}s" }} skipped)
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	· 1 hole (${holes.first().second}s skipped)
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	· ahead ${"%.1f".format(Locale.ROOT, ahead / 1000.0)}s
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	· at ${clockOf(position)}
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	· level ${worst.level} of 4 at the worst
@@ -7264,7 +7279,3 @@
 1	log	player-core/src/main/java/tv/own/owntv/player/VolumeBoost.kt	volume boost failed: ${it.javaClass.simpleName}
 1	log	player-core/src/main/java/tv/own/owntv/player/VolumeBoost.kt	volume boost unavailable: ${it.javaClass.simpleName}
 1	log	player-core/src/main/java/tv/own/owntv/player/ZapTiming.kt	(zap key press to first frame ${it}ms)
-
-1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	nothing saved ${rewindDepthMs / 1000}s back
-1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	rewinding its saved copy ${depth / 1000}s ($reason)
-1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	'${channel.name}' has held ${behind / 1000}s behind live — holding: rejoined ${(now - lastRejoinAt) / 1000}s ago

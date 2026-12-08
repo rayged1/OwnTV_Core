@@ -9,6 +9,14 @@
 > in one bolded line of its own (e.g. **Database v46 · Backup v24 · Breaking**). The detail — what,
 > why, files and verification — belongs in the commit message, never here.
 
+## core-1.0.72-rayge.33 — 2026-12-08
+
+### 🐛 Fixes
+
+- **A hole in the saved copy is reported, not silent.** A picture that walks over a gap the feed left behind says how many seconds it skipped.
+- **The rewind offset re-anchors the moment the picture leaps it.** The badge and rewind bar stop claiming a rewind a hole has already eaten.
+- **The playback report counts holes, and no longer calls them "never rejoined".**
+
 ## core-1.0.72-rayge.32 — 2026-12-05
 
 ### 🐛 Fixes
