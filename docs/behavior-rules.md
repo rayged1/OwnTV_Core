@@ -80,6 +80,15 @@ the phone at once. App-level behaviour (screens, lists, settings surfaces) lives
   cost 3 stalls + 2 rewinds in 25 s, then rejoined at 16:19:50 and played 2 clean minutes at 9–11 s
   ahead. A warm ring absorbs a feed running at 81%; a cold one cannot — so a stall cluster that
   starts *at* the tune is the cold-ring case, not a mid-session failure.
+- **A manual rewind is a real cushion, and it persists — 2026-12-07 21:42–22:02, S22 on the car
+  hotspot, ESPN 1080: ETV.** Ray rewound by hand (landing **~35 s behind live**) and drove: **20
+  minutes, 0 stalls, 0 rewinds**, while the feed went dead in bursts — copy samples at **−81%, −41%,
+  −28%, −11%, −4% of realtime**, gaps up to ~16 s — and the playhead never moved from 34.5–35.4 s
+  behind. The catch-up is armed only by a stall, so a rewound position is not pulled back to the edge:
+  the cushion sat there for the whole drive and ate every gap. Same evening, same provider, the
+  *other* ESPN entry (`USA FHD: ESPN 1080/59`) was starving on the TV at 36–45% of realtime — so
+  "which duplicate" can matter more than the channel: ETV delivered 11 Mbps here while the /59 feed
+  could not keep up.
 
 ## Rejected, so it is not proposed again
 
