@@ -42,7 +42,9 @@ object LiveDiagnosticsLog {
     private val lock = Any()
     // Immutable and thread-safe: events arrive from the main, player and mpv event threads at once, and
     // the SimpleDateFormat this replaced could print a garbled timestamp when two of them overlapped.
-    private val timeFmt = DateTimeFormatter.ofPattern("MM-dd HH:mm:ss.SSS", Locale.US)
+    // 12-hour, padded so the column still lines up and a stamp is still fixed width. Ray reads these
+    // reports by eye; "04:17:31 PM" is his clock, "16:17:31" is not (2026-12-09).
+    private val timeFmt = DateTimeFormatter.ofPattern("MM-dd hh:mm:ss.SSS a", Locale.US)
     // File I/O used to run on whichever thread logged the line — often the main thread. One thread, so
     // lines still land in the order they were logged.
     private val writer = Executors.newSingleThreadScheduledExecutor { Thread(it, "owntv-diag-log").apply { isDaemon = true } }

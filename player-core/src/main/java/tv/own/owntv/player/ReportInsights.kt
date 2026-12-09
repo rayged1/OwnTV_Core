@@ -554,11 +554,20 @@ internal object ReportInsights {
      */
     private const val HOLD_LEAD_MS = 4_000L
 
-    /** "12-01 16:16:23.033" → milliseconds on a clock that only ever needs to be self-consistent. */
+    /**
+     * "12-01 04:16:23.033 PM" → milliseconds on a clock that only ever needs to be self-consistent.
+     *
+     * The meridiem is optional on purpose: the ring writes 12-hour now, but a report exported before
+     * 2026-12-09 — and every fixture in the tests — carries a bare 24-hour hour, and both have to land
+     * on the same axis for a late window to be measurable at all.
+     */
     private fun stampMs(line: String): Long? {
         val m = STAMP.find(line) ?: return null
-        val (month, day, hour, minute, second, milli) = m.destructured
-        val minutes = ((month.toLong() * 31 + day.toLong()) * 24 + hour.toLong()) * 60 + minute.toLong()
+        val (month, day, rawHour, minute, second, milli, meridiem) = m.destructured
+        val hour = rawHour.toLong().let { h ->
+            if (meridiem.isEmpty()) h else (h % 12L) + if (meridiem == "PM") 12L else 0L
+        }
+        val minutes = ((month.toLong() * 31 + day.toLong()) * 24 + hour) * 60 + minute.toLong()
         return minutes * 60_000L + second.toLong() * 1_000L + milli.toLong()
     }
 
@@ -594,15 +603,18 @@ internal object ReportInsights {
     /** One `wifi:` sample: when it was taken, the signal, the link, the band and the network name. */
     private data class WifiSample(val at: Long, val dbm: Int, val mbps: Int, val band: String, val ssid: String)
 
-    /** Hour, minute and second of a stamp — the precision a stall timeline needs. */
+    /** Hour, minute and second of a stamp — the precision a stall timeline needs, on Ray's clock. */
     private fun clockStamp(ms: Long): String {
         val minutes = ms / 60_000L
+        val hour24 = ((minutes / 60) % 24).toInt()
+        val hour = if (hour24 % 12 == 0) 12 else hour24 % 12
         return String.format(
             Locale.ROOT,
-            "%02d:%02d:%02d",
-            (minutes / 60) % 24,
+            "%d:%02d:%02d %s",
+            hour,
             minutes % 60,
             (ms % 60_000L) / 1000,
+            if (hour24 < 12) "AM" else "PM",
         )
     }
 
@@ -610,13 +622,19 @@ internal object ReportInsights {
         val minutes = ms / 60_000L
         val milli = ms % 60_000L
         val minute = minutes % 60
-        val hour = (minutes / 60) % 24
+        val hour24 = ((minutes / 60) % 24).toInt()
+        val hour = if (hour24 % 12 == 0) 12 else hour24 % 12
         val day = (minutes / (60 * 24)) % 31
         val month = minutes / (60 * 24 * 31)
-        return String.format(Locale.ROOT, "%02d-%02d %02d:%02d:%02d.%03d", month, day, hour, minute, milli / 1000, milli % 1000)
+        return String.format(
+            Locale.ROOT,
+            "%02d-%02d %02d:%02d:%02d.%03d %s",
+            month, day, hour, minute, milli / 1000, milli % 1000,
+            if (hour24 < 12) "AM" else "PM",
+        )
     }
 
-    private val STAMP = Regex("""^(\d{2})-(\d{2}) (\d{2}):(\d{2}):(\d{2})\.(\d{3})""")
+    private val STAMP = Regex("""^(\d{2})-(\d{2}) (\d{2}):(\d{2}):(\d{2})\.(\d{3})(?: (AM|PM))?""")
     private val BEHIND = Regex("""(\d+)ms behind live""")
     private val COPY_PERCENT = Regex("""copy: (\d+)% of realtime""")
     /** `health … bufferMs=…` — the duration of picture in hand ahead of the playhead. */
@@ -675,7 +693,7 @@ internal object ReportInsights {
      */
     private val COPY_HOLE = Regex("""lost (\d+)s at a hole""")
 
-    private val STAMP_PREFIX = Regex("""^\d{2}-\d{2} \d{2}:\d{2}:\d{2}\.\d{3} """)
+    private val STAMP_PREFIX = Regex("""^\d{2}-\d{2} \d{2}:\d{2}:\d{2}\.\d{3}(?: (?:AM|PM))? """)
 
     private fun body(line: String): String = line.replaceFirst(STAMP_PREFIX, "")
     private val RESOLUTION = Regex("""(\d{3,4}x\d{3,4})""")

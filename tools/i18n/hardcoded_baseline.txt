@@ -224,6 +224,7 @@
 1	core/src/main/java/tv/own/owntv/core/sync/work/TrendingRefreshWorker.kt	Playlist
 1	core/src/main/java/tv/own/owntv/core/util/CrashRecorder.kt	${Build.MANUFACTURER} ${Build.MODEL} · Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})
 1	core/src/main/java/tv/own/owntv/core/util/CrashRecorder.kt	--- live diagnostics leading up to the crash ---
+1	player-core/src/main/java/tv/own/owntv/player/LiveDiagnosticsLog.kt	MM-dd hh:mm:ss.SSS a
 4	player-core/src/main/java/tv/own/owntv/player/LiveStreamQuirks.kt	.m3u8
 3	player-core/src/main/java/tv/own/owntv/player/LiveStreamQuirks.kt	.ts
 1	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	\0
@@ -245,6 +246,11 @@
 2	player-core/src/main/java/tv/own/owntv/player/OwnTVPlayer.kt	sub-color
 2	player-core/src/main/java/tv/own/owntv/player/OwnTVPlayer.kt	sub-pos
 1	player-core/src/main/java/tv/own/owntv/player/OwnTVPlayer.kt	track-list/$i/selected
+1	player-core/src/main/java/tv/own/owntv/player/PlaybackErrorLog.kt	yyyy-MM-dd hh:mm:ss a
 1	player-core/src/main/java/tv/own/owntv/player/PlayerDiagnostics.kt	\0
 1	player-core/src/main/java/tv/own/owntv/player/PlayerDiagnostics.kt	429
 1	player-core/src/main/java/tv/own/owntv/player/PlayerDiagnostics.kt	458
+1	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	%02d-%02d %02d:%02d:%02d.%03d %s
+1	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	%d:%02d:%02d %s
+1	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	^(\\d{2})-(\\d{2}) (\\d{2}):(\\d{2}):(\\d{2})\\.(\\d{3})(?: (AM|PM))?
+1	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	^\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}\\.\\d{3}(?: (?:AM|PM))?

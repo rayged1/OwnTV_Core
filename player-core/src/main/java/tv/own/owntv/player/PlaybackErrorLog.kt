@@ -298,7 +298,8 @@ object PlaybackErrorLog {
      */
     fun report(context: Context): String {
         val appContext = context.applicationContext
-        val stamp = java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss", java.util.Locale.US)
+        // Ray reads these by eye: 12-hour, like every clock in his house.
+        val stamp = java.text.SimpleDateFormat("yyyy-MM-dd hh:mm:ss a", java.util.Locale.US)
         val live = LiveDiagnosticsLog.snapshot()
         val liveLines = live.lines().filter { it.isNotBlank() }
         // The session window is stated by the summary block, which parses the stamps properly: the

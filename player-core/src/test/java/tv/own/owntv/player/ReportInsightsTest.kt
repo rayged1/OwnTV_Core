@@ -33,7 +33,7 @@ class ReportInsightsTest {
     @Test
     fun `a rejoin after the last late sample ends the late window`() {
         val late = ReportInsights.summary(session(withRejoin = true)).first { it.startsWith("late: ") }
-        assertTrue(late, late.contains("rejoined the edge at 07:49:07"))
+        assertTrue(late, late.contains("rejoined the edge at 7:49:07 AM"))
         assertFalse(late, late.contains("never rejoined"))
     }
 
@@ -47,8 +47,25 @@ class ReportInsightsTest {
     fun `the newest behind-live figure carries its stamp and names the rejoin`() {
         val behind = ReportInsights.session(session(withRejoin = true)).first { it.startsWith("behind live: ") }
         assertTrue(behind, behind.contains("54.4s"))
-        assertTrue(behind, behind.contains("at 07:49:02"))
-        assertTrue(behind, behind.contains("rejoined the edge at 07:49:07"))
+        assertTrue(behind, behind.contains("at 7:49:02 AM"))
+        assertTrue(behind, behind.contains("rejoined the edge at 7:49:07 AM"))
+    }
+
+    /** The ring writes 12-hour stamps from 2026-12-09 on; the same arithmetic has to hold. */
+    private fun afternoon(): List<String> = listOf(
+        "12-09 04:11:57.104 PM network: now wifi, metered",
+        "12-09 04:12:02.819 PM state_changed state=READY playWhenReady=true isPlaying=true pos=18 buffered=1724",
+        "12-09 04:17:31.949 PM 51553ms behind live at the playhead",
+        "12-09 04:18:01.921 PM 51656ms behind live at the playhead",
+    )
+
+    @Test
+    fun `a 12-hour stamp parses to the hour the clock meant`() {
+        // 04:17:31 PM is 16:17:31, not 04:17:31 — the two are twelve hours apart and a late window
+        // built across that boundary would be nonsense either way.
+        val late = ReportInsights.summary(afternoon()).first { it.startsWith("late: ") }
+        assertTrue(late, late.contains("from 4:17:31 PM"))
+        assertTrue(late, late.contains("under a minute"))
     }
 
     @Test
@@ -57,7 +74,7 @@ class ReportInsightsTest {
             "12-09 07:52:00.000 12000ms behind live at the playhead",
         )
         val behind = ReportInsights.session(lines).first { it.startsWith("behind live: ") }
-        assertTrue(behind, behind.contains("12.0s at 07:52:00"))
+        assertTrue(behind, behind.contains("12.0s at 7:52:00 AM"))
         assertFalse(behind, behind.contains("rejoined"))
     }
 }

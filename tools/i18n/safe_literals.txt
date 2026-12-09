@@ -6057,7 +6057,6 @@
 1	technical	player-core/src/main/java/tv/own/owntv/player/HttpDiagnostics.kt	{
 4	empty	player-core/src/main/java/tv/own/owntv/player/LiveDiagnosticsLog.kt	\0
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveDiagnosticsLog.kt	${timeFmt.format(LocalDateTime.now())} $message
-1	log	player-core/src/main/java/tv/own/owntv/player/LiveDiagnosticsLog.kt	MM-dd HH:mm:ss.SSS
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveDiagnosticsLog.kt	OwnTV-LivePreviewEngine
 1	file-path	player-core/src/main/java/tv/own/owntv/player/LiveDiagnosticsLog.kt	diagnostics
 1	file-path	player-core/src/main/java/tv/own/owntv/player/LiveDiagnosticsLog.kt	live_diagnostics.log
@@ -6962,7 +6961,6 @@
 1	technical	player-core/src/main/java/tv/own/owntv/player/PlaybackErrorLog.kt	vod
 1	protocol	player-core/src/main/java/tv/own/owntv/player/PlaybackErrorLog.kt	w
 1	protocol	player-core/src/main/java/tv/own/owntv/player/PlaybackErrorLog.kt	wt
-1	file-path	player-core/src/main/java/tv/own/owntv/player/PlaybackErrorLog.kt	yyyy-MM-dd HH:mm:ss
 1	technical	player-core/src/main/java/tv/own/owntv/player/PlaybackErrorLog.kt	•
 1	technical	player-core/src/main/java/tv/own/owntv/player/PlaybackSession.kt	DEPRECATION
 1	technical	player-core/src/main/java/tv/own/owntv/player/PlaybackSession.kt	OwnTV
@@ -7047,8 +7045,6 @@
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	${m.groupValues[2]} Mbps · ${m.groupValues[3]}
 2	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	${minutes}m
 8	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	%.1f
-1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	%02d-%02d %02d:%02d:%02d.%03d
-1	technical	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	%02d:%02d:%02d
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	%d:%02d
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	%d:%02d:%02d
 2	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	' ->
@@ -7061,9 +7057,9 @@
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	(software
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	(the last one written)
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	+
+2	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	AM
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	DEPRECATION
-1	regex	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	^(\\d{2})-(\\d{2}) (\\d{2}):(\\d{2}):(\\d{2})\\.(\\d{3})
-1	regex	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	^\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}\\.\\d{3}
+3	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	PM
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	another session, so it explains nothing about these
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	app: $version · core: ${tv.own.owntv.core.BuildConfig.CORE_VERSION}
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	at ${clockStamp(at)}
