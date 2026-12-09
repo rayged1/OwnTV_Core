@@ -290,7 +290,13 @@ object PlaybackErrorLog {
      * needs no storage permission and creates the standard folder when necessary; Android 8–9 creates
      * the directory directly. Runs synchronously on the caller's IO dispatcher; the file is a few kB.
      */
-    fun export(context: Context): String? = runCatching {
+    /**
+     * The report text itself: the summary, the environment, what was playing, the crash and the log.
+     *
+     * Split out of [export] so "Send to support" uploads exactly what Export writes — one builder, so a
+     * report mailed from the Error log page and one pulled off the box by hand can never drift apart.
+     */
+    fun report(context: Context): String {
         val appContext = context.applicationContext
         val stamp = java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss", java.util.Locale.US)
         val live = LiveDiagnosticsLog.snapshot()
@@ -338,7 +344,12 @@ object PlaybackErrorLog {
                 appendLine(live)
             }
         }
-        writeToDownloads(appContext, text)
+        return text
+    }
+
+    /** Write [report] to Download and answer the path, or null when the write failed. */
+    fun export(context: Context): String? = runCatching {
+        writeToDownloads(context.applicationContext, report(context))
     }.getOrNull()
 
     private fun writeToDownloads(context: Context, text: String): String {

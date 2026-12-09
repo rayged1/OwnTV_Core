@@ -9,6 +9,12 @@
 > in one bolded line of its own (e.g. **Database v46 · Backup v24 · Breaking**). The detail — what,
 > why, files and verification — belongs in the commit message, never here.
 
+## core-1.0.72-rayge.34 — 2026-12-08
+
+### ✨ New
+
+- **The playback report has one builder.** Export and "Send to support" write byte-identical reports.
+
 ## core-1.0.72-rayge.33 — 2026-12-08
 
 ### 🐛 Fixes
