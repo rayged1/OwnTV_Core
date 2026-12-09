@@ -7062,13 +7062,16 @@
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	(device
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	(hardware
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	(software
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	(the last one written)
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	+
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	DEPRECATION
 1	regex	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	^(\\d{2})-(\\d{2}) (\\d{2}):(\\d{2}):(\\d{2})\\.(\\d{3})
 1	regex	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	^\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}\\.\\d{3}
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	another session, so it explains nothing about these
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	app: $version · core: ${tv.own.owntv.core.BuildConfig.CORE_VERSION}
-1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	behind live: ${"%.1f".format(Locale.ROOT, it.toLong() / 1000.0)}s at the last check
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	at ${clockStamp(at)}
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	at the last check
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	behind live: ${"%.1f".format(Locale.ROOT, ms.toLong() / 1000.0)}s
 1	regex	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	bufferMs=(\\d+)
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	channel: $channel
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	copy:
@@ -7135,6 +7138,7 @@
 2	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	state_changed state=
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	state_changed state=READY
 2	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	stopped playing (state=
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	the picture was smooth and it rejoined the edge at ${clockStamp(rejoinAfter)}
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	the picture was smooth but never rejoined the broadcast
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	the picture was smooth, then the copy took a ${holeAfter.second}s hole at
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	timeshift drive: ${"%.1f".format(Locale.ROOT, free / 1_073_741_824.0)} GB free
@@ -7163,7 +7167,8 @@
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	· started $it
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	· thermal $it
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	· worst at ${clockStamp(worst.at)}
-1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	— rejoining
+2	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	— rejoining
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	— then rejoined the edge at ${clockStamp(rejoined)}
 1	technical	player-core/src/main/java/tv/own/owntv/player/ResolutionLabel.kt	${height}p
 1	technical	player-core/src/main/java/tv/own/owntv/player/ResolutionLabel.kt	1080p
 1	technical	player-core/src/main/java/tv/own/owntv/player/ResolutionLabel.kt	1440p

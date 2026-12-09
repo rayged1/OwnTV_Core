@@ -74,9 +74,26 @@ internal object ReportInsights {
             }
         }
         // "… is 4172ms behind live — the feed stopped, not the engine"
+        //
+        // The app stops writing this line once the picture is within a few seconds of the edge — that
+        // is what "live" means — so on a channel that came back the newest one can be minutes old.
+        // 2026-12-09's report quoted "behind live: 54.4s at the last check" from 07:49:02 while its own
+        // log showed the catch-up rejoining at 07:49:07 and four clean minutes at the edge after it.
+        // Stamp the figure, and name the rejoin when there is one, rather than leaving a stale number
+        // where a current one belongs.
         lines.lastOrNull { it.contains("ms behind live") }?.let { line ->
-            BEHIND.find(line)?.groupValues?.get(1)?.let {
-                out += "behind live: ${"%.1f".format(Locale.ROOT, it.toLong() / 1000.0)}s at the last check"
+            BEHIND.find(line)?.groupValues?.get(1)?.let { ms ->
+                val at = stampMs(line)
+                val rejoined = rejoinedAfter(lines, at)
+                out += buildString {
+                    append("behind live: ${"%.1f".format(Locale.ROOT, ms.toLong() / 1000.0)}s")
+                    if (at != null) append(" at ${clockStamp(at)}")
+                    when {
+                        rejoined != null -> append(" — then rejoined the edge at ${clockStamp(rejoined)}")
+                        at != null -> append(" (the last one written)")
+                        else -> append(" at the last check")
+                    }
+                }
             }
         }
         lines.lastOrNull { it.contains("copy: ") }?.let { line ->
@@ -329,15 +346,22 @@ internal object ReportInsights {
                 }
                 val first = clockStamp(late.first().first)
                 val minutes = (late.last().first - late.first().first) / 60_000
-                // A hole is the other way a late window can end without a rejoin: the picture did not
-                // catch up, it skipped. Saying "never rejoined" over a picture that IS back at the edge
-                // is the opposite of what happened — 2026-12-08's drive read exactly that way.
-                val holeAfter = holes.lastOrNull { it.first > late.last().first }
-                val ending = if (holeAfter != null) {
-                    "the picture was smooth, then the copy took a ${holeAfter.second}s hole at " +
-                        "${clockStamp(holeAfter.first)} and it went back to live"
-                } else {
-                    "the picture was smooth but never rejoined the broadcast"
+                // A hole is one way a late window ends without a stall: the picture did not catch up,
+                // it skipped. Saying "never rejoined" over a picture that IS back at the edge is the
+                // opposite of what happened — 2026-12-08's drive read exactly that way. The catch-up's
+                // own "— rejoining" line is the other way, and it was not checked at all: 2026-12-09's
+                // report ended "never rejoined the broadcast" five seconds before its log said
+                // "rejoining 8s behind the edge", on a picture that then ran four minutes at the edge.
+                // Whichever comes first is the one that ended the window.
+                val holeAfter = holes.firstOrNull { it.first > late.last().first }
+                val rejoinAfter = rejoinedAfter(lines, late.last().first)
+                val ending = when {
+                    holeAfter != null && (rejoinAfter == null || holeAfter.first <= rejoinAfter) ->
+                        "the picture was smooth, then the copy took a ${holeAfter.second}s hole at " +
+                            "${clockStamp(holeAfter.first)} and it went back to live"
+                    rejoinAfter != null ->
+                        "the picture was smooth and it rejoined the edge at ${clockStamp(rejoinAfter)}"
+                    else -> "the picture was smooth but never rejoined the broadcast"
                 }
                 out += if (wild) {
                     "late: about $lo s behind live from $first for ${if (minutes >= 1) "${minutes}m" else "under a minute"} — $ending"
@@ -536,6 +560,22 @@ internal object ReportInsights {
         val (month, day, hour, minute, second, milli) = m.destructured
         val minutes = ((month.toLong() * 31 + day.toLong()) * 24 + hour.toLong()) * 60 + minute.toLong()
         return minutes * 60_000L + second.toLong() * 1_000L + milli.toLong()
+    }
+
+    /**
+     * When the catch-up next put the picture back at the edge after [since], or null when it did not.
+     *
+     * The "— rejoining" line is the only evidence a report has that the picture went back to live:
+     * the behind-live sample that would confirm it is never written, because on the far side of the
+     * rejoin the picture is *at* the edge and the app has nothing late to report.
+     */
+    private fun rejoinedAfter(lines: List<String>, since: Long?): Long? {
+        for (line in lines) {
+            if (!line.contains("— rejoining")) continue
+            val at = stampMs(line) ?: continue
+            if (since == null || at > since) return at
+        }
+        return null
     }
 
     /** One `radio:` sample: network type, signal, Android's own 0–4 level, carrier, roaming. */
