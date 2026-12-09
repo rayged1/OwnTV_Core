@@ -2158,6 +2158,21 @@
     <string name="settings_playback_kind_event">Event</string>
     <string name="settings_playback_kind_report">Report</string>
     <string name="settings_export">Export</string>
+    <!-- Translators: The Error log page's Send button: the report is mailed to support by the server, and this app never shows the address. -->
+    <string name="settings_send_to_support">Send to support</string>
+    <!-- Translators: Body of the Send to support dialog. 'code' is the device code, e.g. K7Q2-9M4B. -->
+    <string name="settings_send_to_support_body">Sends this report to support: your device model, Android version, app version, the last hour of playback diagnostics and any saved crash. Channel names are included. Nothing about you is sent beyond that.\n\nDevice code <xliff:g id="code">%1$s</xliff:g></string>
+    <string name="settings_send_to_support_device_code">Device code <xliff:g id="code">%1$s</xliff:g></string>
+    <string name="settings_send_to_support_name">Your name (optional)</string>
+    <!-- Translators: Shown under the name field in the Send to support dialog. -->
+    <string name="settings_send_to_support_name_hint">Only so a reply can be matched to you. Leave it blank to send anonymously.</string>
+    <string name="settings_send_to_support_sending">Sending…</string>
+    <!-- Translators: Confirmation after the report was sent. 'ref' is a four-character reference code. -->
+    <string name="settings_send_to_support_sent">Sent. Reference <xliff:g id="ref">%1$s</xliff:g>.</string>
+    <string name="settings_send_to_support_failed">Not sent — <xliff:g id="why">%1$s</xliff:g></string>
+    <string name="settings_send_to_support_unreachable">no answer from the support server</string>
+    <string name="settings_send_to_support_send">Send</string>
+    <string name="settings_send_to_support_cancel">Cancel</string>
     <!-- The playback report's Wi-Fi detail switch. Android treats a network name and its signal as
          location, so the switch asks for that once; without it the report keeps the link speed and band. -->
     <string name="settings_report_wifi_details">Report network details</string>
