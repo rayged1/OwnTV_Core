@@ -123,6 +123,16 @@ class LiveTuneController(
     private var copyHoleListener: ((lostMs: Long) -> Unit)? = null
     /** The piece the engine's stream starts at; null is the live edge. */
     private var tsFromIndex: Long? = null
+    /**
+     * How far behind the copy's edge the viewer put the picture *on purpose*, or null at the edge.
+     *
+     * Set only by [seekTimeshift] — the one door a viewer's rewind, "Go back to…" or resume comes
+     * through — and never by the catch-up's own seeks, so a recovery can restore the viewer's intent
+     * instead of overwriting it. Measured 2026-12-09: a deliberate 30 s rewind, one provider stall,
+     * and the catch-up rejoined the edge 8 s behind it, silently turning "I am watching 30 s back"
+     * into "I am live" forty-five seconds later.
+     */
+    @Volatile private var viewerOffsetMs: Long? = null
     private var tsRequest: LiveRequest? = null
     /** One re-open of a live address mpv failed to start, per tune — see [watchMpv]. */
     private var mpvOpenRetried = false
@@ -410,6 +420,7 @@ class LiveTuneController(
     fun stop() {
         engines.starvedStallHook = null
         catchUpJob?.cancel()
+        viewerOffsetMs = null
         cancelTune()
         releaseForArchive()
         engines.mpvStop()
@@ -422,8 +433,19 @@ class LiveTuneController(
      * Show the saved copy from wall-clock instant [wallMs], or from the live edge when null. The engine
      * on screen re-opens the copy at the piece holding that instant — the same "open the stream at a
      * point" a catch-up rewind does. No-op while the channel is not playing from a copy.
+     *
+     * This is the viewer's door: whatever offset it lands on is remembered as the place they want to
+     * watch, so a later stall's catch-up comes back *here* rather than to the live edge.
      */
     fun seekTimeshift(wallMs: Long?) {
+        viewerOffsetMs = wallMs?.let { target ->
+            ts?.playableEdgeWallMs()?.let { edge -> (edge - target).coerceAtLeast(0L) }
+        }
+        seekTimeshiftInternal(wallMs)
+    }
+
+    /** The same seek, without touching the viewer's remembered offset — the catch-up's own moves. */
+    private fun seekTimeshiftInternal(wallMs: Long?) {
         val session = ts ?: return
         val request = tsRequest ?: return
         if (current == null) return
@@ -554,7 +576,13 @@ class LiveTuneController(
         val resumeAt = opened.resumeAtWallMs
         val mode = if (resumeAt == null) SettingsRepository.ResumeMode.ASK else host.timeshiftResumeMode()
         // AUTO opens the copy where the user was; NEVER plays it from the live edge. Neither asks.
-        tsFromIndex = if (mode == SettingsRepository.ResumeMode.AUTO && resumeAt != null) opened.session.pieceAt(resumeAt) else null
+        val resumingAt = resumeAt.takeIf { mode == SettingsRepository.ResumeMode.AUTO }
+        tsFromIndex = resumingAt?.let { opened.session.pieceAt(it) }
+        // Resuming into the copy is a place the viewer chose, exactly like a rewind: remember it, so a
+        // stall's catch-up comes back to it instead of to the edge.
+        viewerOffsetMs = resumingAt?.let { at ->
+            opened.session.playableEdgeWallMs()?.let { edge -> (edge - at).coerceAtLeast(0L) }
+        }
         tsWindowSec = window * 60
         // The copy is plain TS or fragmented MP4 on loopback: no container hint, no fallback address,
         // no licence, and the provider's headers stay with the downloader.
@@ -575,6 +603,7 @@ class LiveTuneController(
         ts?.onGapCrossed = null
         ts = null
         tsRequest = null
+        viewerOffsetMs = null
         _localTimeshift.value = null
     }
 
@@ -773,7 +802,10 @@ class LiveTuneController(
                 }
                 val ahead = engines.exoBufferedAheadMs
                 lastBehind = behind
-                when (catchUpStep(behind, rate, ahead, seeks)) {
+                // Where this picture wants to end up: the viewer's own offset when they chose one,
+                // otherwise the cushion that keeps a fresh edge from stalling again.
+                val aim = catchUpAimMs(viewerOffsetMs)
+                when (catchUpStep(behind, rate, ahead, seeks, aim)) {
                     // Not an exit any more. Measured 2026-12-04 5:54 PM: the rejoin landed 8 s behind an
                     // edge that then sprinted (300% of realtime), and because this pass read the aim as
                     // success and returned, nothing was left watching while the picture drifted to 80 s
@@ -810,9 +842,12 @@ class LiveTuneController(
                         lastRejoinAt = now
                         engineLog(
                             "'${channel.name}' has held ${behind / 1000}s behind live — rejoining " +
-                                "${CATCH_UP_KEEP_MS / 1000}s behind the edge",
+                                "${aim / 1000}s behind the edge" +
+                                (if (viewerOffsetMs != null) " (the rewind you chose)" else ""),
                         )
-                        seekTimeshift(edge - CATCH_UP_KEEP_MS)
+                        // Not the viewer's door: seeking through [seekTimeshift] would rewrite what
+                        // "where I want to be" means every time the catch-up moved the picture.
+                        seekTimeshiftInternal(edge - aim)
                         // Keep the loop running: a copy that skips forward again two seconds later used
                         // to strand the picture for the rest of the session, because this job returned
                         // here and nothing re-armed it.
@@ -826,11 +861,23 @@ class LiveTuneController(
                     }
                 }
             }
-            if (lastBehind > CATCH_UP_BEHIND_MS) {
-                engineLog("'${channel.name}' stayed behind live through ${CATCH_UP_ATTEMPTS} catch-up tries — leaving it where it is")
+            // "Behind live" is only a problem relative to where the picture is meant to sit: with a
+            // rewind of the viewer's own on, arriving at 30 s behind is the catch-up succeeding.
+            val settled = catchUpAimMs(viewerOffsetMs) + CATCH_UP_HOLD_SLACK_MS
+            if (lastBehind > settled) {
+                engineLog(
+                    "'${channel.name}' stayed ${lastBehind / 1000}s behind live through " +
+                        "${CATCH_UP_ATTEMPTS} catch-up tries — leaving it where it is",
+                )
             } else if (holdPasses > 0) {
                 rewindDepthMs = STARVED_REWIND_FIRST_MS
-                engineLog("'${channel.name}' is holding live after ${holdPasses} checks — catch-up done")
+                engineLog(
+                    if (viewerOffsetMs != null) {
+                        "'${channel.name}' is back at the rewind the viewer chose after $holdPasses checks — catch-up done"
+                    } else {
+                        "'${channel.name}' is holding live after $holdPasses checks — catch-up done"
+                    },
+                )
             }
         }
     }
@@ -1514,6 +1561,21 @@ class LiveTuneController(
         /** No point rejoining for a delay this small. */
         const val CATCH_UP_BEHIND_MS = 10_000L
 
+        /** How much further behind the aim still counts as having arrived at it. */
+        const val CATCH_UP_HOLD_SLACK_MS = CATCH_UP_BEHIND_MS - CATCH_UP_KEEP_MS
+
+        /**
+         * Where a catch-up should land: the offset the viewer chose, floored at the cushion a freshly
+         * reopened copy needs so it does not stall again on the way in. Null (the viewer is at the
+         * edge) still means [CATCH_UP_KEEP_MS].
+         *
+         * Without this a deliberate rewind lasted only until the next stall: 2026-12-09, the viewer
+         * set 30 s back at 07:45, the feed starved at 07:48, and the catch-up put them 8 s behind the
+         * edge at 07:49 — a recovery quietly converting intent into "live".
+         */
+        internal fun catchUpAimMs(viewerOffsetMs: Long?): Long =
+            (viewerOffsetMs ?: CATCH_UP_KEEP_MS).coerceAtLeast(CATCH_UP_KEEP_MS)
+
         /** Only rejoin when the copy has refilled; a thin buffer is the stall's own signature. */
         const val CATCH_UP_MIN_AHEAD_MS = 6_000L
 
@@ -1539,9 +1601,15 @@ class LiveTuneController(
          * What the catch-up does on one pass. Pure so the whole decision table is testable, and so
          * every branch that waits says why in the report rather than exiting silently.
          */
-        internal fun catchUpStep(behindMs: Long, rate: Double, aheadMs: Long, seeksDone: Int): CatchUpStep = when {
-            behindMs <= CATCH_UP_BEHIND_MS && rate >= CATCH_UP_RECOVERED_RATE -> CatchUpStep.HOLD
-            behindMs <= CATCH_UP_BEHIND_MS -> CatchUpStep.WAIT_FROZEN
+        internal fun catchUpStep(
+            behindMs: Long,
+            rate: Double,
+            aheadMs: Long,
+            seeksDone: Int,
+            targetMs: Long = CATCH_UP_KEEP_MS,
+        ): CatchUpStep = when {
+            behindMs <= targetMs + CATCH_UP_HOLD_SLACK_MS && rate >= CATCH_UP_RECOVERED_RATE -> CatchUpStep.HOLD
+            behindMs <= targetMs + CATCH_UP_HOLD_SLACK_MS -> CatchUpStep.WAIT_FROZEN
             rate > CATCH_UP_BURST_RATE -> CatchUpStep.WAIT_RACING
             aheadMs < CATCH_UP_MIN_AHEAD_MS -> CatchUpStep.WAIT_THIN
             seeksDone >= CATCH_UP_SEEKS -> CatchUpStep.GIVE_UP

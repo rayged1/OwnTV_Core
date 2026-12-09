@@ -9,6 +9,7 @@ import tv.own.owntv.player.LiveTuneController.Companion.CATCH_UP_KEEP_MS
 import tv.own.owntv.player.LiveTuneController.Companion.CATCH_UP_MIN_AHEAD_MS
 import tv.own.owntv.player.LiveTuneController.Companion.CATCH_UP_RECOVERED_RATE
 import tv.own.owntv.player.LiveTuneController.Companion.CATCH_UP_SEEKS
+import tv.own.owntv.player.LiveTuneController.Companion.catchUpAimMs
 import tv.own.owntv.player.LiveTuneController.Companion.catchUpEdgeRate
 import tv.own.owntv.player.LiveTuneController.Companion.catchUpStep
 
@@ -26,8 +27,26 @@ import tv.own.owntv.player.LiveTuneController.Companion.catchUpStep
  */
 class CatchUpGateTest {
 
-    private fun step(behindMs: Long, rate: Double, aheadMs: Long = 9_000L, seeks: Int = 0) =
-        catchUpStep(behindMs, rate, aheadMs, seeks)
+    private fun step(behindMs: Long, rate: Double, aheadMs: Long = 9_000L, seeks: Int = 0, target: Long? = null) =
+        if (target == null) catchUpStep(behindMs, rate, aheadMs, seeks)
+        else catchUpStep(behindMs, rate, aheadMs, seeks, target)
+
+    @Test
+    fun `a catch-up comes back to the rewind the viewer chose`() {
+        // 2026-12-09, S22: a deliberate 30 s rewind at 07:45, the feed starved at 07:48, and the
+        // catch-up put the picture 8 s behind the edge at 07:49 — a recovery that silently turned
+        // "I am watching 30 s back" into "I am live". The aim is the viewer's offset, not the cushion.
+        val aim = catchUpAimMs(30_000L)
+        assertEquals(30_000L, aim)
+        assertEquals("back at their own offset is arrived", CatchUpStep.HOLD, step(30_000L, 0.9, target = aim))
+        assertEquals("the stall's extra is not theirs to keep", CatchUpStep.SEEK, step(52_000L, 0.9, target = aim))
+    }
+
+    @Test
+    fun `with no rewind of their own the catch-up still lands on the cushion`() {
+        assertEquals(CATCH_UP_KEEP_MS, catchUpAimMs(null))
+        assertEquals("a shallow rewind is floored at the cushion", CATCH_UP_KEEP_MS, catchUpAimMs(3_000L))
+    }
 
     @Test
     fun `a frozen copy edge is not recovery, however close the playhead reads`() {

@@ -226,6 +226,13 @@
 1	core/src/main/java/tv/own/owntv/core/util/CrashRecorder.kt	--- live diagnostics leading up to the crash ---
 4	player-core/src/main/java/tv/own/owntv/player/LiveStreamQuirks.kt	.m3u8
 3	player-core/src/main/java/tv/own/owntv/player/LiveStreamQuirks.kt	.ts
+1	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	\0
+1	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	${CATCH_UP_ATTEMPTS} catch-up tries — leaving it where it is
+1	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	${aim / 1000}s behind the edge
+1	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	'${channel.name}' is back at the rewind the viewer chose after $holdPasses checks — catch-up done
+1	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	'${channel.name}' is holding live after $holdPasses checks — catch-up done
+1	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	'${channel.name}' stayed ${lastBehind / 1000}s behind live through
+1	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	(the rewind you chose)
 1	player-core/src/main/java/tv/own/owntv/player/OwnTVPlayer.kt	#00000000
 1	player-core/src/main/java/tv/own/owntv/player/OwnTVPlayer.kt	#FFFFFFFF
 1	player-core/src/main/java/tv/own/owntv/player/OwnTVPlayer.kt	demuxer

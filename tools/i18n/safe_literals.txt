@@ -6350,7 +6350,6 @@
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	$reason — gave up after ${armedBudgetMs / 1000}s
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	${(rate * 100).roundToInt()}% of realtime — keeping the catch-up armed
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	${(rate * 100).roundToInt()}% of realtime — waiting for it to settle before rejoining
-1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	${CATCH_UP_KEEP_MS / 1000}s behind the edge
 1	technical	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	${channel.sourceId}:${channel.id}
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	'${channel.name}' falling back to $label ($reason)
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	'${channel.name}' has ${ahead}ms ahead of the playhead and is ${behind}ms behind live — the feed
@@ -6358,11 +6357,9 @@
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	'${channel.name}' has held ${behind / 1000}s behind live — rejoining
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	'${channel.name}' is ${behind / 1000}s behind live and the copy is running at
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	'${channel.name}' is ${behind / 1000}s behind live with the copy still at
-1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	'${channel.name}' is holding live after ${holdPasses} checks — catch-up done
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	'${channel.name}' is starved ($ahead ms ahead, ${behind}ms behind live) but not rewinding: $declined
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	'${channel.name}' is still ${behind / 1000}s behind live and ${ahead.coerceAtLeast(0)}ms
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	'${channel.name}' opened on mpv
-1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	'${channel.name}' stayed behind live through ${CATCH_UP_ATTEMPTS} catch-up tries — leaving it where it is
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	'${channel.name}' stayed starved — the saved copy has nothing older
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	'${channel.name}' was rejoined $seeks times and the copy keeps skipping ahead —
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	'${channel.name}' — giving up: $detail
