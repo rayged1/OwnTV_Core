@@ -156,10 +156,9 @@ internal object ReportInsights {
     /**
      * The arithmetic, and one sentence of verdict.
      *
-     * The verdict is written carefully: it names what the numbers support and nothing more. A copy
-     * that stayed at realtime while the picture froze points at the player; one that fell below it
-     * points at the path the bytes came over. Both can be true at once, which is why the sentence
-     * leads with the measurement rather than a culprit.
+     * The verdict is written carefully: it names what the numbers support and nothing more. The
+     * read-ahead floor and the radio decide the sentence; the copy line is quoted as evidence but
+     * never as a threshold, because it reads under realtime on a feed that is keeping up perfectly.
      */
     fun summary(lines: List<String>): List<String> {
         val out = mutableListOf<String>()
@@ -382,8 +381,13 @@ internal object ReportInsights {
         if (rates.isNotEmpty()) {
             val sorted = rates.map { it.second }.sorted()
             val median = sorted[sorted.size / 2]
-            val below = sorted.count { it < HEALTHY_PERCENT }
-            out += "feed: min ${sorted.first()}% · median $median% · below realtime in $below of ${sorted.size} samples " +
+            // No "below realtime in N of M" count. The copy line reads under realtime on a feed that is
+            // plainly keeping up — measured 2026-12-04 over eighteen minutes on a 98 Mbps link, 89%
+            // median while the read-ahead never fell below 8 s and nothing stalled — so a count against
+            // a threshold nothing passes printed the same alarming sentence in every report, including
+            // the clean ones. What the picture had in hand is the measurement that answers the
+            // question, and that is the `lead:` line above.
+            out += "feed: min ${sorted.first()}% · median $median% over ${sorted.size} samples " +
                 "(${rates.first().first.let(::stampOf)}–${rates.last().first.let(::stampOf)})"
             // A sample is only evidence about a stall if it was taken around that stall. Two sessions in
             // one ring (morning and evening) made a verdict from the morning's samples read as if it
@@ -392,8 +396,6 @@ internal object ReportInsights {
             out += "verdict: " + verdict(
                 stalls = stalls,
                 worst = sorted.first(),
-                below = below,
-                samples = sorted.size,
                 sampled = sampled,
                 of = stallStamps.size,
                 radioOk = radioOk,
@@ -430,25 +432,27 @@ internal object ReportInsights {
      * [radioOk] = the Wi-Fi signal never fell below -75 dBm (or the cell signal stayed above -105
      * dBm); [probesOk] = no probe timed out. Both null when the report has no such measurement,
      * which is not the same as "the link was bad".
+     *
+     * The read-ahead is what decides the sentence: it is what a stall eats first, and it is the one
+     * number in a report that says whether the picture actually drained. The copy line is bookkeeping
+     * that reads under realtime on a feed that is keeping up perfectly, so it is quoted but never
+     * used as a threshold.
      */
     private fun verdict(
         stalls: Int,
         worst: Int,
-        below: Int,
-        samples: Int,
         sampled: Int,
         of: Int,
         radioOk: Boolean?,
         probesOk: Boolean?,
         minLeadMs: Long?,
     ): String {
+        val lead = minLeadMs?.let { "%.1f".format(Locale.ROOT, it / 1000.0) }
         if (stalls == 0) {
-            // A copy that fills from empty always starts below realtime; saying "held 90% or better"
-            // next to "below realtime in 2 of 3 samples" reads as a contradiction.
-            return if (below > 0) {
-                "no stalls, though $below of $samples samples were below realtime and none cost a freeze"
-            } else {
-                "no stalls; the feed held realtime throughout"
+            return when {
+                lead == null -> "no stalls; the picture never froze, and this report has no read-ahead samples"
+                minLeadMs >= HOLD_LEAD_MS -> "no stalls; the read-ahead never fell below ${lead}s"
+                else -> "no stalls, though the read-ahead fell to ${lead}s and it cost no freeze"
             }
         }
         if (sampled == 0) {
@@ -463,24 +467,17 @@ internal object ReportInsights {
         // verdict blamed "the connection" on a drive where the link read -44 dBm and all 17 probes
         // answered — a copy-rate dip is not evidence against the air.
         val linkBad = radioOk == false || probesOk == false
-        // And the copy line is not a delivery measure either. It tracks the app's own saved copy's edge,
-        // and it reads under realtime on a feed that is plainly keeping up: measured 2026-12-04 over
-        // eighteen minutes on a 98 Mbps link, 89% median while the read-ahead never fell below 8 s and
-        // nothing stalled. A dip therefore may only explain a freeze when the picture actually drained —
-        // the read-ahead floor is the one number that says whether it did.
         val starved = minLeadMs != null && minLeadMs < HOLD_LEAD_MS
         val held = minLeadMs != null && minLeadMs >= HOLD_LEAD_MS
         return when {
-            below == 0 -> "$stalls $word while the feed kept up at realtime — look at the player, not the network"
-            worst >= HEALTHY_PERCENT - 5 -> "$stalls $word with only small dips (worst $worst%) — borderline, either side"
-            held -> "$stalls $word while the read-ahead never fell below " +
-                "${"%.1f".format(Locale.ROOT, minLeadMs / 1000.0)}s — the copy line dipped to " +
+            held -> "$stalls $word while the read-ahead never fell below ${lead}s — the copy line dipped to " +
                 "$worst% without starving the picture, so it does not explain these"
-            linkBad -> "$stalls $word after the feed fell to $worst% of realtime — the connection under it, not the provider's picture"
-            starved -> "$stalls $word after the read-ahead drained to " +
-                "${"%.1f".format(Locale.ROOT, minLeadMs / 1000.0)}s — whatever starved it is the cause"
-            else -> "$stalls $word with the copy line dipping to $worst%, and nothing in this report " +
-                "measured the radio or the read-ahead against them — it cannot say which side"
+            starved && linkBad -> "$stalls $word after the read-ahead fell to ${lead}s with the radio or " +
+                "the provider's host failing alongside — the connection under it, not the provider's picture"
+            starved -> "$stalls $word after the read-ahead fell to ${lead}s — whatever starved it is the cause"
+            linkBad -> "$stalls $word while the radio or the provider's host failed — the connection under it"
+            else -> "$stalls $word with nothing in this report measuring the radio or the read-ahead against " +
+                "them — it cannot say which side"
         }
     }
 
@@ -543,9 +540,6 @@ internal object ReportInsights {
             String.format(Locale.ROOT, "%d:%02d", minutes, seconds)
         }
     }
-
-    /** Below this the copy is being written slower than it is being watched. */
-    private const val HEALTHY_PERCENT = 95
 
     /**
      * Read-ahead below this means the picture was genuinely starved, whatever the copy line says.

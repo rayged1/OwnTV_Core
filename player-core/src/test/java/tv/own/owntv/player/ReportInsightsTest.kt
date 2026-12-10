@@ -77,4 +77,47 @@ class ReportInsightsTest {
         assertTrue(behind, behind.contains("12.0s at 7:52:00 AM"))
         assertFalse(behind, behind.contains("rejoined"))
     }
+
+    /**
+     * The copy line reads 89-93% on a feed that is keeping up perfectly, so counting samples under a
+     * "healthy" 95% printed the same alarming sentence in every report — including the clean ones. The
+     * floor of the read-ahead is the measurement; the percentage is not.
+     */
+    private fun clean(): List<String> = buildList {
+        add("12-10 07:43:35.609 copy: 90% of realtime (7241ms media in 8001ms wall) · piece 20")
+        add("12-10 07:43:38.895 health posMs=19796 bufferMs=9600 liveOffsetMs=-1 frames=1188 dropped=0 isPlaying=true")
+        add("12-10 07:43:47.617 wifi: -43dBm 44Mbps 5GHz HS22")
+        add("12-10 07:44:17.731 probe: 98ms")
+        add("12-10 07:45:09.752 copy: 105% of realtime (8447ms media in 8004ms wall) · piece 66")
+        add("12-10 07:45:18.926 health posMs=119837 bufferMs=8843 liveOffsetMs=-1 frames=7184 dropped=0 isPlaying=true")
+    }
+
+    @Test
+    fun `a clean session is reported by its read-ahead, not by a copy-rate count`() {
+        val summary = ReportInsights.summary(clean())
+        val feed = summary.first { it.startsWith("feed: ") }
+        assertFalse(feed, feed.contains("below realtime"))
+        assertTrue(feed, feed.contains("over 2 samples"))
+        val verdict = summary.first { it.startsWith("verdict: ") }
+        assertTrue(verdict, verdict.contains("read-ahead never fell below 8.8s"))
+        assertFalse(verdict, verdict.contains("below realtime"))
+    }
+
+    /** The S22's morning of 2026-12-10: a dead AP, a drained read-ahead, and one honest cause. */
+    private fun deadLink(): List<String> = buildList {
+        add("12-10 07:42:51.249 wifi: -83dBm 6Mbps 5GHz FronTi3r5G")
+        add("12-10 07:42:51.600 probe: 350ms")
+        add("12-10 07:42:59.541 engine: 'CNN: PRO' stopped playing (state=LOADING) — 15s to recover")
+        add("12-10 07:42:59.541 stallWatchdog armed (3000ms)")
+        add("12-10 07:42:59.600 copy: 11% of realtime (926ms media in 8360ms wall) · piece 1")
+        add("12-10 07:43:02.609 health posMs=2000 bufferMs=3952 liveOffsetMs=-1 frames=141 dropped=0 isPlaying=true")
+        add("12-10 07:43:02.609 state_changed state=READY playWhenReady=true isPlaying=true pos=13 buffered=1890")
+    }
+
+    @Test
+    fun `a drained read-ahead over a dead radio names the connection`() {
+        val verdict = ReportInsights.summary(deadLink()).first { it.startsWith("verdict: ") }
+        assertTrue(verdict, verdict.contains("read-ahead fell to 4.0s"))
+        assertTrue(verdict, verdict.contains("the connection under it, not the provider's picture"))
+    }
 }

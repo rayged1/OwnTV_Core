@@ -7027,24 +7027,21 @@
 9	empty	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	\0
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	$it%
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	$rewinds rewinds · $rejoins rejoins
-1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	$stalls $word after the feed fell to $worst% of realtime — the connection under it, not the provider's picture
-1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	$stalls $word after the read-ahead drained to
-1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	$stalls $word while the feed kept up at realtime — look at the player, not the network
-1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	$stalls $word while the read-ahead never fell below
-1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	$stalls $word with only small dips (worst $worst%) — borderline, either side
-1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	$stalls $word with the copy line dipping to $worst%, and nothing in this report
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	$stalls $word after the read-ahead fell to ${lead}s with the radio or
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	$stalls $word after the read-ahead fell to ${lead}s — whatever starved it is the cause
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	$stalls $word while the radio or the provider's host failed — the connection under it
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	$stalls $word while the read-ahead never fell below ${lead}s — the copy line dipped to
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	$stalls $word with nothing in this report measuring the radio or the read-ahead against
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	$stalls $word; the feed reached $worst% but only $sampled of them have a copy sample at the time, so the feed line does not cover the rest
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	$stalls freezes with no copy-rate sample at the time — the feed line above is from
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	$timeouts of ${probes.size} did not answer in 3s
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	$worst% without starving the picture, so it does not explain these
-1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	${"%.1f".format(Locale.ROOT, minLeadMs / 1000.0)}s — the copy line dipped to
-1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	${"%.1f".format(Locale.ROOT, minLeadMs / 1000.0)}s — whatever starved it is the cause
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	${clockStamp(holeAfter.first)} and it went back to live
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	${info.versionName} ($code)
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	${it.second}s
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	${m.groupValues[2]} Mbps · ${m.groupValues[3]}
 2	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	${minutes}m
-8	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	%.1f
+7	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	%.1f
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	%d:%02d
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	%d:%02d:%02d
 2	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	' ->
@@ -7076,7 +7073,7 @@
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	device
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	device: ${Build.MANUFACTURER} ${Build.MODEL} · Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	emergency
-1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	feed: min ${sorted.first()}% · median $median% · below realtime in $below of ${sorted.size} samples
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	feed: min ${sorted.first()}% · median $median% over ${sorted.size} samples
 1	regex	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	first frame after (\\d+)ms
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	freeze
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	freezes
@@ -7090,7 +7087,6 @@
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	level ${m.groupValues[3]} of 4 · ${m.groupValues[4]}
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	light
 1	regex	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	lost (\\d+)s at a hole
-1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	measured the radio or the read-ahead against them — it cannot say which side
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	median ${"%.1f".format(Locale.ROOT, sortedLeads[sortedLeads.size / 2] / 1000.0)}s ahead of the playhead
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	memory: ${info.availMem / 1_048_576} MB system free · ${heapMb} MB heap · low memory ${info.lowMemory}
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	moderate
@@ -7098,8 +7094,9 @@
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	ms behind live
 1	regex	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	network: (wifi|mobile) · .+
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	no fallback left
-1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	no stalls, though $below of $samples samples were below realtime and none cost a freeze
-1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	no stalls; the feed held realtime throughout
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	no stalls, though the read-ahead fell to ${lead}s and it cost no freeze
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	no stalls; the picture never froze, and this report has no read-ahead samples
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	no stalls; the read-ahead never fell below ${lead}s
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	none
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	opened on mpv
 1	regex	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	piece (\\d+)
@@ -7134,6 +7131,8 @@
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	the picture was smooth and it rejoined the edge at ${clockStamp(rejoinAfter)}
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	the picture was smooth but never rejoined the broadcast
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	the picture was smooth, then the copy took a ${holeAfter.second}s hole at
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	the provider's host failing alongside — the connection under it, not the provider's picture
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	them — it cannot say which side
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	timeshift drive: ${"%.1f".format(Locale.ROOT, free / 1_073_741_824.0)} GB free
 3	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	tune '
 2	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	under a minute

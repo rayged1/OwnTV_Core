@@ -9,6 +9,13 @@
 > in one bolded line of its own (e.g. **Database v46 · Backup v24 · Breaking**). The detail — what,
 > why, files and verification — belongs in the commit message, never here.
 
+## core-1.0.72-rayge.38 — 2026-12-10
+
+### 🐛 Fixes
+
+- **The playback report stops calling a healthy stream "below realtime"**
+- **The report's verdict reads the read-ahead floor and the radio, and names the connection only when one of them failed**
+
 ## core-1.0.72-rayge.34 — 2026-12-08
 
 ### ✨ New
