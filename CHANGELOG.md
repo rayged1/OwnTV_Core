@@ -9,6 +9,14 @@
 > in one bolded line of its own (e.g. **Database v46 · Backup v24 · Breaking**). The detail — what,
 > why, files and verification — belongs in the commit message, never here.
 
+## core-1.0.72-rayge.39 — 2026-12-10
+
+### 🐛 Fixes
+
+- **A stall no longer rewinds into the piece the copy already ran dry at**
+- **The playback report gives each session its own verdict, with its own cause**
+- **The report reads the bytes the copy received, and names a stream that ran dry while the link held**
+
 ## core-1.0.72-rayge.38 — 2026-12-10
 
 ### 🐛 Fixes

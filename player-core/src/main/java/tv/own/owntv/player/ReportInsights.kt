@@ -393,15 +393,27 @@ internal object ReportInsights {
             // one ring (morning and evening) made a verdict from the morning's samples read as if it
             // explained the evening's freeze, so count what is actually covered and say so.
             val sampled = stallStamps.count { st -> rates.any { kotlin.math.abs(it.first - st) <= 90_000L } }
-            out += "verdict: " + verdict(
-                stalls = stalls,
-                worst = sorted.first(),
-                sampled = sampled,
-                of = stallStamps.size,
-                radioOk = radioOk,
-                probesOk = probesOk,
-                minLeadMs = leads.minOrNull(),
-            )
+            val sessions = sessionsOf(stamped)
+            val stalledSessions = sessions.mapNotNull { sessionLine(it) }
+            if (sessions.size > 1) {
+                // Several tunes in one ring are several events. On 2026-12-10 one verdict covered a
+                // morning stall on a -83 dBm access point and an afternoon stall on a 43 Mbps link, and
+                // it quoted the morning's signal as the cause of both.
+                out += "verdict: $stalls ${if (stalls == 1) "freeze" else "freezes"} in " +
+                    "${stalledSessions.size} of ${sessions.size} sessions — named below, because one ring " +
+                    "can hold several different events"
+                out += stalledSessions
+            } else {
+                out += "verdict: " + verdict(
+                    stalls = stalls,
+                    worst = sorted.first(),
+                    sampled = sampled,
+                    of = stallStamps.size,
+                    radioOk = radioOk,
+                    probesOk = probesOk,
+                    minLeadMs = leads.minOrNull(),
+                )
+            }
         } else if (stalls > 0) {
             out += "verdict: $stalls freezes with no copy-rate samples — the copy line needs Detailed playback logging on"
         } else {
@@ -479,6 +491,138 @@ internal object ReportInsights {
             else -> "$stalls $word with nothing in this report measuring the radio or the read-ahead against " +
                 "them — it cannot say which side"
         }
+    }
+
+    /** One tune-to-tune run in the ring: its own stalls, its own measurements, its own cause. */
+    private data class SessionSpan(val name: String?, val start: Long, val end: Long, val lines: List<String>)
+
+    /** The slowest window the copy pulled bytes in, and the run's own average — both in Mbps. */
+    private data class Pull(val minMbps: Double, val atMs: Long, val avgMbps: Double)
+
+    /**
+     * Split the ring into playback sessions at every tune.
+     *
+     * A ring holds a whole day on Ray's phone. Lines written before the first tune belong to no
+     * channel; they are carried only when they contain a stall, so a freeze with no channel named is
+     * still reported instead of vanishing between two sessions.
+     */
+    private fun sessionsOf(stamped: List<Pair<Long, String>>): List<SessionSpan> {
+        if (stamped.isEmpty()) return emptyList()
+        val tunes = stamped.mapIndexedNotNull { i, (at, line) ->
+            TUNE.find(line)?.groupValues?.get(1)?.let { name -> Triple(i, at, name) }
+        }
+        if (tunes.isEmpty()) {
+            return listOf(SessionSpan(null, stamped.first().first, stamped.last().first, stamped.map { it.second }))
+        }
+        val out = mutableListOf<SessionSpan>()
+        val leading = stamped.subList(0, tunes.first().first)
+        if (leading.any { it.second.contains("stallWatchdog armed") }) {
+            out += SessionSpan(null, leading.first().first, leading.last().first, leading.map { it.second })
+        }
+        tunes.forEachIndexed { n, tune ->
+            val from = tune.first
+            val to = if (n + 1 < tunes.size) tunes[n + 1].first else stamped.size
+            val slice = stamped.subList(from, to)
+            out += SessionSpan(
+                name = tune.third,
+                start = slice.first().first,
+                end = slice.last().first,
+                lines = slice.map { it.second },
+            )
+        }
+        return out
+    }
+
+    /**
+     * One session in one line — only when it had stalls of its own.
+     *
+     * The cause is decided from this session's numbers alone. That is the whole point: on 2026-12-10
+     * the morning's -83 dBm access point and the afternoon's provider stall were reported as one
+     * event, and the afternoon line would otherwise still quote the morning's signal.
+     */
+    private fun sessionLine(s: SessionSpan): String? {
+        val stalls = s.lines.count { it.contains("stallWatchdog armed") }
+        if (stalls == 0) return null
+        var frozen = 0L
+        var stalledAt: Long? = null
+        for (line in s.lines) {
+            val at = stampMs(line) ?: continue
+            when {
+                line.contains("stopped playing (state=") -> {
+                    stalledAt?.let { frozen += at - it }
+                    stalledAt = at
+                }
+                stalledAt != null && (pictureIsBack(line) || engineStoppedTrying(line)) -> {
+                    // Smart-cast through the guard: the branch already proved it is not null.
+                    val since = stalledAt
+                    frozen += at - since
+                    stalledAt = null
+                }
+            }
+        }
+        stalledAt?.let { frozen += (s.end - it).coerceAtLeast(0) }
+
+        val rewinds = s.lines.count { it.contains("rewinding its saved copy") }
+        val worstWifi = s.lines.mapNotNull { line ->
+            WIFI.find(line)?.let { m ->
+                val dbm = m.groupValues[1].toIntOrNull() ?: return@let null
+                dbm to stampMs(line)
+            }
+        }.minByOrNull { it.first }
+        val probeTimeouts = s.lines.count { it.contains("probe: timeout") }
+        val pull = pulledRate(s.lines)
+
+        val facts = buildList {
+            add("$stalls ${if (stalls == 1) "stall" else "stalls"}")
+            add("${"%.1f".format(Locale.ROOT, frozen / 1000.0)}s frozen")
+            if (rewinds > 0) add("$rewinds ${if (rewinds == 1) "rewind" else "rewinds"}")
+        }
+        val cause = when {
+            worstWifi != null && worstWifi.first < -75 ->
+                "the link went: ${worstWifi.first} dBm" + (worstWifi.second?.let { " at ${clockStamp(it)}" } ?: "")
+            probeTimeouts > 0 -> "the provider's host stopped answering"
+            pull != null && pull.avgMbps > 0.5 && pull.minMbps < pull.avgMbps * 0.4 ->
+                "the stream ran dry: ${"%.1f".format(Locale.ROOT, pull.minMbps)} Mbps at " +
+                    "${clockStamp(pull.atMs)} against ${"%.1f".format(Locale.ROOT, pull.avgMbps)} for the run"
+            else -> "no cause named in this session"
+        }
+        val name = s.name?.let { "'$it' — " }.orEmpty()
+        return "  · ${clockStamp(s.start)}–${clockStamp(s.end)} $name${facts.joinToString(" · ")} · $cause"
+    }
+
+    /**
+     * What the copy actually received between two `data:` lines, and the run's average.
+     *
+     * This is the measurement that separates "the stream stopped" from "the air stopped": the report
+     * has logged `data: 233 MB pulled · 30.3 MB/min · 4.7 Mbps average` all along, and the deltas
+     * between two of them are the bytes that arrived. On 2026-12-10 16:10 the phone pulled 3 MB in
+     * 30 s (0.8 Mbps) on a 43 Mbps link — 15 s of arithmetic the summary never did for him.
+     */
+    private fun pulledRate(lines: List<String>): Pull? {
+        val samples = lines.mapNotNull { line ->
+            val m = PULLED.find(line) ?: return@mapNotNull null
+            val mb = m.groupValues[1].toLongOrNull() ?: return@mapNotNull null
+            val at = stampMs(line) ?: return@mapNotNull null
+            at to mb
+        }
+        if (samples.size < 2) return null
+        val spanMs = samples.last().first - samples.first().first
+        if (spanMs <= 0) return null
+        val avg = (samples.last().second - samples.first().second) * 8.0 / (spanMs / 1000.0)
+        var min = Double.MAX_VALUE
+        var atMin = samples.first().first
+        samples.zipWithNext().forEach { (a, b) ->
+            val dt = b.first - a.first
+            if (dt > 0) {
+                val mbps = (b.second - a.second) * 8.0 / (dt / 1000.0)
+                if (mbps < min) {
+                    min = mbps
+                    atMin = b.first
+                }
+            }
+        }
+        if (min == Double.MAX_VALUE) return null
+        return Pull(min.coerceAtLeast(0.0), atMin, avg)
     }
 
     private fun batteryAndThermal(context: Context): String? {
@@ -672,6 +816,16 @@ internal object ReportInsights {
      * only meant the TV — which never writes it — could never report being behind live at all.
      */
     private val BEHIND_LIVE = Regex("""(\d+)ms behind live""")
+
+    /**
+     * `engine: tune 'CNN: ETV' -> exoplayer (setting) [EXO_FIRST]` — the line that says a new playback
+     * session began, and on which channel. A ring can hold several, and each one's stall has its own
+     * cause.
+     */
+    private val TUNE = Regex("""engine: tune '([^']+)'""")
+
+    /** `data: 233 MB pulled · 30.3 MB/min · 4.7 Mbps average` — bytes the copy actually received. */
+    private val PULLED = Regex("""data: (\d+) MB pulled""")
 
     /** Past this, the picture is not live TV any more; one sample interval of slack is not late. */
     private const val LATE_BEHIND_MS = 15_000L

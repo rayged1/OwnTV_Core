@@ -1,5 +1,6 @@
 package tv.own.owntv.player
 
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -119,5 +120,45 @@ class ReportInsightsTest {
         val verdict = ReportInsights.summary(deadLink()).first { it.startsWith("verdict: ") }
         assertTrue(verdict, verdict.contains("read-ahead fell to 4.0s"))
         assertTrue(verdict, verdict.contains("the connection under it, not the provider's picture"))
+    }
+
+    /**
+     * 2026-12-10's real ring: a morning stall on a -83 dBm access point, an afternoon stall with the
+     * link at 44 Mbps where the provider's stream stopped feeding. One verdict covered both and quoted
+     * the morning's signal for the afternoon's freeze.
+     */
+    private fun twoSessions(): List<String> = buildList {
+        add("12-10 07:42:46.993 AM engine: tune 'CNN: PRO' -> exoplayer (setting) [EXO_FIRST]")
+        add("12-10 07:42:51.249 AM wifi: -83dBm 6Mbps 5GHz FronTi3r5G")
+        add("12-10 07:42:59.541 AM engine: 'CNN: PRO' stopped playing (state=LOADING) — 15s to recover")
+        add("12-10 07:42:59.541 AM stallWatchdog armed (3000ms)")
+        add("12-10 07:42:59.600 AM copy: 11% of realtime (926ms media in 8360ms wall) · piece 1")
+        add("12-10 07:43:02.609 AM state_changed state=READY playWhenReady=true isPlaying=true pos=13 buffered=1890")
+        add("12-10 04:04:12.189 PM engine: tune 'CNN: ETV' -> exoplayer (setting) [EXO_FIRST]")
+        add("12-10 04:04:41.646 PM data: 30 MB pulled · 63.2 MB/min · 8.8 Mbps average")
+        add("12-10 04:09:42.285 PM data: 197 MB pulled · 35.9 MB/min · 5.0 Mbps average")
+        add("12-10 04:10:42.436 PM data: 233 MB pulled · 35.9 MB/min · 5.0 Mbps average")
+        add("12-10 04:11:12.466 PM data: 236 MB pulled · 33.7 MB/min · 4.7 Mbps average")
+        add("12-10 04:11:12.477 PM wifi: -40dBm 44Mbps 5GHz HS22")
+        add("12-10 04:11:12.591 PM probe: 112ms")
+        add("12-10 04:11:14.593 PM copy: 100% of realtime (8132ms media in 8132ms wall) · piece 210")
+        add("12-10 04:11:15.183 PM engine: 'CNN: ETV' stopped playing (state=LOADING) — 15s to recover")
+        add("12-10 04:11:15.185 PM stallWatchdog armed (3000ms)")
+        add("12-10 04:12:12.607 PM data: 254 MB pulled · 31.8 MB/min · 4.5 Mbps average")
+        add("12-10 04:11:18.301 PM state_changed state=READY playWhenReady=true isPlaying=true pos=27 buffered=7152")
+    }
+
+    @Test
+    fun `two sessions get one verdict each, decided from their own numbers`() {
+        val summary = ReportInsights.summary(twoSessions())
+        val verdict = summary.first { it.startsWith("verdict: ") }
+        assertTrue(verdict, verdict.contains("in 2 of 2 sessions"))
+        val lines = summary.filter { it.startsWith("  · ") }
+        assertEquals(2, lines.size)
+        assertTrue(lines[0], lines[0].contains("'CNN: PRO'"))
+        assertTrue(lines[0], lines[0].contains("the link went: -83 dBm"))
+        assertTrue(lines[1], lines[1].contains("'CNN: ETV'"))
+        assertTrue(lines[1], lines[1].contains("the stream ran dry"))
+        assertTrue(lines[1], lines[1].contains("0.8 Mbps at 4:11:12 PM against 4.0 for the run"))
     }
 }

@@ -195,6 +195,16 @@ class LiveTuneController(
      *  wall, until the user pressed Live. */
     private var lastRewindPiece: Long? = null
 
+    /**
+     * The piece the ring ran dry at, and when the app opened the live feed because of it.
+     *
+     * A rewind can only replay bytes the ring already holds, so after that decision another stall must
+     * not send the picture back into the same drained piece. Measured on Ray's S22, 2026-12-10 16:11:
+     * 16:11:33 opened the live feed because piece 205 was drained, 16:11:37 opened 205 again and threw
+     * 23 s of picture away for nothing. Cleared when the copy grows past that piece or on a new tune.
+     */
+    private var drainedPiece: Long? = null
+
     /** A rewind that worked, waiting to see whether the link holds before rejoining the live edge. */
     private var catchUpJob: Job? = null
 
@@ -679,6 +689,13 @@ class LiveTuneController(
         val pieceGainMs = if (watching != null && pieceStart != null) watching - pieceStart else 0L
         val edge = session?.playableEdgeWallMs()
         val behind = if (watching != null && edge != null) edge - watching else -1L
+        // A ring that has not grown past the piece it ran dry at cannot give the picture anything: a
+        // rewind there re-reads the same dead bytes. Only a copy that has filled in since the last
+        // drain is worth going back into.
+        val drained = drainedPiece
+        val copyEnd = session?.livePieceIndex()
+        val stillDrained = drained != null && piece != null && copyEnd != null &&
+            piece <= drained && copyEnd <= drained + 1L
         val declined = when {
             session == null -> "the copy is closed"
             !local -> "not playing the copy"
@@ -687,6 +704,7 @@ class LiveTuneController(
             starvedRewinds >= MAX_STARVED_REWINDS -> "already rewound $starvedRewinds times"
             watching == null -> "no playhead position"
             piece == null -> "nothing saved ${rewindDepthMs / 1000}s back"
+            stillDrained -> "the copy is still drained at piece $drained"
             piece == tsFromIndex && pieceGainMs < STARVED_REWIND_MIN_GAIN_MS -> "already at that piece"
             piece == lastRewindPiece -> REWIND_REPLAY_DECLINE
             else -> null
@@ -700,7 +718,9 @@ class LiveTuneController(
                 "'${channel.name}' — the saved copy is drained at piece $piece (${behind}ms behind live): " +
                     "the last rewind already replayed it; opening the live feed",
             )
-            lastRewindPiece = null
+            // The piece stays recorded: it is still the piece this copy dried up at, and until the copy
+            // grows past it a rewind there is the same dead replay the line above just refused.
+            drainedPiece = piece
             tsFromIndex = null
             scope.launch { startOnExo(channel, source) }
             return true
@@ -1162,6 +1182,7 @@ class LiveTuneController(
         lastStarvedRewindAt = 0L
         lastRejoinAt = 0L
         lastRewindPiece = null
+        drainedPiece = null
         mpvOpenRetried = false
         val secs = SourceOverrides.liveTuneTimeoutSecsOf(source) ?: host.globalBudgetSecs()
         armedBudgetMs = if (secs <= 0) LiveLadder.NO_BUDGET else secs * 1000L
