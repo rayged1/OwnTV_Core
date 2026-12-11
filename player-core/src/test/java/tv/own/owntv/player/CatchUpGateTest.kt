@@ -150,6 +150,17 @@ class CatchUpGateTest {
     }
 
     @Test
+    fun `a rejoin two seconds away is not worth the cut`() {
+        // 2026-12-10 21:14–21:17 on the S22 (1.4p / core .39): the picture sat at 10.4 s behind live
+        // after the recovery rejoin, every 15 s pass read that as SEEK, and the 60 s gate turned it
+        // into three more jump cuts — none of which moved the number. The aim lands on a piece
+        // boundary, so a 2 s gain is not there to be had; hold instead.
+        assertEquals(CatchUpStep.WAIT_CLOSE, step(10_400L, 0.9))
+        assertEquals(CatchUpStep.WAIT_CLOSE, step(13_900L, 0.9))
+        assertEquals("a real gap still gets its cut", CatchUpStep.SEEK, step(14_100L, 0.9))
+    }
+
+    @Test
     fun `the rejoin leaves a cushion behind the edge`() {
         assertTrue("a zero cushion would re-stall instantly", CATCH_UP_KEEP_MS >= 5_000L)
         assertTrue("the done-gate must sit above the cushion", CATCH_UP_BEHIND_MS > CATCH_UP_KEEP_MS)

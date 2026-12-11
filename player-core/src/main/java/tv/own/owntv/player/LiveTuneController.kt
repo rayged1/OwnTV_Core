@@ -850,6 +850,14 @@ class LiveTuneController(
                         "'${channel.name}' is still ${behind / 1000}s behind live and ${ahead.coerceAtLeast(0)}ms " +
                             "ahead — waiting for the buffer before rejoining the edge",
                     )
+                    // Within a few seconds of the aim: a rejoin here would cost a jump cut to buy
+                    // two seconds, and the aim lands on a piece boundary, so it would land right back
+                    // here. Measured 2026-12-10 21:14–21:17 — four cuts in three minutes, three of
+                    // them gaining nothing.
+                    CatchUpStep.WAIT_CLOSE -> engineLog(
+                        "'${channel.name}' is ${behind / 1000}s behind live — close enough that a rejoin " +
+                            "would gain little; holding",
+                    )
                     CatchUpStep.SEEK -> {
                         if (now - lastRejoinAt < REJOIN_MIN_GAP_MS) {
                             // One stall used to produce three or four edge jumps, each reopening the
@@ -883,7 +891,7 @@ class LiveTuneController(
             }
             // "Behind live" is only a problem relative to where the picture is meant to sit: with a
             // rewind of the viewer's own on, arriving at 30 s behind is the catch-up succeeding.
-            val settled = catchUpAimMs(viewerOffsetMs) + CATCH_UP_HOLD_SLACK_MS
+            val settled = catchUpAimMs(viewerOffsetMs) + CATCH_UP_HOLD_SLACK_MS + CATCH_UP_MIN_REJOIN_GAIN_MS
             if (lastBehind > settled) {
                 engineLog(
                     "'${channel.name}' stayed ${lastBehind / 1000}s behind live through " +
@@ -1619,6 +1627,17 @@ class LiveTuneController(
         const val CATCH_UP_SEEKS = 6
 
         /**
+         * A rejoin has to gain at least this much picture to be worth reopening the player.
+         *
+         * The aim is a piece boundary, so a rejoin aimed 8 s behind the edge reliably lands ~10 s
+         * behind it — past the done-gate by a hair. Measured 2026-12-10 21:14–21:17 on the S22: the
+         * picture sat at 10.4 s behind live, every pass read that as "still behind", and the 60 s
+         * gate turned it into four jump cuts in three minutes, the last three gaining nothing at all.
+         * A cut that buys less than this is a worse experience than being two seconds back.
+         */
+        const val CATCH_UP_MIN_REJOIN_GAIN_MS = 4_000L
+
+        /**
          * What the catch-up does on one pass. Pure so the whole decision table is testable, and so
          * every branch that waits says why in the report rather than exiting silently.
          */
@@ -1631,6 +1650,8 @@ class LiveTuneController(
         ): CatchUpStep = when {
             behindMs <= targetMs + CATCH_UP_HOLD_SLACK_MS && rate >= CATCH_UP_RECOVERED_RATE -> CatchUpStep.HOLD
             behindMs <= targetMs + CATCH_UP_HOLD_SLACK_MS -> CatchUpStep.WAIT_FROZEN
+            // Close enough that a rejoin would spend a jump cut on a couple of seconds.
+            behindMs <= targetMs + CATCH_UP_HOLD_SLACK_MS + CATCH_UP_MIN_REJOIN_GAIN_MS -> CatchUpStep.WAIT_CLOSE
             rate > CATCH_UP_BURST_RATE -> CatchUpStep.WAIT_RACING
             aheadMs < CATCH_UP_MIN_AHEAD_MS -> CatchUpStep.WAIT_THIN
             seeksDone >= CATCH_UP_SEEKS -> CatchUpStep.GIVE_UP
@@ -1673,6 +1694,10 @@ internal enum class CatchUpStep {
 
     /** Not enough read-ahead to re-open from without an immediate stall. */
     WAIT_THIN,
+
+    /** Behind, but a rejoin would gain less than [CATCH_UP_MIN_REJOIN_GAIN_MS]: the cut is not
+     *  worth the seconds it buys, and the aim lands on a piece boundary anyway. */
+    WAIT_CLOSE,
 
     /** Re-open the copy [CATCH_UP_KEEP_MS] behind its edge. */
     SEEK,

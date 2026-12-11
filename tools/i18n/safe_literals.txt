@@ -6356,6 +6356,7 @@
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	'${channel.name}' has held ${behind / 1000}s behind live — rejoining
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	'${channel.name}' is ${behind / 1000}s behind live and the copy is running at
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	'${channel.name}' is ${behind / 1000}s behind live with the copy still at
+1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	'${channel.name}' is ${behind / 1000}s behind live — close enough that a rejoin
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	'${channel.name}' is starved ($ahead ms ahead, ${behind}ms behind live) but not rewinding: $declined
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	'${channel.name}' is still ${behind / 1000}s behind live and ${ahead.coerceAtLeast(0)}ms
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	'${channel.name}' opened on mpv
@@ -6417,6 +6418,7 @@
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	tune '${channel.name}' -> ${route.why} [${route.preference.name}]
 2	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	unknown
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	user chose compatibility mode
+1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	would gain little; holding
 1	log	player-core/src/main/java/tv/own/owntv/player/LogRepeats.kt	(repeated ×$held more)
 1	technical	player-core/src/main/java/tv/own/owntv/player/MpvAudioChannels.kt	,
 1	technical	player-core/src/main/java/tv/own/owntv/player/MpvAudioChannels.kt	5.1
@@ -6892,6 +6894,7 @@
 1	log	player-core/src/main/java/tv/own/owntv/player/PlaybackEngines.kt	memory pressure $pressure avail=${info.availMem shr 20}MiB threshold=${info.threshold shr 20}MiB
 6	empty	player-core/src/main/java/tv/own/owntv/player/PlaybackErrorLog.kt	\0
 2	file-path	player-core/src/main/java/tv/own/owntv/player/PlaybackErrorLog.kt	$relativePath$EXPORT_NAME
+1	log	player-core/src/main/java/tv/own/owntv/player/PlaybackErrorLog.kt	$running
 1	technical	player-core/src/main/java/tv/own/owntv/player/PlaybackErrorLog.kt	${Build.MANUFACTURER} ${Build.MODEL}
 1	technical	player-core/src/main/java/tv/own/owntv/player/PlaybackErrorLog.kt	${Build.MANUFACTURER} ${Build.MODEL} · Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})
 1	file-path	player-core/src/main/java/tv/own/owntv/player/PlaybackErrorLog.kt	${Environment.DIRECTORY_DOWNLOADS}/
@@ -6900,7 +6903,7 @@
 1	sql	player-core/src/main/java/tv/own/owntv/player/PlaybackErrorLog.kt	${MediaStore.MediaColumns.DISPLAY_NAME}=? AND ${MediaStore.MediaColumns.RELATIVE_PATH}=?
 1	sql	player-core/src/main/java/tv/own/owntv/player/PlaybackErrorLog.kt	${MediaStore.MediaColumns._ID} DESC
 1	log	player-core/src/main/java/tv/own/owntv/player/PlaybackErrorLog.kt	--- environment ---
-1	technical	player-core/src/main/java/tv/own/owntv/player/PlaybackErrorLog.kt	--- last crash ---
+2	log	player-core/src/main/java/tv/own/owntv/player/PlaybackErrorLog.kt	--- last crash ---
 1	technical	player-core/src/main/java/tv/own/owntv/player/PlaybackErrorLog.kt	--- live diagnostics (most recent) ---
 1	log	player-core/src/main/java/tv/own/owntv/player/PlaybackErrorLog.kt	--- playing now ---
 1	log	player-core/src/main/java/tv/own/owntv/player/PlaybackErrorLog.kt	--- summary ---
@@ -6944,6 +6947,7 @@
 2	technical	player-core/src/main/java/tv/own/owntv/player/PlaybackErrorLog.kt	kind
 3	json	player-core/src/main/java/tv/own/owntv/player/PlaybackErrorLog.kt	live
 2	json	player-core/src/main/java/tv/own/owntv/player/PlaybackErrorLog.kt	model
+1	log	player-core/src/main/java/tv/own/owntv/player/PlaybackErrorLog.kt	none on this build ($running) — the recorded one is from an older install: $header
 1	technical	player-core/src/main/java/tv/own/owntv/player/PlaybackErrorLog.kt	owntv-errorlog
 1	log	player-core/src/main/java/tv/own/owntv/player/PlaybackErrorLog.kt	owntv-playback-report%
 1	file-path	player-core/src/main/java/tv/own/owntv/player/PlaybackErrorLog.kt	owntv-playback-report.txt
@@ -7035,8 +7039,10 @@
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	$stalls $word while the read-ahead never fell below ${lead}s — the copy line dipped to
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	$stalls $word with nothing in this report measuring the radio or the read-ahead against
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	$stalls $word; the feed reached $worst% but only $sampled of them have a copy sample at the time, so the feed line does not cover the rest
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	$stalls ${if (stalls == 1) "freeze" else "freezes"} while the stream pulled only
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	$stalls ${if (stalls == 1) "stall" else "stalls"}
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	$stalls freezes with no copy-rate sample at the time — the feed line above is from
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	$stalls freezes with no copy-rate samples — the copy line needs Detailed playback logging on
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	$timeouts of ${probes.size} did not answer in 3s
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	$worst% without starving the picture, so it does not explain these
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	${"%.1f".format(Locale.ROOT, frozen / 1000.0)}s frozen
@@ -7046,8 +7052,10 @@
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	${it.second}s
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	${m.groupValues[2]} Mbps · ${m.groupValues[3]}
 2	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	${minutes}m
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	${oneDecimal(pulled.avgMbps)} for the run — the provider stopped feeding it, not your connection
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	${oneDecimal(pulled.minMbps)} Mbps at ${clockStamp(pulled.atMs)} against
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	${stalledSessions.size} of ${sessions.size} sessions — named below, because one ring
-10	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	%.1f
+11	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	%.1f
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	%d:%02d
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	%d:%02d:%02d
 2	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	' ->
@@ -7086,8 +7094,8 @@
 1	regex	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	engine: tune '([^']+)'
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	feed: min ${sorted.first()}% · median $median% over ${sorted.size} samples
 1	regex	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	first frame after (\\d+)ms
-2	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	freeze
-2	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	freezes
+3	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	freeze
+3	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	freezes
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	giving up: no picture
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	hardware
 1	regex	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	health posMs=\\d+ bufferMs=(\\d+)
@@ -7157,9 +7165,8 @@
 3	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	tune '
 2	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	under a minute
 4	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	unknown
-1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	verdict:
+2	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	verdict:
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	verdict: $stalls ${if (stalls == 1) "freeze" else "freezes"} in
-1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	verdict: $stalls freezes with no copy-rate samples — the copy line needs Detailed playback logging on
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	verdict: nothing to explain — no stalls recorded
 2	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	video decoder:
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	wifi at the stalls: down to ${low.dbm} dBm at ${clockStamp(low.at)} · link down to ${slow.mbps} Mbps

@@ -161,4 +161,43 @@ class ReportInsightsTest {
         assertTrue(lines[1], lines[1].contains("the stream ran dry"))
         assertTrue(lines[1], lines[1].contains("0.8 Mbps at 4:11:12 PM against 4.0 for the run"))
     }
+
+    /**
+     * 2026-12-10 9:08–9:24 PM on the S22, the first report from 1.4p: three freezes in 45 s on a
+     * 43 Mbps link at -41 dBm, every probe answered — and the copy line reading -39% and -41% while
+     * the bytes arrived at 1.6 Mbps and then 22.7 Mbps in the burst that followed. The verdict has
+     * to name that, because nothing else in the report distinguishes it from a dead radio.
+     */
+    private fun dryStream(): List<String> = buildList {
+        add("12-10 09:08:30.197 PM engine: tune 'MSG: ETV' -> exoplayer (setting) [EXO_FIRST]")
+        add("12-10 09:11:00.580 PM wifi: -43dBm 43Mbps 5GHz HS22")
+        add("12-10 09:11:00.671 PM probe: 89ms")
+        add("12-10 09:11:30.683 PM data: 174 MB pulled · 58.5 MB/min · 8.2 Mbps average")
+        add("12-10 09:12:00.703 PM data: 193 MB pulled · 55.5 MB/min · 7.8 Mbps average")
+        add("12-10 09:12:02.968 PM probe: 2253ms")
+        add("12-10 09:12:06.970 PM copy: -1% of realtime (-143ms media in 8269ms wall) · piece 112")
+        add("12-10 09:12:24.685 PM state_changed state=BUFFERING playWhenReady=true isPlaying=false pos=232447")
+        add("12-10 09:12:24.689 PM engine: 'MSG: ETV' stopped playing (state=LOADING) — 15s to recover")
+        add("12-10 09:12:24.691 PM stallWatchdog armed (3000ms)")
+        add("12-10 09:12:32.987 PM data: 202 MB pulled · 50.4 MB/min · 7.0 Mbps average")
+        add("12-10 09:13:03.011 PM data: 214 MB pulled · 47.4 MB/min · 6.6 Mbps average")
+        add("12-10 09:13:33.147 PM data: 220 MB pulled · 43.8 MB/min · 6.1 Mbps average")
+        add("12-10 09:13:33.154 PM wifi: -44dBm 43Mbps 5GHz HS22")
+        add("12-10 09:13:08.991 PM engine: 'MSG: ETV' stopped playing (state=LOADING) — 15s to recover")
+        add("12-10 09:13:08.993 PM stallWatchdog armed (3000ms)")
+        add("12-10 09:14:03.171 PM data: 305 MB pulled · 55.4 MB/min · 7.7 Mbps average")
+        add("12-10 09:14:27.107 PM state_changed state=READY playWhenReady=true isPlaying=true pos=0 buffered=1974")
+        add("12-10 09:20:05.571 PM probe: 1439ms")
+    }
+
+    @Test
+    fun `a dry stream on a healthy link is named by the bytes, not the radio`() {
+        val summary = ReportInsights.summary(dryStream())
+        val verdict = summary.first { it.startsWith("verdict: ") }
+        assertTrue(verdict, verdict.contains("stream pulled only 1.6 Mbps"))
+        assertTrue(verdict, verdict.contains("at 9:13:33 PM"))
+        assertTrue(verdict, verdict.contains("against 6.9 for the run"))
+        assertTrue(verdict, verdict.contains("the provider stopped feeding it, not your connection"))
+        assertFalse(verdict, verdict.contains("connection under it"))
+    }
 }

@@ -9,6 +9,14 @@
 > in one bolded line of its own (e.g. **Database v46 · Backup v24 · Breaking**). The detail — what,
 > why, files and verification — belongs in the commit message, never here.
 
+## core-1.0.72-rayge.40 — 2026-12-10
+
+### 🐛 Fixes
+
+- **A rejoin only cuts the picture when it gains at least four seconds**
+- **A stream that ran dry on a healthy link is named by the bytes pulled, not by the radio**
+- **A report no longer prints an old install's crash stack as if it were this build's**
+
 ## core-1.0.72-rayge.39 — 2026-12-10
 
 ### 🐛 Fixes

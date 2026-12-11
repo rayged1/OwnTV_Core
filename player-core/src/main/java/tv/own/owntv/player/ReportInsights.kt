@@ -404,18 +404,31 @@ internal object ReportInsights {
                     "can hold several different events"
                 out += stalledSessions
             } else {
-                out += "verdict: " + verdict(
-                    stalls = stalls,
-                    worst = sorted.first(),
-                    sampled = sampled,
-                    of = stallStamps.size,
-                    radioOk = radioOk,
-                    probesOk = probesOk,
-                    minLeadMs = leads.minOrNull(),
-                )
+                // The link and the provider's host both look fine, but the bytes arrived dry: that is
+                // the one case the copy-rate and the read-ahead cannot tell apart, and it is the one
+                // Ray actually had — 2026-12-10 9:13 PM, 1.6 Mbps pulled on a 43 Mbps link while the
+                // playhead drained to 0.5 s. Name the bytes, not the radio.
+                out += "verdict: " + (
+                    dryVerdict(stalls, pulledRate(stamped.map { it.second }), radioOk, probesOk)
+                        ?: verdict(
+                            stalls = stalls,
+                            worst = sorted.first(),
+                            sampled = sampled,
+                            of = stallStamps.size,
+                            radioOk = radioOk,
+                            probesOk = probesOk,
+                            minLeadMs = leads.minOrNull(),
+                        )
+                    )
             }
         } else if (stalls > 0) {
-            out += "verdict: $stalls freezes with no copy-rate samples — the copy line needs Detailed playback logging on"
+            // No usable copy-rate sample — which is exactly what a fully re-anchored copy produces,
+            // since its media delta is negative and the sample line is skipped. The byte deltas still
+            // answer the question, so ask them before blaming the logging level.
+            out += "verdict: " + (
+                dryVerdict(stalls, pulledRate(stamped.map { it.second }), radioOk, probesOk)
+                    ?: "$stalls freezes with no copy-rate samples — the copy line needs Detailed playback logging on"
+                )
         } else {
             out += "verdict: nothing to explain — no stalls recorded"
         }
@@ -624,6 +637,25 @@ internal object ReportInsights {
         if (min == Double.MAX_VALUE) return null
         return Pull(min.coerceAtLeast(0.0), atMin, avg)
     }
+
+    /**
+     * The one sentence a clean-looking link and a starved playhead add up to.
+     *
+     * Null unless the bytes prove it: the radio and the probes have to be clean, and the slowest
+     * window the copy pulled in has to be under 40% of the run's own average. On 2026-12-10 9:13 PM
+     * that window was 1.6 Mbps against 7.1 Mbps — 90 s of arithmetic nobody should have to do by hand.
+     */
+    private fun dryVerdict(stalls: Int, pulled: Pull?, radioOk: Boolean?, probesOk: Boolean?): String? {
+        if (stalls <= 0 || pulled == null) return null
+        if (radioOk != true || probesOk != true) return null
+        if (pulled.avgMbps <= 0.5 || pulled.minMbps >= pulled.avgMbps * 0.4) return null
+        return "$stalls ${if (stalls == 1) "freeze" else "freezes"} while the stream pulled only " +
+            "${oneDecimal(pulled.minMbps)} Mbps at ${clockStamp(pulled.atMs)} against " +
+            "${oneDecimal(pulled.avgMbps)} for the run — the provider stopped feeding it, not your connection"
+    }
+
+    /** One decimal place for a Mbps figure, in a fixed locale so a phone's locale cannot print 1,6. */
+    private fun oneDecimal(value: Double): String = "%.1f".format(Locale.ROOT, value)
 
     private fun batteryAndThermal(context: Context): String? {
         val power = context.getSystemService(Context.POWER_SERVICE) as? PowerManager ?: return null

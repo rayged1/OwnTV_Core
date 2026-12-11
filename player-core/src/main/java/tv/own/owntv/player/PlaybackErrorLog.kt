@@ -327,11 +327,24 @@ object PlaybackErrorLog {
                 appendLine()
             }
             // The crash comes first: it is the only part of this report that survives the process
-            // dying, and it is the reason most people are asked to export at all.
-            tv.own.owntv.core.util.CrashRecorder.read(appContext)?.let {
-                appendLine("--- last crash ---")
-                appendLine(it)
-                appendLine()
+            // dying, and it is the reason most people are asked to export at all. A crash recorded by
+            // a DIFFERENT build gets one line, not its stack: the 1.39z Wi-Fi crash sat at the top of
+            // every report for a week after 1.40 fixed it, which reads as "still crashing" and buries
+            // whatever the current build is doing.
+            tv.own.owntv.core.util.CrashRecorder.read(appContext)?.let { crash ->
+                val running = runCatching {
+                    appContext.packageManager.getPackageInfo(appContext.packageName, 0).versionName
+                }.getOrNull()?.takeIf { it.isNotBlank() }
+                val header = crash.lineSequence().firstOrNull().orEmpty()
+                if (running == null || header.contains(" $running ")) {
+                    appendLine("--- last crash ---")
+                    appendLine(crash)
+                    appendLine()
+                } else {
+                    appendLine("--- last crash ---")
+                    appendLine("none on this build ($running) — the recorded one is from an older install: $header")
+                    appendLine()
+                }
             }
             read(appContext).forEach { e ->
                 appendLine("[${stamp.format(java.util.Date(e.atMs))}] ${e.kind} · ${e.engine} · ${if (e.live) "live" else "vod"}")
