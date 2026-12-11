@@ -97,10 +97,16 @@ internal object ReportInsights {
             }
         }
         lines.lastOrNull { it.contains("copy: ") }?.let { line ->
-            val percent = COPY_PERCENT.find(line)?.groupValues?.get(1)
             val piece = PIECE.find(line)?.groupValues?.get(1)
-            if (percent != null) {
-                out += "copy: $percent% of realtime" + (piece?.let { " · piece $it" } ?: "")
+            val percent = COPY_PERCENT.find(line)?.groupValues?.get(1)
+            // "copy: -41% of realtime (-3351ms media in 8003ms wall) · piece 127" — the copy's own edge
+            // moved backwards, which is the provider re-anchoring the stream, not a slow feed. The
+            // percentage reads as nonsense and the old pattern skipped the line entirely, so say it.
+            val back = COPY_REANCHOR.find(line)?.groupValues?.get(1)?.toLongOrNull()
+            when {
+                percent != null -> out += "copy: $percent% of realtime" + (piece?.let { " · piece $it" } ?: "")
+                back != null -> out += "copy: the stream re-anchored, the copy went back " +
+                    "${"%.1f".format(Locale.ROOT, -back / 1000.0)}s" + (piece?.let { " · piece $it" } ?: "")
             }
         }
         // "video decoder: c2.qti.avc.decoder (hardware, init 74ms) 1920x1080"
@@ -310,8 +316,17 @@ internal object ReportInsights {
             val timeouts = probes.count { it.ms == null }
             if (answered.isNotEmpty()) {
                 val sorted = answered.sorted()
-                out += "probe: median ${sorted[sorted.size / 2]}ms to the provider's host · " +
-                    "$timeouts of ${probes.size} did not answer in 3s"
+                val median = sorted[sorted.size / 2]
+                // The median is the wrong headline on its own: 2026-12-10 9:12 PM on the S22 read
+                // "median 107ms · 0 of 15 did not answer" while one connect took 2253ms, 22 s before
+                // the first stall — and the 1439ms one 30 s before the next dip. A probe that answers
+                // in two seconds is not the provider being healthy, so the worst one is named too.
+                val worst = probes.maxByOrNull { it.ms ?: 0L }
+                val slow = answered.count { it >= PROBE_SLOW_MS }
+                out += "probe: median ${median}ms to the provider's host" +
+                    (worst?.ms?.let { " · worst ${it}ms at ${clockStamp(worst.at)}" } ?: "") +
+                    (if (slow > 0) " · $slow of ${probes.size} over ${PROBE_SLOW_MS / 1000}s" else "") +
+                    " · $timeouts of ${probes.size} did not answer in 3s"
             } else {
                 out += "probe: the provider's host never answered (${probes.size} tries)"
             }
@@ -807,6 +822,15 @@ internal object ReportInsights {
     private val STAMP = Regex("""^(\d{2})-(\d{2}) (\d{2}):(\d{2}):(\d{2})\.(\d{3})(?: (AM|PM))?""")
     private val BEHIND = Regex("""(\d+)ms behind live""")
     private val COPY_PERCENT = Regex("""copy: (\d+)% of realtime""")
+
+    /**
+     * `copy: -41% of realtime (-3351ms media in 8003ms wall)` — the copy's edge went backwards.
+     *
+     * Seen for 30 straight seconds on 2026-12-10 9:12–9:13 PM while the piece counter climbed 112 →
+     * 127: the provider was re-delivering an earlier point in its own timeline, which is a restart of
+     * the stream and not a slow one. Group 1 is the negative media delta in ms.
+     */
+    private val COPY_REANCHOR = Regex("""copy: -\d+% of realtime \((-\d+)ms media in \d+ms wall\)""")
     /** `health … bufferMs=…` — the duration of picture in hand ahead of the playhead. */
     private val LEAD = Regex("""health posMs=\d+ bufferMs=(\d+)""")
     /**
@@ -861,6 +885,14 @@ internal object ReportInsights {
 
     /** Past this, the picture is not live TV any more; one sample interval of slack is not late. */
     private const val LATE_BEHIND_MS = 15_000L
+
+    /**
+     * A connect to the provider's host this slow is the host being busy, not a healthy answer.
+     *
+     * 1 s: on 2026-12-10 the two worst probes (2253 ms at 9:12:02 PM, 1439 ms at 9:20:05 PM) each
+     * preceded a collapse in the pulled rate, while the sample median stayed at 107 ms.
+     */
+    private const val PROBE_SLOW_MS = 1_000L
 
     /**
      * `timeshift: the saved copy lost 28s at a hole — the picture is back at the live edge`, written by

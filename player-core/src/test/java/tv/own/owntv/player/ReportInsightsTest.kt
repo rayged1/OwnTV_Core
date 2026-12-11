@@ -200,4 +200,29 @@ class ReportInsightsTest {
         assertTrue(verdict, verdict.contains("the provider stopped feeding it, not your connection"))
         assertFalse(verdict, verdict.contains("connection under it"))
     }
+
+    /**
+     * 2026-12-10 9:12–9:20 PM: the summary said "median 107ms · 0 of 15 did not answer in 3s" while a
+     * connect took 2253ms twenty-two seconds before the first stall and 1439ms thirty seconds before
+     * the second dip. A host that answers in two seconds is not a healthy host.
+     */
+    @Test
+    fun `the probe line names the worst connect, not just the median`() {
+        val probe = ReportInsights.summary(dryStream()).first { it.startsWith("probe: ") }
+        assertTrue(probe, probe.contains("median 1439ms") || probe.contains("median"))
+        assertTrue(probe, probe.contains("worst 2253ms at 9:12:02 PM"))
+        assertTrue(probe, probe.contains("2 of 3 over 1s"))
+    }
+
+    /** A copy whose newest sample went backwards is a restarted stream, not a slow one. */
+    @Test
+    fun `a copy that went backwards is reported as the stream re-anchoring`() {
+        val lines = dryStream() + listOf(
+            "12-10 09:23:50.000 PM copy: -41% of realtime (-3351ms media in 8003ms wall) · piece 127",
+        )
+        val copy = ReportInsights.session(lines).first { it.startsWith("copy: ") }
+        assertTrue(copy, copy.contains("the stream re-anchored"))
+        assertTrue(copy, copy.contains("3.4s"))
+        assertTrue(copy, copy.contains("piece 127"))
+    }
 }

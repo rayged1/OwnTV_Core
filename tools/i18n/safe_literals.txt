@@ -7029,7 +7029,7 @@
 1	log	player-core/src/main/java/tv/own/owntv/player/PlayerDiagnostics.kt	timed out
 1	log	player-core/src/main/java/tv/own/owntv/player/PlayerDiagnostics.kt	timeout
 1	log	player-core/src/main/java/tv/own/owntv/player/PlayerDiagnostics.kt	unrecognized file format
-10	empty	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	\0
+13	empty	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	\0
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	$it%
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	$rewinds ${if (rewinds == 1) "rewind" else "rewinds"}
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	$rewinds rewinds · $rejoins rejoins
@@ -7043,8 +7043,8 @@
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	$stalls ${if (stalls == 1) "stall" else "stalls"}
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	$stalls freezes with no copy-rate sample at the time — the feed line above is from
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	$stalls freezes with no copy-rate samples — the copy line needs Detailed playback logging on
-1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	$timeouts of ${probes.size} did not answer in 3s
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	$worst% without starving the picture, so it does not explain these
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	${"%.1f".format(Locale.ROOT, -back / 1000.0)}s
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	${"%.1f".format(Locale.ROOT, frozen / 1000.0)}s frozen
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	${clockStamp(holeAfter.first)} and it went back to live
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	${clockStamp(pull.atMs)} against ${"%.1f".format(Locale.ROOT, pull.avgMbps)} for the run
@@ -7055,7 +7055,7 @@
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	${oneDecimal(pulled.avgMbps)} for the run — the provider stopped feeding it, not your connection
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	${oneDecimal(pulled.minMbps)} Mbps at ${clockStamp(pulled.atMs)} against
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	${stalledSessions.size} of ${sessions.size} sessions — named below, because one ring
-11	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	%.1f
+12	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	%.1f
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	%d:%02d
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	%d:%02d:%02d
 2	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	' ->
@@ -7084,6 +7084,8 @@
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	copy:
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	copy: $percent% of realtime
 1	regex	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	copy: (\\d+)% of realtime
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	copy: -\\d+% of realtime \\((-\\d+)ms media in \\d+ms wall\\)
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	copy: the stream re-anchored, the copy went back
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	critical
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	data:
 1	regex	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	data: (\\d+) MB pulled
@@ -7128,7 +7130,7 @@
 1	technical	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	probe:
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	probe: ${m.groupValues[1]}ms to the provider's host
 1	regex	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	probe: (?:(\\d+)ms|timeout)$
-1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	probe: median ${sorted[sorted.size / 2]}ms to the provider's host ·
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	probe: median ${median}ms to the provider's host
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	probe: the provider's host did not answer within 3s
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	probe: the provider's host never answered (${probes.size} tries)
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	probe: timeout
@@ -7176,18 +7178,21 @@
 1	regex	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	wifi: (-?\\d+)dBm (\\d+)Mbps (\\S+) (.+)$
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	·
 2	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	· $it
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	· $slow of ${probes.size} over ${PROBE_SLOW_MS / 1000}s
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	· $timeouts of ${probes.size} did not answer in 3s
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	· ${clockStamp(s.start)}–${clockStamp(s.end)} $name${facts.joinToString(" · ")} · $cause
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	· ${holes.size} holes (${holes.joinToString("+") { "${it.second}s" }} skipped)
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	· 1 hole (${holes.first().second}s skipped)
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	· ahead ${"%.1f".format(Locale.ROOT, ahead / 1000.0)}s
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	· at ${clockOf(position)}
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	· level ${worst.level} of 4 at the worst
-1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	· piece $it
+2	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	· piece $it
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	· power save on
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	· roamed
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	· roaming
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	· started $it
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	· thermal $it
+1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	· worst ${it}ms at ${clockStamp(worst.at)}
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	· worst at ${clockStamp(worst.at)}
 2	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	— rejoining
 1	log	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	— then rejoined the edge at ${clockStamp(rejoined)}

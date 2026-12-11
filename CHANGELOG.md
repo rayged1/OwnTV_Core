@@ -9,6 +9,13 @@
 > in one bolded line of its own (e.g. **Database v46 · Backup v24 · Breaking**). The detail — what,
 > why, files and verification — belongs in the commit message, never here.
 
+## core-1.0.72-rayge.41 — 2026-12-10
+
+### 🐛 Fixes
+
+- **The probe line reports the worst connect and how many were slow, not only the median**
+- **A copy that went backwards is reported as the provider re-anchoring the stream**
+
 ## core-1.0.72-rayge.40 — 2026-12-10
 
 ### 🐛 Fixes
