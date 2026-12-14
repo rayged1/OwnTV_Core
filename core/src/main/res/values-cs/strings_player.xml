@@ -8,6 +8,7 @@
     <string name="player_zoom_original">Původní (1:1)</string>
     <string name="player_zoom_force_16_9">Vynutit 16:9</string>
     <string name="player_zoom_force_4_3">Vynutit 4:3</string>
+    <string name="player_zoom_force_20_9">Vynutit 20:9</string>
     <string name="player_mini_top_left">Vlevo nahoře</string>
     <string name="player_mini_top_center">Uprostřed nahoře</string>
     <string name="player_mini_top_right">Vpravo nahoře</string>
@@ -56,6 +57,13 @@
     <string name="player_adjust">UPRAVIT</string>
     <string name="player_search_subtitles">Vyhledat na OpenSubtitles</string>
     <string name="player_select_local_subtitle">Vybrat místní soubor s titulky</string>
+    <string name="player_subtitle_find_in_folder">Najít ve složce</string>
+    <string name="player_subtitle_folder_title">Titulky ve složce</string>
+    <string name="player_subtitle_folder_choose">Vybrat složku s titulky</string>
+    <string name="player_subtitle_folder_change">Změnit složku</string>
+    <string name="player_subtitle_folder_empty">V této složce nejsou žádné soubory s titulky</string>
+    <string name="player_subtitle_folder_auto">Automaticky načíst odpovídající titulky</string>
+    <string name="player_subtitle_folder_auto_description">Film nebo epizoda bez vlastních titulků dostane jediný soubor odsud, který odpovídá jejímu názvu. Pokud odpovídá více souborů, nenačte se žádný.</string>
     <string name="player_no_tracks">Nejsou dostupné žádné stopy.</string>
     <string name="player_image_track"><xliff:g id="label">%1$s</xliff:g> · obrazové</string>
     <string name="player_av_sync">Synchronizace A/V</string>
@@ -336,4 +344,6 @@
     <string name="player_trailer_blocked_title">Tento trailer nelze v OwnTV přehrát</string>
     <string name="player_trailer_blocked_body">Vlastník povoluje přehrávání pouze na YouTube.</string>
     <string name="player_trailer_open_youtube">Otevřít v YouTube</string>
+    <string name="player_lock_screen">Zamknout obrazovku</string>
+    <string name="player_hold_to_unlock">Podržením odemknete</string>
 </resources>

@@ -27,6 +27,9 @@ class SettingsBackupCoverageTest {
         "tunneling_failed",
         // The latency of this device's own outputs; another device's HDMI or Bluetooth path differs.
         "audio_delay_by_output",
+        // The subtitle folder is a path or a storage grant on this device, meaningless on another one,
+        // and its automatic loading means nothing without it.
+        "subtitle_folder", "subtitle_folder_auto_load",
         "last_backup_at", "last_backup_bytes", "last_backup_encrypted", "last_backup_path",
         // When this device last asked for an update: restoring it elsewhere would claim a check that never ran.
         "last_update_check_at",
@@ -35,7 +38,7 @@ class SettingsBackupCoverageTest {
         // Backed up in their own BackupManager blocks, remapped to this device's playlists / EPG sources.
         "playlist_auto_refresh", "epg_auto_refresh", "epg_use_logos", "refresh_source_ids",
         // Exported only in their portable forms, per profile (the backup's "lastCategories" block).
-        "last_live_category", "last_movies_category", "last_series_category",
+        "last_live_category", "last_movies_category", "last_series_category", "last_guide_category",
         // Secrets: sealed into the encrypted section, or never written in plain text.
         "proxy_pass", "tmdb_api_key", "open_subtitles_api_key",
     )

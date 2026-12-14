@@ -120,6 +120,7 @@
     <string name="content_no_epg">Nincs EPG</string>
     <string name="content_live_day_time_range"><xliff:g id="day">%1$s</xliff:g> <xliff:g id="start">%2$s</xliff:g> – <xliff:g id="stop">%3$s</xliff:g></string>
     <string name="content_catchup">Visszanézés</string>
+    <string name="content_channel_archive">Archívum</string>
     <string name="content_play_external_short">Lejátszás külső lejátszóban</string>
     <string name="content_rename">Átnevezés</string>
     <string name="content_rename_channel">Csatorna átnevezése</string>
@@ -217,7 +218,7 @@
     <string name="content_epg_filter_hides_all">A jelenlegi szűrő minden csatornát elrejt. Módosítsa a rendezést a műsorújság megtekintéséhez.</string>
     <string name="content_epg_add_playlist">Adj hozzá egy lejátszási listát a műsorújság megjelenítéséhez.</string>
     <string name="content_epg_no_channels_query">Nincs műsorújság-csatorna erre: „<xliff:g id="query">%1$s</xliff:g>”.</string>
-    <string name="content_epg_mismatched_ids">Az EPG-adatok mentve vannak, de a csatornaazonosítóik nem egyeznek a csatornáid EPG-azonosítóival — ezek az EPG-adatok más szolgáltató csatornakínálatából származhatnak.</string>
+    <string name="content_epg_mismatched_ids">Az EPG-adatok mentve vannak, de a csatornaazonosítóik nem egyeznek a csatornáid EPG-azonosítóival. Használd az „EPG automatikus párosítása” funkciót, majd a még műsor nélküli csatornákat párosítsd a menüjükben az „EPG párosítása” lehetőséggel.</string>
     <string name="content_epg_catchup_unavailable">Ehhez a csatornához nem érhető el visszanézés.</string>
     <string name="content_epg_matched_no_programmes">Párosítva — de ez az EPG-csatorna jelenleg még nem tartalmaz műsorokat az EPG-adatokban.</string>
     <string name="content_epg_add_playlist_first">Először adj hozzá egy lejátszási listát.</string>

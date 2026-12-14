@@ -120,6 +120,7 @@
     <string name="content_no_epg">EPG yok</string>
     <string name="content_live_day_time_range"><xliff:g id="day">%1$s</xliff:g> <xliff:g id="start">%2$s</xliff:g> – <xliff:g id="stop">%3$s</xliff:g></string>
     <string name="content_catchup">Geri izleme</string>
+    <string name="content_channel_archive">Arşiv</string>
     <string name="content_play_external_short">Harici oynatıcıda oynat</string>
     <string name="content_rename">Yeniden adlandır</string>
     <string name="content_rename_channel">Kanalı yeniden adlandır</string>
@@ -217,7 +218,7 @@
     <string name="content_epg_filter_hides_all">Geçerli filtre tüm kanalları gizliyor. Rehberi görmek için sıralamayı değiştirin.</string>
     <string name="content_epg_add_playlist">Rehberi görmek için bir oynatma listesi ekleyin.</string>
     <string name="content_epg_no_channels_query">“<xliff:g id="query">%1$s</xliff:g>” için rehber kanalı bulunamadı.</string>
-    <string name="content_epg_mismatched_ids">Rehber verileri kayıtlı ancak kanal kimlikleri kanallarınızın EPG kimlikleriyle eşleşmiyor — bu EPG akışı farklı bir sağlayıcının kanal listesine ait olabilir.</string>
+    <string name="content_epg_mismatched_ids">Rehber verileri kayıtlı ancak kanal kimlikleri kanallarınızın EPG kimlikleriyle eşleşmiyor. “EPG\'yi otomatik eşleştir” seçeneğini kullanın, ardından hâlâ rehberi olmayan her kanalı menüsündeki “EPG\'yi eşleştir” seçeneğiyle eşleştirin.</string>
     <string name="content_epg_catchup_unavailable">Bu kanal için geri izleme kullanılamıyor.</string>
     <string name="content_epg_matched_no_programmes">Eşleştirildi — ancak bu rehber kanalının EPG akışında henüz güncel program yok.</string>
     <string name="content_epg_add_playlist_first">Önce bir oynatma listesi ekleyin.</string>

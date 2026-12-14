@@ -29,6 +29,8 @@ android {
         // whole debugging rounds, and the app only ever sees the resolved AAR version.
         buildConfigField("String", "CORE_VERSION", "\"${rootProject.extra["coreVersion"]}\"")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        // Core's own version, for state that must not outlive the core that wrote it (provider lessons).
+        buildConfigField("String", "CORE_VERSION", "\"${project.version}\"")
     }
 
     buildFeatures {

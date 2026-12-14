@@ -112,6 +112,7 @@
     <string name="content_no_epg">无电子节目指南（EPG）</string>
     <string name="content_live_day_time_range"><xliff:g id="day">%1$s</xliff:g> <xliff:g id="start">%2$s</xliff:g> – <xliff:g id="stop">%3$s</xliff:g></string>
     <string name="content_catchup">回看</string>
+    <string name="content_channel_archive">存档</string>
     <string name="content_play_external_short">在外部播放器中播放</string>
     <string name="content_rename">重命名</string>
     <string name="content_rename_channel">重命名频道</string>
@@ -209,7 +210,7 @@
     <string name="content_epg_filter_hides_all">当前筛选条件隐藏了所有频道。更改排序方式即可查看节目单。</string>
     <string name="content_epg_add_playlist">添加播放列表以查看节目指南。</string>
     <string name="content_epg_no_channels_query">未找到与“<xliff:g id="query">%1$s</xliff:g>”相关的节目指南频道。</string>
-    <string name="content_epg_mismatched_ids">节目指南数据已存储，但其中的频道 ID 与您的频道电子节目指南（EPG）ID 不匹配——此电子节目指南（EPG）数据源可能属于其他服务提供商的频道阵容。</string>
+    <string name="content_epg_mismatched_ids">节目指南数据已存储，但其中的频道 ID 与您的频道电子节目指南（EPG）ID 不匹配。请使用“自动匹配电子节目指南（EPG）”，然后在仍没有节目指南的频道菜单中选择“匹配电子节目指南（EPG）”进行匹配。</string>
     <string name="content_epg_catchup_unavailable">此频道不支持回看。</string>
     <string name="content_epg_matched_no_programmes">已匹配——但此节目指南频道的电子节目指南（EPG）数据源中暂时没有当前节目。</string>
     <string name="content_epg_add_playlist_first">请先添加播放列表。</string>

@@ -8,6 +8,7 @@
     <string name="player_zoom_original">Originale (1:1)</string>
     <string name="player_zoom_force_16_9">Forza 16:9</string>
     <string name="player_zoom_force_4_3">Forza 4:3</string>
+    <string name="player_zoom_force_20_9">Forza 20:9</string>
     <string name="player_mini_top_left">In alto a sinistra</string>
     <string name="player_mini_top_center">In alto al centro</string>
     <string name="player_mini_top_right">In alto a destra</string>
@@ -56,6 +57,13 @@
     <string name="player_adjust">REGOLA</string>
     <string name="player_search_subtitles">Cerca su OpenSubtitles</string>
     <string name="player_select_local_subtitle">Seleziona un file di sottotitoli locale</string>
+    <string name="player_subtitle_find_in_folder">Cerca nella cartella</string>
+    <string name="player_subtitle_folder_title">Sottotitoli nella cartella</string>
+    <string name="player_subtitle_folder_choose">Scegli la cartella dei sottotitoli</string>
+    <string name="player_subtitle_folder_change">Cambia cartella</string>
+    <string name="player_subtitle_folder_empty">Nessun file di sottotitoli in questa cartella</string>
+    <string name="player_subtitle_folder_auto">Carica automaticamente il sottotitolo corrispondente</string>
+    <string name="player_subtitle_folder_auto_description">Un film o un episodio senza sottotitoli propri riceve l\'unico file di qui che corrisponde al suo nome. Se ne corrispondono diversi, non ne viene caricato nessuno.</string>
     <string name="player_no_tracks">Nessuna traccia disponibile.</string>
     <string name="player_image_track"><xliff:g id="label">%1$s</xliff:g> · immagine</string>
     <string name="player_av_sync">Sincronizzazione A/V</string>
@@ -327,4 +335,6 @@
     <string name="player_trailer_blocked_title">Questo trailer non può essere riprodotto in OwnTV</string>
     <string name="player_trailer_blocked_body">Il proprietario ne consente la riproduzione solo su YouTube.</string>
     <string name="player_trailer_open_youtube">Apri in YouTube</string>
+    <string name="player_lock_screen">Blocca schermo</string>
+    <string name="player_hold_to_unlock">Tieni premuto per sbloccare</string>
 </resources>

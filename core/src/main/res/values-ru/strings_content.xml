@@ -136,6 +136,7 @@
     <string name="content_no_epg">Нет данных EPG</string>
     <string name="content_live_day_time_range"><xliff:g id="day">%1$s</xliff:g> <xliff:g id="start">%2$s</xliff:g> – <xliff:g id="stop">%3$s</xliff:g></string>
     <string name="content_catchup">Архив</string>
+    <string name="content_channel_archive">Архив</string>
     <string name="content_play_external_short">Воспроизвести во внешнем плеере</string>
     <string name="content_rename">Переименовать</string>
     <string name="content_rename_channel">Переименовать канал</string>
@@ -233,7 +234,7 @@
     <string name="content_epg_filter_hides_all">Текущий фильтр скрывает все каналы. Измените сортировку, чтобы увидеть телепрограмму.</string>
     <string name="content_epg_add_playlist">Добавьте плейлист, чтобы увидеть программу передач.</string>
     <string name="content_epg_no_channels_query">По запросу «<xliff:g id="query">%1$s</xliff:g>» каналы программы передач не найдены.</string>
-    <string name="content_epg_mismatched_ids">Данные программы передач сохранены, но идентификаторы её каналов не совпадают с идентификаторами EPG ваших каналов — возможно, этот источник EPG предназначен для другого набора каналов поставщика.</string>
+    <string name="content_epg_mismatched_ids">Данные программы передач сохранены, но идентификаторы её каналов не совпадают с идентификаторами EPG ваших каналов. Воспользуйтесь «Автосопоставление EPG», а затем сопоставьте каждый канал, который всё ещё без программы, через «Сопоставить EPG» в его меню.</string>
     <string name="content_epg_catchup_unavailable">Архив для этого канала недоступен.</string>
     <string name="content_epg_matched_no_programmes">Сопоставление выполнено, но в источнике EPG пока нет текущих телепередач для этого канала программы передач.</string>
     <string name="content_epg_add_playlist_first">Сначала добавьте плейлист.</string>

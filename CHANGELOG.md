@@ -9,6 +9,12 @@
 > in one bolded line of its own (e.g. **Database v46 · Backup v24 · Breaking**). The detail — what,
 > why, files and verification — belongs in the commit message, never here.
 
+## core-1.0.72-rayge.43 — 2026-12-14
+
+- **Upstream 1.0.72 merged in: Flussonic catch-up with a VOD playlist and a fallback, "Prefer HLS for catch-up", episode pictures, D-pad Up/Down in the live player, category locks that survive a Merge restore, Force 20:9**
+- **Ukrainian and Central Kurdish added**
+- **Database 53 → 57: the per-item A/V delay now lives only in `playback_quirks`, and names are indexed in every alphabet**
+
 ## core-1.0.72-rayge.42 — 2026-12-13
 
 - **A player rebuild reopens at the live edge instead of the stored piece it last played**
@@ -143,6 +149,68 @@
 ### ✨ New features
 
 - **Daily sync window — refresh every source together, once a day**
+## core-1.0.72 — 2026-11-22
+
+**Database v57 · Backup v28**
+
+### ✨ New features
+
+- **📅 TV Guide remembers its own category, per profile** (community PR #86 by @Quad-Plex)
+- **🗂️ Favorites and History show their sort as "Newest first" in both apps** (rebuilt from community PR #85 by @Quad-Plex)
+- **🔒 Phone player: screen lock strings in every language**
+- **🌍 Central Kurdish added to the translation catalogue (#82)**
+- **🌍 Ukrainian and Central Kurdish ship in both apps (#90, #91)**
+- **📼 "Prefer HLS for catch-up", per playlist**
+- **🎓 Sports: every college team and game, and team search across all leagues of a sport**
+- **📊 Sports: standings columns that fit each sport**
+- **🔤 Search and A–Z ignore letter case in every alphabet, guide titles included** (A–Z idea from community PR #85 by @Quad-Plex)
+- **👤 Zoom, text size and recent searches per profile**
+- **📂 Subtitles: "Find in folder" and "Load matching subtitle automatically"**
+- **⏳ "Performing database migration" screen while an update converts the database**
+- **🎮 Player buttons: choose what D-pad Up/Down do in the live player** (community PR ahXN00/OwnTV#382 by @Pax24fr)
+- **🖼️ Episodes keep the provider's own picture (ahXN00/OwnTV#367)**
+- **🖥️ Player zoom: Force 20:9** (ahXN00/OwnTV#378)
+
+### 🐛 Fixes
+
+- **🔒 A Merge restore or a local sync no longer removes a category lock**
+- **📼 Catch-up: no more frame drops after a programme that failed to open**
+- **📅 Guide: the "ids don't match" notice says to use Auto-match EPG, then Match EPG**
+- **📼 Catch-up: HEVC programmes decode in hardware**
+- **🗂️ Xtream: items a category request returns without a category land in that category**
+- **🔤 Local subtitles: UTF-8 files no longer read as Chinese**
+- **⏺️ App update: the recordings re-arm no longer gets the app killed during a database migration**
+- **📼 Catch-up: a programme that keeps dropping frames switches to a faster decoding path by itself**
+- **🧾 Playback report: says which decoder mpv used**
+- **🏒 Sports: "Starting soon" shows today's games, not yesterday's, after midnight**
+- **🏈 Sports: NFL, NBA, NHL, MLB and college team pages list their games again**
+- **🏈 Sports: college tables show each team's real record**
+- **🏈 Sports: a followed college team opens its own league, not the NFL**
+- **📊 Sports: a team page's table no longer disappears after a refresh**
+- **🌍 Central Kurdish: the rest of the app translated**
+- **📺 Catch-up on Flussonic with "Prefer HLS for catch-up": a past programme shows its full length and can be sought** (community PR #93 by @Sekator778)
+- **📅 Guide: a channel matched by hand gets its programmes and past days even when the downloaded guide is old** (reported in PR #380 by @Sekator778)
+- **📼 Catch-up: a channel's past days fill in from the provider's archive when the downloaded guide stopped early**
+- **📼 Catch-up: a programme ExoPlayer could not start no longer puts later catch-up on mpv into software decoding**
+- **📼 Catch-up: switching a programme from mpv to ExoPlayer starts it at once, in hardware, instead of after 12 seconds in software**
+- **⏪ Timeshift: leaving a channel while it is still opening no longer leaves its download running**
+- **⏱️ Timeshift: "Give up after" now counts the wait for the saved copy**
+- **▶️ Timeshift: "Resume" on a channel you came back to no longer freezes after half a minute**
+- **🔀 Live TV: the engine button during an automatic switch no longer starts both engines**
+- **🔁 Live TV: the switch back to ExoPlayer after mpv fails is no longer lost on one-connection providers**
+- **🎬 Films: picking another film during a switch to ExoPlayer no longer starts the previous one over it**
+- **🧩 Multiview: a tile with no decoder left shows its message at once**
+- **📡 Live TV on ExoPlayer: a late retry or answer from the previous tune no longer touches the new one**
+- **🔊 mpv: the stereo fallback reloads safely, and a stopped stream can no longer clear its error message**
+- **🏠 Live TV: pressing Home while a channel opens no longer plays it behind the home screen; it comes back on return**
+- **🌐 mpv: a live channel stopped by a network drop resumes by itself when the network returns**
+- **🔁 Live TV: a channel mpv loses mid-play is tried once on ExoPlayer before the error shows**
+- **🧠 Live TV: what the app learns about a provider is kept for a week, so the first channel after a restart opens the right way**
+- **🔒 Live TV: a provider whose certificate ExoPlayer refuses opens on mpv straight away**
+- **⏪ Timeshift: a channel whose provider still counts the previous connection is saved after a short wait instead of dropped**
+- **📶 Live TV on ExoPlayer: after a network drop, a provider still holding the old connection is waited out instead of giving up**
+- **🎬 Films: a film mpv cannot open now switches to ExoPlayer instead of loading forever**
+- **🌈 "Prefer SDR" now also works on mpv**
 
 ## core-1.0.71 — 2026-11-09
 

@@ -112,6 +112,7 @@
     <string name="content_no_epg">EPG 없음</string>
     <string name="content_live_day_time_range"><xliff:g id="day">%1$s</xliff:g> <xliff:g id="start">%2$s</xliff:g> – <xliff:g id="stop">%3$s</xliff:g></string>
     <string name="content_catchup">다시보기</string>
+    <string name="content_channel_archive">아카이브</string>
     <string name="content_play_external_short">외부 플레이어에서 재생</string>
     <string name="content_rename">이름 변경</string>
     <string name="content_rename_channel">채널 이름 변경</string>
@@ -209,7 +210,7 @@
     <string name="content_epg_filter_hides_all">현재 필터가 모든 채널을 숨기고 있습니다. 정렬을 바꾸면 편성표가 표시됩니다.</string>
     <string name="content_epg_add_playlist">편성표를 보려면 플레이리스트를 추가하세요.</string>
     <string name="content_epg_no_channels_query">“<xliff:g id="query">%1$s</xliff:g>”에 대한 편성표 채널을 찾지 못했습니다.</string>
-    <string name="content_epg_mismatched_ids">편성표 데이터는 저장되어 있지만 해당 채널 ID가 채널의 EPG ID와 일치하지 않습니다. 이 EPG 피드는 다른 제공업체의 채널 구성용일 수 있습니다.</string>
+    <string name="content_epg_mismatched_ids">편성표 데이터는 저장되어 있지만 해당 채널 ID가 채널의 EPG ID와 일치하지 않습니다. “EPG 자동 연결”을 사용한 다음, 아직 편성표가 없는 채널은 해당 채널 메뉴의 “EPG 연결”로 연결하세요.</string>
     <string name="content_epg_catchup_unavailable">이 채널에서는 다시보기를 사용할 수 없습니다.</string>
     <string name="content_epg_matched_no_programmes">연결되었지만 이 편성표 채널의 EPG 피드에는 아직 현재 프로그램이 없습니다.</string>
     <string name="content_epg_add_playlist_first">먼저 플레이리스트를 추가하세요.</string>

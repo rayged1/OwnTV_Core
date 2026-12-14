@@ -120,6 +120,7 @@
     <string name="content_no_epg">Ingen EPG</string>
     <string name="content_live_day_time_range"><xliff:g id="day">%1$s</xliff:g> <xliff:g id="start">%2$s</xliff:g> – <xliff:g id="stop">%3$s</xliff:g></string>
     <string name="content_catchup">Arkiv</string>
+    <string name="content_channel_archive">Arkiv</string>
     <string name="content_play_external_short">Afspil i ekstern afspiller</string>
     <string name="content_rename">Omdøb</string>
     <string name="content_rename_channel">Omdøb kanal</string>
@@ -217,7 +218,7 @@
     <string name="content_epg_filter_hides_all">Alle kanaler er skjult af det aktuelle filter. Skift sortering for at se guiden.</string>
     <string name="content_epg_add_playlist">Tilføj en afspilningsliste for at se programguiden.</string>
     <string name="content_epg_no_channels_query">Der blev ikke fundet nogen kanaler i programguiden for “<xliff:g id="query">%1$s</xliff:g>”.</string>
-    <string name="content_epg_mismatched_ids">Programguidedata er gemt, men deres kanal-id\'er matcher ikke dine kanalers EPG-id\'er — dette EPG-feed tilhører muligvis en anden kanalpakke fra udbyderen.</string>
+    <string name="content_epg_mismatched_ids">Programguidedata er gemt, men deres kanal-id\'er matcher ikke dine kanalers EPG-id\'er. Brug “Match EPG automatisk”, og match derefter hver kanal, der stadig mangler en guide, med “Match EPG” i dens menu.</string>
     <string name="content_epg_catchup_unavailable">Arkiv er ikke tilgængeligt for denne kanal.</string>
     <string name="content_epg_matched_no_programmes">Matchet — men denne kanal i programguiden har endnu ingen aktuelle programmer i EPG-feedet.</string>
     <string name="content_epg_add_playlist_first">Tilføj først en afspilningsliste.</string>

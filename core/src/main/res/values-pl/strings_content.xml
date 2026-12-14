@@ -136,6 +136,7 @@
     <string name="content_no_epg">Brak EPG</string>
     <string name="content_live_day_time_range"><xliff:g id="day">%1$s</xliff:g> <xliff:g id="start">%2$s</xliff:g> – <xliff:g id="stop">%3$s</xliff:g></string>
     <string name="content_catchup">Oglądanie wstecz</string>
+    <string name="content_channel_archive">Archiwum</string>
     <string name="content_play_external_short">Odtwórz w odtwarzaczu zewnętrznym</string>
     <string name="content_rename">Zmień nazwę</string>
     <string name="content_rename_channel">Zmień nazwę kanału</string>
@@ -233,7 +234,7 @@
     <string name="content_epg_filter_hides_all">Bieżący filtr ukrywa wszystkie kanały. Zmień sortowanie, aby zobaczyć program.</string>
     <string name="content_epg_add_playlist">Dodaj listę odtwarzania, aby zobaczyć przewodnik.</string>
     <string name="content_epg_no_channels_query">Nie znaleziono kanałów przewodnika dla „<xliff:g id="query">%1$s</xliff:g>”.</string>
-    <string name="content_epg_mismatched_ids">Dane przewodnika są zapisane, ale zawarte w nich identyfikatory kanałów nie pasują do identyfikatorów EPG Twoich kanałów — to źródło EPG może dotyczyć innej oferty kanałów dostawcy.</string>
+    <string name="content_epg_mismatched_ids">Dane przewodnika są zapisane, ale zawarte w nich identyfikatory kanałów nie pasują do identyfikatorów EPG Twoich kanałów. Użyj opcji „Automatycznie dopasuj EPG”, a potem dopasuj każdy kanał, który nadal nie ma przewodnika, opcją „Dopasuj EPG” w jego menu.</string>
     <string name="content_epg_catchup_unavailable">Oglądanie wstecz nie jest dostępne dla tego kanału.</string>
     <string name="content_epg_matched_no_programmes">Dopasowano — ale ten kanał przewodnika nie ma jeszcze bieżących programów w źródle EPG.</string>
     <string name="content_epg_add_playlist_first">Najpierw dodaj listę odtwarzania.</string>

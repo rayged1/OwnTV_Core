@@ -8,6 +8,7 @@
     <string name="player_zoom_original">原始大小（1:1）</string>
     <string name="player_zoom_force_16_9">強制設為 16:9</string>
     <string name="player_zoom_force_4_3">強制設為 4:3</string>
+    <string name="player_zoom_force_20_9">強制設為 20:9</string>
     <string name="player_mini_top_left">左上</string>
     <string name="player_mini_top_center">上方中央</string>
     <string name="player_mini_top_right">右上</string>
@@ -56,6 +57,13 @@
     <string name="player_adjust">調整</string>
     <string name="player_search_subtitles">搜尋 OpenSubtitles</string>
     <string name="player_select_local_subtitle">選取本機字幕檔案</string>
+    <string name="player_subtitle_find_in_folder">在資料夾中尋找</string>
+    <string name="player_subtitle_folder_title">資料夾中的字幕</string>
+    <string name="player_subtitle_folder_choose">選擇字幕資料夾</string>
+    <string name="player_subtitle_folder_change">變更資料夾</string>
+    <string name="player_subtitle_folder_empty">此資料夾中沒有字幕檔案</string>
+    <string name="player_subtitle_folder_auto">自動載入相符的字幕</string>
+    <string name="player_subtitle_folder_auto_description">沒有自帶字幕的電影或劇集會載入此處與其名稱相符的唯一檔案。若有多個檔案相符，則不會載入任何檔案。</string>
     <string name="player_no_tracks">沒有可用的軌道。</string>
     <string name="player_image_track"><xliff:g id="label">%1$s</xliff:g> · 圖像型</string>
     <string name="player_av_sync">音訊／視訊同步</string>
@@ -309,4 +317,6 @@
     <string name="player_trailer_blocked_title">此預告片無法在 OwnTV 中播放</string>
     <string name="player_trailer_blocked_body">擁有者只允許在 YouTube 上播放。</string>
     <string name="player_trailer_open_youtube">在 YouTube 中開啟</string>
+    <string name="player_lock_screen">鎖定螢幕</string>
+    <string name="player_hold_to_unlock">長按以解鎖</string>
 </resources>

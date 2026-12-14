@@ -8,6 +8,7 @@
     <string name="player_zoom_original">Original (1:1)</string>
     <string name="player_zoom_force_16_9">Tvinga fram 16:9</string>
     <string name="player_zoom_force_4_3">Tvinga fram 4:3</string>
+    <string name="player_zoom_force_20_9">Tvinga fram 20:9</string>
     <string name="player_mini_top_left">Överst till vänster</string>
     <string name="player_mini_top_center">Överst i mitten</string>
     <string name="player_mini_top_right">Överst till höger</string>
@@ -56,6 +57,13 @@
     <string name="player_adjust">JUSTERA</string>
     <string name="player_search_subtitles">Sök i OpenSubtitles</string>
     <string name="player_select_local_subtitle">Välj lokal undertextfil</string>
+    <string name="player_subtitle_find_in_folder">Sök i mapp</string>
+    <string name="player_subtitle_folder_title">Undertexter i mappen</string>
+    <string name="player_subtitle_folder_choose">Välj undertextmapp</string>
+    <string name="player_subtitle_folder_change">Byt mapp</string>
+    <string name="player_subtitle_folder_empty">Det finns inga undertextfiler i den här mappen</string>
+    <string name="player_subtitle_folder_auto">Läs in matchande undertext automatiskt</string>
+    <string name="player_subtitle_folder_auto_description">En film eller ett avsnitt utan egen undertext får den enda filen här som matchar namnet. Om flera matchar läses ingen in.</string>
     <string name="player_no_tracks">Inga spår tillgängliga.</string>
     <string name="player_image_track"><xliff:g id="label">%1$s</xliff:g> · bild</string>
     <string name="player_av_sync">A/V-synkronisering</string>
@@ -318,4 +326,6 @@
     <string name="player_trailer_blocked_title">Den här trailern kan inte spelas i OwnTV</string>
     <string name="player_trailer_blocked_body">Ägaren tillåter bara uppspelning på YouTube.</string>
     <string name="player_trailer_open_youtube">Öppna i YouTube</string>
+    <string name="player_lock_screen">Lås skärmen</string>
+    <string name="player_hold_to_unlock">Håll ned för att låsa upp</string>
 </resources>

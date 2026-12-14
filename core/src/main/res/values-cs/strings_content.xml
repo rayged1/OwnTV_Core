@@ -136,6 +136,7 @@
     <string name="content_no_epg">Bez EPG</string>
     <string name="content_live_day_time_range"><xliff:g id="day">%1$s</xliff:g> <xliff:g id="start">%2$s</xliff:g> – <xliff:g id="stop">%3$s</xliff:g></string>
     <string name="content_catchup">TV archiv</string>
+    <string name="content_channel_archive">Archiv</string>
     <string name="content_play_external_short">Přehrát v externím přehrávači</string>
     <string name="content_rename">Přejmenovat</string>
     <string name="content_rename_channel">Přejmenovat kanál</string>
@@ -233,7 +234,7 @@
     <string name="content_epg_filter_hides_all">Aktuální filtr skrývá všechny kanály. Změňte řazení, abyste zobrazili program.</string>
     <string name="content_epg_add_playlist">Přidejte playlist, abyste mohli zobrazit TV program.</string>
     <string name="content_epg_no_channels_query">Pro „<xliff:g id="query">%1$s</xliff:g>“ nebyly nalezeny žádné kanály EPG.</string>
-    <string name="content_epg_mismatched_ids">Data TV programu jsou uložena, ale jejich ID kanálů neodpovídají ID EPG vašich kanálů — tento zdroj EPG může patřit k nabídce jiného poskytovatele.</string>
+    <string name="content_epg_mismatched_ids">Data TV programu jsou uložena, ale jejich ID kanálů neodpovídají ID EPG vašich kanálů. Použijte „Automaticky spárovat EPG“ a kanály, které stále nemají program, spárujte volbou „Spárovat EPG“ v jejich nabídce.</string>
     <string name="content_epg_catchup_unavailable">TV archiv není pro tento kanál dostupný.</string>
     <string name="content_epg_matched_no_programmes">Spárováno — tento kanál EPG však ve zdroji EPG zatím nemá žádné aktuální pořady.</string>
     <string name="content_epg_add_playlist_first">Nejprve přidejte playlist.</string>

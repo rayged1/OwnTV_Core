@@ -120,6 +120,7 @@
     <string name="content_no_epg">EPG ഇല്ല</string>
     <string name="content_live_day_time_range"><xliff:g id="day">%1$s</xliff:g> <xliff:g id="start">%2$s</xliff:g> – <xliff:g id="stop">%3$s</xliff:g></string>
     <string name="content_catchup">ക്യാച്ച്-അപ്പ്</string>
+    <string name="content_channel_archive">ആർക്കൈവ്</string>
     <string name="content_play_external_short">ബാഹ്യ പ്ലെയറിൽ പ്ലേ ചെയ്യുക</string>
     <string name="content_rename">പേര് മാറ്റുക</string>
     <string name="content_rename_channel">ചാനലിന്റെ പേര് മാറ്റുക</string>
@@ -217,7 +218,7 @@
     <string name="content_epg_filter_hides_all">നിലവിലെ ഫിൽട്ടർ എല്ലാ ചാനലുകളും മറയ്ക്കുന്നു. ഗൈഡ് കാണാൻ ക്രമം മാറ്റുക.</string>
     <string name="content_epg_add_playlist">ഗൈഡ് കാണാൻ ഒരു പ്ലേലിസ്റ്റ് ചേർക്കുക.</string>
     <string name="content_epg_no_channels_query">“<xliff:g id="query">%1$s</xliff:g>” എന്നതിനായി പരിപാടികളുടെ ഗൈഡിലെ ചാനലുകളൊന്നും കണ്ടെത്തിയില്ല.</string>
-    <string name="content_epg_mismatched_ids">ഗൈഡ് ഡാറ്റ സംഭരിച്ചിട്ടുണ്ട്, എന്നാൽ അതിലെ ചാനൽ ഐഡികൾ നിങ്ങളുടെ ചാനലുകളുടെ EPG ഐഡികളുമായി പൊരുത്തപ്പെടുന്നില്ല — ഈ EPG ഫീഡ് മറ്റൊരു സേവനദാതാവിന്റെ ചാനൽ നിരയുടേതായിരിക്കാം.</string>
+    <string name="content_epg_mismatched_ids">ഗൈഡ് ഡാറ്റ സംഭരിച്ചിട്ടുണ്ട്, എന്നാൽ അതിലെ ചാനൽ ഐഡികൾ നിങ്ങളുടെ ചാനലുകളുടെ EPG ഐഡികളുമായി പൊരുത്തപ്പെടുന്നില്ല. “EPG സ്വയമേവ പൊരുത്തപ്പെടുത്തുക” ഉപയോഗിക്കുക, തുടർന്ന് ഇപ്പോഴും ഗൈഡ് ഇല്ലാത്ത ചാനലുകൾ അവയുടെ മെനുവിലെ “EPG പൊരുത്തപ്പെടുത്തുക” ഉപയോഗിച്ച് പൊരുത്തപ്പെടുത്തുക.</string>
     <string name="content_epg_catchup_unavailable">ഈ ചാനലിൽ ക്യാച്ച്-അപ്പ് ലഭ്യമല്ല.</string>
     <string name="content_epg_matched_no_programmes">പൊരുത്തപ്പെടുത്തി — എന്നാൽ ഈ ഗൈഡ് ചാനലിനായി നിലവിലെ പരിപാടികളൊന്നും EPG ഫീഡിൽ ഇതുവരെ ലഭ്യമല്ല.</string>
     <string name="content_epg_add_playlist_first">ആദ്യം ഒരു പ്ലേലിസ്റ്റ് ചേർക്കുക.</string>

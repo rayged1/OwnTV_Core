@@ -8,6 +8,7 @@
     <string name="player_zoom_original">Jatorrizkoa (1:1)</string>
     <string name="player_zoom_force_16_9">Behartu 16:9</string>
     <string name="player_zoom_force_4_3">Behartu 4:3</string>
+    <string name="player_zoom_force_20_9">Behartu 20:9</string>
     <string name="player_mini_top_left">Goian ezkerrean</string>
     <string name="player_mini_top_center">Goian erdian</string>
     <string name="player_mini_top_right">Goian eskuinean</string>
@@ -56,6 +57,13 @@
     <string name="player_adjust">DOITU</string>
     <string name="player_search_subtitles">Bilatu OpenSubtitles-en</string>
     <string name="player_select_local_subtitle">Hautatu tokiko azpititulu-fitxategia</string>
+    <string name="player_subtitle_find_in_folder">Bilatu karpetan</string>
+    <string name="player_subtitle_folder_title">Karpetako azpitituluak</string>
+    <string name="player_subtitle_folder_choose">Aukeratu azpitituluen karpeta</string>
+    <string name="player_subtitle_folder_change">Aldatu karpeta</string>
+    <string name="player_subtitle_folder_empty">Karpeta honetan ez dago azpititulu-fitxategirik</string>
+    <string name="player_subtitle_folder_auto">Kargatu bat datorren azpititulua automatikoki</string>
+    <string name="player_subtitle_folder_auto_description">Azpititulu propiorik ez duen film edo atal batek bere izenarekin bat datorren hemengo fitxategi bakarra jasotzen du. Hainbat bat badatoz, ez da bat ere kargatzen.</string>
     <string name="player_no_tracks">Ez dago pistarik eskuragarri.</string>
     <string name="player_image_track"><xliff:g id="label">%1$s</xliff:g> · irudia</string>
     <string name="player_av_sync">A/B sinkronizazioa</string>
@@ -318,4 +326,6 @@
     <string name="player_trailer_blocked_title">Trailer hau ezin da ikusi OwnTV-n</string>
     <string name="player_trailer_blocked_body">Bere jabeak Youtuben ikustea ahalbidetzen du soilik.</string>
     <string name="player_trailer_open_youtube">Ireki YouTuben</string>
+    <string name="player_lock_screen">Blokeatu pantaila</string>
+    <string name="player_hold_to_unlock">Eutsi sakatuta desblokeatzeko</string>
 </resources>

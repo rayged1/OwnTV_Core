@@ -125,7 +125,7 @@
     <string name="setup_user_agent_optional">User-Agent (valfritt)</string>
     <string name="setup_user_agent_example">t.ex. VLC/3.0.20 LibVLC/3.0.20</string>
     <string name="setup_referer_optional">Referer (valfritt)</string>
-    <string name="setup_referer_example">t.ex. https://example.com/</string>
+    <string name="setup_referer_example">t.ex. https://exempel.se/</string>
     <string name="setup_auto_refresh">Automatisk uppdatering</string>
     <string name="setup_auto_refresh_description">Av, vid start eller när data är inaktuella</string>
     <string name="setup_default_playlist">Standardspellista</string>
@@ -224,9 +224,11 @@
     <string name="setup_prefer_hls_live_tv">Föredra HLS för live-tv</string>
     <string name="setup_hide_new_categories">Dölj nya kategorier som standard</string>
     <string name="setup_hide_new_categories_description">För hela profilen: kategorier som visas vid framtida synkroniseringar är dolda från början. Du kan när som helst se dem under Anpassning.</string>
-    <string name="setup_prefer_hls_description">Prioritera HLS (.m3u8) framför MPEG-TS för Live-TV. Faller tillbaka på MPEG-TS om HLS misslyckas. Catch-up använder alltid MPEG-TS.</string>
-    <string name="setup_prefer_hls_description_supported">Prioritera HLS (.m3u8) framför MPEG-TS för Live-TV. Faller tillbaka på MPEG-TS om HLS misslyckas. Catch-up använder alltid MPEG-TS. Din leverantör rapporterar HLS-stöd.</string>
-    <string name="setup_prefer_hls_description_unsupported">Prioritera HLS (.m3u8) framför MPEG-TS för Live-TV. Faller tillbaka på MPEG-TS om HLS misslyckas. Catch-up använder alltid MPEG-TS. Din leverantör rapporterar inte HLS-stöd — du kan fortfarande prova det.</string>
+    <string name="setup_prefer_hls_description">Prioritera HLS (.m3u8) framför MPEG-TS för Live-TV. Faller tillbaka på MPEG-TS om HLS misslyckas.</string>
+    <string name="setup_prefer_hls_description_supported">Prioritera HLS (.m3u8) framför MPEG-TS för Live-TV. Faller tillbaka på MPEG-TS om HLS misslyckas. Din leverantör rapporterar HLS-stöd.</string>
+    <string name="setup_prefer_hls_description_unsupported">Prioritera HLS (.m3u8) framför MPEG-TS för Live-TV. Faller tillbaka på MPEG-TS om HLS misslyckas. Din leverantör rapporterar inte HLS-stöd — du kan fortfarande prova det.</string>
+    <string name="setup_prefer_hls_catchup">Föredra HLS för catch-up</string>
+    <string name="setup_prefer_hls_catchup_description">Begär catch-up-program som HLS (.m3u8) i stället för MPEG-TS. Faller tillbaka på MPEG-TS om HLS misslyckas. Bara vissa leverantörer erbjuder catch-up som HLS.</string>
     <string name="setup_hls_test_support">Testa HLS-stöd</string>
     <string name="setup_hls_testing">Testar HLS…</string>
     <string name="setup_hls_test_failed">Testet misslyckades: <xliff:g id="reason">%1$s</xliff:g></string>

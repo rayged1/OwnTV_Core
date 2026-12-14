@@ -100,6 +100,7 @@
     <string name="content_no_epg">EPG gabe</string>
     <string name="content_live_day_time_range"><xliff:g id="day">%1$s</xliff:g> <xliff:g id="start">%2$s</xliff:g> – <xliff:g id="stop">%3$s</xliff:g></string>
     <string name="content_catchup">Berrikusi</string>
+    <string name="content_channel_archive">Artxiboa</string>
     <string name="content_play_external_short">Erreproduzitu kanpoko erreproduzigailuan</string>
     <string name="content_rename">Aldatu izena</string>
     <string name="content_rename_channel">Aldatu kanalaren izena</string>
@@ -165,7 +166,7 @@
     <string name="content_epg_filter_hides_all">Kanal guztiak ezkutatuta daude uneko iragazkiaren ondorioz. Aldatu ordenatzea gida ikusteko.</string>
     <string name="content_epg_add_playlist">Gehitu erreprodukzio-zerrenda bat gida ikusteko.</string>
     <string name="content_epg_no_channels_query">Ez da gida-kanalik aurkitu “<xliff:g id="query">%1$s</xliff:g>” bilaketarako.</string>
-    <string name="content_epg_mismatched_ids">Gidaren datuak gordeta daude, baina haien kanal-IDak ez datoz bat zure kanalen EPG IDekin — baliteke EPG jario hau beste hornitzaile baten kanal-sortari dagokion izatea.</string>
+    <string name="content_epg_mismatched_ids">Gidaren datuak gordeta daude, baina haien kanal-IDak ez datoz bat zure kanalen EPG IDekin. Erabili “Parekatu EPGa automatikoki”, eta gero parekatu oraindik gidarik gabe dagoen kanal bakoitza bere menuko “Parekatu EPGa” aukerarekin.</string>
     <string name="content_epg_catchup_unavailable">Berrikustea ez dago erabilgarri kanal honetarako.</string>
     <string name="content_epg_matched_no_programmes">Parekatuta — baina gida-kanal honek ez du oraindik uneko programarik EPG jarioan.</string>
     <string name="content_epg_add_playlist_first">Gehitu erreprodukzio-zerrenda bat lehenik.</string>

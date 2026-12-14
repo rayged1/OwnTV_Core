@@ -152,6 +152,7 @@
     <string name="content_no_epg">لا يتوفر دليل البرامج الإلكتروني</string>
     <string name="content_live_day_time_range"><xliff:g id="day">%1$s</xliff:g> <xliff:g id="start">%2$s</xliff:g> – <xliff:g id="stop">%3$s</xliff:g></string>
     <string name="content_catchup">مشاهدة البث الفائت</string>
+    <string name="content_channel_archive">الأرشيف</string>
     <string name="content_play_external_short">تشغيل في مشغّل خارجي</string>
     <string name="content_rename">إعادة تسمية</string>
     <string name="content_rename_channel">إعادة تسمية القناة</string>
@@ -249,7 +250,7 @@
     <string name="content_epg_filter_hides_all">كل القنوات مخفية بسبب عامل التصفية الحالي. غيّر الترتيب لعرض الدليل.</string>
     <string name="content_epg_add_playlist">أضف قائمة تشغيل لعرض دليل البرامج.</string>
     <string name="content_epg_no_channels_query">لم يتم العثور على قنوات في دليل البرامج لـ «<xliff:g id="query">%1$s</xliff:g>».</string>
-    <string name="content_epg_mismatched_ids">بيانات دليل البرامج مخزنة، لكن معرّفات قنواتها لا تطابق معرّفات دليل البرامج الإلكتروني لقنواتك — قد تكون خلاصة دليل البرامج الإلكتروني هذه تابعة لقائمة قنوات مزوّد آخر.</string>
+    <string name="content_epg_mismatched_ids">بيانات دليل البرامج مخزنة، لكن معرّفات قنواتها لا تطابق معرّفات دليل البرامج الإلكتروني لقنواتك. استخدم «مطابقة دليل البرامج الإلكتروني تلقائيًا»، ثم طابِق كل قناة لا تزال بلا دليل عبر «مطابقة دليل البرامج الإلكتروني» في قائمتها.</string>
     <string name="content_epg_catchup_unavailable">مشاهدة البث الفائت غير متاحة لهذه القناة.</string>
     <string name="content_epg_matched_no_programmes">تمت المطابقة — لكن قناة دليل البرامج هذه لا تتضمن حاليًا أي برامج في خلاصة دليل البرامج الإلكتروني.</string>
     <string name="content_epg_add_playlist_first">أضف قائمة تشغيل أولًا.</string>

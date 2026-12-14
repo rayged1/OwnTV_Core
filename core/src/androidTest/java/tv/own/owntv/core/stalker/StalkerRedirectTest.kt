@@ -28,7 +28,10 @@ class StalkerRedirectTest {
 
     /** A tiny HTTP/1.1 server answering every request with whatever [answer] returns for its line. */
     private class Server(private val answer: (String) -> String) {
-        val socket = ServerSocket(0, 8, InetAddress.getLoopbackAddress())
+        // Address family matters: `getLoopbackAddress()` returns ::1 on most devices, while [base]
+        // is http://127.0.0.1 — the server then listens on IPv6 and every request fails with
+        // ConnectException. Bind the same loopback [base] names.
+        val socket = ServerSocket(0, 8, InetAddress.getByName("127.0.0.1"))
         val seen = CopyOnWriteArrayList<Seen>()
         val base = "http://127.0.0.1:${socket.localPort}"
 

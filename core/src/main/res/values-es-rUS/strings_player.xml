@@ -8,6 +8,7 @@
     <string name="player_zoom_original">Original (1:1)</string>
     <string name="player_zoom_force_16_9">Forzar 16:9</string>
     <string name="player_zoom_force_4_3">Forzar 4:3</string>
+    <string name="player_zoom_force_20_9">Forzar 20:9</string>
     <string name="player_mini_top_left">Arriba a la izquierda</string>
     <string name="player_mini_top_center">Arriba al centro</string>
     <string name="player_mini_top_right">Arriba a la derecha</string>
@@ -56,6 +57,13 @@
     <string name="player_adjust">AJUSTAR</string>
     <string name="player_search_subtitles">Buscar en OpenSubtitles</string>
     <string name="player_select_local_subtitle">Seleccionar archivo de subtítulos local</string>
+    <string name="player_subtitle_find_in_folder">Buscar en carpeta</string>
+    <string name="player_subtitle_folder_title">Subtítulos de la carpeta</string>
+    <string name="player_subtitle_folder_choose">Seleccionar carpeta de subtítulos</string>
+    <string name="player_subtitle_folder_change">Cambiar carpeta</string>
+    <string name="player_subtitle_folder_empty">No hay archivos de subtítulos en esta carpeta</string>
+    <string name="player_subtitle_folder_auto">Cargar automáticamente el subtítulo que coincida</string>
+    <string name="player_subtitle_folder_auto_description">Una película o un episodio sin subtítulos propios recibe el único archivo de aquí que coincide con su nombre. Si coinciden varios, no se carga ninguno.</string>
     <string name="player_no_tracks">No hay pistas disponibles.</string>
     <string name="player_image_track"><xliff:g id="label">%1$s</xliff:g> · imagen</string>
     <string name="player_av_sync">Sincronización A/V</string>
@@ -327,4 +335,6 @@
     <string name="player_trailer_blocked_title">Este tráiler no se puede reproducir en OwnTV</string>
     <string name="player_trailer_blocked_body">Su propietario solo permite reproducirlo en YouTube.</string>
     <string name="player_trailer_open_youtube">Abrir en YouTube</string>
+    <string name="player_lock_screen">Bloquear pantalla</string>
+    <string name="player_hold_to_unlock">Mantén presionado para desbloquear</string>
 </resources>

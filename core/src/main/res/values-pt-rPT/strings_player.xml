@@ -8,6 +8,7 @@
     <string name="player_zoom_original">Original (1:1)</string>
     <string name="player_zoom_force_16_9">Forçar 16:9</string>
     <string name="player_zoom_force_4_3">Forçar 4:3</string>
+    <string name="player_zoom_force_20_9">Forçar 20:9</string>
     <string name="player_mini_top_left">Canto superior esquerdo</string>
     <string name="player_mini_top_center">Centro superior</string>
     <string name="player_mini_top_right">Canto superior direito</string>
@@ -56,6 +57,13 @@
     <string name="player_adjust">AJUSTAR</string>
     <string name="player_search_subtitles">Pesquisar no OpenSubtitles</string>
     <string name="player_select_local_subtitle">Selecionar ficheiro de legendas local</string>
+    <string name="player_subtitle_find_in_folder">Procurar na pasta</string>
+    <string name="player_subtitle_folder_title">Legendas na pasta</string>
+    <string name="player_subtitle_folder_choose">Escolher pasta de legendas</string>
+    <string name="player_subtitle_folder_change">Alterar pasta</string>
+    <string name="player_subtitle_folder_empty">Nenhum ficheiro de legendas nesta pasta</string>
+    <string name="player_subtitle_folder_auto">Carregar automaticamente a legenda correspondente</string>
+    <string name="player_subtitle_folder_auto_description">Um filme ou episódio sem legendas próprias recebe o único ficheiro daqui que corresponde ao seu nome. Se vários corresponderem, nenhum é carregado.</string>
     <string name="player_no_tracks">Nenhuma faixa disponível.</string>
     <string name="player_image_track"><xliff:g id="label">%1$s</xliff:g> · imagem</string>
     <string name="player_av_sync">Sincronização A/V</string>
@@ -327,4 +335,6 @@
     <string name="player_trailer_blocked_title">Este trailer não pode ser reproduzido na OwnTV</string>
     <string name="player_trailer_blocked_body">O proprietário só permite a reprodução no YouTube.</string>
     <string name="player_trailer_open_youtube">Abrir no YouTube</string>
+    <string name="player_lock_screen">Bloquear ecrã</string>
+    <string name="player_hold_to_unlock">Mantenha premido para desbloquear</string>
 </resources>

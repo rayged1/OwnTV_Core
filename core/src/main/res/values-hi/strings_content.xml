@@ -120,6 +120,7 @@
     <string name="content_no_epg">EPG नहीं है</string>
     <string name="content_live_day_time_range"><xliff:g id="day">%1$s</xliff:g> <xliff:g id="start">%2$s</xliff:g> – <xliff:g id="stop">%3$s</xliff:g></string>
     <string name="content_catchup">कैच-अप</string>
+    <string name="content_channel_archive">संग्रह</string>
     <string name="content_play_external_short">बाहरी प्लेयर में चलाएँ</string>
     <string name="content_rename">नाम बदलें</string>
     <string name="content_rename_channel">चैनल का नाम बदलें</string>
@@ -217,7 +218,7 @@
     <string name="content_epg_filter_hides_all">मौजूदा फ़िल्टर सभी चैनल छिपा रहा है. गाइड देखने के लिए क्रम बदलें.</string>
     <string name="content_epg_add_playlist">कार्यक्रम गाइड देखने के लिए प्लेलिस्ट जोड़ें।</string>
     <string name="content_epg_no_channels_query">“<xliff:g id="query">%1$s</xliff:g>” के लिए कार्यक्रम गाइड का कोई चैनल नहीं मिला।</string>
-    <string name="content_epg_mismatched_ids">कार्यक्रम गाइड डेटा सहेजा हुआ है, लेकिन उसके चैनल आईडी आपके चैनलों की EPG आईडी से मेल नहीं खाते — यह EPG फ़ीड किसी दूसरे प्रदाता की चैनल सूची की हो सकती है।</string>
+    <string name="content_epg_mismatched_ids">कार्यक्रम गाइड डेटा सहेजा हुआ है, लेकिन उसके चैनल आईडी आपके चैनलों की EPG आईडी से मेल नहीं खाते। “EPG का अपने-आप मिलान करें” का उपयोग करें, फिर जिस चैनल में अब भी गाइड नहीं है, उसे उसके मेनू में “EPG मिलाएँ” से मिलाएँ।</string>
     <string name="content_epg_catchup_unavailable">इस चैनल के लिए कैच-अप उपलब्ध नहीं है।</string>
     <string name="content_epg_matched_no_programmes">मिलान हो गया है — लेकिन इस कार्यक्रम गाइड चैनल के लिए EPG फ़ीड में अभी कोई मौजूदा कार्यक्रम नहीं है।</string>
     <string name="content_epg_add_playlist_first">पहले प्लेलिस्ट जोड़ें।</string>

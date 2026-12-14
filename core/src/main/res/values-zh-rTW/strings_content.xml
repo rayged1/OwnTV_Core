@@ -112,6 +112,7 @@
     <string name="content_no_epg">無電子節目表</string>
     <string name="content_live_day_time_range"><xliff:g id="day">%1$s</xliff:g> <xliff:g id="start">%2$s</xliff:g> – <xliff:g id="stop">%3$s</xliff:g></string>
     <string name="content_catchup">回看</string>
+    <string name="content_channel_archive">存檔</string>
     <string name="content_play_external_short">以外部播放器播放</string>
     <string name="content_rename">重新命名</string>
     <string name="content_rename_channel">重新命名頻道</string>
@@ -209,7 +210,7 @@
     <string name="content_epg_filter_hides_all">目前的篩選條件隱藏了所有頻道。變更排序方式即可查看節目表。</string>
     <string name="content_epg_add_playlist">新增播放清單以查看節目表。</string>
     <string name="content_epg_no_channels_query">找不到與「<xliff:g id="query">%1$s</xliff:g>」相關的節目表頻道。</string>
-    <string name="content_epg_mismatched_ids">節目表資料已儲存，但其頻道 ID 與您頻道的電子節目表 ID 不符——此電子節目表資訊源可能屬於其他供應商的頻道陣容。</string>
+    <string name="content_epg_mismatched_ids">節目表資料已儲存，但其頻道 ID 與您頻道的電子節目表 ID 不符。請使用「自動配對電子節目表」，再從仍沒有節目表的頻道選單中選擇「配對電子節目表」進行配對。</string>
     <string name="content_epg_catchup_unavailable">此頻道無法使用回看。</string>
     <string name="content_epg_matched_no_programmes">已配對——但此節目表頻道的電子節目表資訊源目前尚無節目。</string>
     <string name="content_epg_add_playlist_first">請先新增播放清單。</string>

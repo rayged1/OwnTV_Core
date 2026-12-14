@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Instrumentation tests only.
+
+    Several of these tests stand a mock provider up on 127.0.0.1 (the Stalker handshake, the portal
+    redirect cases). Since targetSdk 28 Android blocks cleartext by default, so the test APK needs the
+    permission explicitly — without it the handshake tests fail with
+    `CLEARTEXT communication to 127.0.0.1 not permitted by network security policy` on a real device
+    while passing on an emulator whose image predates the policy. Nothing here ships in the library.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application android:usesCleartextTraffic="true" />
+</manifest>

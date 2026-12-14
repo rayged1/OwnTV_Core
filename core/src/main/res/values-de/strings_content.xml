@@ -120,6 +120,7 @@
     <string name="content_no_epg">Kein EPG</string>
     <string name="content_live_day_time_range"><xliff:g id="day">%1$s</xliff:g> <xliff:g id="start">%2$s</xliff:g> – <xliff:g id="stop">%3$s</xliff:g></string>
     <string name="content_catchup">Catch-up</string>
+    <string name="content_channel_archive">Archiv</string>
     <string name="content_play_external_short">In externem Player abspielen</string>
     <string name="content_rename">Umbenennen</string>
     <string name="content_rename_channel">Sender umbenennen</string>
@@ -217,7 +218,7 @@
     <string name="content_epg_filter_hides_all">Der aktuelle Filter blendet alle Sender aus. Ändere die Sortierung, um das Programm zu sehen.</string>
     <string name="content_epg_add_playlist">Füge eine Wiedergabeliste hinzu, um die Programmübersicht anzuzeigen.</string>
     <string name="content_epg_no_channels_query">Keine Sender der Programmübersicht für „<xliff:g id="query">%1$s</xliff:g>“ gefunden.</string>
-    <string name="content_epg_mismatched_ids">EPG-Daten sind gespeichert, aber ihre Sender-IDs stimmen nicht mit den EPG-IDs deiner Sender überein — diese EPG-Daten stammen möglicherweise vom Senderangebot eines anderen Anbieters.</string>
+    <string name="content_epg_mismatched_ids">EPG-Daten sind gespeichert, aber ihre Sender-IDs stimmen nicht mit den EPG-IDs deiner Sender überein. Nutze „EPG automatisch zuordnen“ und ordne danach jeden Sender, der noch keine Programmdaten hat, über „EPG zuordnen“ in seinem Menü zu.</string>
     <string name="content_epg_catchup_unavailable">Catch-up ist für diesen Sender nicht verfügbar.</string>
     <string name="content_epg_matched_no_programmes">Zugeordnet — aber dieser EPG-Sender enthält derzeit noch keine Sendungen in den EPG-Daten.</string>
     <string name="content_epg_add_playlist_first">Füge zuerst eine Wiedergabeliste hinzu.</string>

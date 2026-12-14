@@ -8,6 +8,7 @@
     <string name="player_zoom_original">Исходный размер (1:1)</string>
     <string name="player_zoom_force_16_9">Принудительно 16:9</string>
     <string name="player_zoom_force_4_3">Принудительно 4:3</string>
+    <string name="player_zoom_force_20_9">Принудительно 20:9</string>
     <string name="player_mini_top_left">Сверху слева</string>
     <string name="player_mini_top_center">Сверху по центру</string>
     <string name="player_mini_top_right">Сверху справа</string>
@@ -56,6 +57,13 @@
     <string name="player_adjust">НАСТРОЙКА</string>
     <string name="player_search_subtitles">Поиск в OpenSubtitles</string>
     <string name="player_select_local_subtitle">Выбрать локальный файл субтитров</string>
+    <string name="player_subtitle_find_in_folder">Найти в папке</string>
+    <string name="player_subtitle_folder_title">Субтитры в папке</string>
+    <string name="player_subtitle_folder_choose">Выбрать папку с субтитрами</string>
+    <string name="player_subtitle_folder_change">Сменить папку</string>
+    <string name="player_subtitle_folder_empty">В этой папке нет файлов субтитров</string>
+    <string name="player_subtitle_folder_auto">Автоматически загружать подходящие субтитры</string>
+    <string name="player_subtitle_folder_auto_description">Фильм или серия без собственных субтитров получает единственный файл отсюда, совпадающий с названием. Если совпадает несколько, ничего не загружается.</string>
     <string name="player_no_tracks">Нет доступных дорожек.</string>
     <string name="player_image_track"><xliff:g id="label">%1$s</xliff:g> · графические</string>
     <string name="player_av_sync">Синхронизация аудио и видео</string>
@@ -336,4 +344,6 @@
     <string name="player_trailer_blocked_title">Этот трейлер нельзя воспроизвести в OwnTV</string>
     <string name="player_trailer_blocked_body">Владелец разрешает воспроизведение только на YouTube.</string>
     <string name="player_trailer_open_youtube">Открыть в YouTube</string>
+    <string name="player_lock_screen">Заблокировать экран</string>
+    <string name="player_hold_to_unlock">Удерживайте, чтобы разблокировать</string>
 </resources>

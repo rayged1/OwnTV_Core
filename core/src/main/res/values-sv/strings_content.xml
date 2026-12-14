@@ -120,6 +120,7 @@
     <string name="content_no_epg">Ingen EPG</string>
     <string name="content_live_day_time_range"><xliff:g id="day">%1$s</xliff:g> <xliff:g id="start">%2$s</xliff:g> – <xliff:g id="stop">%3$s</xliff:g></string>
     <string name="content_catchup">Tv-arkiv</string>
+    <string name="content_channel_archive">Arkiv</string>
     <string name="content_play_external_short">Spela upp i extern spelare</string>
     <string name="content_rename">Byt namn</string>
     <string name="content_rename_channel">Byt namn på kanal</string>
@@ -217,7 +218,7 @@
     <string name="content_epg_filter_hides_all">Det aktuella filtret döljer alla kanaler. Ändra sorteringen för att se guiden.</string>
     <string name="content_epg_add_playlist">Lägg till en spellista för att se programguiden.</string>
     <string name="content_epg_no_channels_query">Inga kanaler i programguiden hittades för ”<xliff:g id="query">%1$s</xliff:g>”.</string>
-    <string name="content_epg_mismatched_ids">Programguidedata har sparats, men kanal-id:na matchar inte kanalernas EPG-id:n — det här EPG-flödet kan tillhöra en annan leverantörs kanalutbud.</string>
+    <string name="content_epg_mismatched_ids">Programguidedata har sparats, men kanal-id:na matchar inte kanalernas EPG-id:n. Använd ”Matcha EPG automatiskt” och matcha sedan varje kanal som fortfarande saknar guide med ”Matcha EPG” i dess meny.</string>
     <string name="content_epg_catchup_unavailable">Tv-arkiv är inte tillgängligt för den här kanalen.</string>
     <string name="content_epg_matched_no_programmes">Matchad — men den här kanalen i programguiden har ännu inga aktuella program i EPG-flödet.</string>
     <string name="content_epg_add_playlist_first">Lägg till en spellista först.</string>

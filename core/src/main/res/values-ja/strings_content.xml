@@ -112,6 +112,7 @@
     <string name="content_no_epg">EPGなし</string>
     <string name="content_live_day_time_range"><xliff:g id="day">%1$s</xliff:g> <xliff:g id="start">%2$s</xliff:g> – <xliff:g id="stop">%3$s</xliff:g></string>
     <string name="content_catchup">見逃し配信</string>
+    <string name="content_channel_archive">アーカイブ</string>
     <string name="content_play_external_short">外部プレーヤーで再生</string>
     <string name="content_rename">名前を変更</string>
     <string name="content_rename_channel">チャンネル名を変更</string>
@@ -209,7 +210,7 @@
     <string name="content_epg_filter_hides_all">現在のフィルターですべてのチャンネルが非表示です。並べ替えを変更すると番組表が表示されます。</string>
     <string name="content_epg_add_playlist">番組表を表示するにはプレイリストを追加してください。</string>
     <string name="content_epg_no_channels_query">「<xliff:g id="query">%1$s</xliff:g>」に一致する番組表チャンネルは見つかりませんでした。</string>
-    <string name="content_epg_mismatched_ids">番組表データは保存されていますが、そのチャンネルIDがチャンネルのEPG IDと一致しません — このEPGフィードは別のプロバイダーのチャンネル構成用である可能性があります。</string>
+    <string name="content_epg_mismatched_ids">番組表データは保存されていますが、そのチャンネルIDがチャンネルのEPG IDと一致しません。「EPGを自動照合」を使い、それでも番組表がないチャンネルは、そのメニューの「EPGを照合」で照合してください。</string>
     <string name="content_epg_catchup_unavailable">このチャンネルでは見逃し配信を利用できません。</string>
     <string name="content_epg_matched_no_programmes">照合済みです — ただし、この番組表チャンネルのEPGフィードには現在の番組がまだありません。</string>
     <string name="content_epg_add_playlist_first">先にプレイリストを追加してください。</string>

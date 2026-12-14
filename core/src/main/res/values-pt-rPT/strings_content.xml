@@ -128,6 +128,7 @@
     <string name="content_no_epg">Sem EPG</string>
     <string name="content_live_day_time_range"><xliff:g id="day">%1$s</xliff:g> <xliff:g id="start">%2$s</xliff:g> – <xliff:g id="stop">%3$s</xliff:g></string>
     <string name="content_catchup">Programas em diferido</string>
+    <string name="content_channel_archive">Arquivo</string>
     <string name="content_play_external_short">Reproduzir num leitor externo</string>
     <string name="content_rename">Mudar o nome</string>
     <string name="content_rename_channel">Mudar o nome do canal</string>
@@ -225,7 +226,7 @@
     <string name="content_epg_filter_hides_all">Todos os canais estão ocultos pelo filtro atual. Altere a ordenação para ver o guia.</string>
     <string name="content_epg_add_playlist">Adicione uma lista de reprodução para ver o guia de programação.</string>
     <string name="content_epg_no_channels_query">Não foram encontrados canais do guia para “<xliff:g id="query">%1$s</xliff:g>”.</string>
-    <string name="content_epg_mismatched_ids">Os dados do guia estão guardados, mas os respetivos IDs de canal não correspondem aos IDs de EPG dos seus canais — esta fonte de EPG poderá pertencer à grelha de outro fornecedor.</string>
+    <string name="content_epg_mismatched_ids">Os dados do guia estão guardados, mas os respetivos IDs de canal não correspondem aos IDs de EPG dos seus canais. Use “Associar EPG automaticamente” e, depois, associe cada canal que continue sem guia com “Associar EPG” no respetivo menu.</string>
     <string name="content_epg_catchup_unavailable">Os programas em diferido não estão disponíveis neste canal.</string>
     <string name="content_epg_matched_no_programmes">Associado — mas este canal do guia ainda não tem programas atuais na fonte de EPG.</string>
     <string name="content_epg_add_playlist_first">Adicione primeiro uma lista de reprodução.</string>

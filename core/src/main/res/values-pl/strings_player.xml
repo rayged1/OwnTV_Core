@@ -8,6 +8,7 @@
     <string name="player_zoom_original">Oryginalny rozmiar (1:1)</string>
     <string name="player_zoom_force_16_9">Wymuś 16:9</string>
     <string name="player_zoom_force_4_3">Wymuś 4:3</string>
+    <string name="player_zoom_force_20_9">Wymuś 20:9</string>
     <string name="player_mini_top_left">U góry po lewej</string>
     <string name="player_mini_top_center">U góry na środku</string>
     <string name="player_mini_top_right">U góry po prawej</string>
@@ -56,6 +57,13 @@
     <string name="player_adjust">DOSTOSUJ</string>
     <string name="player_search_subtitles">Wyszukaj w OpenSubtitles</string>
     <string name="player_select_local_subtitle">Wybierz lokalny plik napisów</string>
+    <string name="player_subtitle_find_in_folder">Znajdź w folderze</string>
+    <string name="player_subtitle_folder_title">Napisy w folderze</string>
+    <string name="player_subtitle_folder_choose">Wybierz folder z napisami</string>
+    <string name="player_subtitle_folder_change">Zmień folder</string>
+    <string name="player_subtitle_folder_empty">W tym folderze nie ma plików z napisami</string>
+    <string name="player_subtitle_folder_auto">Automatycznie wczytuj pasujące napisy</string>
+    <string name="player_subtitle_folder_auto_description">Film lub odcinek bez własnych napisów otrzymuje jedyny plik z tego folderu pasujący do jego nazwy. Jeśli pasuje kilka, żaden nie jest wczytywany.</string>
     <string name="player_no_tracks">Brak dostępnych ścieżek.</string>
     <string name="player_image_track"><xliff:g id="label">%1$s</xliff:g> · graficzne</string>
     <string name="player_av_sync">Synchronizacja A/V</string>
@@ -336,4 +344,6 @@
     <string name="player_trailer_blocked_title">Tego zwiastuna nie można odtworzyć w OwnTV</string>
     <string name="player_trailer_blocked_body">Właściciel zezwala na odtwarzanie tylko w YouTube.</string>
     <string name="player_trailer_open_youtube">Otwórz w YouTube</string>
+    <string name="player_lock_screen">Zablokuj ekran</string>
+    <string name="player_hold_to_unlock">Przytrzymaj, aby odblokować</string>
 </resources>
