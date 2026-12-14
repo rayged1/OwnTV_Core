@@ -40,8 +40,18 @@ data class HandOver(val text: String, val httpStatus: Int? = null) {
     }
 }
 
-/** What mpv did with a channel it was just given: playback started, or an error. */
-data class MpvOutcome(val opened: Boolean, val error: String?)
+/**
+ * What mpv did with a channel it was just given: playback started, or an error.
+ *
+ * [error] stays the engine's own text for the ladder (which reads the provider's HTTP status out of it);
+ * [failure] is the same failure typed, so the log and the report can name it in words instead of
+ * printing `PlaybackFailure.Channel` at Ray (2026-12-14 reports, "mpv couldn't play it: Channel").
+ */
+data class MpvOutcome(
+    val opened: Boolean,
+    val error: String?,
+    val failure: PlaybackFailure? = null,
+)
 
 /**
  * mpv's outcome from its two signals, or null while it is still opening. An error wins. Nothing else
@@ -49,7 +59,7 @@ data class MpvOutcome(val opened: Boolean, val error: String?)
  * first instant and every mpv tune read as opened before a byte had arrived.
  */
 internal fun mpvOutcomeOf(playbackStarted: Boolean, error: PlaybackFailure?): MpvOutcome? = when {
-    error != null -> MpvOutcome(opened = false, error = error.toString())
+    error != null -> MpvOutcome(opened = false, error = error.toString(), failure = error)
     playbackStarted -> MpvOutcome(opened = true, error = null)
     else -> null
 }

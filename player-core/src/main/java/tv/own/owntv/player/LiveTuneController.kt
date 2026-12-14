@@ -70,6 +70,12 @@ class LiveTuneController(
         fun meta(channel: ChannelEntity): MediaMeta
         /** Mirror a ladder decision into the user-visible playback error log. */
         fun recordLadderEvent(onExo: Boolean, reason: PlayerFailureReason, detail: String)
+        /**
+         * A [PlaybackFailure] as a log line should read. The app resolves its own wording; anywhere else
+         * the typed name is better than nothing. Never the bare `toString()` of the object — that is how
+         * `mpv couldn't play it: Channel` reached a support report.
+         */
+        fun failureText(failure: PlaybackFailure): String = failure.toString()
         fun nowMs(): Long = android.os.SystemClock.elapsedRealtime()
         /** An engine has just taken the stream (the phone publishes its media session here). */
         fun onEngineStarted() {}
@@ -870,6 +876,21 @@ class LiveTuneController(
     }
 
     /**
+     * Arm the walk back to the live edge when a picture opens far enough behind the copy's edge that a
+     * rejoin would actually gain picture.
+     *
+     * Both engines need this and neither has a follower of its own: ExoPlayer opens whatever piece it is
+     * handed and mpv plays a fixed piece at 1x, so a re-open that lands behind stays behind for the rest
+     * of the session (measured 2026-12-14: 48 s back for 42 minutes on the Pixel). A normal open parks a
+     * few seconds behind the edge, and walking that back is a jump cut for nothing — hence the gate.
+     */
+    private fun armCatchUpIfBehind(channel: ChannelEntity, token: Int) {
+        val behind = ts?.takeIf { !it.isClosed }?.playableEdgeWallMs()
+            ?.let { edge -> timeshiftWatchingWallMs()?.let { edge - it } } ?: return
+        if (behind > CATCH_UP_BEHIND_MS + CATCH_UP_MIN_REJOIN_GAIN_MS) scheduleCatchUp(channel, token)
+    }
+
+    /**
      * Walk a rewound picture back toward the live edge once the link has proved it holds.
      *
      * A rewind always lands [STARVED_REWIND_MS] back and playback there runs at 1x, so one hand-off
@@ -883,6 +904,10 @@ class LiveTuneController(
      */
     private fun scheduleCatchUp(channel: ChannelEntity, token: Int) {
         catchUpJob?.cancel()
+        // Which engine this pass is walking back to the edge. A hand-off mid-job makes the numbers
+        // meaningless (the new engine opens a different URL), so the job steps aside and the hand-off
+        // arms its own pass.
+        val onExo = _liveOnExo.value
         // Sample the copy's own edge from the moment the job is armed: the first pass then measures
         // how fast that edge moved, not merely where it sits (see the gate below).
         var lastEdge = ts?.takeIf { !it.isClosed }?.playableEdgeWallMs()
@@ -899,7 +924,7 @@ class LiveTuneController(
             var lastBehind = 0L
             repeat(CATCH_UP_ATTEMPTS) { attempt ->
                 delay(if (attempt == 0) CATCH_UP_AFTER_MS else CATCH_UP_RETRY_MS)
-                if (!isStillExo(token)) return@launch
+                if (!isCurrent(token) || _liveOnExo.value != onExo) return@launch
                 val session = ts?.takeIf { !it.isClosed } ?: return@launch
                 val watching = timeshiftWatchingWallMs()
                 val edge = session.playableEdgeWallMs()
@@ -910,7 +935,9 @@ class LiveTuneController(
                     lastEdge = edge
                     lastAt = now
                 }
-                val ahead = engines.exoBufferedAheadMs
+                // mpv keeps no readable read-ahead here, so the thin gate is only meaningful on
+                // ExoPlayer; on mpv the timing gates above are what keep a rejoin from being a stall.
+                val ahead = if (onExo) engines.exoBufferedAheadMs else Long.MAX_VALUE
                 lastBehind = behind
                 // Where this picture wants to end up: the viewer's own offset when they chose one,
                 // otherwise the cushion that keeps a fresh edge from stalling again.
@@ -926,8 +953,16 @@ class LiveTuneController(
                     // a picture near the broadcast — measured 2026-12-03 7:54 AM, and it is exactly when
                     // the viewer is furthest behind. Stay armed and look again.
                     CatchUpStep.WAIT_FROZEN -> engineLog(
-                        "'${channel.name}' is ${behind / 1000}s behind live with the copy still at " +
-                            "${(rate * 100).roundToInt()}% of realtime — keeping the catch-up armed",
+                        // A frozen edge is also what makes "behind" negative: the playhead keeps running
+                        // on buffered picture while the edge stands still, so the copy is *behind* it.
+                        // Reported as "is -85s behind live" that read as a broken sum (2026-12-14, Pixel).
+                        if (behind < 0) {
+                            "'${channel.name}' copy's edge is ${-behind / 1000}s behind the playhead at " +
+                                "${(rate * 100).roundToInt()}% of realtime — keeping the catch-up armed"
+                        } else {
+                            "'${channel.name}' is ${behind / 1000}s behind live with the copy still at " +
+                                "${(rate * 100).roundToInt()}% of realtime — keeping the catch-up armed"
+                        },
                     )
                     // Aiming at an edge that is sprinting loses the ground again in seconds: measured
                     // 2026-12-03 5:47 PM, the copy ran 1.25 pieces/s right after the seek and the 8 s
@@ -1055,6 +1090,7 @@ class LiveTuneController(
                 engines.exoPlay(local, muted = false, tsRequest ?: request(channel, source))
             }
             host.onEngineStarted()
+            armCatchUpIfBehind(channel, token)
             watchExo(channel, source, token)
             return
         }
@@ -1263,6 +1299,10 @@ class LiveTuneController(
                 outcome.opened -> {
                     engineLog("'${channel.name}' opened on mpv")
                     standDownAlarm()
+                    // mpv has no edge follower of its own: it opens the piece it was handed and plays it
+                    // at 1x for as long as it holds, so a hand-off that lands behind stays behind.
+                    // Measured 2026-12-14 on the Pixel: 48 s back for 42 minutes after this exact path.
+                    armCatchUpIfBehind(channel, token)
                     val failure = engines.awaitMpvFailure()
                     if (!isStillMpv(token) || mpvHandedBack || !ladder.hasUntried(onMpv = false)) return@launch
                     mpvHandedBack = true
@@ -1271,7 +1311,7 @@ class LiveTuneController(
                     advance(channel, source, HandOver("mpv lost it after playing: $failure"), token, aboutFormat = false)
                     return@launch
                 }
-                else -> HandOver.engineError("mpv couldn't play it", outcome.error)
+                else -> HandOver.engineError("mpv couldn't play it", outcome.failure?.let(host::failureText) ?: outcome.error)
             }
             // Nowhere left to go used to mean the error screen, even though the address it just failed
             // on came back seconds later. Measured 2026-12-02 16:22: mpv was stopped after its 10s silent
@@ -1287,7 +1327,7 @@ class LiveTuneController(
                 !singleSessionPanel(channel, source)
             ) {
                 mpvOpenRetried = true
-                engineLog("'${channel.name}' — mpv could not open it (${outcome?.error}); trying the same address once more")
+                engineLog("'${channel.name}' — mpv could not open it (${outcome?.failure?.let(host::failureText) ?: outcome?.error}); trying the same address once more")
                 // Detached: startOnMpv cancels this job at its first suspension point.
                 scope.launch {
                     delay(MPV_OPEN_RETRY_MS)
@@ -1583,6 +1623,12 @@ class LiveTuneController(
             runCatching { resolver.resolve(source, cmd) }
                 .onFailure { android.util.Log.w(ENGINE_TAG, "stalker resolve failed", it) }
                 .getOrNull()
+
+        /** The same words the player's own error screen shows, so a report reads as English. */
+        override fun failureText(failure: PlaybackFailure): String =
+            runCatching {
+                failure.describe { id, args -> context.getString(id, *args.toTypedArray()) }
+            }.getOrElse { failure.toString() }
 
         override suspend fun enginePin(channel: ChannelEntity): Boolean? =
             forceMpvStore.pinFor(pinKey(channel), channel.streamUrl)

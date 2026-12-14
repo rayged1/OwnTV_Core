@@ -145,8 +145,8 @@ class TimeshiftDownloader(
                 return Result.Refused(why)
             }
             if (offline) {
-                session.endPiece(durationMs = null)
-                session.markGap()
+                // Torn: the tail is whatever bytes were in flight, so no reader may start here.
+                session.endTornPiece()
                 log("timeshift: no network ($why) — waiting")
                 delay(TimeshiftRules.reconnectDelayMs(TimeshiftRules.MAX_RECONNECTS))
                 continue
@@ -157,9 +157,9 @@ class TimeshiftDownloader(
                 refreshes = 0
             }
             failures++
-            // The piece the drop cut short is closed on the wall clock; the next one follows a hole.
-            session.endPiece(durationMs = null)
-            session.markGap()
+            // The piece the drop cut short is closed on the wall clock and marked torn: its head plays for
+            // anyone already inside it, but a rewind must not land on its half-packet tail.
+            session.endTornPiece()
             if (failures > TimeshiftRules.MAX_RECONNECTS) {
                 log("timeshift: giving up after $failures drops — $why")
                 return Result.GaveUp(why)

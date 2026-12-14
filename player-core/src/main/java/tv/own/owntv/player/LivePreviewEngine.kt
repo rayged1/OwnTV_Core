@@ -2584,6 +2584,11 @@ class LivePreviewEngine(
     private fun retryAlternateFormat() {
         val p = player ?: return
         val url = currentUrl ?: return
+        // The saved copy is one loopback endpoint with no sibling form: asking it for `.m3u8` can only
+        // answer `Input does not start with the #EXTM3U header` (measured 2026-12-14 7:55 on the Pixel,
+        // where the malformed container was a torn piece, not a wrong format). A corrupt local piece is
+        // the copy's problem — the answer there is another piece, not another container.
+        if (TimeshiftServer.isLocal(url)) return
         tune.altFormatRetryDone = true
         val alt = LiveStreamQuirks.alternateFormatUrl(url)?.takeIf { it != url } ?: return
         // A channel already known to have no HLS sibling shouldn't be asked for one again this session.

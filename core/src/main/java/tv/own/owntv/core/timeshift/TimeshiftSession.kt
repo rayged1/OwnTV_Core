@@ -45,6 +45,15 @@ class TimeshiftSession(
         @Volatile var countedBytes: Long = 0
         @Volatile var durationMs: Long = 0
         @Volatile var complete: Boolean = false
+
+        /**
+         * A dropped connection closed this piece early, so its tail is whatever bytes happened to be in
+         * flight — half a packet, half a frame. Readers still play it if they are already inside it (the
+         * head is good and the bytes after it are the only ones that exist), but nothing may *start* here:
+         * measured 2026-12-14 7:55 on the Pixel, a rewind landed on a torn piece and ExoPlayer answered
+         * `ERROR_CODE_PARSING_CONTAINER_MALFORMED` from its first byte.
+         */
+        @Volatile var torn: Boolean = false
     }
 
     @Suppress("PLATFORM_CLASS_MAPPED_TO_KOTLIN") // wait/notifyAll need a java.lang.Object
@@ -168,6 +177,22 @@ class TimeshiftSession(
         lock.notifyAll()
     }
 
+    /**
+     * Close the running piece because the connection broke under it, and mark it torn.
+     *
+     * The bytes already saved are kept — they are real television, and the piece's head plays — but the
+     * tail is whatever was in flight, so [Piece.torn] keeps every new reader from starting there. The
+     * bytes after it are live, so the next piece follows a hole (see [markGap]).
+     */
+    fun endTornPiece() = synchronized(lock) {
+        val wasOpen = out != null
+        finishOpenPieceLocked(durationMs = null)
+        // Only a piece that was actually being written can be torn; the last saved one is whole.
+        if (wasOpen) pieces.lastOrNull()?.torn = true
+        pendingGap = true
+        lock.notifyAll()
+    }
+
     private fun finishOpenPieceLocked(durationMs: Long?) {
         val stream = out ?: return
         runCatching { stream.flush(); stream.close() }
@@ -238,9 +263,31 @@ class TimeshiftSession(
     /** Where piece [index] starts on the wall clock, or null once it has been dropped. */
     fun wallStartOf(index: Long): Long? = synchronized(lock) { pieces.firstOrNull { it.index == index }?.wallStartMs }
 
-    /** The piece holding wall-clock instant [wallMs]; the oldest when that has already been dropped. */
+    /**
+     * The piece holding wall-clock instant [wallMs]; the oldest when that has already been dropped.
+     *
+     * A torn piece is returned as itself on purpose: a rewind aimed at it still lands in the right part
+     * of the broadcast, and the reader walks forward to the next playable piece when it opens (see
+     * [startIndexLocked]). Walking forward here would name a piece that does not exist yet, and the
+     * stream would wait for it.
+     */
     fun pieceAt(wallMs: Long): Long? = synchronized(lock) {
         pieces.lastOrNull { it.wallStartMs <= wallMs }?.index ?: pieces.firstOrNull()?.index
+    }
+
+    /**
+     * The piece a stream may START on: [wanted], or the first later piece that is not torn.
+     *
+     * A torn piece cannot begin a stream (its tail is mid-packet), so a rewind that lands on one walks
+     * forward to the next piece instead — the same walk a reader does when it opens a buffer.
+     */
+    private fun startIndexLocked(wanted: Long): Long {
+        var index = wanted
+        while (true) {
+            val piece = pieces.firstOrNull { it.index == index } ?: return index
+            if (!piece.torn) return index
+            index++
+        }
     }
 
     /** Wall-clock spans that hold nothing (the connection was down), oldest first. */
@@ -291,7 +338,7 @@ class TimeshiftSession(
                 val edge = minOf(newest.wallStartMs + durationOfLocked(newest), clock())
                 pieces.lastOrNull { it.wallStartMs <= edge }?.index ?: newest.index
             }
-            val start = (fromIndex ?: live ?: 0L).coerceAtLeast(first)
+            val start = startIndexLocked((fromIndex ?: live ?: 0L).coerceAtLeast(first))
             readingFromWallMs = pieces.firstOrNull { it.index == start }?.wallStartMs ?: clock()
             start
         }

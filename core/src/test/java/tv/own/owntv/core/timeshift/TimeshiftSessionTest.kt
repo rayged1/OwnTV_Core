@@ -153,6 +153,26 @@ class TimeshiftSessionTest {
     }
 
     @Test
+    fun `a reader never starts on a piece a dropped connection tore`() {
+        piece(byteArrayOf(1), 2_000) // piece 0, whole
+        session.beginPiece() // piece 1 …
+        session.write(byteArrayOf(2, 3), 0, 2)
+        session.flush()
+        session.endTornPiece() // … cut by the drop: its tail is half a packet
+        val reader = session.open(1) // a rewind lands on the torn piece
+        val writer = thread {
+            Thread.sleep(50)
+            piece(byteArrayOf(4), 2_000) // piece 2, after the hole
+        }
+        val buf = ByteArray(1)
+        val n = reader.read(buf, 0, 1)
+        writer.join()
+        assertEquals(1, n)
+        assertEquals("the stream starts after the torn piece", 4.toByte(), buf[0])
+        reader.close()
+    }
+
+    @Test
     fun `closing ends every reader and deletes the folder`() {
         piece(byteArrayOf(1), 2_000)
         val reader = session.open(1) // not written yet: blocks

@@ -260,9 +260,8 @@ class TimeshiftManager(
         buffer.download?.cancel()
         buffer.download = null
         buffer.idleJob?.cancel()
-        buffer.session.endPiece(durationMs = null)
-        // Whatever is saved next follows a hole, and a player opening the live edge meanwhile waits for it.
-        buffer.session.markGap()
+        // Cancelled under a running write: the tail is torn, not a piece a player may start on.
+        buffer.session.endTornPiece()
         buffer.parkedAtWallMs = clock()
         buffer.leftAtWallMs = leftAtWallMs ?: buffer.session.playableEdgeWallMs()
         // One parked buffer at most: the older one is gone.
