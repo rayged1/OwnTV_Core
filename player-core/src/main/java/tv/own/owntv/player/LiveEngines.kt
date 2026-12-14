@@ -94,6 +94,16 @@ interface LiveEngines {
             // Nothing to install on an engine that has no hook.
         }
 
+    /**
+     * Where a rebuild should reopen the channel — the live edge for a saved copy, or null to reuse
+     * the current URL. Answered by the controller, which is the only thing that knows the copy exists.
+     */
+    var edgeUrlProvider: (() -> String?)?
+        get() = null
+        set(value) {
+            // Same: nothing to install here.
+        }
+
     /** Whether mpv holds a stream (full-screen live, a film, a catch-up). */
     val mpvHasStream: Boolean
 
@@ -161,6 +171,9 @@ class EnginePair(private val exo: LivePreviewEngine, private val mpv: OwnTVPlaye
     override var starvedStallHook: ((String) -> Boolean)?
         get() = exo.starvedStallHook
         set(value) { exo.starvedStallHook = value }
+    override var edgeUrlProvider: (() -> String?)?
+        get() = exo.edgeUrlProvider
+        set(value) { exo.edgeUrlProvider = value }
     override val mpvHasStream: Boolean get() = mpv.hasActiveStream
 
     override fun exoPlay(url: String, muted: Boolean, request: LiveRequest) = exo.play(url, muted, request)

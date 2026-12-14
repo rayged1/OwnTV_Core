@@ -9,6 +9,10 @@
 > in one bolded line of its own (e.g. **Database v46 · Backup v24 · Breaking**). The detail — what,
 > why, files and verification — belongs in the commit message, never here.
 
+## core-1.0.72-rayge.42 — 2026-12-13
+
+- **A player rebuild reopens at the live edge instead of the stored piece it last played**
+
 ## core-1.0.72-rayge.41 — 2026-12-10
 
 ### 🐛 Fixes

@@ -429,6 +429,7 @@ class LiveTuneController(
     /** Stop everything: both engines, every watcher. */
     fun stop() {
         engines.starvedStallHook = null
+        engines.edgeUrlProvider = null
         catchUpJob?.cancel()
         viewerOffsetMs = null
         cancelTune()
@@ -1119,6 +1120,12 @@ class LiveTuneController(
         // offered from the engine's own watchdog. See [LivePreviewEngine.starvedStallHook].
         engines.starvedStallHook = { reason ->
             isStillExo(channel) && rewindStarvedCopy(channel, source, reason)
+        }
+        // A rebuild (audio watchdog, setting change) restarts the plumbing, not the programme: ask it
+        // to reopen the copy's live edge instead of the piece that happened to be open. Measured
+        // 2026-12-13 9:20:04 PM: reopening a stored piece left the Pixel 6.4 minutes behind live.
+        engines.edgeUrlProvider = {
+            ts?.takeIf { !it.isClosed }?.let { TimeshiftServer.urlFor(it, null) }
         }
         exoWatchJob = scope.launch {
             engines.watchExo(

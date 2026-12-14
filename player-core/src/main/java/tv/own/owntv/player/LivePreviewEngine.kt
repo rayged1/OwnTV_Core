@@ -786,6 +786,18 @@ class LivePreviewEngine(
      */
     var starvedStallHook: ((String) -> Boolean)? = null
 
+    /**
+     * Where a rebuild should reopen this channel. Returns the live edge of a timeshift-backed stream,
+     * or null for a plain URL.
+     *
+     * A rebuild re-opened [currentUrl], which on a timeshift channel is whatever **piece** was last
+     * played — measured 2026-12-13 9:20:04 PM on the Pixel: an audio-watchdog rebuild reopened piece
+     * 123 from 9:13:37 and left the picture **384 s (6.4 min) behind live**, with nothing armed to
+     * walk it back (the catch-up job is only ever started by the starved-rewind path). The viewer had
+     * to tap Live. A rebuild is a restart of the plumbing, not a return to where the feed once was.
+     */
+    var edgeUrlProvider: (() -> String?)? = null
+
     private val stallWatchdog = Runnable {
         if (starvedStallHook?.invoke("buffering stalled") == true) return@Runnable
         reconnect("buffering stalled")
@@ -1844,7 +1856,13 @@ class LivePreviewEngine(
      * position to preserve, so this is just "open the same channel again".
      */
     private fun rebuildForSettingChange() {
-        val url = currentUrl ?: return
+        // The live edge of a saved copy, not the piece that happened to be open: a rebuild six minutes
+        // after a rejoin used to reopen that rejoin's piece and strand the picture 6.4 min behind live.
+        val edge = runCatching { edgeUrlProvider?.invoke() }.getOrNull()
+        val url = edge ?: currentUrl ?: return
+        if (edge != null && edge != currentUrl) {
+            LiveDiagnosticsLog.event("rebuild: reopening at the live edge (it was on a saved piece)")
+        }
         val meta = _currentMeta.value
         val ua = currentUa
         val wasMuted = muted
