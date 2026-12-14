@@ -648,7 +648,7 @@ object SupportedLocales {
             tier = 1,
             packaged = true,
             pickerVisible = true,
-            coverage = 100,
+            coverage = 99,
         ),
         SupportedLocale(
             id = "vi",
@@ -690,7 +690,7 @@ object SupportedLocales {
             tier = 1,
             packaged = true,
             pickerVisible = true,
-            coverage = 100,
+            coverage = 99,
         ),
     )
 
