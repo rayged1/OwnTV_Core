@@ -131,6 +131,24 @@ one black screen, which CR4 already pays; must not fire while the ring still hol
 needs a minimum gap so a bad stretch cannot become a reload loop. Not built yet, and not to be built
 until 1.4x has been field-confirmed.
 
+**Built, not deferred any more — the reload rung (2026-12-14).** When the ladder is spent *and* nothing has
+arrived from the provider for eight seconds, the channel is reloaded from the provider: ring dropped, one
+bounded re-open, copy re-established. It fires only on both conditions, costs a two-minute gap and two
+reloads per tune, and counts as the last rung rather than a new loop. With several sources this walks a
+list; a single-source panel is a list of one. The capture that earned it: S22, 2026-12-14 4:32:35 —
+`no fallback left`, then two and a half minutes of frozen picture with `copy: 0% of realtime` while the log
+repeated "keeping the catch-up armed" until the user stopped it by hand.
+
+Two companion rules from the same capture:
+
+- **A stream never opens on a torn piece.** Rewind and rejoin targets walk forward to the first whole
+  piece; a resume walks back to the newest whole piece at or before the saved spot. Measured 4:32:20: a
+  rejoin onto a torn piece answered `ERROR_CODE_PARSING_CONTAINER_MALFORMED` and cost the channel its last
+  rung.
+- **A stall that recovered is still a finding, not a bug** — S22 and Pixel both reported one 3-second stall
+  in ten minutes on the afternoon of 2026-12-14, each recovered on a frame in under 150 ms, while the feed
+  itself ran at 48% of realtime. That is the contract holding.
+
 ## Rejected, so it is not proposed again
 
 - **"Decline the rewind when the copy's edge is frozen"** (proposed 2026-12-06, not shipped). At the

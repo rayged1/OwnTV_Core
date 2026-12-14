@@ -192,7 +192,12 @@ class LiveTuneController(
     private var rewindDepthMs = STARVED_REWIND_FIRST_MS
     private var lastStarvedRewindAt = 0L
     // When the picture was last walked back to the live edge, so one stall cannot become a seek storm.
-    private var lastRejoinAt = 0L
+    private var lastRejoinAt = 0L    // --- The reload rung ---------------------------------------------------------------------------
+    /** Whether anything is still arriving from the provider, and when its byte count was last seen. */
+    private val arrivalGate = ArrivalGate(COPY_RELOAD_FROZEN_MS)
+    /** Reloads this tune has spent, and when the last one was fired. */
+    private var copyReloads = 0
+    private var lastCopyReloadAtMs = 0L
 
     /** The piece this tune's last accepted starved rewind re-opened. Accepting the same piece twice in
      *  a row is a replay loop, not a recovery: the copy only holds what it holds, so a second rewind
@@ -336,7 +341,7 @@ class LiveTuneController(
         val goToMpv = _liveOnExo.value
         // On a saved copy the other engine continues at the moment on screen, not at the live edge.
         ts?.let { session ->
-            if (behindLive()) timeshiftWatchingWallMs()?.let { tsFromIndex = session.pieceAt(it) }
+            if (behindLive()) timeshiftWatchingWallMs()?.let { tsFromIndex = session.startablePieceAt(it) ?: session.pieceAt(it) }
         }
         engineLog("engine toggle '${channel.name}' -> ${if (goToMpv) "mpv" else "exoplayer"}")
         // An automatic hand-over still inside its release wait would otherwise start its engine after
@@ -550,7 +555,7 @@ class LiveTuneController(
         val session = ts ?: return
         val request = tsRequest ?: return
         if (current == null) return
-        tsFromIndex = if (wallMs == null) null else session.pieceAt(wallMs) ?: return
+        tsFromIndex = if (wallMs == null) null else (session.startablePieceAt(wallMs) ?: session.pieceAt(wallMs)) ?: return
         publishTimeshift(resumeAtWallMs = null)
         val url = localUrl() ?: return
         if (_liveOnExo.value) engines.exoPlay(url, muted = false, request) else engines.mpvPlay(url, request)
@@ -678,7 +683,9 @@ class LiveTuneController(
         val mode = if (resumeAt == null) SettingsRepository.ResumeMode.ASK else host.timeshiftResumeMode()
         // AUTO opens the copy where the user was; NEVER plays it from the live edge. Neither asks.
         val resumingAt = resumeAt.takeIf { mode == SettingsRepository.ResumeMode.AUTO }
-        tsFromIndex = resumingAt?.let { opened.session.pieceAt(it) }
+        // Prefer the newest whole piece at or before the saved spot; if every piece back from there is torn the
+        // session has nothing playable, and naming the piece the user was on keeps the old behaviour.
+        tsFromIndex = resumingAt?.let { opened.session.startableAtOrBefore(it) ?: opened.session.pieceAt(it) }
         // Resuming into the copy is a place the viewer chose, exactly like a rewind: remember it, so a
         // stall's catch-up comes back to it instead of to the edge.
         viewerOffsetMs = resumingAt?.let { at ->
@@ -828,9 +835,14 @@ class LiveTuneController(
             }
             return false
         }
+        // Never aim a rewind at a piece that was cut off mid-write: its tail is half a packet and the
+        // parser rejects the whole piece (measured 2026-12-14 4:32:20 on the S22, a rejoin onto one
+        // answered CONTAINER_MALFORMED and cost the channel its last rung). Walk forward to the first
+        // piece that can start; if nothing saved can, decline and let the ladder handle it.
+        val start = session?.startableFrom(piece ?: return false) ?: return false
         starvedRewinds++
         lastRewindPiece = piece
-        tsFromIndex = piece
+        tsFromIndex = start
         val nowMs = System.currentTimeMillis()
         val depth = rewindDepthMs
         if (nowMs - lastStarvedRewindAt > REWIND_ESCALATE_WITHIN_MS) {
@@ -850,6 +862,51 @@ class LiveTuneController(
         // cancel itself at its first suspension point.
         scope.launch { startOnExo(channel, source, token) }
         scheduleCatchUp(channel, token)
+        return true
+    }
+
+    /**
+     * Has nothing arrived from the provider for [COPY_RELOAD_FROZEN_MS]?
+     *
+     * Measured on the copy's own byte counter, not on its edge: while a piece is still being written its
+     * edge is measured against the wall clock and therefore keeps moving even when not one byte has come
+     * in — the first version of this check watched the edge and could never fire. A frozen counter is the
+     * same signal the report prints as `copy: 0% of realtime`, and it is what separates "the feed is
+     * dead" from "the feed is slow".
+     */
+    private fun copyArrivalFrozen(session: TimeshiftSession, nowMs: Long): Boolean =
+        arrivalGate.frozen(session.totalBytesPulled, nowMs)
+
+    /**
+     * The ladder is spent and the copy has nothing left: reload the channel from the provider.
+     *
+     * The last rung, and the only one that can produce a byte the copy does not have. A rewind replays the
+     * ring, a hand-over reads the same loopback address, and ExoPlayer's own reconnects re-open the same
+     * dead ring — measured 2026-12-14 4:32:35 on the S22, where every rung was asked for a byte that did
+     * not exist and the picture stayed frozen for two and a half minutes with the copy at 0%.
+     *
+     * Costs one black screen, the same one CR4 already pays. Bounded three ways: nothing may have arrived
+     * for [COPY_RELOAD_FROZEN_MS], a reload costs a two-minute gap, and a tune may reload [MAX_COPY_RELOADS]
+     * times — so a panel that answers a fresh connection with the same dead stream cannot make this a loop.
+     *
+     * With several sources this is the same rung walking a list; a single-source panel is a list of one.
+     */
+    private fun reloadDrainedCopy(channel: ChannelEntity, why: String): Boolean {
+        val session = ts?.takeIf { !it.isClosed } ?: return false
+        val nowMs = System.currentTimeMillis()
+        if (!copyArrivalFrozen(session, nowMs)) return false
+        if (copyReloads >= MAX_COPY_RELOADS) return false
+        if (lastCopyReloadAtMs != 0L && nowMs - lastCopyReloadAtMs < COPY_RELOAD_MIN_GAP_MS) return false
+        copyReloads++
+        lastCopyReloadAtMs = nowMs
+        engineLog(
+            "'${channel.name}' — nothing left to read in the saved copy and nothing arrived for " +
+                "${COPY_RELOAD_FROZEN_MS / 1000}s ($why): reloading the channel from the provider",
+        )
+        // Drop the ring first: resuming on it would start on the same dead piece. Detached, because the
+        // watcher that called this cancels itself at its first suspension point.
+        clearTimeshift()
+        scope.launch { tune(channel) }
         return true
     }
 
@@ -1359,6 +1416,9 @@ class LiveTuneController(
         lastRewindPiece = null
         drainedPiece = null
         mpvOpenRetried = false
+        copyReloads = 0
+        lastCopyReloadAtMs = 0L
+        arrivalGate.reset()
 
         mpvHandedBack = false
         val secs = SourceOverrides.liveTuneTimeoutSecsOf(source) ?: host.globalBudgetSecs()
@@ -1440,6 +1500,14 @@ class LiveTuneController(
         // so nothing may be learned from it.
         val next = ladder.advance(failureWasAboutFormat = aboutFormat, nowMs = nowMs) ?: run {
             val detail = if (outOfTime) "$reason — gave up after ${armedBudgetMs / 1000}s" else reason
+            // Nowhere left in the ladder. Before giving up, ask the one question no rung asks: is
+            // anything still arriving? With the ring drained and the byte counter stopped, every rung
+            // — rewind, hand-over, reconnect — is waiting on bytes that do not exist, and the only move
+            // that can produce them is a fresh connection to the provider.
+            // Measured 2026-12-14 4:32:35 on the S22: "no fallback left", then two and a half minutes
+            // of frozen picture with the copy at 0% of realtime while the log repeated "keeping the
+            // catch-up armed" until it was stopped by hand.
+            if (reloadDrainedCopy(channel, detail)) return
             // Nowhere to go, but ExoPlayer is still reconnecting a channel that played. Abandoning here
             // sets its gaveUp flag, which stops those reconnects: measured on an upstream outage of ~50s
             // with the link still up (so no "network restored" to resume on), the next connect failure
@@ -1815,6 +1883,21 @@ class LiveTuneController(
 
         /** Rejoins per starved rewind. A copy that skips ahead this often is not going to stay put. */
         const val CATCH_UP_SEEKS = 6
+
+        /**
+         * How long a dead feed must show no new bytes before the channel is reloaded from the provider.
+         *
+         * A piece is ~8 s and a healthy copy's counter moves every flush, so 8 s of a frozen counter means
+         * the feed is dead rather than slow. Shorter would reload on an ordinary hiccup and throw away a
+         * ring that still had picture in it.
+         */
+        const val COPY_RELOAD_FROZEN_MS = 8_000L
+
+        /** One reload per two minutes: a bad stretch must not become a reload loop. */
+        const val COPY_RELOAD_MIN_GAP_MS = 120_000L
+
+        /** Reloads per tune, so a panel that answers a fresh connection with the same dead edge stops. */
+        const val MAX_COPY_RELOADS = 2
 
         /**
          * A rejoin has to gain at least this much picture to be worth reopening the player.

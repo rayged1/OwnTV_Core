@@ -276,6 +276,52 @@ class TimeshiftSession(
     }
 
     /**
+     * The piece a **stream may be opened on** for wall-clock instant [wallMs].
+     *
+     * Different question from [pieceAt], and the one every caller that hands ExoPlayer an address
+     * actually needs: a torn piece cannot begin a stream, because its tail is mid-packet and the
+     * parser rejects the whole piece (measured 2026-12-14 4:32:20 on the S22: a rejoin aimed at a torn
+     * piece answered `ERROR_CODE_PARSING_CONTAINER_MALFORMED` and cost the channel its last rung).
+     * This walks forward to the first piece that can start playback; [pieceAt] deliberately does not,
+     * because a rewind must still name the right part of the broadcast.
+     */
+    fun startablePieceAt(wallMs: Long): Long? = synchronized(lock) {
+        val wanted = pieces.lastOrNull { it.wallStartMs <= wallMs }?.index
+            ?: pieces.firstOrNull()?.index
+            ?: return null
+        startableFromLocked(wanted)
+    }
+
+    /**
+     * [index], or the first later piece that can start a stream; null when nothing saved can.
+     *
+     * Null is the honest answer when every piece from here on was cut off mid-write — the caller has
+     * nothing to open and must not name a piece that does not exist yet.
+     */
+    fun startableFrom(index: Long): Long? = synchronized(lock) { startableFromLocked(index) }
+
+    /**
+     * The newest piece at or before [wallMs] that can start a stream — what a *resume* wants.
+     *
+     * A resume walks backwards rather than forwards: the user asked for where they were, and the newest
+     * whole piece before that spot is still "where they were" to within a piece. Walking forward from a torn
+     * tail would instead run off the end of the ring and land at the live edge, which on 2026-12-14 was the
+     * difference between resuming and losing the position.
+     */
+    fun startableAtOrBefore(wallMs: Long): Long? {
+        synchronized(lock) {
+            var index = pieces.lastOrNull { it.wallStartMs <= wallMs }?.index
+                ?: pieces.firstOrNull()?.index
+                ?: return null
+            while (true) {
+                val piece = pieces.firstOrNull { it.index == index } ?: return null
+                if (!piece.torn) return index
+                index = pieces.lastOrNull { it.index < index }?.index ?: return null
+            }
+        }
+    }
+
+    /**
      * The piece a stream may START on: [wanted], or the first later piece that is not torn.
      *
      * A torn piece cannot begin a stream (its tail is mid-packet), so a rewind that lands on one walks
@@ -285,6 +331,16 @@ class TimeshiftSession(
         var index = wanted
         while (true) {
             val piece = pieces.firstOrNull { it.index == index } ?: return index
+            if (!piece.torn) return index
+            index++
+        }
+    }
+
+    /** [startIndexLocked], but null instead of naming a piece that does not exist yet. */
+    private fun startableFromLocked(wanted: Long): Long? {
+        var index = wanted
+        while (true) {
+            val piece = pieces.firstOrNull { it.index == index } ?: return null
             if (!piece.torn) return index
             index++
         }

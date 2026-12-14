@@ -6572,6 +6572,7 @@
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	$reason — gave up after ${armedBudgetMs / 1000}s
 2	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	${(rate * 100).roundToInt()}% of realtime — keeping the catch-up armed
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	${(rate * 100).roundToInt()}% of realtime — waiting for it to settle before rejoining
+1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	${COPY_RELOAD_FROZEN_MS / 1000}s ($why): reloading the channel from the provider
 1	technical	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	${channel.sourceId}:${channel.id}
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	'${channel.name}' copy's edge is ${-behind / 1000}s behind the playhead at
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	'${channel.name}' falling back to $label ($reason)
@@ -6592,6 +6593,7 @@
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	'${channel.name}' — mpv could not open it (${outcome?.failure?.let(host::failureText) ?: outcome?.error}); trying the same address once more
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	'${channel.name}' — no fallback left ($detail)
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	'${channel.name}' — no fallback left ($detail); leaving ExoPlayer's own reconnects running
+1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	'${channel.name}' — nothing left to read in the saved copy and nothing arrived for
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	'${channel.name}' — the engine gave up on the decode itself ($reason), not on the feed;
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	'${channel.name}' — the saved copy is drained at piece $piece (${behind}ms behind live):
 3	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	'${channel.name}': $detail
