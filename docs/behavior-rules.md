@@ -90,6 +90,47 @@ the phone at once. App-level behaviour (screens, lists, settings surfaces) lives
   "which duplicate" can matter more than the channel: ETV delivered 11 Mbps here while the /59 feed
   could not keep up.
 
+## Done — the live contract, and what a report has to prove (Ray, 2026-12-14)
+
+Ray asked whether this will ever end. It ends here, because the app's side of a bad link is now a
+**contract**, and every report is measured against it instead of becoming a new work item.
+
+**The contract (what the app promises on a bad feed):**
+
+1. It never wedges: no dead screen that needs a tap to escape (CR11).
+2. It never loses the stream permanently: engine death, a drained ring and a refused copy all end in a
+   reload, not in an error card.
+3. It recovers a starve by itself: rewind inside the ring, walk back when the link settles (CR3, CR6).
+4. It never lies: the report names who failed, and "behind live" cannot go negative (CR8).
+5. It tells the provider apart from itself: `the feed stopped, not the engine`, the copy's rate, the
+   probe, the DNS error, the decoder name.
+
+**What it does NOT promise, and no build will:** live television during a dead feed; no jump cuts ever;
+no rewind; zero freezes at a tower handoff. A single provider whose edge starves, over a cell link that
+changes towers, cannot be made glitch-free. The 15–20 s cushion *is* the product.
+
+**So a report is a defect only if it shows:**
+
+- a wedge (error card, black screen, spinner that never ends, or a stall that needs input), or
+- a lie (a number in the report the code did not measure, a wrong engine/version named), or
+- a loss (the stream ends and does not come back), or
+- a *regression* against a CR row.
+
+A stall that recovered, a rewind, a rejoin, a DNS failure, a dead provider edge, a decoder hang on one
+SoC, or a phone leaving the network are **findings, not bugs.** They get classified and named in the
+reply — provider / carrier / device / app — and only `app` gets code. Freezing the recovery heuristics
+is part of the contract: they are not tuned again without a capture that breaks one of the four lines
+above.
+
+**Deferred, not rejected — the reload rung (Ray, 2026-12-14).** When the ring has nothing older *and*
+the copy's edge has not advanced, the only structural move left is to re-open the provider address
+itself, bypassing the ring: one bounded reload of the same provider, then re-establish the copy. With
+several sources the same rung simply walks a list — length 1 is the reload, length N is the switch — so
+there is no special case and no dead code for the single-provider panel, which is the normal one. Costs
+one black screen, which CR4 already pays; must not fire while the ring still holds unwatched bytes, and
+needs a minimum gap so a bad stretch cannot become a reload loop. Not built yet, and not to be built
+until 1.4x has been field-confirmed.
+
 ## Rejected, so it is not proposed again
 
 - **"Decline the rewind when the copy's edge is frozen"** (proposed 2026-12-06, not shipped). At the
