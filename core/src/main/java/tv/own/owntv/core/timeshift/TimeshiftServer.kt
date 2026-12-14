@@ -41,6 +41,17 @@ object TimeshiftServer {
         return "http://$HOST:$port/${session.token}/${fromIndex ?: LIVE}.${session.container.extension}"
     }
 
+    /**
+     * The media-playlist address for [session], starting at [fromIndex] or at the live window.
+     *
+     * This is what ExoPlayer is given: a document whose segments have declared durations, instead of one
+     * growing file whose duration it believes is frozen (androidx/media #320).
+     */
+    fun playlistUrlFor(session: TimeshiftSession, fromIndex: Long?): String {
+        val port = ensureStarted()
+        return "http://$HOST:$port/${session.token}/${fromIndex ?: LIVE}.m3u8"
+    }
+
     /** True for an address this server hands out — so a proxy or a URL rewrite leaves it alone. */
     fun isLocal(url: String?): Boolean = url != null && url.startsWith("http://$HOST:")
 
@@ -81,10 +92,32 @@ object TimeshiftServer {
                 val out = s.getOutputStream()
                 val target = parts.getOrNull(1)?.trim('/')?.split('/')
                 val session = target?.getOrNull(0)?.let { sessions[it] }
-                val name = target?.getOrNull(1)?.substringBefore('.')
+                val file = target?.getOrNull(1) ?: ""
+                val name = file.substringBefore('.')
+                // A playlist request asks for the document ExoPlayer can seek in, not for a byte stream. It was
+                // answered with MPEG-TS here, which is why the app's own retry produced "Input does not start
+                // with the #EXTM3U header" (Pixel, 2026-12-14 7:55:41). The extension was already the only
+                // difference between the two requests.
+                val wantsPlaylist = file.endsWith(".m3u8", ignoreCase = true)
                 val from = name?.toLongOrNull()
                 if (parts.firstOrNull() !in METHODS || session == null || (from == null && name != LIVE) || session.isClosed) {
                     out.write(NOT_FOUND.toByteArray(Charsets.ISO_8859_1))
+                    return
+                }
+                if (wantsPlaylist) {
+                    val segments = session.playlistSegments(from, HlsPlaylist.WINDOW)
+                    if (segments.isEmpty()) {
+                        // Nothing complete yet: a live player must retry rather than be handed a document with
+                        // no segments, which some players treat as the end of the stream.
+                        out.write(BUSY.toByteArray(Charsets.ISO_8859_1))
+                        return
+                    }
+                    val body = HlsPlaylist.text(segments).toByteArray(Charsets.UTF_8)
+                    val playlistHeader =
+                        "HTTP/1.1 200 OK\r\nContent-Type: application/vnd.apple.mpegurl\r\nContent-Length: ${body.size}\r\nCache-Control: no-cache\r\nConnection: close\r\n\r\n"
+                    out.write(playlistHeader.toByteArray(Charsets.ISO_8859_1))
+                    if (parts[0] != HEAD_METHOD) out.write(body)
+                    out.flush()
                     return
                 }
                 val header = "HTTP/1.1 200 OK\r\nContent-Type: ${session.container.mimeType}\r\n" +
@@ -112,4 +145,7 @@ object TimeshiftServer {
     private const val HEAD_METHOD = "HEAD"
     private val METHODS = setOf("GET", HEAD_METHOD)
     private const val NOT_FOUND = "HTTP/1.1 404 Not Found\r\nContent-Length: 0\r\nConnection: close\r\n\r\n"
+
+    /** Nothing complete to list yet. A live player must come back rather than be given an empty playlist. */
+    private const val BUSY = "HTTP/1.1 503 Service Unavailable\r\nRetry-After: 1\r\nContent-Length: 0\r\nConnection: close\r\n\r\n"
 }

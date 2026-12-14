@@ -557,7 +557,8 @@ class LiveTuneController(
         if (current == null) return
         tsFromIndex = if (wallMs == null) null else (session.startablePieceAt(wallMs) ?: session.pieceAt(wallMs)) ?: return
         publishTimeshift(resumeAtWallMs = null)
-        val url = localUrl() ?: return
+        // ExoPlayer gets the playlist, mpv the byte stream: see localUrl.
+        val url = localUrl(playlist = _liveOnExo.value) ?: return
         if (_liveOnExo.value) engines.exoPlay(url, muted = false, request) else engines.mpvPlay(url, request)
     }
 
@@ -749,7 +750,24 @@ class LiveTuneController(
         return edge - watching > LIVE_SLACK_MS
     }
 
-    private fun localUrl(): String? = ts?.takeIf { !it.isClosed }?.let { TimeshiftServer.urlFor(it, tsFromIndex) }
+    /**
+     * Where a player opens the saved copy.
+     *
+     * [playlist] asks for the HLS document instead of the byte stream. ExoPlayer gets the playlist because it
+     * cannot seek reliably in a file that keeps growing (androidx/media #320: duration fixed at first read,
+     * seeks clamped to it), and because a playlist can only name segments the downloader has already closed —
+     * so it can never begin inside a half-written piece. mpv keeps the byte stream: it seeks fine, and it is
+     * the fallback that must not depend on the thing being tested.
+     */
+    private fun localUrl(playlist: Boolean = false): String? = ts?.takeIf { !it.isClosed }?.let {
+        // A playlist with no complete segment is a 503, and a tune that opens one is a black screen: until the
+        // ring has closed its first piece the byte stream is the only address that can open at all.
+        if (playlist && it.playlistSegments(tsFromIndex, 1).isNotEmpty()) {
+            TimeshiftServer.playlistUrlFor(it, tsFromIndex)
+        } else {
+            TimeshiftServer.urlFor(it, tsFromIndex)
+        }
+    }
 
     /**
      * Rewind the saved copy when the stall is the feed running dry, and say whether it did.
@@ -1135,7 +1153,7 @@ class LiveTuneController(
         } else {
             engines.mpvStop() // mpv lets go of the connection and the decoder before ExoPlayer claims either
         }
-        val local = localUrl()
+        val local = localUrl(playlist = true)
         if (local != null) {
             // The same address is not the same picture after a pause: "live" then means re-opening it.
             if (engines.exoUrl == local && !behindLive()) {

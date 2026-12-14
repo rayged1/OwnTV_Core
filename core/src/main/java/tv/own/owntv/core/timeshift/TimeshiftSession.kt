@@ -245,6 +245,24 @@ class TimeshiftSession(
     /** The piece a player at the live edge starts from — the one being written. */
     fun livePieceIndex(): Long? = synchronized(lock) { pieces.lastOrNull()?.index }
 
+    /**
+     * The segments a media playlist may list, oldest first, at most [window] of them.
+     *
+     * Complete pieces only — a piece still being written has a half-packet tail, so listing it would let a
+     * player begin inside a broken segment. Torn pieces are skipped for the same reason. [from] null means
+     * "the live window"; otherwise the window starts at the first listed piece at or after it.
+     */
+    fun playlistSegments(from: Long?, window: Int): List<HlsPlaylist.Segment> = synchronized(lock) {
+        val complete = pieces.filter { it.complete && !it.torn }
+        if (complete.isEmpty()) return emptyList()
+        val start = if (from == null) {
+            (complete.size - window).coerceAtLeast(0)
+        } else {
+            complete.indexOfFirst { it.index >= from }.takeIf { it >= 0 } ?: return emptyList()
+        }
+        complete.drop(start).take(window).map { HlsPlaylist.Segment(it.index, durationOfLocked(it).coerceAtLeast(1)) }
+    }
+
     /** The wall-clock instant the oldest saved picture belongs to. */
     fun oldestWallMs(): Long? = synchronized(lock) { pieces.firstOrNull()?.wallStartMs }
 

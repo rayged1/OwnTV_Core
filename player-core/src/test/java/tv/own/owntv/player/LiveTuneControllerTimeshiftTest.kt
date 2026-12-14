@@ -307,9 +307,22 @@ class LiveTuneControllerTimeshiftTest {
     }
 
     /** Reads the copy at [url] as a player would: without a reader a copy parks itself after 4 s and stops saving. */
+    /**
+     * Read a copy the way a player does: a playlist is fetched, its segments are followed, and the reader sits
+     * inside the first segment the way ExoPlayer sits inside one. Given a byte stream, it just drains it.
+     */
     private fun readLikeAPlayer(url: String) = thread(isDaemon = true) {
         runCatching {
-            (java.net.URL(url).openConnection() as java.net.HttpURLConnection).inputStream.use { input ->
+            val stream = if (url.endsWith(".m3u8")) {
+                val text = (java.net.URL(url).openConnection() as java.net.HttpURLConnection).inputStream
+                    .bufferedReader().use { it.readText() }
+                val segment = text.lineSequence().map { it.trim() }
+                    .last { it.endsWith(".ts") }
+                java.net.URL(java.net.URL(url), segment).toString()
+            } else {
+                url
+            }
+            (java.net.URL(stream).openConnection() as java.net.HttpURLConnection).inputStream.use { input ->
                 val buffer = ByteArray(8192)
                 while (input.read(buffer) >= 0) Unit
             }

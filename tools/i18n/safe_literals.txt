@@ -5633,6 +5633,15 @@
 1	protocol	core/src/main/java/tv/own/owntv/core/timeshift/HlsMaster.kt	RESOLUTION
 1	protocol	core/src/main/java/tv/own/owntv/core/timeshift/HlsMaster.kt	TYPE
 2	protocol	core/src/main/java/tv/own/owntv/core/timeshift/HlsMaster.kt	URI
+1	protocol	core/src/main/java/tv/own/owntv/core/timeshift/HlsPlaylist.kt	#EXT-X-MEDIA-SEQUENCE:
+1	protocol	core/src/main/java/tv/own/owntv/core/timeshift/HlsPlaylist.kt	#EXT-X-TARGETDURATION:
+1	protocol	core/src/main/java/tv/own/owntv/core/timeshift/HlsPlaylist.kt	#EXT-X-VERSION:3
+1	protocol	core/src/main/java/tv/own/owntv/core/timeshift/HlsPlaylist.kt	#EXTINF:
+1	protocol	core/src/main/java/tv/own/owntv/core/timeshift/HlsPlaylist.kt	#EXTM3U
+1	technical	core/src/main/java/tv/own/owntv/core/timeshift/HlsPlaylist.kt	$whole.${frac.toString().padStart(3, '0')}
+1	protocol	core/src/main/java/tv/own/owntv/core/timeshift/HlsPlaylist.kt	,
+1	uri	core/src/main/java/tv/own/owntv/core/timeshift/HlsPlaylist.kt	.ts
+1	assertion	core/src/main/java/tv/own/owntv/core/timeshift/HlsPlaylist.kt	an empty playlist is answered with 503, never with this document
 1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	($refreshes/${TimeshiftRules.MAX_AUTH_REFRESHES})
 1	protocol	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	Content-Type
 1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftDownloader.kt	DASH with separate audio and video
@@ -5681,14 +5690,19 @@
 1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftManager.kt	only ${space / (1024 * 1024)} MB free
 1	technical	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftRules.kt	ENETUNREACH
 1	regex	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftRules.kt	\\b(407|458|460)\\b
+1	empty	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftServer.kt	\0
+1	uri	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftServer.kt	.m3u8
 1	url	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftServer.kt	127.0.0.1
 1	protocol	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftServer.kt	Cache-Control: no-cache Connection: close
 1	protocol	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftServer.kt	GET
 1	protocol	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftServer.kt	HEAD
 1	protocol	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftServer.kt	HTTP/1.1 200 OK Content-Type: ${session.container.mimeType}
+1	protocol	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftServer.kt	HTTP/1.1 200 OK Content-Type: application/vnd.apple.mpegurl Content-Length: ${body.size} Cache-Control: no-cache Connection: close
 1	protocol	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftServer.kt	HTTP/1.1 404 Not Found Content-Length: 0 Connection: close
+1	protocol	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftServer.kt	HTTP/1.1 503 Service Unavailable Retry-After: 1 Content-Length: 0 Connection: close
 1	url	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftServer.kt	http://$HOST:
 1	url	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftServer.kt	http://$HOST:$port/${session.token}/${fromIndex ?: LIVE}.${session.container.extension}
+1	url	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftServer.kt	http://$HOST:$port/${session.token}/${fromIndex ?: LIVE}.m3u8
 1	uri	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftServer.kt	live
 1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftServer.kt	owntv-timeshift-client
 1	log	core/src/main/java/tv/own/owntv/core/timeshift/TimeshiftServer.kt	owntv-timeshift-server
