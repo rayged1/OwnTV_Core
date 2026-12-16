@@ -23,7 +23,27 @@ import java.util.concurrent.Executors
 object PlaybackErrorLog {
     private const val MAX = 25
     private const val FILE_NAME = "playback_errors.json"
-    private const val EXPORT_NAME = "owntv-playback-report.txt"
+    private const val EXPORT_STEM = "owntv-playback-report"
+
+    /**
+     * What this install calls itself in a report: the name the person typed when they last sent one,
+     * plus its support device code. The app owns both — core only prints it, on its own line under
+     * the device, so a report is identifiable by eye wherever it came from: the mail, an exported
+     * file, or a chat. Ray, 2026-12-15: *"code alone is not enough"* — two phones send now.
+     */
+    @Volatile
+    var identity: String? = null
+
+    /**
+     * The same self-name, cut down to something a filename can carry (`s22`), or null while the
+     * install has not been named. With it the export is `owntv-playback-report-s22.txt`, so two
+     * phones exporting into one Downloads folder are tellable apart at a glance.
+     */
+    @Volatile
+    var identitySlug: String? = null
+
+    private fun exportName(): String =
+        identitySlug?.takeIf { it.isNotBlank() }?.let { "$EXPORT_STEM-$it.txt" } ?: "$EXPORT_STEM.txt"
 
     /** What an entry is. The log used to hold hard failures only, which is exactly why a "the picture
      *  judders / the sound drifts" report produced an empty log. */
@@ -308,6 +328,10 @@ object PlaybackErrorLog {
         val text = buildString {
             appendLine("OwnTV playback report")
             appendLine("${Build.MANUFACTURER} ${Build.MODEL} · Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})")
+            // Whose report this is, before what happened on it: the name the person gave when they
+            // last sent one, and the code the relay's header carries. Absent on a build that sets
+            // nothing (a television has no keyboard), which is why it is optional rather than blank.
+            identity?.takeIf { it.isNotBlank() }?.let { appendLine(it) }
             appendLine("Exported ${stamp.format(java.util.Date())}")
             appendLine()
             ReportInsights.summary(liveLines).takeIf { it.isNotEmpty() }?.let { lines ->
@@ -373,15 +397,16 @@ object PlaybackErrorLog {
         runCatching {
             val downloads = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)
             check(downloads.exists() || downloads.mkdirs()) { "Could not create the Download folder" }
-            File(downloads, EXPORT_NAME).writeText(text)
-            return "${Environment.DIRECTORY_DOWNLOADS}/$EXPORT_NAME"
+            val name = exportName()
+            File(downloads, name).writeText(text)
+            return "${Environment.DIRECTORY_DOWNLOADS}/$name"
         }
         // Android 8–9 without the legacy storage permission: the public Download folder simply isn't
         // writable, and the export failed with nothing to show for it. The app's own external files
         // directory needs no permission and is still reachable over USB / a file manager, so the report
         // lands there and the returned path names where it actually is.
         val fallbackDir = context.getExternalFilesDir(null) ?: context.filesDir
-        val fallback = File(fallbackDir, EXPORT_NAME)
+        val fallback = File(fallbackDir, exportName())
         fallback.writeText(text)
         return fallback.absolutePath
     }
@@ -400,6 +425,7 @@ object PlaybackErrorLog {
         val resolver = context.contentResolver
         val collection = MediaStore.Downloads.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY)
         val relativePath = "${Environment.DIRECTORY_DOWNLOADS}/"
+        val exportName = exportName()
         val projection = arrayOf(MediaStore.MediaColumns._ID)
         val selection = "${MediaStore.MediaColumns.DISPLAY_NAME}=? AND ${MediaStore.MediaColumns.RELATIVE_PATH}=?"
         val existing = runCatching {
@@ -407,7 +433,7 @@ object PlaybackErrorLog {
                 collection,
                 projection,
                 selection,
-                arrayOf(EXPORT_NAME, relativePath),
+                arrayOf(exportName, relativePath),
                 "${MediaStore.MediaColumns._ID} DESC",
             )?.use { cursor ->
                 if (cursor.moveToFirst()) {
@@ -425,7 +451,7 @@ object PlaybackErrorLog {
             }.isSuccess
             if (replaced) {
                 pruneDuplicates(resolver, collection, keep = existing)
-                return "$relativePath$EXPORT_NAME"
+                return "$relativePath$exportName"
             }
             // MediaProvider refused the truncate. Delete it and write a fresh one rather than letting
             // insert() pick the next name in the "(10)" series: twelve of those had piled up in Download
@@ -434,7 +460,7 @@ object PlaybackErrorLog {
         }
 
         val values = ContentValues().apply {
-            put(MediaStore.MediaColumns.DISPLAY_NAME, EXPORT_NAME)
+            put(MediaStore.MediaColumns.DISPLAY_NAME, exportName)
             put(MediaStore.MediaColumns.MIME_TYPE, "text/plain")
             put(MediaStore.MediaColumns.RELATIVE_PATH, relativePath)
             put(MediaStore.MediaColumns.IS_PENDING, 1)
@@ -454,7 +480,7 @@ object PlaybackErrorLog {
             throw t
         }
         pruneDuplicates(resolver, collection, keep = uri)
-        return "$relativePath$EXPORT_NAME"
+        return "$relativePath$exportName"
     }
 
     /**
