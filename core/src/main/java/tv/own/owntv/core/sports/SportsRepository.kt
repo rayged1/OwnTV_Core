@@ -100,6 +100,18 @@ class SportsActivityTracker {
     val rebuiltAt = MutableStateFlow<Long?>(null)
 }
 
+/**
+ * A saved board older than this does not say what is live now: a match it shows under way may have
+ * ended hours ago. Loaded at start-up, its live matches are left out until the first fetch says again.
+ */
+internal const val LIVE_CACHE_MS = 10 * 60_000L
+
+/** This board without the matches it last saw under way. */
+internal fun SportsBoard.withoutLive(): SportsBoard {
+    fun Map<String, List<Match>>.drop() = mapValues { (_, l) -> l.filter { it.state != MatchState.IN } }
+    return copy(today = today.drop(), tomorrow = tomorrow.drop())
+}
+
 /** Whether Find channels may run for a match now. */
 sealed interface WatchWindow {
     data object Open : WatchWindow
@@ -462,7 +474,9 @@ class SportsRepository(
         if (cacheLoaded) return
         cacheLoaded = true
         val text = runCatching { cacheFile.takeIf { it.isFile }?.readText() }.getOrNull() ?: return
-        val stored = SportsCacheJson.read(text)?.let { SportsWindow.prune(it, clock()) } ?: return
+        val savedAt = cacheFile.lastModified()
+        val stored = SportsCacheJson.read(text)?.let { SportsWindow.prune(it, clock()) }
+            ?.let { if (clock() - savedAt > LIVE_CACHE_MS) it.withoutLive() else it } ?: return
         // Only fills what is still empty: a fetch that finished first is newer than the file.
         _board.update { b ->
             b.copy(

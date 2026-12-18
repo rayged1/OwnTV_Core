@@ -11,6 +11,8 @@
     <string name="profiles_kids_description">Förenklad och säker navigering</string>
     <string name="profiles_allow_downloads">Tillåt nedladdningar</string>
     <string name="profiles_allow_downloads_description">Av döljer alla nedladdningsknappar för den här profilen</string>
+    <string name="profiles_save_history">Spara visningshistorik</string>
+    <string name="profiles_save_history_description">Av håller det den här profilen tittar på borta från Visningshistorik och Fortsätt titta. Återupptagningspunkter sparas fortfarande</string>
     <string name="profiles_remove_pin">Ta bort PIN-lås</string>
     <string name="profiles_no_pin">Den här profilen öppnas utan PIN</string>
     <string name="profiles_change_pin">Ändra PIN (tomt = behåll)</string>
@@ -219,6 +221,7 @@
     <string name="recording_scheduled_for">Spelar in <xliff:g id="time">%1$s</xliff:g></string>
     <string name="recording_badge">REC</string>
     <string name="recording_pill_line">Spelar in <xliff:g id="title">%1$s</xliff:g></string>
+    <string name="recording_stopped_named">Inspelningen stoppades: <xliff:g id="title">%1$s</xliff:g></string>
     <string name="recording_pill_line_locked">Spelar in från en låst kategori</string>
     <string name="recording_clash_with">Krockar med <xliff:g id="programme">%1$s</xliff:g></string>
     <string name="recording_settings_group">Inspelning</string>

@@ -113,6 +113,8 @@
     <string name="settings_remote_action_page_last">Bla mot siste elementer</string>
     <string name="settings_remote_action_jump_first">Gå til første element</string>
     <string name="settings_remote_action_jump_last">Gå til siste element</string>
+    <string name="settings_remote_action_toggle_favorite">Legg til eller fjern favoritt</string>
+    <string name="settings_remote_action_record_or_download">Ta opp eller last ned</string>
     <string name="settings_large_skips_warning">Store hopp går forbi korte lister og kan oppleves rykkete på enklere TV-er.</string>
     <string name="settings_weather">Vær</string>
     <string name="settings_show_weather">Vis været</string>
@@ -138,6 +140,7 @@
     <string name="settings_allowance_minute">Minutt</string>
     <string name="settings_allowance_hour">Time</string>
     <string name="settings_allowance_day">Dag</string>
+    <string name="settings_allowance_unlimited">Ingen daglig grense</string>
     <plurals name="settings_allowance_value">
         <item quantity="one"><xliff:g id="remaining">%1$d</xliff:g> / <xliff:g id="limit">%2$d</xliff:g> igjen</item>
         <item quantity="other"><xliff:g id="remaining">%1$d</xliff:g> / <xliff:g id="limit">%2$d</xliff:g> igjen</item>
@@ -240,7 +243,7 @@
     <string name="settings_mini_player_root_description">Størrelse og plassering for den forankrede miniavspilleren</string>
     <string name="settings_pip_on_leave">Bilde-i-bilde når du forlater appen</string>
     <string name="settings_pip_on_leave_description">Videoen fortsetter i et lite vindu når du trykker på Hjem</string>
-    <string name="settings_prefer_sdr_description">Når en strøm har både et SDR- og et HDR-bilde, spilles SDR av: for en TV der HDR ser blek eller for mørk ut. En strøm med bare HDR forblir HDR. Bare ExoPlayer.</string>
+    <string name="settings_prefer_sdr_description">Når en strøm har både et SDR- og et HDR-bilde, spilles SDR av: for en TV der HDR ser blek eller for mørk ut. En strøm med bare HDR forblir HDR. Fungerer med både ExoPlayer og mpv.</string>
     <string name="settings_auto_frame_rate_films">Automatisk bildefrekvens for filmer og serier</string>
     <string name="settings_auto_frame_rate_films_description">Tilpass TV-ens oppdateringsfrekvens til filmen eller episoden (24/25/50/60 bilder/s) i fullskjerm, og gjenopprett den når du avslutter.</string>
     <string name="settings_auto_frame_rate_live">Automatisk bildefrekvens for Direkte-TV</string>
@@ -249,6 +252,8 @@
     <string name="settings_afr_pause_description">Bare filmer. Når TV-en må synkronisere på nytt til en ny skjermmodus, venter filmen så lenge, slik at begynnelsen ikke går tapt i det svarte bildet. Et sømløst bytte pauser aldri.</string>
     <string name="settings_afr_resolution">Tilpass oppløsning</string>
     <string name="settings_afr_resolution_description">Bare filmer. Når skjermmodusen byttes for en film, bytter TV-en også til filmens oppløsning — 1080p for en HD-film på en 4K-TV —, aldri over oppløsningen den startet med. Av lar oppløsningen være og lar TV-en oppskalere, som regel det beste bildet.</string>
+    <string name="settings_free_frame_timing">Fri bildetiming</string>
+    <string name="settings_free_frame_timing_description">For bilde som hakker i ExoPlayer, men går jevnt i mpv. ExoPlayer legger vanligvis hvert bilde etter oppdateringsfrekvensen Android oppgir for skjermen. Noen TV-er viser video med en annen frekvens — 50 Hz mens Android oppgir 60 Hz — og der blir bildene stående ulikt lenge, så bevegelser hakker. På: ExoPlayer viser i stedet hvert bilde på sitt eget tidspunkt. Endres ingenting, la den være av. Gjelder fra neste kanal eller film.</string>
     <string name="settings_surround_sound">Surroundlyd</string>
     <string name="settings_surround_description_mobile">Dekod Dolby/DTS til surroundlyd (5.1/7.1) for en ekte 5.1/7.1-mottaker koblet til denne enheten. La dette være AV for den innebygde høyttaleren, hodetelefoner eller en stereolydplanke — flerkanalslyd kan føre til at lyden henger etter bildet. Hvis synkroniseringen forskyves, finjusterer du den i avspillerens meny Lyd → A/V-synkronisering.</string>
     <string name="settings_audio_passthrough">Dolby- og DTS-passthrough</string>
@@ -469,9 +474,9 @@
     <string name="settings_reset_saved_volume_confirm">Tilbakestille lagret lydstyrke?</string>
     <string name="settings_reset_saved_volume_confirm_description">Alle kanaler, filmer og episoder går tilbake til standardlydstyrken. Lagrede zoominnstillinger beholdes. Du kan når som helst stille inn en enkelt av dem igjen fra avspilleren.</string>
     <string name="settings_reset_saved_audio_delay">Tilbakestill lagret A/V-synkronisering</string>
-    <string name="settings_reset_saved_audio_delay_description">Når du velger «Husk denne forsinkelsen» i avspilleren, lagres lydsynkroniseringen for den kanalen, filmen eller episoden. Tilbakestilling gjør at alt følger innstillingen ovenfor igjen.</string>
+    <string name="settings_reset_saved_audio_delay_description">Delt av alle profiler. Når du velger «Husk denne forsinkelsen» i avspilleren, lagres lydsynkroniseringen for den kanalen, filmen eller episoden. Tilbakestilling gjør at alt følger innstillingen ovenfor igjen.</string>
     <string name="settings_reset_saved_audio_delay_confirm">Tilbakestille lagret A/V-synkronisering?</string>
-    <string name="settings_reset_saved_audio_delay_confirm_description">Hver kanal, film og episode går tilbake til lydsynkroniseringen ovenfor. Lagret zoom og lydstyrke beholdes. Du kan alltid stille inn en enkelt på nytt fra avspilleren.</string>
+    <string name="settings_reset_saved_audio_delay_confirm_description">Delt av alle profiler. Hver kanal, film og episode går tilbake til lydsynkroniseringen ovenfor. Lagret zoom og lydstyrke beholdes. Du kan alltid stille inn en enkelt på nytt fra avspilleren.</string>
     <string name="settings_seek_step">Spolesteg</string>
     <string name="settings_seek_step_description">Hvor langt spol bakover og fremover hopper i en film eller episode.</string>
     <string name="settings_vod_buffer">Filmbuffer</string>
@@ -999,7 +1004,7 @@
     <string name="settings_move_category_keep">Behold også i «<xliff:g id="name">%1$s</xliff:g>»</string>
     <string name="settings_move_category_action">Flytt</string>
     <string name="settings_dns_description">Bruk en egendefinert DNS-server for domeneoppslag</string>
-    <string name="settings_dns_toggle_description">Utfør alle domeneoppslag for OwnTV via en egendefinert DNS-server.</string>
+    <string name="settings_dns_toggle_description">Bruk egendefinert DNS for OwnTV og ExoPlayer. mpv bruker systemets DNS.</string>
     <string name="settings_dns_use_custom">Bruk egendefinert DNS</string>
     <string name="settings_dns_server_missing">Egendefinert DNS er aktivert, men ingen server er konfigurert. Angi en serveradresse og velg Lagre, eller slå av dette.</string>
     <string name="settings_dns_server">DNS-server</string>
@@ -1180,6 +1185,16 @@
     <string name="settings_data_saver">Datasparing</string>
     <string name="settings_data_saver_description">Ikke strøm over mobildata</string>
     <string name="settings_gesture_sensitivity">Følsomhet for bevegelser</string>
+    <string name="settings_swipe_sideways_live">Sveip til venstre eller høyre i Direkte-TV</string>
+    <string name="settings_swipe_sideways_live_description">Spol i arkivet, eller bytt til forrige eller neste kanal</string>
+    <string name="settings_swipe_sideways_seek">Spol tilbake og fram</string>
+    <string name="settings_swipe_sideways_channel">Forrige eller neste kanal</string>
+    <string name="settings_swipe_down">Sveip ned</string>
+    <string name="settings_swipe_down_description">Forminsk avspilleren, eller åpne kanallisten i Direkte-TV</string>
+    <string name="settings_swipe_down_mini_player">Miniavspiller</string>
+    <string name="settings_swipe_down_channels">Kanalliste</string>
+    <string name="settings_swipe_levels">Lysstyrke og lydstyrke med sveip</string>
+    <string name="settings_swipe_levels_description">Sveip langs venstre kant for lysstyrke og høyre kant for lydstyrke</string>
     <string name="settings_downloads_wifi_only">Last ned bare over Wi-Fi</string>
     <string name="settings_downloads_wifi_only_description">Vent på Wi-Fi i stedet for å bruke mobildata</string>
     <string name="settings_mini_player_style_description">Hvordan avspillingen følger deg mens du ser deg rundt</string>
@@ -1496,6 +1511,7 @@
     <string name="settings_line_zoom">Format og zoom når avspillingen starter</string>
     <string name="settings_line_saved_zoom">Zoom du har endret i spilleren</string>
     <string name="settings_line_films_only">Bare filmer</string>
+    <string name="settings_line_free_frame_timing">Hvis ExoPlayer hakker, men ikke mpv</string>
     <string name="settings_line_volume">Over 100 %% forsterkes stille strømmer</string>
     <string name="settings_line_saved_volume">Volum du har endret i spilleren</string>
     <string name="settings_line_surround">5.1 og 7.1 slik TV-en får dem</string>
@@ -1504,7 +1520,7 @@
     <string name="settings_line_leveling">Alle kanaler like høyt</string>
     <string name="settings_line_audio_sync">Flytt lyden tidligere eller senere</string>
     <string name="settings_line_output_audio_delay">Ekstra forsinkelse for gjeldende utgang</string>
-    <string name="settings_line_saved_audio_sync">Forsinkelser du har lagret i spilleren</string>
+    <string name="settings_line_saved_audio_sync">Delt av alle profiler</string>
     <string name="settings_line_audio_lang">Spiller dette sporet når strømmen har det</string>
     <string name="settings_line_sub_lang">Slå på undertekster på dette språket</string>
     <string name="settings_line_sub_style">Størrelse, farge, plassering, bakgrunn</string>
@@ -1537,7 +1553,7 @@
     <string name="settings_line_measured_stats">Direkte fps, bithastighet og tapte bilder</string>
     <string name="settings_line_logging">Et fullt spor for feilrapporter</string>
     <string name="settings_help_profiles">Hver seer har egne favoritter, seerhistorikk, gjenopptakspunkter og rader på Hjem. Barnemodus viser bare kategoriene du tillater; en PIN-kode hindrer andre i å åpne profilen.</string>
-    <string name="settings_help_playlists">Legg til en spilleliste fra en lenke, en Xtream-pålogging, en Stalker-portal eller en fil, synkroniser den på nytt eller fjern den.</string>
+    <string name="settings_help_playlists">Legg til en spilleliste fra en lenke, en Xtream-pålogging, en Stalker-portal, en Jellyfin-server eller en fil, synkroniser den på nytt eller fjern den.</string>
     <string name="settings_help_epg_sources">Legg til en XMLTV-guidekilde via lenken, oppdater den eller fjern den. Kildene fyller TV-guiden og programlinjene i direkte-TV.</string>
     <string name="settings_help_guide_days">Hvor mange dager med programmer guiden lagrer framover. Færre dager gir raskere oppdatering og mindre database.</string>
     <string name="settings_help_catchup_timezone">Catch-up spiller programmer fra leverandørens arkiv. Automatisk bruker tidssonen leverandøren oppgir, eller TV-ens egen klokke hvis den ikke oppgir noen; velg en fast UTC-forskyvning hvis catch-up fortsatt starter på feil tidspunkt. Her velger du også hvilken spiller catch-up bruker.</string>
@@ -1648,9 +1664,8 @@
     </plurals>
     <string name="settings_line_add_from_phone">Fyll ut skjemaet i en nettleser på en annen enhet</string>
     <string name="settings_add_type_here">Skriv her</string>
-    <string name="settings_line_add_type_here">Xtream, M3U eller Stalker med fjernkontrollen</string>
+    <string name="settings_line_add_type_here">Xtream, M3U, Stalker eller Jellyfin med fjernkontrollen</string>
     <string name="settings_help_add_from_phone">Åpne adressen eller skann koden i en nettleser på en hvilken som helst enhet på samme Wi-Fi – telefon, datamaskin eller en annen TV – fyll ut spillelisten der og send den hit. Mye raskere enn å skrive en URL med fjernkontrollen.</string>
-    <string name="settings_help_add_type_here">Skriv en Xtream-pålogging, en M3U-adresse eller en Stalker-portal med fjernkontrollen, og start importen fra panelet.</string>
     <string name="settings_remote_waiting">Venter på den andre enheten</string>
     <string name="settings_remote_nothing_yet">Ingenting mottatt ennå</string>
     <string name="settings_remote_new_pin">Ny PIN-kode</string>
@@ -1662,7 +1677,7 @@
     <string name="settings_help_edit_from_phone">Åpner denne spillelisten i en nettleser på en telefon, et nettbrett eller en datamaskin på samme wifi. Passord, MAC-adresser og adresser til M3U-spillelister vises aldri der: la dem stå tomme for å beholde dem. Det du sender, fyller denne skjermen, og ingenting endres før du trykker på Lagre.</string>
     <string name="settings_key_stop_back">Stopp og gå tilbake</string>
     <string name="settings_source_type">Type</string>
-    <string name="settings_line_source_type">Xtream, M3U eller Stalker-portal</string>
+    <string name="settings_line_source_type">Xtream, M3U, Stalker-portal, Jellyfin, WebDAV eller SMB</string>
     <string name="settings_choose_local_file">Velg en lokal fil…</string>
     <string name="settings_line_local_file">.m3u eller .m3u8 på denne TV-en</string>
     <string name="settings_form_optional">Valgfritt</string>
@@ -1733,7 +1748,7 @@
     </plurals>
     <string name="settings_catchup_timezone_label">Tidssone</string>
     <string name="settings_help_add_from_phone_mobile">Åpne adressen eller skann koden i en nettleser på en hvilken som helst enhet på samme Wi-Fi – datamaskin, nettbrett eller TV – fyll ut spillelisten der, og send den hit. Mye raskere enn å skrive en URL på en telefon.</string>
-    <string name="settings_line_add_type_here_mobile">Xtream, M3U eller Stalker</string>
+    <string name="settings_line_add_type_here_mobile">Xtream, M3U, Stalker eller Jellyfin</string>
     <string name="setup_local_file_hint_mobile">.m3u eller .m3u8 på denne telefonen</string>
     <plurals name="settings_sources_count">
         <item quantity="one"><xliff:g id="count">%1$d</xliff:g> kilde</item>
@@ -1747,7 +1762,7 @@
     </plurals>
     <string name="settings_customize_hold_note_mobile">Hold på en rad: Gi nytt navn · Flytt · Skjul · eller start et utvalg for å endre mange samtidig.</string>
     <string name="settings_line_quick_channel_numbers_mobile">Tast et nummer for å bytte kanal</string>
-    <string name="settings_line_playlists_mobile">Legg til, synkroniser på nytt eller fjern M3U / Xtream / Stalker</string>
+    <string name="settings_line_playlists_mobile">Legg til, synkroniser på nytt eller fjern M3U / Xtream / Stalker / Jellyfin</string>
     <string name="settings_line_accent_mobile">Farger knapper, markeringer og linjer overalt</string>
     <string name="settings_line_glass_bg_mobile">Frostede linjer og paneler, bakgrunnsbilde</string>
     <string name="settings_line_popup_size_mobile">Skaler paneler og menyer uten å endre teksten</string>
@@ -1779,4 +1794,35 @@
         <item quantity="one">catch-up på <xliff:g id="count">%1$s</xliff:g></item>
         <item quantity="other">catch-up på <xliff:g id="count">%1$s</xliff:g></item>
     </plurals>
+    <string name="settings_skip_group">Hopp over intro og rulletekst</string>
+    <string name="settings_skip_intro">Intro</string>
+    <string name="settings_skip_recap">Sammendrag</string>
+    <string name="settings_skip_credits">Rulletekst</string>
+    <string name="settings_skip_preview">Forhåndsvisning</string>
+    <string name="settings_line_skip_part">Av, en knapp eller hopp over automatisk</string>
+    <string name="settings_skip_part_description">Hva som skjer når denne delen spilles. Tidene kommer fra TheIntroDB, delt av seere, for filmer og episoder som er koblet med film- og seriedetaljer.</string>
+    <string name="settings_skip_mode_button">Vis en knapp</string>
+    <string name="settings_skip_mode_auto">Hopp over automatisk</string>
+    <string name="settings_skip_button_show">Hopp over-knapp</string>
+    <string name="settings_line_skip_button_show">Hvor lenge knappen blir på skjermen</string>
+    <string name="settings_skip_button_start">Første 10 sekunder</string>
+    <string name="settings_skip_button_start_30">Første 30 sekunder</string>
+    <string name="settings_skip_button_whole">Hele delen</string>
+    <string name="settings_theintrodb_account">TheIntroDB-konto</string>
+    <string name="settings_line_theintrodb">Valgfri nøkkel for flere oppslag</string>
+    <string name="settings_theintrodb_api_key">TheIntroDB API-nøkkel</string>
+    <string name="settings_theintrodb_key_steps">Ikke nødvendig: tidene virker uten nøkkel. For å bruke din egen, logg inn på theintrodb.org, åpne «Docs» og kopier «Your API Key».</string>
+    <string name="settings_theintrodb_check">Sjekk nøkkel</string>
+    <string name="settings_theintrodb_connected">Tilkoblet · innsendinger: <xliff:g id="count">%1$d</xliff:g></string>
+    <string name="settings_theintrodb_no_key">Ingen nøkkel · gratiskvoten for dette nettverket</string>
+    <string name="settings_theintrodb_invalid">Nøkkelen ble ikke godtatt</string>
+    <string name="settings_theintrodb_unreachable">Kunne ikke nå TheIntroDB</string>
+    <string name="settings_theintrodb_key_received">TheIntroDB-nøkkel mottatt</string>
+    <string name="settings_theintrodb_attribution">Tidene leveres av TheIntroDB og fellesskapet. Dette produktet er ikke godkjent av TheIntroDB.</string>
+    <string name="settings_heading_metadata">Metadata</string>
+    <string name="settings_tmdb">TMDB</string>
+    <string name="settings_theintrodb">TheIntroDB</string>
+    <string name="settings_theintrodb_root_description">Hopp over intro, sammendrag og rulletekst</string>
+    <string name="settings_theintrodb_contribute">TheIntroDB har ikke alle filmer og serier: tidene legges inn av seere. Mangler en, kan du legge den inn selv – logg inn på theintrodb.org og send inn tidene, så får alle hopp over-knappen.</string>
+    <string name="settings_verify_mpv_certificates">Kontroller sertifikater i mpv</string>
 </resources>

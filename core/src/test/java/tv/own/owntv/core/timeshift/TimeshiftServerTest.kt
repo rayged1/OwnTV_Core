@@ -50,6 +50,24 @@ class TimeshiftServerTest {
     }
 
     @Test
+    fun `a connection that never sends a request is closed, not held for ever`() {
+        TimeshiftServer.register(session)
+        val port = java.net.URI(TimeshiftServer.urlFor(session, 0)).port
+        val before = TimeshiftServer.requestTimeoutMs
+        TimeshiftServer.requestTimeoutMs = 200
+        try {
+            java.net.Socket("127.0.0.1", port).use { s ->
+                s.soTimeout = 5_000 // longer than the server's wait: only the server can end this read
+                val startedAt = System.nanoTime()
+                assertEquals("closed by the server", -1, s.getInputStream().read())
+                assertTrue((System.nanoTime() - startedAt) / 1_000_000 < 3_000)
+            }
+        } finally {
+            TimeshiftServer.requestTimeoutMs = before
+        }
+    }
+
+    @Test
     fun `an unknown token is a 404`() {
         TimeshiftServer.register(session)
         val good = TimeshiftServer.urlFor(session, 0)

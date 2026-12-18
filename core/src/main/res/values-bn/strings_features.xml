@@ -11,6 +11,8 @@
     <string name="profiles_kids_description">সহজ ও নিরাপদ ব্রাউজিং</string>
     <string name="profiles_allow_downloads">ডাউনলোডের অনুমতি দিন</string>
     <string name="profiles_allow_downloads_description">বন্ধ থাকলে এই প্রোফাইলে সব ডাউনলোড বোতাম লুকানো থাকে</string>
+    <string name="profiles_save_history">দেখার ইতিহাস সংরক্ষণ করুন</string>
+    <string name="profiles_save_history_description">বন্ধ থাকলে এই প্রোফাইল যা দেখে তা দেখার ইতিহাস ও দেখা চালিয়ে যান-এ আসে না। আবার চালানোর অবস্থান তবুও সংরক্ষিত থাকে</string>
     <string name="profiles_remove_pin">PIN লক সরান</string>
     <string name="profiles_no_pin">এই প্রোফাইলটি PIN ছাড়াই খোলে</string>
     <string name="profiles_change_pin">PIN পরিবর্তন করুন (খালি রাখলে আগেরটি থাকবে)</string>
@@ -219,6 +221,7 @@
     <string name="recording_scheduled_for"><xliff:g id="time">%1$s</xliff:g> রেকর্ড হবে</string>
     <string name="recording_badge">REC</string>
     <string name="recording_pill_line"><xliff:g id="title">%1$s</xliff:g> রেকর্ড হচ্ছে</string>
+    <string name="recording_stopped_named">রেকর্ডিং থেমেছে: <xliff:g id="title">%1$s</xliff:g></string>
     <string name="recording_pill_line_locked">লক করা বিভাগ থেকে রেকর্ড হচ্ছে</string>
     <string name="recording_clash_with"><xliff:g id="programme">%1$s</xliff:g>-এর সঙ্গে সংঘর্ষ</string>
     <string name="recording_settings_group">রেকর্ডিং</string>

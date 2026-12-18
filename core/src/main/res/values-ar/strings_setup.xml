@@ -29,7 +29,7 @@
     <string name="setup_get_started">البدء</string>
     <string name="setup_display_size_title">اجعل القراءة مريحة</string>
     <string name="setup_before_you_start">قبل البدء</string>
-    <string name="setup_disclaimer">OwnTV هو مشغّل وسائط فقط. ولا يتضمن أي قنوات أو قوائم تشغيل أو محتوى. أنت مسؤول عن إضافة مصادر Xtream أو M3U أو Stalker الخاصة بك التي يحق لك الوصول إليها قانونيًا.</string>
+    <string name="setup_disclaimer">OwnTV هو مشغّل وسائط فقط. ولا يتضمن أي قنوات أو قوائم تشغيل أو محتوى. أنت مسؤول عن إضافة مصادر Xtream أو M3U أو Stalker أو Jellyfin الخاصة بك التي يحق لك الوصول إليها قانونيًا.</string>
     <string name="setup_i_understand">فهمت</string>
     <string name="setup_set_up_owntv">إعداد OwnTV</string>
     <string name="setup_setup_choice_description">ابدأ من جديد، أو استعد ملفاتك الشخصية وقوائم التشغيل والمفضّلة من ملف نسخة احتياطية أو من جهاز آخر.</string>
@@ -106,7 +106,7 @@
     <string name="setup_edit_source">تعديل المصدر</string>
     <string name="setup_edit_from_phone">التعديل من جهاز آخر</string>
     <string name="setup_edit_source_description">حدّث تفاصيل هذا المصدر، أو غيّر إعداد التحديث التلقائي الخاص به.</string>
-    <string name="setup_byo_source_description">OwnTV هو مشغّل — أضف مصدر Xtream أو M3U أو Stalker الخاص بك.</string>
+    <string name="setup_byo_source_description">OwnTV هو مشغّل — أضف مصدر Xtream أو M3U أو Stalker أو Jellyfin الخاص بك.</string>
     <string name="setup_xtream">Xtream</string>
     <string name="setup_m3u">M3U / M3U8</string>
     <string name="setup_stalker_mac">Stalker (MAC)</string>
@@ -124,6 +124,7 @@
     <string name="setup_playlist_example">http://…/playlist.m3u</string>
     <string name="setup_playlist_file_unavailable">تعذّر فتح ملف قائمة التشغيل. اختره مجددًا؛ فربما نُقل من مكانه.</string>
     <string name="setup_playlist_path_unsupported">مسار قائمة التشغيل المحلية هذا غير مدعوم.</string>
+    <string name="setup_invalid_address">هذا العنوان غير صالح. يجب أن يبدأ بـ http:// أو https://.</string>
     <string name="setup_local_file_choose">اختيار ملف .m3u / .m3u8 محلي…</string>
     <string name="setup_local_file_prefix">الملف المحلي: <xliff:g id="name">%1$s</xliff:g></string>
     <string name="setup_portal_url">عنوان URL للبوابة</string>
@@ -190,6 +191,7 @@
     <string name="companion_saved_page_title">OwnTV — تم الإرسال</string>
     <string name="companion_saved_heading">تم الإرسال إلى تلفازك ✓</string>
     <string name="companion_saved_source_body">أصبح <xliff:g id="name">%1$s</xliff:g> الآن على شاشة إضافة مصدر في التلفاز. تحقّق من التفاصيل هناك واضغط على «بدء الاستيراد» باستخدام جهاز التحكم عن بُعد.</string>
+    <string name="companion_saved_server_body">أصبح <xliff:g id="name">%1$s</xliff:g> الآن على شاشة إضافة مصدر في التلفاز. تحقّق من التفاصيل هناك واضغط على «حفظ» باستخدام جهاز التحكم عن بُعد.</string>
     <string name="companion_saved_send_another">إرسال مصدر آخر</string>
     <string name="companion_edit_page_title">OwnTV — تعديل المصدر</string>
     <string name="companion_edit_heading">تعديل <xliff:g id="name">%1$s</xliff:g></string>

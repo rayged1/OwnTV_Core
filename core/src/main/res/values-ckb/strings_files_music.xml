@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="files_music_albums">ئەلبومەکان</string>
+    <string name="files_music_songs">گۆرانییەکان</string>
+    <plurals name="files_music_song_count">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> گۆرانی</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> گۆرانی</item>
+    </plurals>
+    <string name="files_music_empty_library">هێشتا هیچ مۆسیقایەک لەسەر ئەم ڕاژەیە نییە.</string>
+    <string name="files_music_empty_played">ئەو گۆرانیانەی لێیان دەدەیت لێرە دەردەکەون.</string>
+    <string name="files_music_empty_folder">هێشتا هیچ شتێک لێرە نییە.</string>
+    <string name="files_music_unreachable">نەگەیشتە ڕاژەی Jellyfin.</string>
+    <string name="files_delete_message">فایلەکە بە یەکجاری لە بیرگەکەی دەسڕدرێتەوە.</string>
+</resources>

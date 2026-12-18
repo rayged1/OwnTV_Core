@@ -29,6 +29,7 @@ class LauncherRecommendationPlanner(
     private val categoryDao: CategoryDao,
     private val profileDao: ProfileDao,
     private val customize: CustomizationStore,
+    private val settings: tv.own.owntv.core.settings.SettingsRepository,
 ) {
     companion object {
         private const val WATCH_NEXT_MIN_POSITION_MS = 10_000L
@@ -43,8 +44,12 @@ class LauncherRecommendationPlanner(
     suspend fun buildContinuationItems(profileId: Long): List<LauncherContinuationItem> = withContext(Dispatchers.IO) {
         val sources = sourcesForProfile(profileId)
         if (sources.isEmpty()) return@withContext emptyList()
-        val movieSourceIds = sources.filter { it.syncMovies }.map { it.id }.toSet()
-        val seriesSourceIds = sources.filter { it.syncSeries }.map { it.id }.toSet()
+        // Continue watching is read from resume points, so a section whose watch history is off would
+        // otherwise still list what was watched there, on Home and on the TV launcher.
+        val movieSourceIds = if (!settings.savesHistory(profileId, MediaType.MOVIE)) emptySet()
+            else sources.filter { it.syncMovies }.map { it.id }.toSet()
+        val seriesSourceIds = if (!settings.savesHistory(profileId, MediaType.SERIES)) emptySet()
+            else sources.filter { it.syncSeries }.map { it.id }.toSet()
         if (movieSourceIds.isEmpty() && seriesSourceIds.isEmpty()) return@withContext emptyList()
 
         val allProgress = progressDao.getAllOnce().filter { it.profileId == profileId }

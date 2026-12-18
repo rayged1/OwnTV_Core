@@ -29,7 +29,7 @@
     <string name="setup_get_started">ആരംഭിക്കുക</string>
     <string name="setup_display_size_title">വായിക്കാൻ സൗകര്യപ്രദമാക്കുക</string>
     <string name="setup_before_you_start">ആരംഭിക്കുന്നതിന് മുമ്പ്</string>
-    <string name="setup_disclaimer">OwnTV ഒരു മീഡിയ പ്ലെയർ മാത്രമാണ്. ഇതിൽ ചാനലുകളോ പ്ലേലിസ്റ്റുകളോ ഉള്ളടക്കമോ ഉൾപ്പെടുന്നില്ല. നിങ്ങൾക്ക് നിയമപരമായി ആക്‌സസ് ചെയ്യാനാകുന്ന സ്വന്തം Xtream, M3U, അല്ലെങ്കിൽ Stalker ഉറവിടങ്ങൾ ചേർക്കേണ്ട ഉത്തരവാദിത്തം നിങ്ങൾക്കാണ്.</string>
+    <string name="setup_disclaimer">OwnTV ഒരു മീഡിയ പ്ലെയർ മാത്രമാണ്. ഇതിൽ ചാനലുകളോ പ്ലേലിസ്റ്റുകളോ ഉള്ളടക്കമോ ഉൾപ്പെടുന്നില്ല. നിങ്ങൾക്ക് നിയമപരമായി ആക്‌സസ് ചെയ്യാനാകുന്ന സ്വന്തം Xtream, M3U, Stalker, അല്ലെങ്കിൽ Jellyfin ഉറവിടങ്ങൾ ചേർക്കേണ്ട ഉത്തരവാദിത്തം നിങ്ങൾക്കാണ്.</string>
     <string name="setup_i_understand">ഞാൻ മനസ്സിലാക്കുന്നു</string>
     <string name="setup_set_up_owntv">OwnTV സജ്ജമാക്കുക</string>
     <string name="setup_setup_choice_description">പുതുതായി ആരംഭിക്കുക, അല്ലെങ്കിൽ ഒരു ബാക്കപ്പ് ഫയലിൽ നിന്നോ മറ്റൊരു ഉപകരണത്തിൽ നിന്നോ നിങ്ങളുടെ പ്രൊഫൈലുകളും പ്ലേലിസ്റ്റുകളും പ്രിയപ്പെട്ടവയും തിരികെ കൊണ്ടുവരുക.</string>
@@ -94,7 +94,7 @@
     <string name="setup_edit_source">ഉറവിടം എഡിറ്റ് ചെയ്യുക</string>
     <string name="setup_edit_from_phone">മറ്റൊരു ഉപകരണത്തിൽ നിന്ന് എഡിറ്റ് ചെയ്യുക</string>
     <string name="setup_edit_source_description">ഈ ഉറവിടത്തിന്റെ വിവരങ്ങൾ അപ്‌ഡേറ്റ് ചെയ്യുക, അല്ലെങ്കിൽ അതിന്റെ യാന്ത്രിക പുതുക്കൽ ക്രമീകരണം മാറ്റുക.</string>
-    <string name="setup_byo_source_description">OwnTV ഒരു പ്ലെയറാണ് — നിങ്ങളുടെ സ്വന്തം Xtream, M3U, അല്ലെങ്കിൽ Stalker ഉറവിടം നൽകുക.</string>
+    <string name="setup_byo_source_description">OwnTV ഒരു പ്ലെയറാണ് — നിങ്ങളുടെ സ്വന്തം Xtream, M3U, Stalker, അല്ലെങ്കിൽ Jellyfin ഉറവിടം നൽകുക.</string>
     <string name="setup_xtream">Xtream</string>
     <string name="setup_m3u">M3U / M3U8</string>
     <string name="setup_stalker_mac">Stalker (MAC)</string>
@@ -112,6 +112,7 @@
     <string name="setup_playlist_example">http://…/പ്ലേലിസ്റ്റ്.m3u</string>
     <string name="setup_playlist_file_unavailable">പ്ലേലിസ്റ്റ് ഫയൽ തുറക്കാനായില്ല. അത് നീക്കിയിട്ടുണ്ടാകാം; വീണ്ടും തിരഞ്ഞെടുക്കുക.</string>
     <string name="setup_playlist_path_unsupported">ഈ പ്രാദേശിക പ്ലേലിസ്റ്റ് പാത്ത് പിന്തുണയ്ക്കുന്നില്ല.</string>
+    <string name="setup_invalid_address">ഈ വിലാസം സാധുവല്ല. ഇത് http:// അല്ലെങ്കിൽ https:// എന്നതിൽ ആരംഭിക്കണം.</string>
     <string name="setup_local_file_choose">ഒരു പ്രാദേശിക .m3u / .m3u8 ഫയൽ തിരഞ്ഞെടുക്കുക…</string>
     <string name="setup_local_file_prefix">പ്രാദേശിക ഫയൽ: <xliff:g id="name">%1$s</xliff:g></string>
     <string name="setup_portal_url">പോർട്ടൽ URL</string>
@@ -178,6 +179,7 @@
     <string name="companion_saved_page_title">OwnTV — അയച്ചു</string>
     <string name="companion_saved_heading">നിങ്ങളുടെ ടിവിയിലേക്ക് അയച്ചു ✓</string>
     <string name="companion_saved_source_body"><xliff:g id="name">%1$s</xliff:g> ഇപ്പോൾ ടിവിയിലെ ഉറവിടം ചേർക്കുക സ്ക്രീനിലുണ്ട്. അവിടെ വിവരങ്ങൾ പരിശോധിച്ച് റിമോട്ട് കൺട്രോളിൽ ഇമ്പോർട്ട് ആരംഭിക്കുക അമർത്തുക.</string>
+    <string name="companion_saved_server_body"><xliff:g id="name">%1$s</xliff:g> ഇപ്പോൾ ടിവിയിലെ ഉറവിടം ചേർക്കുക സ്ക്രീനിലുണ്ട്. അവിടെ വിവരങ്ങൾ പരിശോധിച്ച് റിമോട്ട് കൺട്രോളിൽ സംരക്ഷിക്കുക അമർത്തുക.</string>
     <string name="companion_saved_send_another">മറ്റൊരു ഉറവിടം അയയ്ക്കുക</string>
     <string name="companion_edit_page_title">OwnTV — ഉറവിടം എഡിറ്റ് ചെയ്യുക</string>
     <string name="companion_edit_heading"><xliff:g id="name">%1$s</xliff:g> എഡിറ്റ് ചെയ്യുക</string>

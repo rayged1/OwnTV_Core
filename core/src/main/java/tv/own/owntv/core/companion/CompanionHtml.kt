@@ -70,8 +70,12 @@ internal object CompanionHtml {
       .err{color:var(--danger); font-size:14px; margin:0 0 12px}
       .hint{font-size:13px; color:var(--muted); margin-top:6px}
       a{color:var(--accent)}
-      @media (max-width:640px){.grid,.checks,.tabs{grid-template-columns:1fr}}
+      @media (max-width:640px){.grid,.checks{grid-template-columns:1fr} .tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
     """
+
+    /** Address placeholders: examples of a format, the same in every language. */
+    private const val WEBDAV_EXAMPLE = "https://server/dav"
+    private const val SMB_EXAMPLE = "smb://192.168.1.10/share"
 
     private const val LOGO_SVG =
         """<svg viewBox="0 0 24 24" fill="none"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>"""
@@ -218,6 +222,9 @@ internal object CompanionHtml {
                 <button type="button" class="tab active" data-k="xtream">${c.xtream.h()}</button>
                 <button type="button" class="tab" data-k="m3u">${c.m3u.h()}</button>
                 <button type="button" class="tab" data-k="stalker">${c.stalker.h()}</button>
+                <button type="button" class="tab" data-k="jellyfin">${context.getString(R.string.setup_jellyfin).h()}</button>
+                <button type="button" class="tab" data-k="webdav">${context.getString(R.string.setup_webdav).h()}</button>
+                <button type="button" class="tab" data-k="smb">${context.getString(R.string.setup_smb).h()}</button>
               </div>
 
               <form class="panel active" data-k="xtream" method="post" action="/xtream?pin=$pin">
@@ -290,6 +297,19 @@ internal object CompanionHtml {
                 <label class="check"><input type="checkbox" name="isDefault" value="true"> ${c.defaultPlaylistLabel.h()}</label>
                 <button class="go" type="submit">${c.sendToTv.h()}</button>
               </form>
+              <form class="panel" data-k="jellyfin" method="post" action="/jellyfin?pin=$pin">
+                <input type="hidden" name="type" value="jellyfin">
+                <label>${c.name.h()} <input name="name"></label>
+                <label>${c.serverUrl.h()} <input name="server" required></label>
+                <div class="grid">
+                  <label>${c.username.h()} <input name="user" autocomplete="username"></label>
+                  <label>${c.password.h()} <input name="pass" type="password" autocomplete="current-password"></label>
+                </div>
+                <p class="hint">${context.getString(R.string.companion_jellyfin_quick_connect_hint).h()}</p>
+                <button class="go" type="submit">${c.sendToTv.h()}</button>
+              </form>
+              ${serverForm(context, c, pin, "webdav", WEBDAV_EXAMPLE, null)}
+              ${serverForm(context, c, pin, "smb", SMB_EXAMPLE, context.getString(R.string.setup_smb_help))}
             </div>
             <script>
               var tabs=document.querySelectorAll('.tab'), panels=document.querySelectorAll('.panel');
@@ -302,6 +322,27 @@ internal object CompanionHtml {
             </script>
         """.trimIndent())
     }
+
+    /**
+     * A WebDAV or SMB server ([kind] is the posted path and the `type` field). The password is sent as
+     * typed. Read only starts on, as on the TV: a server receives downloads only when asked to.
+     */
+    private fun serverForm(context: Context, c: Copy, pin: String, kind: String, example: String, help: String?): String = """
+              <form class="panel" data-k="$kind" method="post" action="/$kind?pin=$pin">
+                <input type="hidden" name="type" value="$kind">
+                <label>${c.name.h()} <input name="name"></label>
+                <label>${c.serverUrl.h()} <input name="server" placeholder="${example.h()}" autocapitalize="off" required></label>
+                ${if (help != null) "<p class=\"hint\">${help.h()}</p>" else ""}
+                <div class="grid">
+                  <label>${c.username.h()} <input name="user" autocomplete="username" autocapitalize="off"></label>
+                  <label>${c.password.h()} <input name="pass" type="password" autocomplete="current-password"></label>
+                </div>
+                <input type="hidden" name="readOnly" value="false">
+                <label class="check"><input type="checkbox" name="readOnly" value="true" checked> ${context.getString(R.string.server_read_only).h()}</label>
+                <p class="hint">${context.getString(R.string.server_read_only_help).h()}</p>
+                <button class="go" type="submit">${c.sendToTv.h()}</button>
+              </form>
+    """.trimIndent()
 
     /**
      * The M3U form's submit handler (`m3uForm`, `m3uUrl`, `m3uFile`, `m3uSend`, `m3uStatus`). With no
@@ -353,6 +394,10 @@ internal object CompanionHtml {
         val path: String
         val fields: String
         when (prefill.type) {
+            SourceType.JELLYFIN -> {
+                path = "jellyfin"
+                fields = field(c.name, "name", prefill.name)
+            }
             SourceType.M3U -> {
                 path = "m3u"
                 fields = """
@@ -433,13 +478,19 @@ internal object CompanionHtml {
     fun savedPage(context: Context, payload: CompanionPayload, pin: String): String {
         val c = Copy(context)
         val name = payload.name.ifBlank {
-            when (payload.type) {
-                SourceType.STALKER -> c.defaultPortal
-                SourceType.M3U -> c.defaultPlaylist
+            when {
+                payload.storage == CompanionPayload.Storage.WEBDAV -> context.getString(R.string.setup_webdav)
+                payload.storage == CompanionPayload.Storage.SMB -> context.getString(R.string.setup_smb)
+                payload.type == SourceType.STALKER -> c.defaultPortal
+                payload.type == SourceType.JELLYFIN -> context.getString(R.string.setup_jellyfin)
+                payload.type == SourceType.M3U -> c.defaultPlaylist
                 else -> c.defaultIptv
             }
         }
-        val body = context.getString(R.string.companion_saved_source_body, name)
+        // A server is saved, not imported, so the TV's button there says Save.
+        val body = context.getString(
+            if (payload.storage != null) R.string.companion_saved_server_body else R.string.companion_saved_source_body, name,
+        )
         return page(context, c.savedTitle, """
             <div class="card">
               <h1>${c.savedHeading.h()}</h1>
@@ -507,11 +558,34 @@ internal object CompanionHtml {
      * almost nobody switches to their own key. TMDB's own signup is not mobile-optimised either, so
      * the page links straight to the API settings page rather than making the user find it.
      */
-    fun serviceConfigPage(context: Context, pin: String, openSubtitles: Boolean): String {
-        val title = context.getString(if (openSubtitles) R.string.settings_open_subtitles_setup_title else R.string.settings_metadata_remote_advanced)
-        val description = context.getString(if (openSubtitles) R.string.companion_open_subtitles_description else R.string.settings_metadata_remote_advanced_description)
-        val keyLabel = context.getString(if (openSubtitles) R.string.settings_open_subtitles_api_key else R.string.settings_tmdb_api_key)
+    fun serviceConfigPage(context: Context, pin: String, mode: CompanionMode): String {
+        val openSubtitles = mode == CompanionMode.OPEN_SUBTITLES_CONFIG
+        val theIntroDb = mode == CompanionMode.THEINTRODB_CONFIG
+        val title = context.getString(
+            when {
+                openSubtitles -> R.string.settings_open_subtitles_setup_title
+                theIntroDb -> R.string.settings_theintrodb_account
+                else -> R.string.settings_metadata_remote_advanced
+            },
+        )
+        val description = context.getString(
+            when {
+                openSubtitles -> R.string.companion_open_subtitles_description
+                theIntroDb -> R.string.settings_theintrodb_key_steps
+                else -> R.string.settings_metadata_remote_advanced_description
+            },
+        )
+        val keyLabel = context.getString(
+            when {
+                openSubtitles -> R.string.settings_open_subtitles_api_key
+                theIntroDb -> R.string.settings_theintrodb_api_key
+                else -> R.string.settings_tmdb_api_key
+            },
+        )
         val urlLabel = context.getString(R.string.settings_worker_server_url)
+        // TheIntroDB has no server of its own to point at: its page is the key alone.
+        val urlField = if (theIntroDb) "" else
+            """<label>${urlLabel.h()} <input id="url" type="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://"></label>"""
         // OpenSubtitles is an account, not just a key: the credentials are the whole point of doing
         // this from a browser instead of a remote. TMDB has no account, so it keeps the two fields.
         val credentialFields = if (!openSubtitles) "" else """
@@ -531,14 +605,14 @@ internal object CompanionHtml {
               <form id="f" onsubmit="return false">
                 $credentialFields
                 <label>${keyLabel.h()} <input id="key" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
-                <label>${urlLabel.h()} <input id="url" type="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://"></label>
+                $urlField
                 <button class="go" id="send" type="submit">${send.h()}</button>
               </form><p id="status" class="hint"></p>
             </div>
             <script>
               var k=document.getElementById('key'),u=document.getElementById('url'),b=document.getElementById('send'),s=document.getElementById('status');
               document.getElementById('f').addEventListener('submit',function(){
-                var body=new URLSearchParams({apiKey:(k.value||'').trim(),serverUrl:(u.value||'').trim()$credentialBody}).toString();
+                var body=new URLSearchParams({apiKey:(k.value||'').trim(),serverUrl:(u?(u.value||''):'').trim()$credentialBody}).toString();
                 b.disabled=true;s.textContent=${sending.js()};
                 fetch('/serviceconfig?pin=$pin',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body})
                   .then(function(res){if(res.ok){return res.text().then(function(t){document.open();document.write(t);document.close();});}b.disabled=false;s.textContent=${failed.js()}.replace('__STATUS__',String(res.status));})

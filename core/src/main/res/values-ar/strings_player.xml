@@ -68,6 +68,7 @@
     <string name="player_image_track"><xliff:g id="label">%1$s</xliff:g> · صورية</string>
     <string name="player_av_sync">مزامنة الصوت/الفيديو</string>
     <string name="player_av_sync_remember">تذكّر هذا التأخير</string>
+    <string name="player_av_sync_tunneled">لا يُطبَّق تأخير الصوت <xliff:g id="delay">%1$s</xliff:g> أثناء تشغيل النفق.</string>
     <string name="player_no_offset">بلا إزاحة</string>
     <string name="player_subtitles_later">عرض الترجمات لاحقًا</string>
     <string name="player_subtitles_earlier">عرض الترجمات مبكرًا</string>
@@ -325,6 +326,8 @@
     <string name="player_sleep_timer_screen_off_unavailable">لا يسمح هذا الجهاز للتطبيقات بإيقاف الشاشة.</string>
     <string name="player_pip_expand">تكبير</string>
     <string name="player_error_cast_unsupported">لا يمكن للجهاز الذي تبث إليه تشغيل هذا البث. تستخدم قنوات مباشرة كثيرة تنسيقًا لا يدعمه — شغّله على هاتفك بدلاً من ذلك.</string>
+    <string name="player_error_cast_connection_lost">انقطع الاتصال بالجهاز الذي تبث إليه. تأكد من أنه قيد التشغيل ومتصل بشبكة Wi-Fi نفسها، ثم حاول مرة أخرى.</string>
+    <string name="player_error_file_gone">هذا الملف لم يعد موجودًا على الخادم. ربما نُقل أو حُذف.</string>
     <string name="player_cast_playing_on">قيد التشغيل على <xliff:g id="device">%1$s</xliff:g></string>
     <string name="multiview_button">العرض المتعدد</string>
     <string name="multiview_add_channel">إضافة قناة</string>
@@ -364,4 +367,35 @@
     <string name="player_trailer_open_youtube">فتح في YouTube</string>
     <string name="player_lock_screen">قفل الشاشة</string>
     <string name="player_hold_to_unlock">اضغط مطولاً لإلغاء القفل</string>
+    <string name="player_skip_intro">تخطي المقدمة</string>
+    <string name="player_skip_recap">تخطي الملخص</string>
+    <string name="player_skip_credits">تخطي الشارة</string>
+    <string name="player_skip_preview">تخطي العرض التشويقي</string>
+    <string name="player_skipped_intro">تم تخطي المقدمة</string>
+    <string name="player_skipped_recap">تم تخطي الملخص</string>
+    <string name="player_skipped_credits">تم تخطي الشارة</string>
+    <string name="player_skipped_preview">تم تخطي العرض التشويقي</string>
+    <string name="player_watch_credits">مشاهدة الشارة</string>
+    <string name="player_keep_credits">اضغط أي زر لمشاهدة الشارة</string>
+    <string name="player_keep_credits_mobile">انقر لمشاهدة الشارة</string>
+    <string name="player_rotate_screen">تدوير الشاشة</string>
+    <string name="audio_lyrics">كلمات الأغنية</string>
+    <string name="audio_up_next">التالي</string>
+    <string name="audio_no_lyrics">لا توجد كلمات للأغنية</string>
+    <string name="audio_online_lyrics">البحث عن كلمات الأغاني عبر الإنترنت</string>
+    <string name="audio_online_covers">البحث عن أغلفة الألبومات عبر الإنترنت</string>
+    <string name="audio_back_keeps_playing">متابعة تشغيل الموسيقى عند الرجوع</string>
+    <string name="audio_back_keeps_playing_description">تشغيل: يصغّر زر الرجوع مشغّل الموسيقى إلى الشريط في الأعلى وتستمر الموسيقى. إيقاف: يوقف زر الرجوع الموسيقى.</string>
+    <string name="audio_back_keeps_playing_description_mobile">تشغيل: يصغّر زر الرجوع مشغّل الموسيقى إلى المشغّل المصغّر وتستمر الموسيقى. إيقاف: يوقف زر الرجوع الموسيقى.</string>
+    <string name="audio_shuffle">تشغيل عشوائي</string>
+    <string name="audio_repeat">تكرار</string>
+    <string name="audio_repeat_all">تكرار الكل</string>
+    <string name="audio_repeat_one">تكرار مقطع واحد</string>
+    <string name="audio_source_file">الكلمات: الملف</string>
+    <string name="audio_source_online">الكلمات: LRCLIB</string>
+    <string name="audio_minimize">تصغير</string>
+    <string name="audio_lyrics_synced">كلمات متزامنة</string>
+    <string name="audio_album">الألبوم</string>
+    <string name="audio_track">المقطع</string>
+    <string name="audio_file">الملف</string>
 </resources>

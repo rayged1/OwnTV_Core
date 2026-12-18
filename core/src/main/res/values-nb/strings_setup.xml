@@ -29,7 +29,7 @@
     <string name="setup_get_started">Kom i gang</string>
     <string name="setup_display_size_title">Gjør det behagelig å lese</string>
     <string name="setup_before_you_start">Før du begynner</string>
-    <string name="setup_disclaimer">OwnTV er bare en medieavspiller. Appen inneholder ingen kanaler, spillelister eller noe innhold. Du er selv ansvarlig for å legge til egne Xtream-, M3U- eller Stalker-kilder som du har lovlig tilgang til.</string>
+    <string name="setup_disclaimer">OwnTV er bare en medieavspiller. Appen inneholder ingen kanaler, spillelister eller noe innhold. Du er selv ansvarlig for å legge til egne Xtream-, M3U-, Stalker- eller Jellyfin-kilder som du har lovlig tilgang til.</string>
     <string name="setup_i_understand">Jeg forstår</string>
     <string name="setup_set_up_owntv">Konfigurer OwnTV</string>
     <string name="setup_setup_choice_description">Start fra bunnen av, eller hent tilbake profiler, spillelister og favoritter fra en sikkerhetskopifil eller en annen enhet.</string>
@@ -94,7 +94,7 @@
     <string name="setup_edit_source">Rediger kilde</string>
     <string name="setup_edit_from_phone">Rediger fra en annen enhet</string>
     <string name="setup_edit_source_description">Oppdater opplysningene for denne kilden, eller endre innstillingen for automatisk oppdatering.</string>
-    <string name="setup_byo_source_description">OwnTV er en avspiller – bruk din egen Xtream-, M3U- eller Stalker-kilde.</string>
+    <string name="setup_byo_source_description">OwnTV er en avspiller – bruk din egen Xtream-, M3U-, Stalker- eller Jellyfin-kilde.</string>
     <string name="setup_xtream">Xtream</string>
     <string name="setup_m3u">M3U / M3U8</string>
     <string name="setup_stalker_mac">Stalker (MAC)</string>
@@ -112,6 +112,7 @@
     <string name="setup_playlist_example">http://…/spilleliste.m3u</string>
     <string name="setup_playlist_file_unavailable">Kunne ikke åpne spillelistefilen. Velg den på nytt; den kan ha blitt flyttet.</string>
     <string name="setup_playlist_path_unsupported">Denne lokale banen til spillelisten støttes ikke.</string>
+    <string name="setup_invalid_address">Denne adressen er ikke gyldig. Den må starte med http:// eller https://.</string>
     <string name="setup_local_file_choose">Velg en lokal .m3u- / .m3u8-fil…</string>
     <string name="setup_local_file_prefix">Lokal fil: <xliff:g id="name">%1$s</xliff:g></string>
     <string name="setup_portal_url">Portal-URL</string>
@@ -178,6 +179,7 @@
     <string name="companion_saved_page_title">OwnTV – sendt</string>
     <string name="companion_saved_heading">Sendt til TV-en ✓</string>
     <string name="companion_saved_source_body"><xliff:g id="name">%1$s</xliff:g> er nå på skjermbildet «Legg til kilde» på TV-en. Kontroller opplysningene der, og trykk på Importer med fjernkontrollen.</string>
+    <string name="companion_saved_server_body"><xliff:g id="name">%1$s</xliff:g> er nå på skjermbildet «Legg til kilde» på TV-en. Kontroller opplysningene der, og trykk på Lagre med fjernkontrollen.</string>
     <string name="companion_saved_send_another">Send en annen kilde</string>
     <string name="companion_edit_page_title">OwnTV — Rediger kilde</string>
     <string name="companion_edit_heading">Rediger <xliff:g id="name">%1$s</xliff:g></string>

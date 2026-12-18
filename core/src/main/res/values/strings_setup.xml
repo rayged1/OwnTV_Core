@@ -62,7 +62,7 @@
     <!-- Translators: Heading on the first-run disclaimer screen shown before the user can proceed. -->
     <string name="setup_before_you_start">Before you start</string>
     <!-- Translators: Body text on the first-run disclaimer screen. "OwnTV", "Xtream", "M3U" are brand/protocol names that must not be translated. -->
-    <string name="setup_disclaimer">OwnTV is a media player only. It includes no channels, playlists, or content. You are responsible for adding your own legally accessible Xtream, M3U, or Stalker sources.</string>
+    <string name="setup_disclaimer">OwnTV is a media player only. It includes no channels, playlists, or content. You are responsible for adding your own legally accessible Xtream, M3U, Stalker, or Jellyfin sources.</string>
     <!-- Translators: Button on the first-run disclaimer screen to acknowledge and proceed. -->
     <string name="setup_i_understand">I Understand</string>
     <!-- Translators: Heading on the setup-choice screen (first run only) where the user chooses between a new profile or restoring a backup. -->
@@ -185,7 +185,7 @@
     <!-- Translators: Description on the AddSourceScreen when editing an existing source. -->
     <string name="setup_edit_source_description">Update this source\'s details, or change its auto-refresh setting.</string>
     <!-- Translators: Description on the AddSourceScreen when adding a new source. "OwnTV", "Xtream", "M3U", "Stalker" are brand/protocol names that must not be translated. -->
-    <string name="setup_byo_source_description">OwnTV is a player \u2014 bring your own Xtream, M3U, or Stalker source.</string>
+    <string name="setup_byo_source_description">OwnTV is a player \u2014 bring your own Xtream, M3U, Stalker, or Jellyfin source.</string>
     <!-- Translators: KindChip label for the Xtream source type selector. "Xtream" is a brand name that must not be translated. Shown on the TV form and the companion web page. -->
     <string name="setup_xtream">Xtream</string>
     <!-- Translators: KindChip label for the M3U/M3U8 source type selector. "M3U" and "M3U8" are file format names that must not be translated. Shown on the TV form and the companion web page. -->
@@ -220,6 +220,8 @@
     <string name="setup_playlist_file_unavailable">Couldn\'t open the playlist file. Pick it again; it may have moved.</string>
     <!-- Translators: Error text when a local playlist path uses an unsupported URI scheme. -->
     <string name="setup_playlist_path_unsupported">This local playlist path is not supported.</string>
+    <!-- Translators: Error text when a playlist or server address is not a web address the app can open. -->
+    <string name="setup_invalid_address">This address isn\'t valid. It must start with http:// or https://.</string>
     <!-- Translators: Button label in the M3U source form to open the storage browser for a local playlist file. -->
     <string name="setup_local_file_choose">Choose a local .m3u / .m3u8 file\u2026</string>
     <!-- Translators: Label shown next to the chosen local file path in the M3U source form. "name" is the selected filename. -->
@@ -355,6 +357,8 @@
     <string name="companion_saved_heading">Sent to your TV \u2713</string>
     <!-- Translators: Body text on the companion success page when a source was sent. "name" is the source name entered by the user. -->
     <string name="companion_saved_source_body"><xliff:g id="name">%1$s</xliff:g> is now on the TV\'s Add source screen. Check the details there and press Start Import on the remote.</string>
+    <!-- Translators: Shown in the browser after a WebDAV or SMB server was sent to the TV. %1$s is its name. -->
+    <string name="companion_saved_server_body"><xliff:g id="name">%1$s</xliff:g> is now on the TV\'s Add source screen. Check the details there and press Save on the remote.</string>
     <!-- Translators: Button on the companion success page to send another source. -->
     <string name="companion_saved_send_another">Send another source</string>
     <!-- Translators: Browser tab title of the companion page that edits one existing source. OwnTV is the app name. -->

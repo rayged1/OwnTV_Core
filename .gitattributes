@@ -1,0 +1,2 @@
+# The plain fixture must match the bytes inside guide.xml.xz.
+core/src/test/resources/epg/guide-plain.xml text eol=lf

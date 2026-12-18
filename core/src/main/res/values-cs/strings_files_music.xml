@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="files_music_albums">Alba</string>
+    <string name="files_music_songs">Skladby</string>
+    <plurals name="files_music_song_count">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> skladba</item>
+        <item quantity="few"><xliff:g id="count">%1$d</xliff:g> skladby</item>
+        <item quantity="many"><xliff:g id="count">%1$d</xliff:g> skladeb</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> skladeb</item>
+    </plurals>
+    <string name="files_music_empty_library">Na tomto serveru zatím není žádná hudba.</string>
+    <string name="files_music_empty_played">Zde se zobrazí skladby, které přehrajete.</string>
+    <string name="files_music_empty_folder">Zatím tu nic není.</string>
+    <string name="files_music_unreachable">Server Jellyfin není dostupný.</string>
+    <string name="files_delete_message">Soubor bude z úložiště trvale odstraněn.</string>
+</resources>

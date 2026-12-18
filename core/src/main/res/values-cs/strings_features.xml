@@ -11,6 +11,8 @@
     <string name="profiles_kids_description">Zjednodušené a bezpečné procházení</string>
     <string name="profiles_allow_downloads">Povolit stahování</string>
     <string name="profiles_allow_downloads_description">Vypnuto skryje u tohoto profilu všechna tlačítka stahování</string>
+    <string name="profiles_save_history">Ukládat historii sledování</string>
+    <string name="profiles_save_history_description">Vypnuto: to, co tento profil sleduje, se neobjeví v Historii ani v Pokračovat ve sledování. Místa pro pokračování se dál ukládají</string>
     <string name="profiles_remove_pin">Odstranit zámek PIN</string>
     <string name="profiles_no_pin">Tento profil se otevírá bez kódu PIN</string>
     <string name="profiles_change_pin">Změnit PIN (prázdné = ponechat)</string>
@@ -239,6 +241,7 @@
     <string name="recording_scheduled_for">Nahraje se <xliff:g id="time">%1$s</xliff:g></string>
     <string name="recording_badge">REC</string>
     <string name="recording_pill_line">Nahrává se <xliff:g id="title">%1$s</xliff:g></string>
+    <string name="recording_stopped_named">Nahrávání zastaveno: <xliff:g id="title">%1$s</xliff:g></string>
     <string name="recording_pill_line_locked">Nahrávání z uzamčené kategorie</string>
     <string name="recording_clash_with">Koliduje s <xliff:g id="programme">%1$s</xliff:g></string>
     <string name="recording_settings_group">Nahrávání</string>

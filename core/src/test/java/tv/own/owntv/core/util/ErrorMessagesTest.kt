@@ -65,4 +65,12 @@ class ErrorMessagesTest {
             classifySyncFailure(raw, online = true),
         )
     }
+
+    @Test
+    fun `an address OkHttp cannot parse is an invalid address, not raw text`() {
+        assertEquals(
+            FriendlySyncFailure.InvalidAddress,
+            classifySyncFailure("Expected URL scheme 'http' or 'https' but was 'htts'", online = true),
+        )
+    }
 }

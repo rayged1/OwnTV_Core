@@ -12,6 +12,8 @@
     <string name="profiles_kids_description">Спрощений безпечний перегляд</string>
     <string name="profiles_allow_downloads">Дозволити завантаження</string>
     <string name="profiles_allow_downloads_description">Вимкніть, щоб приховати всі кнопки завантаження для цього профілю</string>
+    <string name="profiles_save_history">Зберігати історію перегляду</string>
+    <string name="profiles_save_history_description">Якщо вимкнено, те, що дивиться цей профіль, не потрапляє в Історію та Продовжити перегляд. Місця для продовження й надалі зберігаються</string>
     <string name="profiles_remove_pin">Прибрати PIN-код</string>
     <string name="profiles_no_pin">Цей профіль відкривається без PIN-коду</string>
     <string name="profiles_change_pin">Змінити PIN-код (порожньо — без змін)</string>
@@ -239,6 +241,7 @@
     <string name="recording_scheduled_for">Запис відбудеться <xliff:g id="time">%1$s</xliff:g></string>
     <string name="recording_badge">REC</string>
     <string name="recording_pill_line">Запис: <xliff:g id="title">%1$s</xliff:g></string>
+    <string name="recording_stopped_named">Запис зупинено: <xliff:g id="title">%1$s</xliff:g></string>
     <string name="recording_pill_line_locked">Запис із заблокованої категорії</string>
     <string name="recording_clash_with">Конфлікт із <xliff:g id="programme">%1$s</xliff:g></string>
     <string name="recording_settings_group">Запис</string>

@@ -68,6 +68,7 @@
     <string name="player_image_track"><xliff:g id="label">%1$s</xliff:g> · görsel</string>
     <string name="player_av_sync">Ses/görüntü eşitleme</string>
     <string name="player_av_sync_remember">Bu gecikmeyi hatırla</string>
+    <string name="player_av_sync_tunneled">Tünelleme açıkken <xliff:g id="delay">%1$s</xliff:g> ses gecikmesi uygulanmaz.</string>
     <string name="player_no_offset">Gecikme yok</string>
     <string name="player_subtitles_later">Altyazılar daha sonra gösteriliyor</string>
     <string name="player_subtitles_earlier">Altyazılar daha önce gösteriliyor</string>
@@ -297,6 +298,8 @@
     <string name="player_sleep_timer_screen_off_unavailable">Bu cihaz, uygulamaların ekranı kapatmasına izin vermiyor.</string>
     <string name="player_pip_expand">Büyüt</string>
     <string name="player_error_cast_unsupported">Yayınladığınız cihaz bu akışı oynatamıyor. Birçok canlı kanal, bu cihazın desteklemediği bir biçim kullanıyor; bunun yerine telefonunuzda oynatın.</string>
+    <string name="player_error_cast_connection_lost">Yayınladığınız cihazla bağlantı kesildi. Cihazın açık ve aynı Wi-Fi ağında olduğundan emin olup tekrar deneyin.</string>
+    <string name="player_error_file_gone">Bu dosya artık sunucuda değil. Taşınmış ya da silinmiş olabilir.</string>
     <string name="player_cast_playing_on"><xliff:g id="device">%1$s</xliff:g> cihazında oynatılıyor</string>
     <string name="multiview_button">Çoklu görünüm</string>
     <string name="multiview_add_channel">Kanal ekle</string>
@@ -328,4 +331,35 @@
     <string name="player_trailer_open_youtube">YouTube’da aç</string>
     <string name="player_lock_screen">Ekranı kilitle</string>
     <string name="player_hold_to_unlock">Kilidi açmak için basılı tutun</string>
+    <string name="player_skip_intro">Girişi atla</string>
+    <string name="player_skip_recap">Özeti atla</string>
+    <string name="player_skip_credits">Jeneriği atla</string>
+    <string name="player_skip_preview">Fragmanı atla</string>
+    <string name="player_skipped_intro">Giriş atlandı</string>
+    <string name="player_skipped_recap">Özet atlandı</string>
+    <string name="player_skipped_credits">Jenerik atlandı</string>
+    <string name="player_skipped_preview">Fragman atlandı</string>
+    <string name="player_watch_credits">Jeneriği izle</string>
+    <string name="player_keep_credits">Jeneriği izlemek için herhangi bir tuşa basın</string>
+    <string name="player_keep_credits_mobile">Jeneriği izlemek için dokunun</string>
+    <string name="player_rotate_screen">Ekranı döndür</string>
+    <string name="audio_lyrics">Şarkı sözleri</string>
+    <string name="audio_up_next">Sırada</string>
+    <string name="audio_no_lyrics">Şarkı sözü yok</string>
+    <string name="audio_online_lyrics">Şarkı sözlerini çevrimiçi bul</string>
+    <string name="audio_online_covers">Albüm kapaklarını çevrimiçi bul</string>
+    <string name="audio_back_keeps_playing">Geri tuşunda müzik çalmaya devam etsin</string>
+    <string name="audio_back_keeps_playing_description">Açık: Geri, müzik çaları üstteki çubuğa küçültür ve müzik devam eder. Kapalı: Geri müziği durdurur.</string>
+    <string name="audio_back_keeps_playing_description_mobile">Açık: Geri, müzik çaları mini oynatıcıya küçültür ve müzik devam eder. Kapalı: Geri müziği durdurur.</string>
+    <string name="audio_shuffle">Karıştır</string>
+    <string name="audio_repeat">Tekrarla</string>
+    <string name="audio_repeat_all">Tümünü tekrarla</string>
+    <string name="audio_repeat_one">Bir parçayı tekrarla</string>
+    <string name="audio_source_file">Şarkı sözü: dosya</string>
+    <string name="audio_source_online">Şarkı sözü: LRCLIB</string>
+    <string name="audio_minimize">Küçült</string>
+    <string name="audio_lyrics_synced">Eşzamanlı şarkı sözleri</string>
+    <string name="audio_album">Albüm</string>
+    <string name="audio_track">Parça</string>
+    <string name="audio_file">Dosya</string>
 </resources>

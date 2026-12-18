@@ -19,6 +19,15 @@
          once the choice is on disk. The KTX edit { } returns nothing, so it cannot say whether it was. -->
     <issue id="UseKtx">
         <ignore path="src/main/java/tv/own/owntv/core/player/FfmpegAudioSetting.kt" />
+        <!-- The download servers are saved with commit() and its result checked, so a failed write
+             throws instead of the list on screen claiming a server that was never stored. -->
+        <ignore path="src/main/java/tv/own/owntv/core/download/DownloadServerProfile.kt" />
+    </issue>
+
+    <!-- TheIntroDB's own logo path, kept exactly as published (CC BY-SA 4.0): it is never reshaped,
+         so its long path stays. -->
+    <issue id="VectorPath">
+        <ignore path="src/main/res/drawable/theintrodb_logo.xml" />
     </issue>
 
     <!-- Only ever stored as a truncated SHA-256, to tell "this device, reinstalled" from another one. -->

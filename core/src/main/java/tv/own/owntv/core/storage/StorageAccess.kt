@@ -35,20 +35,21 @@ object StorageAccess {
             PackageManager.PERMISSION_GRANTED
 
     /**
-     * One uniform grant route on every device: OwnTV's own App-info settings screen, where the
-     * user picks storage access themselves (Permissions → Files and media / Storage →
-     * "Allow management of all files"). Deliberately NOT the All-files intent — OEM builds hijack
-     * it (TCL Android 12 routes it to "Permission Shield", which has no storage entry) — and NOT
-     * a runtime permission dialog, which on 11–12L could only grant a useless media-only tier.
-     * READ_EXTERNAL_STORAGE stays declared (maxSdk 32) so "Files and media" is listed there.
+     * On Android 13 and later, App info can omit Files and media because READ_EXTERNAL_STORAGE
+     * stops applying. Open the All files access settings there. On older releases, App info
+     * comes first because some Android 11–12L TVs route the direct intent to a permission screen
+     * without a storage entry.
      */
     fun openStoragePermissionSettings(context: Context) {
         val pkg = "package:${context.packageName}".toUri()
-        val candidates = listOf(
-            Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, pkg),
-            Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION, pkg),
-            Intent(Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION),
-        )
+        val appInfo = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, pkg)
+        val appFiles = Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION, pkg)
+        val allFiles = Intent(Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION)
+        val candidates = when {
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU -> listOf(appFiles, allFiles, appInfo)
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.R -> listOf(appInfo, appFiles, allFiles)
+            else -> listOf(appInfo)
+        }
         for (intent in candidates) {
             if (runCatching { context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }.isSuccess) return
         }
@@ -124,10 +125,14 @@ object StorageAccess {
      * persistable grant in the first place. A caller must then treat the choice as **not made**
      * rather than made and quietly broken tomorrow.
      */
-    fun persistAccess(context: Context, uri: Uri): Boolean = runCatching {
+    fun persistAccess(context: Context, uri: Uri): Boolean = persistAccess(context, uri, readOnly = false)
+
+    /** A browser can keep only the read permission when it does not need to write to the folder. */
+    fun persistAccess(context: Context, uri: Uri, readOnly: Boolean): Boolean = runCatching {
         context.contentResolver.takePersistableUriPermission(
             uri,
-            Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION,
+            if (readOnly) Intent.FLAG_GRANT_READ_URI_PERMISSION
+            else Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION,
         )
         true
     }.getOrDefault(false)
@@ -140,12 +145,15 @@ object StorageAccess {
      * value that is not a document at all — an ordinary path, which is what a television uses — is
      * always "granted": there is no grant involved.
      */
-    fun hasTree(context: Context, stored: String?): Boolean {
+    fun hasTree(context: Context, stored: String?): Boolean = hasTree(context, stored, readOnly = false)
+
+    /** Check the permission the caller actually needs, independent of the provider's availability. */
+    fun hasTree(context: Context, stored: String?, readOnly: Boolean): Boolean {
         if (!MediaTarget.isDocument(stored)) return true
         val value = stored ?: return false
         return runCatching {
             context.contentResolver.persistedUriPermissions.any {
-                it.isWritePermission && it.uri.toString() == value
+                (if (readOnly) it.isReadPermission else it.isWritePermission) && it.uri.toString() == value
             }
         }.getOrDefault(false)
     }

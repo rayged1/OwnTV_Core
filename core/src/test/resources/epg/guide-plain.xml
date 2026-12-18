@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tv>
+  <channel id="news.example"><display-name>News</display-name></channel>
+  <programme start="20261209180000 +0000" stop="20261209190000 +0000" channel="news.example"><title>Evening news</title></programme>
+</tv>

@@ -19,10 +19,14 @@
     <string name="profiles_kids">Kids profile</string>
     <!-- Translators: Description beneath the kids-mode toggle in the profile editor. -->
     <string name="profiles_kids_description">Simplified, safe browsing</string>
-    <!-- Translators: Switch in the profile editor: whether this profile may download films and episodes. -->
+    <!-- Translators: Settings switch (Watching & recording, Profile): whether the profile in use may download films and episodes. -->
     <string name="profiles_allow_downloads">Allow downloads</string>
-    <!-- Translators: Description under the Allow downloads switch in the profile editor. -->
+    <!-- Translators: Description under the Allow downloads settings switch. -->
     <string name="profiles_allow_downloads_description">Off hides every Download button for this profile</string>
+    <!-- Translators: Settings row (Watching & recording, Profile): whether the profile in use keeps a watch history; it opens one switch each for Live TV, Movies and Series. -->
+    <string name="profiles_save_history">Save watch history</string>
+    <!-- Translators: Description under the Save watch history settings row. -->
+    <string name="profiles_save_history_description">Off keeps what this profile watches out of History and Continue watching. Resume points are still saved</string>
     <!-- Translators: Button in the profile editor to remove the PIN lock. -->
     <string name="profiles_remove_pin">Remove PIN lock</string>
     <!-- Translators: Status text indicating the profile has no PIN lock. -->
@@ -391,6 +395,8 @@
     <string name="recording_badge">REC</string>
     <!-- Translators: Line in the status pill while a programme is being recorded. "title" is the programme name. -->
     <string name="recording_pill_line">Recording <xliff:g id="title">%1$s</xliff:g></string>
+    <!-- Translators: Short notice after the remote's Record shortcut stopped recording a channel. %1$s is the channel name. -->
+    <string name="recording_stopped_named">Recording stopped: <xliff:g id="title">%1$s</xliff:g></string>
     <!-- Translators: Line in the status pill while a programme on a channel locked with the PIN is being recorded; its name stays hidden until the PIN opens the category. -->
     <string name="recording_pill_line_locked">Recording from a locked category</string>
     <!-- Translators: Warning shown when a new recording would overlap one already scheduled, and the provider has no spare connection. "programme" is the other recording's title. -->

@@ -339,10 +339,19 @@ internal object EspnParser {
             state = state,
             statusText = full?.optString("summary")?.ifEmpty { null } ?: e.optString("summary"),
             title = e.optString("name"),
-            clock = MatchClock("", full?.optInt("period") ?: 0, overs),
+            // A match of several days stays "in" between sessions; ESPN's summary then says why play
+            // has stopped ("Stumps", "Lunch", "Starts at 10:30 local"). Shown instead of the overs, which
+            // would read as play going on.
+            clock = breakOf(state, full?.optString("summary").orEmpty())
+                ?.let { MatchClock(it, full?.optInt("period") ?: 0) }
+                ?: MatchClock("", full?.optInt("period") ?: 0, overs),
             competitors = competitors,
         )
     }
+
+    /** What stopped play in a cricket match still under way, or null while it is being played. */
+    internal fun breakOf(state: MatchState, summary: String): String? =
+        summary.trim().takeIf { state == MatchState.IN && it.isNotEmpty() && !it.equals("Live", ignoreCase = true) }
 
     /** "87/3 (14.1/50 ov, target 272)" → "87/3", valued by its runs; null for no score yet. */
     private fun cricketScore(text: String): Score? =

@@ -1,16 +1,15 @@
 package tv.own.owntv.core.download
 
 import android.content.Context
-import androidx.work.Constraints
 import androidx.work.CoroutineWorker
 import androidx.work.ExistingWorkPolicy
-import androidx.work.NetworkType
 import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import kotlinx.coroutines.coroutineScope
 import tv.own.owntv.core.customize.LockedNotificationTitles
 import tv.own.owntv.core.i18n.LocaleStore
+import tv.own.owntv.core.network.ConnectivityObserver
 import tv.own.owntv.core.util.LatestOnly
 
 /**
@@ -63,17 +62,13 @@ class DownloadWorker(
          *
          * [wifiOnly] is the user's "download over Wi-Fi only" choice, enforced by WorkManager itself
          * rather than by a check here: an UNMETERED constraint also *stops* a running transfer the
-         * moment the phone falls off Wi-Fi, which a check at start could never do.
+         * moment the phone falls off Wi-Fi, which a check at start could never do. The network need
+         * not reach the internet: a Jellyfin server at home is downloaded from without it, and
+         * [DownloadEngine] holds everything else back until the internet is there.
          */
         fun kick(context: Context, wifiOnly: Boolean = false, replace: Boolean = false) {
             val request = OneTimeWorkRequestBuilder<DownloadWorker>()
-                .setConstraints(
-                    Constraints.Builder()
-                        .setRequiredNetworkType(
-                            if (wifiOnly) NetworkType.UNMETERED else NetworkType.CONNECTED,
-                        )
-                        .build(),
-                )
+                .setConstraints(ConnectivityObserver.anyNetwork(unmetered = wifiOnly))
                 .addTag(WORK_NAME)
                 .build()
             WorkManager.getInstance(context).enqueueUniqueWork(

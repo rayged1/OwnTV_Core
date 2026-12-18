@@ -71,7 +71,12 @@ class LocalAutoSyncStarter(
         val manager = appContext.getSystemService(ConnectivityManager::class.java) ?: return
         val callback = object : ConnectivityManager.NetworkCallback() {
             override fun onCapabilitiesChanged(network: Network, caps: NetworkCapabilities) {
-                val lan = caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) || caps.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET)
+                // With an always-on VPN the default network is the VPN, which carries only
+                // TRANSPORT_VPN — so also accept it when a non-VPN Wi-Fi/Ethernet network is
+                // connected underneath. The server's isLocal() check still limits callers to the LAN.
+                val lan = caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) ||
+                    caps.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET) ||
+                    (caps.hasTransport(NetworkCapabilities.TRANSPORT_VPN) && hasPhysicalLan(manager))
                 val before = server.onLan.value
                 server.onLan.value = lan
                 if (lan && !before) run("network")
@@ -84,6 +89,18 @@ class LocalAutoSyncStarter(
         runCatching { manager.registerDefaultNetworkCallback(callback) }
             .onFailure { Log.w(TAG, "could not watch the network", it) }
     }
+
+    /** Whether a non-VPN Wi-Fi or Ethernet network is connected. `allNetworks` is deprecated but is
+     *  the simplest way to see the networks under a VPN on every supported API level; a
+     *  `@Suppress("DEPRECATION")` here would trip verifyI18nLiterals. */
+    private fun hasPhysicalLan(manager: ConnectivityManager): Boolean =
+        runCatching {
+            manager.allNetworks.any { n ->
+                val c = manager.getNetworkCapabilities(n) ?: return@any false
+                !c.hasTransport(NetworkCapabilities.TRANSPORT_VPN) &&
+                    (c.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) || c.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET))
+            }
+        }.getOrDefault(false)
 
     private fun run(reason: String) {
         scope.launch { runner.runDue(reason) }

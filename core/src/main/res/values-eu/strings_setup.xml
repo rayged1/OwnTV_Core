@@ -29,7 +29,7 @@
     <string name="setup_get_started">Hasi</string>
     <string name="setup_display_size_title">Egin erosoa irakurtzeko</string>
     <string name="setup_before_you_start">Hasi aurretik</string>
-    <string name="setup_disclaimer">OwnTV multimedia-erreproduzigailu hutsa da. Ez du kanalik, erreprodukzio-zerrendarik edo edukirik barne hartzen. Zure ardura da legez atzitu ditzakezun Xtream, M3U edo Stalker iturburuak gehitzea.</string>
+    <string name="setup_disclaimer">OwnTV multimedia-erreproduzigailu hutsa da. Ez du kanalik, erreprodukzio-zerrendarik edo edukirik barne hartzen. Zure ardura da legez atzitu ditzakezun Xtream, M3U, Stalker edo Jellyfin iturburuak gehitzea.</string>
     <string name="setup_i_understand">Ulertzen dut</string>
     <string name="setup_set_up_owntv">Konfiguratu OwnTV</string>
     <string name="setup_setup_choice_description">Hasi hutsetik, edo ekarri zure profilak, erreprodukzio-zerrendak eta gogokoak babeskopia-fitxategi batetik edo beste gailu batetik.</string>
@@ -94,7 +94,7 @@
     <string name="setup_edit_source">Editatu iturburua</string>
     <string name="setup_edit_from_phone">Editatu beste gailu batetik</string>
     <string name="setup_edit_source_description">Eguneratu iturburu honen datuak, edo aldatu bere freskatze automatikoaren ezarpena.</string>
-    <string name="setup_byo_source_description">OwnTV erreproduzigailua da — ekarri zure Xtream, M3U edo Stalker iturburua.</string>
+    <string name="setup_byo_source_description">OwnTV erreproduzigailua da — ekarri zure Xtream, M3U, Stalker edo Jellyfin iturburua.</string>
     <string name="setup_xtream">Xtream</string>
     <string name="setup_m3u">M3U / M3U8</string>
     <string name="setup_stalker_mac">Stalker (MAC)</string>
@@ -112,6 +112,7 @@
     <string name="setup_playlist_example">http://…/playlist.m3u</string>
     <string name="setup_playlist_file_unavailable">Ezin izan da erreprodukzio-zerrendaren fitxategia ireki. Aukeratu berriro; baliteke lekuz aldatu izana.</string>
     <string name="setup_playlist_path_unsupported">Tokiko erreprodukzio-zerrendaren bide hau ez da onartzen.</string>
+    <string name="setup_invalid_address">Helbide hau ez da baliozkoa. http:// edo https:// aurrizkiarekin hasi behar du.</string>
     <string name="setup_local_file_choose">Aukeratu tokiko .m3u / .m3u8 fitxategi bat…</string>
     <string name="setup_local_file_prefix">Tokiko fitxategia: <xliff:g id="name">%1$s</xliff:g></string>
     <string name="setup_portal_url">Atariaren URLa</string>
@@ -183,6 +184,7 @@
     <string name="companion_saved_page_title">OwnTV — Bidalita</string>
     <string name="companion_saved_heading">Zure telebistara bidali da ✓</string>
     <string name="companion_saved_source_body"><xliff:g id="name">%1$s</xliff:g> telebistaren Gehitu iturburua pantailan dago orain. Egiaztatu datuak bertan eta sakatu Hasi inportazioa urrutiko agintean.</string>
+    <string name="companion_saved_server_body"><xliff:g id="name">%1$s</xliff:g> telebistaren Gehitu iturburua pantailan dago orain. Egiaztatu datuak bertan eta sakatu Gorde urrutiko agintean.</string>
     <string name="companion_saved_send_another">Bidali beste iturburu bat</string>
     <string name="companion_edit_page_title">OwnTV — Editatu iturburua</string>
     <string name="companion_edit_heading">Editatu <xliff:g id="name">%1$s</xliff:g></string>

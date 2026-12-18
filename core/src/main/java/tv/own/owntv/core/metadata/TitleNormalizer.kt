@@ -11,16 +11,20 @@ object TitleNormalizer {
 
     data class Normalized(val query: String, val year: Int?)
 
-    // Leading provider/language tag ending in a pipe or colon, e.g. "EN|", "4K|", "AR:", "VIP:".
+    // Leading provider/language tag ending in a pipe or colon, e.g. "EN|", "4K|", "AR:", "VIP:",
+    // or hyphenated compound tags like "AR-ST:", "AR-EG:", "4K-AR:" (see [stripPipeTag]).
     // Applied repeatedly to peel stacked tags ("EN| 4K| Movie" → "Movie").
-    private val PIPE_TAG = Regex("""^\s*[A-Z0-9+]{1,8}\s*[|:]\s*""")
+    private val PIPE_TAG = Regex("""^\s*([A-Z0-9+]{1,8}(?:-[A-Z0-9+]{1,8}){0,2})\s*[|:]\s*""")
+
+    // Upper-case words a compound tag is made of besides two-letter codes and anything with a digit.
+    private val TAG_WORDS = "HD SD FHD UHD HEVC VIP MULTI SUB DUB LAT".split(' ').toSet()
 
     // Leading provider/quality prefix that ends at a " - " separator, e.g. "4K-OSN+ - Title",
     // "VIP - 4K - Title", "OSN - Title". The captured prefix is all uppercase/digits/+/-, so a normal
     // Title-Case title ("Gangs of London", "Mission: Impossible") is never matched. To avoid eating a
     // genuinely upper-case multi-word title ("MAD MAX - Fury Road"), we only strip when the prefix looks
     // provider-ish: it contains a digit or '+', OR it is a single token (see [stripDashPrefix]).
-    private val DASH_PREFIX = Regex("""^\s*([0-9A-Z][0-9A-Z+\-]*(?:\s+[0-9A-Z+\-]+)*)\s+-\s+""")
+    private val DASH_PREFIX = Regex("""^\s*([0-9A-Z][0-9A-Z+\-]*(?:\s+[0-9A-Z+\-]+)*)\s+[-–—]\s+""")
 
     // Bracketed / parenthesised tags: [HD], (MULTI-SUB), {1080p}. Years in parens are handled separately.
     private val BRACKET_TAG = Regex("""[\[{(][^\[\]{}()]*[\]})]""")
@@ -63,7 +67,8 @@ object TitleNormalizer {
 
     fun normalize(raw: String): Normalized {
         if (raw.isBlank()) return Normalized("", null)
-        var s = raw
+        // A no-break space is not `\s` to these patterns, and some panels put one after "FR -".
+        var s = if (raw.indexOfAny(ODD_SPACES) < 0) raw else raw.map { if (it in ODD_SPACES) ' ' else it }.joinToString("")
 
         // 1. Extract a year (prefer the last 4-digit year — series often carry a leading channel number).
         val year = YEAR.findAll(s).mapNotNull { it.groupValues[1].toIntOrNull() }
@@ -72,7 +77,7 @@ object TitleNormalizer {
         // 2. Strip leading provider/language tags repeatedly: pipe/colon tags first ("EN| 4K| Movie"),
         //    then provider prefixes that end at a " - " separator ("4K-OSN+ - Gangs of London").
         var prev: String
-        do { prev = s; s = s.replace(PIPE_TAG, ""); s = stripDashPrefix(s) } while (s != prev)
+        do { prev = s; s = stripPipeTag(s); s = stripDashPrefix(s) } while (s != prev)
 
         // 3. Remove bracketed tags, quality markers, flags, and any remaining year token.
         s = s.replace(BRACKET_TAG, " ")
@@ -88,6 +93,11 @@ object TitleNormalizer {
             s = stripReleaseTag(s.trimEnd().replace(SEASON_EPISODE_TAIL, "").replace(TRAILING_LANG_TAG, ""))
         } while (s != prev)
         if (s.isBlank()) s = beforeTails
+
+        // 3c. A translation after a Latin-script title ("Red Sonja سونیای سرخ") is not part of the
+        //     title TMDB knows, and sent along it matches nothing. A title with no Latin letter at all
+        //     is left whole.
+        s = stripTrailingOtherScript(s)
 
         // 4. Collapse separators/whitespace and trim edge junk.
         s = s.replace('_', ' ').replace('.', ' ')
@@ -107,6 +117,32 @@ object TitleNormalizer {
         if (s.indexOfAny(DASHES) < 0) s else s.replace(TRAILING_RELEASE_TAG, "")
 
     private val DASHES = charArrayOf('-', '–', '—')
+
+    /** Cuts what follows the last Latin-script word when that tail holds letters of another script. */
+    private fun stripTrailingOtherScript(s: String): String {
+        val last = s.indexOfLast { it.isLetter() && Character.UnicodeScript.of(it.code) == Character.UnicodeScript.LATIN }
+        if (last < 0) return s
+        var end = last + 1
+        while (end < s.length && !s[end].isWhitespace()) end++
+        val other = s.substring(end).indexOfFirst { it.isLetter() }
+        return if (other < 0) s else s.substring(0, end + other).trimEnd()
+    }
+
+    private val ODD_SPACES = charArrayOf('\u00A0', '\u2007', '\u202F')
+
+    /**
+     * Strip one leading "TAG|" or "TAG:". A tag joined by hyphens ("AR-ST:", "4K-OSN+:") counts only
+     * when every part looks like a tag — a two-letter code, a quality word, or something with a digit
+     * or '+' — so an upper-case title such as "X-MEN: Apocalypse" keeps its name.
+     */
+    private fun stripPipeTag(s: String): String {
+        val m = PIPE_TAG.find(s) ?: return s
+        val parts = m.groupValues[1].split('-')
+        val tag = parts.size == 1 || parts.all { part ->
+            part.length == 2 || part in TAG_WORDS || part.any { it.isDigit() || it == '+' }
+        }
+        return if (tag) s.substring(m.value.length) else s
+    }
 
     /**
      * Strip one leading "PROVIDER - " prefix when it looks provider-ish. Only strips if the matched prefix

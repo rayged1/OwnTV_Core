@@ -14,17 +14,12 @@
 1	core/src/main/java/tv/own/owntv/core/companion/CompanionController.kt	Saved uploaded playlist (${file.length()} bytes) → ${file.name}
 1	core/src/main/java/tv/own/owntv/core/companion/CompanionController.kt	companion-playlists
 1	core/src/main/java/tv/own/owntv/core/companion/CompanionController.kt	playlist-${System.currentTimeMillis()}.m3u
-1	core/src/main/java/tv/own/owntv/core/companion/CompanionHtml.kt	,username:(document.getElementById('user').value||''),password:(document.getElementById('pass').value||'')
-1	core/src/main/java/tv/own/owntv/core/companion/CompanionHtml.kt	<div class="card"> <h1>${title.h()}</h1><p>${description.h()}</p> <form id="f" onsubmit="return false"> $credentialFields <label>${keyLabel.h()} <input id="key" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"></label> <label>${urlLabel.h()} <input id="url" type="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://"></label> <button class="go" id="send" type="submit">${send.h()}</button> </form><p id="status" class="hint"></p> </div> <script> var k=document.getElementById('key'),u=document.getElementById('url'),b=document.getElementById('send'),s=document.getElementById('status'); document.getElementById('f').addEventListener('submit',function(){ var body=new URLSearchParams({apiKey:(k.value||'').trim(),serverUrl:(u.value||'').trim()$credentialBody}).toString(); b.disabled=true;s.textContent=${sending.js()}; fetch('/serviceconfig?pin=$pin',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body}) .then(function(res){if(res.ok){return res.text().then(function(t){document.open();document.write(t);document.close();});}b.disabled=false;s.textContent=${failed.js()}.replace('__STATUS__',String(res.status));}) .catch(function(){b.disabled=false;s.textContent=${unreachable.js()};});return false; }); </script>
-1	core/src/main/java/tv/own/owntv/core/companion/CompanionHtml.kt	<div class="card"><h1>${c.savedHeading.h()}</h1> <p>${context.getString(R.string.companion_service_config_sent).h()}</p> <p><a href="/?pin=$pin">${context.getString(R.string.companion_service_config_again).h()}</a></p> </div>
-1	core/src/main/java/tv/own/owntv/core/companion/CompanionHtml.kt	<label>${context.getString(R.string.player_subtitles_username).h()} <input id="user" type="text" autocomplete="username" autocapitalize="off" spellcheck="false"></label> <label>${context.getString(R.string.player_subtitles_password).h()} <input id="pass" type="password" autocomplete="current-password"></label>
 1	core/src/main/java/tv/own/owntv/core/companion/CompanionHttpProtocol.kt	/m3u
 1	core/src/main/java/tv/own/owntv/core/companion/CompanionHttpProtocol.kt	playlistFile
 1	core/src/main/java/tv/own/owntv/core/companion/CompanionHttpProtocol.kt	playlistFileName
 1	core/src/main/java/tv/own/owntv/core/companion/CompanionHttpProtocol.kt	playlist_file
 1	core/src/main/java/tv/own/owntv/core/companion/CompanionHttpProtocol.kt	playlist_file_name
 1	core/src/main/java/tv/own/owntv/core/companion/CompanionHttpServer.kt	/serviceconfig
-1	core/src/main/java/tv/own/owntv/core/companion/CompanionHttpServer.kt	^[A-Za-z0-9._-]{8,256}$
 1	core/src/main/java/tv/own/owntv/core/companion/CompanionHttpServer.kt	apiKey
 1	core/src/main/java/tv/own/owntv/core/companion/CompanionHttpServer.kt	https
 1	core/src/main/java/tv/own/owntv/core/companion/CompanionHttpServer.kt	password
@@ -193,14 +188,16 @@
 1	core/src/main/java/tv/own/owntv/core/sync/work/TrendingRefreshWorker.kt	Playlist
 1	core/src/main/java/tv/own/owntv/core/util/CrashRecorder.kt	${Build.MANUFACTURER} ${Build.MODEL} · Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})
 1	core/src/main/java/tv/own/owntv/core/util/CrashRecorder.kt	--- live diagnostics leading up to the crash ---
-1	player-core/src/main/java/tv/own/owntv/player/LiveDiagnosticsLog.kt	MM-dd hh:mm:ss.SSS a
-1	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	\0
-1	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	${CATCH_UP_ATTEMPTS} catch-up tries — leaving it where it is
-1	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	${aim / 1000}s behind the edge
-1	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	'${channel.name}' is back at the rewind the viewer chose after $holdPasses checks — catch-up done
-1	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	'${channel.name}' is holding live after $holdPasses checks — catch-up done
-1	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	'${channel.name}' stayed ${lastBehind / 1000}s behind live through
-1	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	(the rewind you chose)
+1	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	body="$failureText"
+1	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	decoder rebuild failed: ${it.message}
+1	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	default User-Agent refused — retrying once as ${HttpClient.FALLBACK_USER_AGENT}
+1	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	insufficient resource
+1	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	insufficientresources
+1	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	no more instances
+1	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	provider refused the default User-Agent — retrying as ${HttpClient.FALLBACK_USER_AGENT}
+1	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	reclaim
+1	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	stream didn't open — trying the ${alt.substringBefore('?').substringAfterLast('.')} form of this channel
+1	player-core/src/main/java/tv/own/owntv/player/LivePreviewEngine.kt	trying alternate format: ${HttpClient.redactUrl(alt)}
 1	player-core/src/main/java/tv/own/owntv/player/OwnTVPlayer.kt	#00000000
 1	player-core/src/main/java/tv/own/owntv/player/OwnTVPlayer.kt	#FFFFFFFF
 1	player-core/src/main/java/tv/own/owntv/player/OwnTVPlayer.kt	demuxer
@@ -212,11 +209,6 @@
 2	player-core/src/main/java/tv/own/owntv/player/OwnTVPlayer.kt	sub-back-color
 2	player-core/src/main/java/tv/own/owntv/player/OwnTVPlayer.kt	sub-color
 2	player-core/src/main/java/tv/own/owntv/player/OwnTVPlayer.kt	sub-pos
-1	player-core/src/main/java/tv/own/owntv/player/PlaybackErrorLog.kt	yyyy-MM-dd hh:mm:ss a
 1	player-core/src/main/java/tv/own/owntv/player/PlayerDiagnostics.kt	\0
 1	player-core/src/main/java/tv/own/owntv/player/PlayerDiagnostics.kt	429
 1	player-core/src/main/java/tv/own/owntv/player/PlayerDiagnostics.kt	458
-1	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	%02d-%02d %02d:%02d:%02d.%03d %s
-1	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	%d:%02d:%02d %s
-1	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	^(\\d{2})-(\\d{2}) (\\d{2}):(\\d{2}):(\\d{2})\\.(\\d{3})(?: (AM|PM))?
-1	player-core/src/main/java/tv/own/owntv/player/ReportInsights.kt	^\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}\\.\\d{3}(?: (?:AM|PM))?

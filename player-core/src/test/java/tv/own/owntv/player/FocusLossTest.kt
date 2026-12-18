@@ -12,6 +12,28 @@ import tv.own.owntv.player.PlaybackSession.FocusReaction
  */
 class FocusLossTest {
 
+    @Test
+    fun `a delayed pause acknowledgement still allows a resume for the same title`() {
+        val pause = PlaybackSession.Interruption("Film")
+        assertEquals(true, pause.stillOwed("Film", playing = true))
+        assertEquals(true, pause.stillOwed("Film", playing = false))
+        assertEquals(true, pause.stillOwed("Film", playing = false))
+    }
+
+    @Test
+    fun `playing again then pausing by hand cancels the previous interruption`() {
+        val pause = PlaybackSession.Interruption("Film")
+        pause.stillOwed("Film", playing = false)
+        assertEquals(false, pause.stillOwed("Film", playing = true))
+        assertEquals(false, pause.stillOwed("Film", playing = false))
+    }
+
+    @Test
+    fun `a new title cannot inherit a resume`() {
+        val pause = PlaybackSession.Interruption("Film")
+        assertEquals(false, pause.stillOwed("Next film", playing = false))
+    }
+
     private val callModes = listOf(
         AudioManager.MODE_RINGTONE, AudioManager.MODE_IN_CALL, AudioManager.MODE_IN_COMMUNICATION,
     )

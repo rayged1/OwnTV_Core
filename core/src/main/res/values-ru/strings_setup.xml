@@ -29,7 +29,7 @@
     <string name="setup_get_started">Начать</string>
     <string name="setup_display_size_title">Настройте удобный размер</string>
     <string name="setup_before_you_start">Перед началом</string>
-    <string name="setup_disclaimer">OwnTV — это только медиаплеер. В нём нет каналов, плейлистов или контента. Вы самостоятельно добавляете собственные легально доступные источники Xtream, M3U или Stalker и несёте за них ответственность.</string>
+    <string name="setup_disclaimer">OwnTV — это только медиаплеер. В нём нет каналов, плейлистов или контента. Вы самостоятельно добавляете собственные легально доступные источники Xtream, M3U, Stalker или Jellyfin и несёте за них ответственность.</string>
     <string name="setup_i_understand">Понятно</string>
     <string name="setup_set_up_owntv">Настройка OwnTV</string>
     <string name="setup_setup_choice_description">Начните с нуля или восстановите профили, плейлисты и избранное из файла резервной копии или с другого устройства.</string>
@@ -100,7 +100,7 @@
     <string name="setup_edit_source">Изменить источник</string>
     <string name="setup_edit_from_phone">Изменить с другого устройства</string>
     <string name="setup_edit_source_description">Обновите данные этого источника или измените настройки его автообновления.</string>
-    <string name="setup_byo_source_description">OwnTV — это плеер: добавьте собственный источник Xtream, M3U или Stalker.</string>
+    <string name="setup_byo_source_description">OwnTV — это плеер: добавьте собственный источник Xtream, M3U, Stalker или Jellyfin.</string>
     <string name="setup_xtream">Xtream</string>
     <string name="setup_m3u">M3U / M3U8</string>
     <string name="setup_stalker_mac">Stalker (MAC)</string>
@@ -118,6 +118,7 @@
     <string name="setup_playlist_example">http://…/плейлист.m3u</string>
     <string name="setup_playlist_file_unavailable">Не удалось открыть файл плейлиста. Выберите его снова: возможно, он был перемещён.</string>
     <string name="setup_playlist_path_unsupported">Этот путь к локальному плейлисту не поддерживается.</string>
+    <string name="setup_invalid_address">Этот адрес недействителен. Он должен начинаться с http:// или https://.</string>
     <string name="setup_local_file_choose">Выбрать локальный файл .m3u / .m3u8…</string>
     <string name="setup_local_file_prefix">Локальный файл: <xliff:g id="name">%1$s</xliff:g></string>
     <string name="setup_portal_url">URL-адрес портала</string>
@@ -184,6 +185,7 @@
     <string name="companion_saved_page_title">OwnTV — отправлено</string>
     <string name="companion_saved_heading">Отправлено на телевизор ✓</string>
     <string name="companion_saved_source_body">Источник <xliff:g id="name">%1$s</xliff:g> теперь отображается на экране добавления источника на телевизоре. Проверьте там данные и нажмите «Начать импорт» на пульте ДУ.</string>
+    <string name="companion_saved_server_body">Источник <xliff:g id="name">%1$s</xliff:g> теперь отображается на экране добавления источника на телевизоре. Проверьте там данные и нажмите «Сохранить» на пульте ДУ.</string>
     <string name="companion_saved_send_another">Отправить другой источник</string>
     <string name="companion_edit_page_title">OwnTV — Изменить источник</string>
     <string name="companion_edit_heading">Изменить <xliff:g id="name">%1$s</xliff:g></string>

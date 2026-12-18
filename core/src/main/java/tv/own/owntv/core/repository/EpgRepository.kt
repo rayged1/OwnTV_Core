@@ -30,6 +30,7 @@ import tv.own.owntv.core.database.entity.SourceEntity
 import tv.own.owntv.core.database.entity.computeContentHash
 import tv.own.owntv.core.database.entity.withDetails
 import tv.own.owntv.core.epg.FeedDedupe
+import tv.own.owntv.core.epg.GuideIdVariants
 import tv.own.owntv.core.live.epgKeyOf
 import tv.own.owntv.core.model.SourceType
 import tv.own.owntv.core.network.HttpClient
@@ -274,7 +275,7 @@ class EpgRepository(
     fun guideUrl(source: SourceEntity): String? = when (source.type) {
         SourceType.XTREAM -> source.epgUrl?.takeIf { it.isNotBlank() } ?: xtream.xmltvUrl(source)
         SourceType.M3U -> source.epgUrl?.takeIf { it.isNotBlank() }
-        SourceType.LOCAL_BACKUP -> null
+        SourceType.LOCAL_BACKUP, SourceType.JELLYFIN -> null
         // Stalker: user-pasted XMLTV, or the portal-advertised one adopted into epgUrl at sync
         // (StalkerSyncer.adoptPortalXmltvUrl) — and failing both, the portal's OWN
         // guide, addressed by the marker URL below — unless the user has switched that off for this
@@ -337,6 +338,7 @@ class EpgRepository(
         // Null = couldn't determine any ids → don't filter (never reduce the guide to empty).
         val needed = neededEpgIds()
         Log.d("EpgRepository", "EPG channel filter sourceId=$storeId ids=${needed?.size ?: 0} active=${needed != null}")
+        val variants = needed?.let(GuideIdVariants::byBase).orEmpty()
         val chunkSize = if (freshSource) BulkInsertHelper.CHUNK_FRESH else BulkInsertHelper.CHUNK
         val channels = LinkedHashMap<String, EpgChannelEntity>()
         val channelsWithProgrammes = HashSet<String>()
@@ -420,20 +422,21 @@ class EpgRepository(
                             },
                             onProgramme = { channelId, startMs, stopMs, title, desc, details ->
                                 val key = channelId.trim().lowercase()
-                                if (stopMs > pastCutoffFor(key) && startMs < to && (needed == null || key in needed) &&
-                                    feedDedupe.accept(key, startMs, stopMs, title)
-                                ) {
-                                    channelsWithProgrammes.add(key)
+                                for (target in GuideIdVariants.targets(key, needed, variants, channels.keys)) {
+                                    if (stopMs <= pastCutoffFor(target) || startMs >= to ||
+                                        !feedDedupe.accept(target, startMs, stopMs, title)
+                                    ) continue
+                                    channelsWithProgrammes.add(target)
                                     val programme = EpgProgrammeEntity(
                                         sourceId = storeId,
-                                        epgChannelId = key,
+                                        epgChannelId = target,
                                         startMs = startMs,
                                         stopMs = stopMs,
                                         title = title,
                                         description = desc,
                                     ).withDetails(details)
                                     val hash = programme.computeContentHash()
-                                    when (val decision = hashTracker.observe(key, startMs, hash)) {
+                                    when (val decision = hashTracker.observe(target, startMs, hash)) {
                                         is ProgrammeDecision.New -> {
                                             buffer.add(programme.copy(contentHash = hash))
                                             inserted++
@@ -462,7 +465,7 @@ class EpgRepository(
                                     }
                                 }
                             },
-                            channelFilter = needed,
+                            channelFilter = needed?.let { it + variants.keys },
                         )
                     }
                 }
@@ -782,24 +785,27 @@ class EpgRepository(
             epgCacheStoreId(f.name)?.let { it to f }
         }
         val storeIds = storeFiles.map { it.first }
+        val variants = GuideIdVariants.byBase(keys)
         val collected = HashMap<String, MutableList<EpgProgrammeEntity>>()
         for ((storeId, file) in storeFiles) {
             var foundHere = 0
             val feedDedupe = FeedDedupe()
+            val listed = HashSet<String>()
             runCatching {
                 file.inputStream().use { input ->
                     XmltvParser.parse(
                         input,
-                        onChannel = { _, _, _ -> },
+                        onChannel = { id, _, _ -> listed += id.trim().lowercase() },
                         onProgramme = { channelId, startMs, stopMs, title, desc, details ->
                             val key = channelId.trim().lowercase()
-                            if (key in keys && stopMs > pastCutoffFor(key) && startMs < to && feedDedupe.accept(key, startMs, stopMs, title)) {
-                                collected.getOrPut(key) { ArrayList() }
-                                    .add(EpgProgrammeEntity(sourceId = storeId, epgChannelId = key, startMs = startMs, stopMs = stopMs, title = title, description = desc).withDetails(details))
+                            for (target in GuideIdVariants.targets(key, keys, variants, listed)) {
+                                if (stopMs <= pastCutoffFor(target) || startMs >= to || !feedDedupe.accept(target, startMs, stopMs, title)) continue
+                                collected.getOrPut(target) { ArrayList() }
+                                    .add(EpgProgrammeEntity(sourceId = storeId, epgChannelId = target, startMs = startMs, stopMs = stopMs, title = title, description = desc).withDetails(details))
                                 foundHere++
                             }
                         },
-                        channelFilter = keys,
+                        channelFilter = keys + variants.keys,
                     )
                 }
             }.onFailure { Log.w("EpgRepository", "cacheFill parse failed storeId=$storeId (other sources unaffected)", it) }

@@ -29,7 +29,7 @@
     <string name="setup_get_started">শুরু করুন</string>
     <string name="setup_display_size_title">পড়তে আরামদায়ক করে নিন</string>
     <string name="setup_before_you_start">শুরু করার আগে</string>
-    <string name="setup_disclaimer">OwnTV শুধু একটি মিডিয়া প্লেয়ার। এতে কোনো চ্যানেল, প্লেলিস্ট বা কনটেন্ট অন্তর্ভুক্ত নেই। আইনসম্মতভাবে ব্যবহারযোগ্য আপনার নিজস্ব Xtream, M3U বা Stalker উৎস যোগ করার দায়িত্ব আপনার।</string>
+    <string name="setup_disclaimer">OwnTV শুধু একটি মিডিয়া প্লেয়ার। এতে কোনো চ্যানেল, প্লেলিস্ট বা কনটেন্ট অন্তর্ভুক্ত নেই। আইনসম্মতভাবে ব্যবহারযোগ্য আপনার নিজস্ব Xtream, M3U, Stalker বা Jellyfin উৎস যোগ করার দায়িত্ব আপনার।</string>
     <string name="setup_i_understand">আমি বুঝেছি</string>
     <string name="setup_set_up_owntv">OwnTV সেটআপ করুন</string>
     <string name="setup_setup_choice_description">নতুন করে শুরু করুন, অথবা কোনো ব্যাকআপ ফাইল বা অন্য ডিভাইস থেকে আপনার প্রোফাইলগুলো, প্লেলিস্ট ও পছন্দেরগুলো ফিরিয়ে আনুন।</string>
@@ -94,7 +94,7 @@
     <string name="setup_edit_source">উৎস সম্পাদনা করুন</string>
     <string name="setup_edit_from_phone">অন্য ডিভাইস থেকে সম্পাদনা করুন</string>
     <string name="setup_edit_source_description">এই উৎসের তথ্য আপডেট করুন, অথবা এর স্বয়ংক্রিয় রিফ্রেশ সেটিং পরিবর্তন করুন।</string>
-    <string name="setup_byo_source_description">OwnTV একটি প্লেয়ার — আপনার নিজস্ব Xtream, M3U বা Stalker উৎস যোগ করুন।</string>
+    <string name="setup_byo_source_description">OwnTV একটি প্লেয়ার — আপনার নিজস্ব Xtream, M3U, Stalker বা Jellyfin উৎস যোগ করুন।</string>
     <string name="setup_xtream">Xtream</string>
     <string name="setup_m3u">M3U / M3U8</string>
     <string name="setup_stalker_mac">Stalker (MAC)</string>
@@ -112,6 +112,7 @@
     <string name="setup_playlist_example">http://…/playlist.m3u</string>
     <string name="setup_playlist_file_unavailable">প্লেলিস্ট ফাইলটি খোলা যায়নি। আবার বেছে নিন; ফাইলটি হয়তো সরানো হয়েছে।</string>
     <string name="setup_playlist_path_unsupported">এই স্থানীয় প্লেলিস্টের পাথ সমর্থিত নয়।</string>
+    <string name="setup_invalid_address">এই ঠিকানাটি সঠিক নয়। এটি http:// বা https:// দিয়ে শুরু হতে হবে।</string>
     <string name="setup_local_file_choose">একটি স্থানীয় .m3u / .m3u8 ফাইল বেছে নিন…</string>
     <string name="setup_local_file_prefix">স্থানীয় ফাইল: <xliff:g id="name">%1$s</xliff:g></string>
     <string name="setup_portal_url">পোর্টালের URL</string>
@@ -178,6 +179,7 @@
     <string name="companion_saved_page_title">OwnTV — পাঠানো হয়েছে</string>
     <string name="companion_saved_heading">আপনার TV-তে পাঠানো হয়েছে ✓</string>
     <string name="companion_saved_source_body"><xliff:g id="name">%1$s</xliff:g> এখন TV-র উৎস যোগ করুন স্ক্রিনে রয়েছে। সেখানে তথ্যগুলো পরীক্ষা করে রিমোট দিয়ে ইমপোর্ট শুরু করুন চাপুন।</string>
+    <string name="companion_saved_server_body"><xliff:g id="name">%1$s</xliff:g> এখন TV-র উৎস যোগ করুন স্ক্রিনে রয়েছে। সেখানে তথ্যগুলো পরীক্ষা করে রিমোট দিয়ে সংরক্ষণ করুন চাপুন।</string>
     <string name="companion_saved_send_another">আরেকটি উৎস পাঠান</string>
     <string name="companion_edit_page_title">OwnTV — উৎস সম্পাদনা করুন</string>
     <string name="companion_edit_heading"><xliff:g id="name">%1$s</xliff:g> সম্পাদনা করুন</string>

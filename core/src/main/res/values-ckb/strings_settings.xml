@@ -113,6 +113,8 @@
     <string name="settings_remote_action_page_last">لاپەڕە بەرەو کۆتا ئایتمەکان</string>
     <string name="settings_remote_action_jump_first">بازدان بۆ یەکەم ئایتم</string>
     <string name="settings_remote_action_jump_last">بازدان بۆ کۆتا ئایتم</string>
+    <string name="settings_remote_action_toggle_favorite">زیادکردن یان لابردن لە دڵخوازەکان</string>
+    <string name="settings_remote_action_record_or_download">تۆمارکردن یان داگرتن</string>
     <string name="settings_large_skips_warning">بازدانی گەورە لە لیستە کورتەکان تێدەپەڕێت و لەسەر تیڤییە لاوازەکان لەوانەیە ناڕێک بێت.</string>
     <string name="settings_weather">کەشوهەوا</string>
     <string name="settings_show_weather">پیشاندانی کەشوهەوا</string>
@@ -138,6 +140,7 @@
     <string name="settings_allowance_minute">خولەک</string>
     <string name="settings_allowance_hour">کاتژمێر</string>
     <string name="settings_allowance_day">ڕۆژ</string>
+    <string name="settings_allowance_unlimited">سنووری ڕۆژانە نییە</string>
     <plurals name="settings_allowance_value">
         <item quantity="one"><xliff:g id="remaining">%1$d</xliff:g> / <xliff:g id="limit">%2$d</xliff:g> ماوە</item>
         <item quantity="other"><xliff:g id="remaining">%1$d</xliff:g> / <xliff:g id="limit">%2$d</xliff:g> ماوە</item>
@@ -283,7 +286,7 @@
     <string name="settings_preview_on_ok_description">OK کەناڵەکە لە پێشبینیندا پەخش دەکات، دووبارە OK بە شاشەی تەواو دەیکاتەوە</string>
     <string name="settings_mini_player_root">مینی-لێدەر</string>
     <string name="settings_mini_player_root_description">قەبارە و شوێنی مینی-لێدەری چەسپاو</string>
-    <string name="settings_prefer_sdr_description">کاتێک پەخشێک هەم وێنەی SDR و هەم HDR دابین دەکات، SDR پەخش بکە: بۆ ئەو تیڤییەی HDRـەکەی ڕەنگ پەڕیو یان زۆر تاریک دەردەکەوێت. پەخشێکی تەنها-HDR هەر HDR دەمێنێتەوە. تەنها ExoPlayer.</string>
+    <string name="settings_prefer_sdr_description">کاتێک پەخشێک هەم وێنەی SDR و هەم HDR دابین دەکات، SDR پەخش بکە: بۆ ئەو تیڤییەی HDRـەکەی ڕەنگ پەڕیو یان زۆر تاریک دەردەکەوێت. پەخشێکی تەنها-HDR هەر HDR دەمێنێتەوە. لەگەڵ ExoPlayer و mpv کار دەکات.</string>
     <string name="settings_pip_on_leave">وێنە-لە-وێنە (Picture-in-picture) لە کاتی جێهێشتنی ئەپ</string>
     <string name="settings_pip_on_leave_description">کاتێک Home دادەگریت ڤیدیۆکە لە پەنجەرەیەکی بچووکدا بەردەوام بێت</string>
     <string name="settings_auto_frame_rate_films">ڕێژەی فرەیمی خۆکار بۆ فیلم و زنجیرەکان</string>
@@ -294,6 +297,8 @@
     <string name="settings_afr_pause_description">تەنها فیلم. کاتێک تیڤی پێویستە لەگەڵ دۆخی پیشاندانێکی نوێ هاوکات ببێتەوە، فیلمەکە ئەم ماوەیە چاوەڕێ دەکات بۆ ئەوەی سەرەتاکەی لە شاشەی ڕەشدا لەدەست نەچێت. گۆڕینی بێ پچڕان هەرگیز ڕانادەگرێت.</string>
     <string name="settings_afr_resolution">هاوتاکردنی ڕوونی</string>
     <string name="settings_afr_resolution_description">تەنها فیلم. کاتێک دۆخی پیشاندان بۆ فیلمێک دەگۆڕێت، تیڤی ڕوونییەکەشی دەگۆڕێت — 1080p بۆ فیلمی HD لەسەر تیڤییەکی 4K — هەرگیز لەو ڕوونییەی لێیەوە دەستی پێکرد بەرزتر نابێت. کوژاوە ڕوونی دەستکاری ناکات و دەهێڵێت تیڤی گەورەی بکاتەوە، کە زۆرجار وێنەیەکی باشترە.</string>
+    <string name="settings_free_frame_timing">کاتی ئازادی چوارچێوە</string>
+    <string name="settings_free_frame_timing_description">بۆ وێنەیەک کە لە ExoPlayer دەپچڕێت بەڵام لە mpv نەرمە. ExoPlayer بە ئاسایی هەر چوارچێوەیەک لەگەڵ ڕێژەی نوێکردنەوەیەک ڕێک دەخات کە Android بۆ شاشەکە ڕایدەگەیەنێت. هەندێک تیڤی ڤیدیۆ بە ڕێژەیەکی تر پیشان دەدەن — 50 Hz لە کاتێکدا Android دەڵێت 60 Hz — و لەوێ چوارچێوەکان بۆ ماوەی نایەکسان لەسەر شاشە دەمێننەوە، بۆیە جووڵە دەپچڕێت. هەڵکراو: ExoPlayer لە جیاتی ئەوە هەر چوارچێوەیەک لە کاتی خۆیدا پیشان دەدات. ئەگەر هیچ نەگۆڕا، بە کوژاوەیی بیهێڵەرەوە. لە کەناڵ یان فیلمی داهاتووەوە کار دەکات.</string>
     <string name="settings_auto_frame_rate_warning_suffix">بۆ ئەم تیڤییە پێشنیار ناکرێت: لە خوار Android 12 ڕێژەکە بە نەرمی ناگۆڕدرێت.</string>
     <string name="settings_auto_frame_rate_warning_title">بۆ ئەم تیڤییە پێشنیار ناکرێت</string>
     <string name="settings_auto_frame_rate_warning_title_mobile">بۆ ئەم ئامێرە پێشنیار ناکرێت</string>
@@ -521,9 +526,9 @@
     <string name="settings_reset_saved_volume_confirm">دەنگی پاشەکەوتکراو ڕێک بخرێتەوە؟</string>
     <string name="settings_reset_saved_volume_confirm_description">هەموو کەناڵ، فیلم و ئەڵقەیەک دەگەڕێتەوە بۆ دەنگی بنەڕەتی. ڕێکخستنە پاشەکەوتکراوەکانی زووم دەمێننەوە. هەر کاتێک دەتوانیت یەکێکیان لە لێدەرەوە دووبارە دابنێیت.</string>
     <string name="settings_reset_saved_audio_delay">ڕێکخستنەوەی هاوکاتیی دەنگی پاشەکەوتکراو</string>
-    <string name="settings_reset_saved_audio_delay_description">هەڵبژاردنی ‘Remember this delay’ لە لێدەردا هاوکاتیی دەنگ بۆ ئەو کەناڵ، فیلم یان ئەڵقەیە پاشەکەوت دەکات. ڕێکخستنەوە وا دەکات هەموو شتێک دووبارە شوێن ڕێکخستنی سەرەوە بکەوێت.</string>
+    <string name="settings_reset_saved_audio_delay_description">هاوبەشە بۆ هەموو پرۆفایلەکان. هەڵبژاردنی ‘Remember this delay’ لە لێدەردا هاوکاتیی دەنگ بۆ ئەو کەناڵ، فیلم یان ئەڵقەیە پاشەکەوت دەکات. ڕێکخستنەوە وا دەکات هەموو شتێک دووبارە شوێن ڕێکخستنی سەرەوە بکەوێت.</string>
     <string name="settings_reset_saved_audio_delay_confirm">هاوکاتیی دەنگی پاشەکەوتکراو ڕێک بخرێتەوە؟</string>
-    <string name="settings_reset_saved_audio_delay_confirm_description">هەموو کەناڵ، فیلم و ئەڵقەیەک دەگەڕێتەوە بۆ هاوکاتیی دەنگی سەرەوە. ڕێکخستنە پاشەکەوتکراوەکانی زووم و دەنگ دەمێننەوە. هەر کاتێک دەتوانیت یەکێکیان لە لێدەرەوە دووبارە دابنێیت.</string>
+    <string name="settings_reset_saved_audio_delay_confirm_description">هاوبەشە بۆ هەموو پرۆفایلەکان. هەموو کەناڵ، فیلم و ئەڵقەیەک دەگەڕێتەوە بۆ هاوکاتیی دەنگی سەرەوە. ڕێکخستنە پاشەکەوتکراوەکانی زووم و دەنگ دەمێننەوە. هەر کاتێک دەتوانیت یەکێکیان لە لێدەرەوە دووبارە دابنێیت.</string>
     <string name="settings_seek_step">هەنگاوی بازدان</string>
     <string name="settings_seek_step_description">گەڕانەوە و پێشخستن لە فیلم یان ئەڵقەیەکدا چەند دەبەزێت.</string>
     <string name="settings_vod_buffer">بەفەری فیلم</string>
@@ -1037,15 +1042,15 @@
     <string name="settings_move_category_new">＋ New category…</string>
     <string name="settings_move_category_keep">Keep in “<xliff:g id="name">%1$s</xliff:g>” as well</string>
     <string name="settings_move_category_action">Move</string>
-    <string name="settings_dns_description">Use a custom DNS server for domain lookups</string>
-    <string name="settings_dns_toggle_description">Resolve all OwnTV domain lookups through a custom DNS server.</string>
+    <string name="settings_dns_description">بۆ دۆزینەوەی ناونیشانی دۆمەینەکان سێرڤەری DNSی تایبەت بەکاربهێنە</string>
+    <string name="settings_dns_toggle_description">DNSی تایبەت بۆ OwnTV و ExoPlayer بەکاربهێنە. mpv DNSی سیستەم بەکاردەهێنێت.</string>
     <string name="settings_dns_use_custom">Use custom DNS</string>
     <string name="settings_dns_server_missing">Custom DNS is enabled but no server is configured. Enter a server address and select Save, or turn this off.</string>
     <string name="settings_dns_server">DNS server</string>
     <string name="settings_dns_server_hint">8.8.8.8 or https://dns.google/dns-query</string>
     <string name="settings_dns_test">Test DNS</string>
-    <string name="settings_dns_explanation">Custom DNS can help bypass ISP-level domain blocking or enable geo-unblocking via SmartDNS services. DNS-over-HTTPS (DoH) is recommended — it encrypts your lookups.</string>
-    <string name="settings_dns_limitations">This setting only affects OkHttp-based traffic (playlist sync, EPG, API calls, images, ExoPlayer streams). mpv uses the system resolver and is not affected.</string>
+    <string name="settings_dns_explanation">DNSی تایبەت دەتوانێت یارمەتیت بدات لە تێپەڕاندنی بەربەستی دۆمەین لەلایەن دابینکەری ئینتەرنێتەوە یان بە SmartDNS سنووری جوگرافی تێپەڕێنیت. DNS-over-HTTPS (DoH) پێشنیار دەکرێت چونکە داواکارییەکانت کۆد دەکات.</string>
+    <string name="settings_dns_limitations">ئەم ڕێکخستنە تەنها کاریگەری لەسەر هاتوچۆی OkHttp هەیە (هاوکاتکردنی لیستی پەخش، EPG، بانگکردنی API، وێنەکان و پەخشەکانی ExoPlayer). mpv DNSی سیستەم بەکاردەهێنێت و ئەم ڕێکخستنە کاریگەری لەسەری نییە.</string>
     <string name="settings_dns_resolved">Test passed ✓ (<xliff:g id="millis">%1$d</xliff:g> ms)</string>
     <string name="settings_dns_enter_server">Enter a DNS server host or a DoH URL.</string>
     <string name="settings_dns_not_reachable">DNS server not reachable.</string>
@@ -1180,6 +1185,16 @@
     <string name="settings_data_saver">Data saver</string>
     <string name="settings_data_saver_description">Do not stream over mobile data</string>
     <string name="settings_gesture_sensitivity">Gesture sensitivity</string>
+    <string name="settings_swipe_sideways_live">ڕاکێشان بۆ چەپ یان ڕاست لە تیڤیی ڕاستەوخۆ</string>
+    <string name="settings_swipe_sideways_live_description">گەڕانەوە بە ناو بینینی دواکەوتوو، یان گۆڕین بۆ کەناڵی پێشوو یان دواتر</string>
+    <string name="settings_swipe_sideways_seek">گەڕانەوە و پێشخستنی خێرا</string>
+    <string name="settings_swipe_sideways_channel">کەناڵی پێشوو یان دواتر</string>
+    <string name="settings_swipe_down">ڕاکێشان بۆ خوارەوە</string>
+    <string name="settings_swipe_down_description">بچووککردنەوەی لێدەر، یان کردنەوەی لیستی کەناڵ لە تیڤیی ڕاستەوخۆ</string>
+    <string name="settings_swipe_down_mini_player">مینی-لێدەر</string>
+    <string name="settings_swipe_down_channels">لیستی کەناڵ</string>
+    <string name="settings_swipe_levels">ڕاکێشانی ڕووناکی و ئاستی دەنگ</string>
+    <string name="settings_swipe_levels_description">لە لێواری چەپ ڕابکێشە بۆ ڕووناکی و لە لێواری ڕاست بۆ ئاستی دەنگ</string>
     <string name="settings_downloads_wifi_only">Download over Wi-Fi only</string>
     <string name="settings_downloads_wifi_only_description">Wait for Wi-Fi instead of using mobile data</string>
     <string name="settings_mini_player_style_description">How playback follows you while you browse</string>
@@ -1496,6 +1511,7 @@
     <string name="settings_line_zoom">Aspect and zoom when playback starts</string>
     <string name="settings_line_saved_zoom">Zoom you changed in the player</string>
     <string name="settings_line_films_only">Films only</string>
+    <string name="settings_line_free_frame_timing">ئەگەر ExoPlayer دەپچڕێت بەڵام mpv نا</string>
     <string name="settings_line_volume">Above 100%% quiet streams are amplified</string>
     <string name="settings_line_saved_volume">Volume you changed in the player</string>
     <string name="settings_line_surround">5.1 and 7.1 as the TV gets them</string>
@@ -1504,7 +1520,7 @@
     <string name="settings_line_leveling">Every channel at the same loudness</string>
     <string name="settings_line_audio_sync">Shift audio earlier or later</string>
     <string name="settings_line_output_audio_delay">Extra delay for the output playing now</string>
-    <string name="settings_line_saved_audio_sync">Delays you remembered in the player</string>
+    <string name="settings_line_saved_audio_sync">هاوبەشە بۆ هەموو پرۆفایلەکان</string>
     <string name="settings_line_audio_lang">Plays this track when the stream has it</string>
     <string name="settings_line_sub_lang">Turn on subtitles in this language</string>
     <string name="settings_line_sub_style">Size, color, position, background</string>
@@ -1537,7 +1553,7 @@
     <string name="settings_line_measured_stats">Live fps, bitrate and dropped frames</string>
     <string name="settings_line_logging">A full trace for bug reports</string>
     <string name="settings_help_profiles">Each viewer keeps their own favorites, watch history, resume points and Home rows. Kids mode shows only the categories you allow; a PIN stops anyone else from opening the profile.</string>
-    <string name="settings_help_playlists">Add a playlist from a link, an Xtream login, a Stalker portal or a file, re-sync one, or remove it.</string>
+    <string name="settings_help_playlists">پلەیلیستێک زیاد بکە لە بەستەرێک، چوونەژوورەوەی Xtream، دەروازەی Stalker، ڕاژەی Jellyfin یان فایلێک، دووبارە هاوکاتی بکەرەوە یان لایبە.</string>
     <string name="settings_help_epg_sources">Add an XMLTV guide feed by its link, refresh it, or remove it. Feeds fill the TV Guide and the program lines in Live TV.</string>
     <string name="settings_help_guide_days">How many days of programs the guide stores ahead. Fewer days make guide refreshes faster and the database smaller.</string>
     <string name="settings_help_catchup_timezone">Catch-up plays programs from your provider’s archive. Automatic uses the time zone your provider reports, or your TV’s own clock if it reports none; choose a fixed UTC offset if catch-up still starts at the wrong time. This is also where you choose which player catch-up uses.</string>
@@ -1648,9 +1664,8 @@
     </plurals>
     <string name="settings_line_add_from_phone">Fill the form in a browser on another device</string>
     <string name="settings_add_type_here">Type it here</string>
-    <string name="settings_line_add_type_here">Xtream, M3U or Stalker with the remote</string>
+    <string name="settings_line_add_type_here">Xtream، M3U، Stalker یان Jellyfin بە ڕیمۆت</string>
     <string name="settings_help_add_from_phone">Open the address or scan the code in a browser on any device on the same Wi-Fi — a phone, a computer or another TV — fill in your playlist there and send it here. Much faster than typing a URL with the remote.</string>
-    <string name="settings_help_add_type_here">Type an Xtream login, an M3U address or a Stalker portal with the remote, then start the import from the panel.</string>
     <string name="settings_remote_waiting">Waiting for the other device</string>
     <string name="settings_remote_nothing_yet">Nothing received yet</string>
     <string name="settings_remote_new_pin">New PIN</string>
@@ -1662,7 +1677,7 @@
     <string name="settings_help_edit_from_phone">Opens this playlist in a browser on a phone, tablet or computer on the same Wi-Fi. Passwords, MAC addresses and M3U playlist addresses are never shown there: leave them empty to keep them. What you send fills this screen, and nothing changes until you press Save.</string>
     <string name="settings_key_stop_back">Stop and go back</string>
     <string name="settings_source_type">Type</string>
-    <string name="settings_line_source_type">Xtream, M3U or Stalker portal</string>
+    <string name="settings_line_source_type">Xtream، M3U، دەروازەی Stalker، Jellyfin، WebDAV یان SMB</string>
     <string name="settings_choose_local_file">Choose a local file…</string>
     <string name="settings_line_local_file">.m3u or .m3u8 on this TV</string>
     <string name="settings_form_optional">Optional</string>
@@ -1723,7 +1738,7 @@
     <string name="settings_line_guide_size_mobile">How much time the grid shows at once</string>
     <string name="settings_line_download_folder_mobile">Where films, episodes and recordings go</string>
     <string name="settings_help_add_from_phone_mobile">Open the address or scan the code in a browser on any device on the same Wi-Fi — a computer, a tablet or a TV — fill in your playlist there and send it here. Much faster than typing a URL on a phone.</string>
-    <string name="settings_line_add_type_here_mobile">Xtream, M3U or Stalker</string>
+    <string name="settings_line_add_type_here_mobile">Xtream، M3U، Stalker یان Jellyfin</string>
     <string name="setup_local_file_hint_mobile">.m3u or .m3u8 on this phone</string>
     <plurals name="settings_sources_count">
         <item quantity="one"><xliff:g id="count">%1$d</xliff:g> source</item>
@@ -1747,7 +1762,7 @@
         <item quantity="other"><xliff:g id="count">%1$d</xliff:g> hidden</item>
     </plurals>
     <string name="settings_line_quick_channel_numbers_mobile">Type a number to tune</string>
-    <string name="settings_line_playlists_mobile">Add, re-sync or remove M3U / Xtream / Stalker</string>
+    <string name="settings_line_playlists_mobile">زیادکردن، دووبارە هاوکاتکردن یان لابردنی M3U / Xtream / Stalker / Jellyfin</string>
     <string name="settings_line_accent_mobile">Tints buttons, highlights and bars everywhere</string>
     <string name="settings_line_glass_bg_mobile">Frosted bars and sheets, background picture</string>
     <string name="settings_line_popup_size_mobile">Scale sheets and menus without changing their text</string>
@@ -1779,4 +1794,35 @@
         <item quantity="one">catch-up on <xliff:g id="count">%1$s</xliff:g></item>
         <item quantity="other">catch-up on <xliff:g id="count">%1$s</xliff:g></item>
     </plurals>
+    <string name="settings_skip_group">تێپەڕاندنی پێشەکی و ناوی بەشداران</string>
+    <string name="settings_skip_intro">پێشەکی</string>
+    <string name="settings_skip_recap">کورتە</string>
+    <string name="settings_skip_credits">ناوی بەشدارانی کۆتایی</string>
+    <string name="settings_skip_preview">پێشبینین</string>
+    <string name="settings_line_skip_part">کوژاوە، دوگمەیەک، یان تێپەڕاندنی خۆکار</string>
+    <string name="settings_skip_part_description">ئەوەی کاتێک ئەم بەشە لێدەدرێت ڕوودەدات. کاتەکان لە TheIntroDB ـەوە دێن، بینەران هاوبەشیان دەکەن، بۆ فیلم و ئەڵقەکانێک کە لەگەڵ وردەکاریی فیلم و زنجیرەکان گونجێنراون.</string>
+    <string name="settings_skip_mode_button">دوگمەیەک پیشان بدە</string>
+    <string name="settings_skip_mode_auto">بە خۆکاری تێپەڕێنە</string>
+    <string name="settings_skip_button_show">دوگمەی تێپەڕاندن</string>
+    <string name="settings_line_skip_button_show">دوگمەکە چەند لەسەر شاشە دەمێنێتەوە</string>
+    <string name="settings_skip_button_start">یەکەم 10 چرکە</string>
+    <string name="settings_skip_button_start_30">یەکەم 30 چرکە</string>
+    <string name="settings_skip_button_whole">هەموو بەشەکە</string>
+    <string name="settings_theintrodb_account">هەژماری TheIntroDB</string>
+    <string name="settings_line_theintrodb">کلیلی ئارەزوومەندانە بۆ گەڕانی زیاتر</string>
+    <string name="settings_theintrodb_api_key">کلیلی API ی TheIntroDB</string>
+    <string name="settings_theintrodb_key_steps">پێویست نییە: کاتەکان بێ کلیل کار دەکەن. بۆ بەکارهێنانی کلیلی خۆت، لە theintrodb.org بچۆ ژوورەوە، «Docs» بکەرەوە و «Your API Key» کۆپی بکە.</string>
+    <string name="settings_theintrodb_check">پشکنینی کلیل</string>
+    <string name="settings_theintrodb_connected">پەیوەستە · ناردنەکان: <xliff:g id="count">%1$d</xliff:g></string>
+    <string name="settings_theintrodb_no_key">کلیل نییە · بەشی بەخۆڕایی ئەم تۆڕە</string>
+    <string name="settings_theintrodb_invalid">کلیلەکە پەسەند نەکرا</string>
+    <string name="settings_theintrodb_unreachable">نەتوانرا بگاتە TheIntroDB</string>
+    <string name="settings_theintrodb_key_received">کلیلی TheIntroDB وەرگیرا</string>
+    <string name="settings_theintrodb_attribution">کاتەکانی تێپەڕاندن لەلایەن TheIntroDB و کۆمەڵگاکەیەوە دابین دەکرێن. ئەم بەرهەمە لەلایەن TheIntroDB ـەوە پشتگیری نەکراوە.</string>
+    <string name="settings_heading_metadata">مێتاداتا</string>
+    <string name="settings_tmdb">TMDB</string>
+    <string name="settings_theintrodb">TheIntroDB</string>
+    <string name="settings_theintrodb_root_description">تێپەڕاندنی پێشەکی، کورتە و ناوی بەشداران</string>
+    <string name="settings_theintrodb_contribute">TheIntroDB هەموو فیلم و زنجیرەیەکی تێدا نییە: کاتەکان بینەران زیادیان دەکەن. ئەگەر یەکێک نەبوو، دەتوانیت خۆت زیادی بکەیت — لە theintrodb.org بچۆ ژوورەوە و کاتەکان بنێرە، ئیتر هەمووان دوگمەی تێپەڕاندن وەردەگرن.</string>
+    <string name="settings_verify_mpv_certificates">پشکنینی بڕوانامەکان لە mpv</string>
 </resources>

@@ -55,6 +55,8 @@
     <string name="content_media_press_back">Naciśnij Wstecz, aby zamknąć</string>
     <string name="content_add_favourite">Dodaj do ulubionych</string>
     <string name="content_remove_favourite">Usuń z ulubionych</string>
+    <string name="content_favourite_added_named">Dodano do ulubionych: <xliff:g id="title">%1$s</xliff:g></string>
+    <string name="content_favourite_removed_named">Usunięto z ulubionych: <xliff:g id="title">%1$s</xliff:g></string>
     <string name="content_mark_watched">Oznacz jako obejrzane</string>
     <string name="content_mark_unwatched">Oznacz jako nieobejrzane</string>
     <string name="content_move">Przenieś</string>
@@ -207,6 +209,7 @@
     <string name="content_downloads_file_missing">Brak pliku: nie ma go już na dysku</string>
     <string name="content_downloads_delete_title">Usunąć „<xliff:g id="name">%1$s</xliff:g>”?</string>
     <string name="content_downloads_delete_message">Usuwa plik z tego urządzenia. Można go później pobrać ponownie.</string>
+    <string name="content_downloads_delete_message_server">Usuwa go z pobranych. Plik pozostaje na serwerze.</string>
     <string name="content_downloads_reason_account_busy">Konto zajęte: połączenia używa inny strumień</string>
     <string name="content_downloads_reason_refused">Serwer odrzucił link</string>
     <string name="content_downloads_reason_not_found">Serwer nie ma już tego pliku</string>
@@ -410,4 +413,32 @@
     <string name="content_season_specials">Odcinki specjalne</string>
     <string name="content_poster_size">Rozmiar plakatów</string>
     <string name="content_vod_more_in">Więcej w kategorii <xliff:g id="category">%1$s</xliff:g></string>
+    <string name="content_check_theintrodb">Sprawdź TheIntroDB</string>
+    <string name="theintrodb_check_found">TheIntroDB ma czasy dla: <xliff:g id="parts">%1$s</xliff:g></string>
+    <string name="theintrodb_check_none">TheIntroDB zna ten tytuł, ale nie ma jeszcze dla niego czasów.</string>
+    <string name="theintrodb_check_unlisted">TheIntroDB nie ma jeszcze tego tytułu.</string>
+    <string name="theintrodb_check_no_tmdb">Ten tytuł nie jest powiązany z TMDB, więc nie można sprawdzić TheIntroDB. „Ustaw nazwę TMDB” może to naprawić.</string>
+    <string name="theintrodb_check_tmdb_id">ID TMDB <xliff:g id="id">%1$d</xliff:g></string>
+    <string name="files_title">Pliki</string>
+    <string name="files_empty">W tym folderze nie ma plików wideo ani audio.</string>
+    <string name="files_folder_unavailable">Nie udało się otworzyć tego folderu.</string>
+    <string name="files_modified">Data modyfikacji</string>
+    <string name="files_sort_ascending">Rosnąco</string>
+    <string name="files_sort_descending">Malejąco</string>
+    <string name="files_delete_failed">Nie udało się usunąć tego pliku.</string>
+    <string name="files_manage">Zarządzaj folderami</string>
+    <string name="files_places_none">Nie dodano jeszcze folderów. Pliki pokazują pamięć tego urządzenia i najwyższy poziom każdego serwera.</string>
+    <string name="files_add_folder">Dodaj folder</string>
+    <string name="files_add_this_folder">Dodaj ten folder</string>
+    <string name="files_folder_added">Dodano</string>
+    <string name="files_add_jellyfin">Dodaj serwer Jellyfin</string>
+    <string name="files_no_subfolders">Brak folderów w tym miejscu.</string>
+    <string name="files_select_all">Zaznacz wszystko</string>
+    <string name="files_select_none">Wyczyść zaznaczenie</string>
+    <plurals name="files_add_selected">
+        <item quantity="one">Dodaj <xliff:g id="count">%1$d</xliff:g> folder</item>
+        <item quantity="few">Dodaj <xliff:g id="count">%1$d</xliff:g> foldery</item>
+        <item quantity="many">Dodaj <xliff:g id="count">%1$d</xliff:g> folderów</item>
+        <item quantity="other">Dodaj <xliff:g id="count">%1$d</xliff:g> folderów</item>
+    </plurals>
 </resources>

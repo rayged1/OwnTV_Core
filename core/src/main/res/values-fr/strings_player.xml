@@ -68,6 +68,7 @@
     <string name="player_image_track"><xliff:g id="label">%1$s</xliff:g> · image</string>
     <string name="player_av_sync">Synchronisation A/V</string>
     <string name="player_av_sync_remember">Mémoriser ce décalage</string>
+    <string name="player_av_sync_tunneled">Le décalage audio de <xliff:g id="delay">%1$s</xliff:g> est sans effet en mode tunnel.</string>
     <string name="player_no_offset">Aucun décalage</string>
     <string name="player_subtitles_later">Sous-titres affichés plus tard</string>
     <string name="player_subtitles_earlier">Sous-titres affichés plus tôt</string>
@@ -304,6 +305,8 @@
     <string name="player_sleep_timer_screen_off_unavailable">Cet appareil ne permet pas aux applications d’éteindre l’écran.</string>
     <string name="player_pip_expand">Agrandir</string>
     <string name="player_error_cast_unsupported">L\'appareil vers lequel vous diffusez ne peut pas lire ce flux. Beaucoup de chaînes en direct utilisent un format qu\'il ne prend pas en charge — lisez-le plutôt sur votre téléphone.</string>
+    <string name="player_error_cast_connection_lost">La connexion à l\'appareil vers lequel vous diffusez a été perdue. Vérifiez qu\'il est allumé et sur le même Wi-Fi, puis réessayez.</string>
+    <string name="player_error_file_gone">Ce fichier n\'est plus sur le serveur. Il a peut-être été déplacé ou supprimé.</string>
     <string name="player_cast_playing_on">Lecture sur <xliff:g id="device">%1$s</xliff:g></string>
     <string name="multiview_button">Multivue</string>
     <string name="multiview_add_channel">Ajouter une chaîne</string>
@@ -337,4 +340,35 @@
     <string name="player_trailer_open_youtube">Ouvrir dans YouTube</string>
     <string name="player_lock_screen">Verrouiller l’écran</string>
     <string name="player_hold_to_unlock">Maintenir pour déverrouiller</string>
+    <string name="player_skip_intro">Passer l’intro</string>
+    <string name="player_skip_recap">Passer le récap</string>
+    <string name="player_skip_credits">Passer le générique</string>
+    <string name="player_skip_preview">Passer l’aperçu</string>
+    <string name="player_skipped_intro">Intro passée</string>
+    <string name="player_skipped_recap">Récap passé</string>
+    <string name="player_skipped_credits">Générique passé</string>
+    <string name="player_skipped_preview">Aperçu passé</string>
+    <string name="player_watch_credits">Voir le générique</string>
+    <string name="player_keep_credits">Appuyez sur une touche pour voir le générique</string>
+    <string name="player_keep_credits_mobile">Touchez pour voir le générique</string>
+    <string name="player_rotate_screen">Faire pivoter l’écran</string>
+    <string name="audio_lyrics">Paroles</string>
+    <string name="audio_up_next">À suivre</string>
+    <string name="audio_no_lyrics">Aucune parole disponible</string>
+    <string name="audio_online_lyrics">Rechercher les paroles en ligne</string>
+    <string name="audio_online_covers">Rechercher les pochettes en ligne</string>
+    <string name="audio_back_keeps_playing">Continuer la musique avec Retour</string>
+    <string name="audio_back_keeps_playing_description">Activé : Retour réduit le lecteur de musique à la barre du haut et la musique continue. Désactivé : Retour arrête la musique.</string>
+    <string name="audio_back_keeps_playing_description_mobile">Activé : Retour réduit le lecteur de musique au mini-lecteur et la musique continue. Désactivé : Retour arrête la musique.</string>
+    <string name="audio_shuffle">Lecture aléatoire</string>
+    <string name="audio_repeat">Répéter</string>
+    <string name="audio_repeat_all">Tout répéter</string>
+    <string name="audio_repeat_one">Répéter un titre</string>
+    <string name="audio_source_file">Paroles : fichier</string>
+    <string name="audio_source_online">Paroles : LRCLIB</string>
+    <string name="audio_minimize">Réduire</string>
+    <string name="audio_lyrics_synced">Paroles synchronisées</string>
+    <string name="audio_album">Album</string>
+    <string name="audio_track">Piste</string>
+    <string name="audio_file">Fichier</string>
 </resources>

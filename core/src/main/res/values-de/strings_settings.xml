@@ -113,6 +113,8 @@
     <string name="settings_remote_action_page_last">Zu letzten Einträgen blättern</string>
     <string name="settings_remote_action_jump_first">Zum ersten Eintrag</string>
     <string name="settings_remote_action_jump_last">Zum letzten Eintrag</string>
+    <string name="settings_remote_action_toggle_favorite">Favorit hinzufügen oder entfernen</string>
+    <string name="settings_remote_action_record_or_download">Aufnehmen oder herunterladen</string>
     <string name="settings_large_skips_warning">Große Sprünge überspringen bei kurzen Listen das Ziel und können auf leistungsschwachen Fernsehern ruckartig wirken.</string>
     <string name="settings_weather">Wetter</string>
     <string name="settings_show_weather">Wetter anzeigen</string>
@@ -138,6 +140,7 @@
     <string name="settings_allowance_minute">Minute</string>
     <string name="settings_allowance_hour">Stunde</string>
     <string name="settings_allowance_day">Tag</string>
+    <string name="settings_allowance_unlimited">Kein Tageslimit</string>
     <plurals name="settings_allowance_value">
         <item quantity="one"><xliff:g id="remaining">%1$d</xliff:g> / <xliff:g id="limit">%2$d</xliff:g> übrig</item>
         <item quantity="other"><xliff:g id="remaining">%1$d</xliff:g> / <xliff:g id="limit">%2$d</xliff:g> übrig</item>
@@ -240,7 +243,7 @@
     <string name="settings_mini_player_root_description">Größe und Position des angedockten Mini-Players</string>
     <string name="settings_pip_on_leave">Bild-im-Bild beim Verlassen der App</string>
     <string name="settings_pip_on_leave_description">Das Video läuft in einem kleinen Fenster weiter, wenn Sie Home drücken</string>
-    <string name="settings_prefer_sdr_description">Bietet ein Stream ein SDR- und ein HDR-Bild, wird das SDR-Bild abgespielt: für Fernseher, auf denen HDR blass oder zu dunkel aussieht. Ein Stream nur mit HDR bleibt HDR. Nur ExoPlayer.</string>
+    <string name="settings_prefer_sdr_description">Bietet ein Stream ein SDR- und ein HDR-Bild, wird das SDR-Bild abgespielt: für Fernseher, auf denen HDR blass oder zu dunkel aussieht. Ein Stream nur mit HDR bleibt HDR. Funktioniert mit ExoPlayer und mpv.</string>
     <string name="settings_auto_frame_rate_films">Automatische Bildrate für Filme und Serien</string>
     <string name="settings_auto_frame_rate_films_description">Die Bildwiederholfrequenz des Fernsehers im Vollbild an den Film oder die Folge anpassen (24/25/50/60 Bilder/s) und beim Beenden wiederherstellen.</string>
     <string name="settings_auto_frame_rate_live">Automatische Bildrate für Live-TV</string>
@@ -249,6 +252,8 @@
     <string name="settings_afr_pause_description">Nur Filme. Muss sich der Fernseher auf einen neuen Anzeigemodus neu synchronisieren, wartet der Film so lange, damit sein Anfang nicht im schwarzen Bild verloren geht. Ein nahtloser Wechsel pausiert nie.</string>
     <string name="settings_afr_resolution">Auflösung anpassen</string>
     <string name="settings_afr_resolution_description">Nur Filme. Wechselt für einen Film der Anzeigemodus, schaltet der Fernseher auch auf dessen Auflösung um – 1080p für einen HD-Film auf einem 4K-Fernseher –, nie über die Auflösung beim Start hinaus. Aus lässt die Auflösung unverändert und den Fernseher hochskalieren, meist das bessere Bild.</string>
+    <string name="settings_free_frame_timing">Freies Bild-Timing</string>
+    <string name="settings_free_frame_timing_description">Für Bilder, die mit ExoPlayer ruckeln, mit mpv aber flüssig laufen. ExoPlayer richtet jedes Bild normalerweise an der Bildwiederholrate aus, die Android für den Bildschirm meldet. Manche Fernseher zeigen Video mit einer anderen Rate – 50 Hz, während Android 60 Hz meldet – und dort bleiben die Bilder unterschiedlich lange stehen, sodass Bewegungen ruckeln. Ein: ExoPlayer zeigt jedes Bild stattdessen zu seiner eigenen Zeit. Ändert sich nichts, besser aus lassen. Gilt ab dem nächsten Sender oder Film.</string>
     <string name="settings_surround_sound">Surround-Sound</string>
     <string name="settings_surround_description_mobile">Dolby/DTS für einen echten, mit diesem Gerät verbundenen 5.1-/7.1-Receiver als Surround-Sound (5.1/7.1) decodieren. Für den eingebauten Lautsprecher, Kopfhörer oder eine Stereo-Soundbar DEAKTIVIERT lassen — Mehrkanalton kann zu einer Verzögerung des Tons gegenüber dem Bild führen. Falls der Ton abdriftet, passen Sie ihn im Audiomenü des Players unter A/V-Synchronisierung an.</string>
     <string name="settings_audio_passthrough">Dolby- und DTS-Passthrough</string>
@@ -469,9 +474,9 @@
     <string name="settings_reset_saved_volume_confirm">Gespeicherte Lautstärke zurücksetzen?</string>
     <string name="settings_reset_saved_volume_confirm_description">Jeder Kanal, jeder Film und jede Folge kehrt zur Standardlautstärke zurück. Gespeicherte Zoom-Einstellungen bleiben erhalten. Du kannst einzelne Titel jederzeit erneut im Player einstellen.</string>
     <string name="settings_reset_saved_audio_delay">Gespeicherte A/V-Synchronisierung zurücksetzen</string>
-    <string name="settings_reset_saved_audio_delay_description">Mit „Diese Verzögerung merken“ im Player wird die Audiosynchronisierung für diesen Sender, Film oder diese Folge gespeichert. Zurücksetzen lässt wieder alles der Einstellung oben folgen.</string>
+    <string name="settings_reset_saved_audio_delay_description">Für alle Profile gemeinsam. Mit „Diese Verzögerung merken“ im Player wird die Audiosynchronisierung für diesen Sender, Film oder diese Folge gespeichert. Zurücksetzen lässt wieder alles der Einstellung oben folgen.</string>
     <string name="settings_reset_saved_audio_delay_confirm">Gespeicherte A/V-Synchronisierung zurücksetzen?</string>
-    <string name="settings_reset_saved_audio_delay_confirm_description">Jeder Sender, Film und jede Folge kehrt zur Audiosynchronisierung oben zurück. Gespeicherter Zoom und gespeicherte Lautstärke bleiben erhalten. Einzelne Werte lassen sich jederzeit wieder im Player setzen.</string>
+    <string name="settings_reset_saved_audio_delay_confirm_description">Für alle Profile gemeinsam. Jeder Sender, Film und jede Folge kehrt zur Audiosynchronisierung oben zurück. Gespeicherter Zoom und gespeicherte Lautstärke bleiben erhalten. Einzelne Werte lassen sich jederzeit wieder im Player setzen.</string>
     <string name="settings_seek_step">Sprungweite</string>
     <string name="settings_seek_step_description">Wie weit Rück- und Vorlauf in einem Film oder einer Folge springen.</string>
     <string name="settings_vod_buffer">Film-Puffer</string>
@@ -999,7 +1004,7 @@
     <string name="settings_move_category_keep">Auch in „<xliff:g id="name">%1$s</xliff:g>“ behalten</string>
     <string name="settings_move_category_action">Verschieben</string>
     <string name="settings_dns_description">Einen benutzerdefinierten DNS-Server für Domainabfragen verwenden</string>
-    <string name="settings_dns_toggle_description">Alle Domainabfragen von OwnTV über einen benutzerdefinierten DNS-Server auflösen.</string>
+    <string name="settings_dns_toggle_description">Eigenen DNS-Server für OwnTV und ExoPlayer verwenden. mpv nutzt den DNS-Server des Systems.</string>
     <string name="settings_dns_use_custom">Benutzerdefiniertes DNS verwenden</string>
     <string name="settings_dns_server_missing">Benutzerdefiniertes DNS ist aktiviert, aber es wurde kein Server konfiguriert. Geben Sie eine Serveradresse ein und wählen Sie „Speichern“ oder deaktivieren Sie diese Option.</string>
     <string name="settings_dns_server">DNS-Server</string>
@@ -1180,6 +1185,16 @@
     <string name="settings_data_saver">Datensparmodus</string>
     <string name="settings_data_saver_description">Nicht über mobile Daten streamen</string>
     <string name="settings_gesture_sensitivity">Gestenempfindlichkeit</string>
+    <string name="settings_swipe_sideways_live">In Live-TV nach links oder rechts wischen</string>
+    <string name="settings_swipe_sideways_live_description">Im Catch-up zurückspulen oder zum vorherigen bzw. nächsten Sender wechseln</string>
+    <string name="settings_swipe_sideways_seek">Zurück- und Vorspulen</string>
+    <string name="settings_swipe_sideways_channel">Vorheriger oder nächster Sender</string>
+    <string name="settings_swipe_down">Nach unten wischen</string>
+    <string name="settings_swipe_down_description">Player verkleinern oder in Live-TV die Senderliste öffnen</string>
+    <string name="settings_swipe_down_mini_player">Mini-Player</string>
+    <string name="settings_swipe_down_channels">Senderliste</string>
+    <string name="settings_swipe_levels">Helligkeit und Lautstärke per Wischen</string>
+    <string name="settings_swipe_levels_description">Am linken Rand wischen für Helligkeit, am rechten für Lautstärke</string>
     <string name="settings_downloads_wifi_only">Nur über WLAN herunterladen</string>
     <string name="settings_downloads_wifi_only_description">Auf WLAN warten, statt mobile Daten zu nutzen</string>
     <string name="settings_mini_player_style_description">Wie die Wiedergabe dir beim Stöbern folgt</string>
@@ -1496,6 +1511,7 @@
     <string name="settings_line_zoom">Seitenverhältnis und Zoom beim Start</string>
     <string name="settings_line_saved_zoom">Im Player geänderter Zoom</string>
     <string name="settings_line_films_only">Nur Filme</string>
+    <string name="settings_line_free_frame_timing">Wenn ExoPlayer ruckelt, mpv aber nicht</string>
     <string name="settings_line_volume">Über 100 %% werden leise Streams verstärkt</string>
     <string name="settings_line_saved_volume">Im Player geänderte Lautstärke</string>
     <string name="settings_line_surround">5.1 und 7.1, wie der Fernseher sie bekommt</string>
@@ -1504,7 +1520,7 @@
     <string name="settings_line_leveling">Jeder Sender gleich laut</string>
     <string name="settings_line_audio_sync">Ton früher oder später verschieben</string>
     <string name="settings_line_output_audio_delay">Zusätzliche Verzögerung für den aktuellen Ausgang</string>
-    <string name="settings_line_saved_audio_sync">Im Player gemerkte Verzögerungen</string>
+    <string name="settings_line_saved_audio_sync">Für alle Profile gemeinsam</string>
     <string name="settings_line_audio_lang">Spielt diese Spur, wenn der Stream sie hat</string>
     <string name="settings_line_sub_lang">Untertitel in dieser Sprache einschalten</string>
     <string name="settings_line_sub_style">Größe, Farbe, Position, Hintergrund</string>
@@ -1537,7 +1553,7 @@
     <string name="settings_line_measured_stats">Live-FPS, Bitrate und verworfene Bilder</string>
     <string name="settings_line_logging">Ein vollständiges Protokoll für Fehlerberichte</string>
     <string name="settings_help_profiles">Jede Person hat eigene Favoriten, einen eigenen Verlauf, eigene Fortsetzungspunkte und Startseiten-Zeilen. Der Kindermodus zeigt nur die erlaubten Kategorien; eine PIN verhindert, dass andere das Profil öffnen.</string>
-    <string name="settings_help_playlists">Fügen Sie eine Playlist per Link, Xtream-Login, Stalker-Portal oder Datei hinzu, synchronisieren Sie sie neu oder entfernen Sie sie.</string>
+    <string name="settings_help_playlists">Fügen Sie eine Playlist per Link, Xtream-Login, Stalker-Portal, Jellyfin-Server oder Datei hinzu, synchronisieren Sie sie neu oder entfernen Sie sie.</string>
     <string name="settings_help_epg_sources">Fügen Sie einen XMLTV-Guide per Link hinzu, aktualisieren oder entfernen Sie ihn. Die Quellen füllen den TV-Guide und die Sendungszeilen in Live-TV.</string>
     <string name="settings_help_guide_days">Wie viele Tage Sendungen der Guide im Voraus speichert. Weniger Tage machen Aktualisierungen schneller und die Datenbank kleiner.</string>
     <string name="settings_help_catchup_timezone">Catch-up spielt Sendungen aus dem Archiv Ihres Anbieters ab. Automatisch verwendet die Zeitzone, die Ihr Anbieter meldet, sonst die Uhr des Fernsehers; wählen Sie einen festen UTC-Versatz, wenn Catch-up trotzdem zur falschen Zeit beginnt. Hier wählen Sie auch den Player für Catch-up.</string>
@@ -1648,9 +1664,8 @@
     </plurals>
     <string name="settings_line_add_from_phone">Formular im Browser eines anderen Geräts ausfüllen</string>
     <string name="settings_add_type_here">Hier eingeben</string>
-    <string name="settings_line_add_type_here">Xtream, M3U oder Stalker mit der Fernbedienung</string>
+    <string name="settings_line_add_type_here">Xtream, M3U, Stalker oder Jellyfin mit der Fernbedienung</string>
     <string name="settings_help_add_from_phone">Öffnen Sie die Adresse oder scannen Sie den Code im Browser eines beliebigen Geräts im selben WLAN – Smartphone, Computer oder ein anderer Fernseher –, füllen Sie dort Ihre Playlist aus und senden Sie sie hierher. Viel schneller als eine URL mit der Fernbedienung zu tippen.</string>
-    <string name="settings_help_add_type_here">Geben Sie Xtream-Zugangsdaten, eine M3U-Adresse oder ein Stalker-Portal mit der Fernbedienung ein und starten Sie den Import im Bereich rechts.</string>
     <string name="settings_remote_waiting">Warten auf das andere Gerät</string>
     <string name="settings_remote_nothing_yet">Noch nichts empfangen</string>
     <string name="settings_remote_new_pin">Neue PIN</string>
@@ -1662,7 +1677,7 @@
     <string name="settings_help_edit_from_phone">Öffnet diese Playlist in einem Browser auf einem Handy, Tablet oder Computer im selben WLAN. Passwörter, MAC-Adressen und M3U-Playlist-Adressen werden dort nie angezeigt: Leer lassen behält sie. Was du sendest, füllt diesen Bildschirm, und nichts ändert sich, bevor du Speichern drückst.</string>
     <string name="settings_key_stop_back">Stoppen und zurück</string>
     <string name="settings_source_type">Typ</string>
-    <string name="settings_line_source_type">Xtream, M3U oder Stalker-Portal</string>
+    <string name="settings_line_source_type">Xtream, M3U, Stalker-Portal, Jellyfin, WebDAV oder SMB</string>
     <string name="settings_choose_local_file">Lokale Datei wählen…</string>
     <string name="settings_line_local_file">.m3u oder .m3u8 auf diesem Fernseher</string>
     <string name="settings_form_optional">Optional</string>
@@ -1733,7 +1748,7 @@
     </plurals>
     <string name="settings_catchup_timezone_label">Zeitzone</string>
     <string name="settings_help_add_from_phone_mobile">Öffnen Sie die Adresse oder scannen Sie den Code im Browser eines beliebigen Geräts im selben WLAN – Computer, Tablet oder Fernseher –, füllen Sie dort Ihre Playlist aus und senden Sie sie hierher. Viel schneller, als eine URL auf dem Telefon zu tippen.</string>
-    <string name="settings_line_add_type_here_mobile">Xtream, M3U oder Stalker</string>
+    <string name="settings_line_add_type_here_mobile">Xtream, M3U, Stalker oder Jellyfin</string>
     <string name="setup_local_file_hint_mobile">.m3u oder .m3u8 auf diesem Telefon</string>
     <plurals name="settings_sources_count">
         <item quantity="one"><xliff:g id="count">%1$d</xliff:g> Quelle</item>
@@ -1747,7 +1762,7 @@
     </plurals>
     <string name="settings_customize_hold_note_mobile">Zeile halten: Umbenennen · Verschieben · Ausblenden · oder einen Bereich beginnen, um viele auf einmal zu ändern.</string>
     <string name="settings_line_quick_channel_numbers_mobile">Eine Nummer eingeben, um umzuschalten</string>
-    <string name="settings_line_playlists_mobile">M3U / Xtream / Stalker hinzufügen, neu synchronisieren oder entfernen</string>
+    <string name="settings_line_playlists_mobile">M3U / Xtream / Stalker / Jellyfin hinzufügen, neu synchronisieren oder entfernen</string>
     <string name="settings_line_accent_mobile">Färbt Schaltflächen, Hervorhebungen und Leisten überall</string>
     <string name="settings_line_glass_bg_mobile">Mattierte Leisten und Blätter, Hintergrundbild</string>
     <string name="settings_line_popup_size_mobile">Blätter und Menüs skalieren, ohne ihren Text zu ändern</string>
@@ -1779,4 +1794,35 @@
         <item quantity="one">Catch-up auf <xliff:g id="count">%1$s</xliff:g></item>
         <item quantity="other">Catch-up auf <xliff:g id="count">%1$s</xliff:g></item>
     </plurals>
+    <string name="settings_skip_group">Intro &amp; Abspann überspringen</string>
+    <string name="settings_skip_intro">Intro</string>
+    <string name="settings_skip_recap">Rückblick</string>
+    <string name="settings_skip_credits">Abspann</string>
+    <string name="settings_skip_preview">Vorschau</string>
+    <string name="settings_line_skip_part">Aus, eine Schaltfläche oder automatisch überspringen</string>
+    <string name="settings_skip_part_description">Was passiert, wenn dieser Teil läuft. Die Zeiten stammen von TheIntroDB, geteilt von Zuschauern, für Filme und Folgen, die über Film- und Seriendetails zugeordnet sind.</string>
+    <string name="settings_skip_mode_button">Schaltfläche zeigen</string>
+    <string name="settings_skip_mode_auto">Automatisch überspringen</string>
+    <string name="settings_skip_button_show">Überspringen-Schaltfläche</string>
+    <string name="settings_line_skip_button_show">Wie lange die Schaltfläche sichtbar bleibt</string>
+    <string name="settings_skip_button_start">Erste 10 Sekunden</string>
+    <string name="settings_skip_button_start_30">Erste 30 Sekunden</string>
+    <string name="settings_skip_button_whole">Ganzer Teil</string>
+    <string name="settings_theintrodb_account">TheIntroDB-Konto</string>
+    <string name="settings_line_theintrodb">Optionaler Schlüssel für mehr Abfragen</string>
+    <string name="settings_theintrodb_api_key">TheIntroDB-API-Schlüssel</string>
+    <string name="settings_theintrodb_key_steps">Nicht nötig: Die Zeiten funktionieren ohne Schlüssel. Für einen eigenen auf theintrodb.org anmelden, „Docs“ öffnen und „Your API Key“ kopieren.</string>
+    <string name="settings_theintrodb_check">Schlüssel prüfen</string>
+    <string name="settings_theintrodb_connected">Verbunden · Einreichungen: <xliff:g id="count">%1$d</xliff:g></string>
+    <string name="settings_theintrodb_no_key">Kein Schlüssel · das freie Kontingent dieses Netzwerks</string>
+    <string name="settings_theintrodb_invalid">Schlüssel nicht akzeptiert</string>
+    <string name="settings_theintrodb_unreachable">TheIntroDB ist nicht erreichbar</string>
+    <string name="settings_theintrodb_key_received">TheIntroDB-Schlüssel empfangen</string>
+    <string name="settings_theintrodb_attribution">Die Zeiten zum Überspringen stammen von TheIntroDB und seiner Community. Dieses Produkt wird nicht von TheIntroDB unterstützt.</string>
+    <string name="settings_heading_metadata">Metadaten</string>
+    <string name="settings_tmdb">TMDB</string>
+    <string name="settings_theintrodb">TheIntroDB</string>
+    <string name="settings_theintrodb_root_description">Intro, Rückblick und Abspann überspringen</string>
+    <string name="settings_theintrodb_contribute">TheIntroDB hat nicht jeden Film und jede Serie: Die Zeiten tragen Zuschauer ein. Fehlt einer, kannst du ihn selbst ergänzen – melde dich auf theintrodb.org an und trage die Zeiten ein, dann bekommt jeder die Überspringen-Schaltfläche.</string>
+    <string name="settings_verify_mpv_certificates">Zertifikate in mpv prüfen</string>
 </resources>

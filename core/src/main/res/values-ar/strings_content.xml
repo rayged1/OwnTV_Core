@@ -61,6 +61,8 @@
     <string name="content_media_press_back">اضغط على رجوع للإغلاق</string>
     <string name="content_add_favourite">إضافة إلى المفضّلة</string>
     <string name="content_remove_favourite">إزالة من المفضّلة</string>
+    <string name="content_favourite_added_named">أُضيف إلى المفضّلة: <xliff:g id="title">%1$s</xliff:g></string>
+    <string name="content_favourite_removed_named">أُزيل من المفضّلة: <xliff:g id="title">%1$s</xliff:g></string>
     <string name="content_mark_watched">وضع علامة «تمت المشاهدة»</string>
     <string name="content_mark_unwatched">وضع علامة «لم تتم المشاهدة»</string>
     <string name="content_move">نقل</string>
@@ -223,6 +225,7 @@
     <string name="content_downloads_file_missing">الملف مفقود: لم يعد موجودًا على محرك الأقراص</string>
     <string name="content_downloads_delete_title">هل تريد حذف «<xliff:g id="name">%1$s</xliff:g>»؟</string>
     <string name="content_downloads_delete_message">يزيل الملف من هذا الجهاز. يمكن تنزيله مرة أخرى لاحقًا.</string>
+    <string name="content_downloads_delete_message_server">يزيله من التنزيلات. يبقى الملف على الخادم.</string>
     <string name="content_downloads_reason_account_busy">الحساب مشغول: بث آخر يستخدم الاتصال</string>
     <string name="content_downloads_reason_refused">رفض الخادم الرابط</string>
     <string name="content_downloads_reason_not_found">لم يعد هذا الملف متوفرًا على الخادم</string>
@@ -442,4 +445,34 @@
     <string name="content_season_specials">حلقات خاصة</string>
     <string name="content_poster_size">حجم الملصقات</string>
     <string name="content_vod_more_in">المزيد في <xliff:g id="category">%1$s</xliff:g></string>
+    <string name="content_check_theintrodb">التحقق من TheIntroDB</string>
+    <string name="theintrodb_check_found">لدى TheIntroDB أوقات لـ: <xliff:g id="parts">%1$s</xliff:g></string>
+    <string name="theintrodb_check_none">يعرف TheIntroDB هذا العنوان لكن ليس لديه أوقات له بعد.</string>
+    <string name="theintrodb_check_unlisted">لا يدرج TheIntroDB هذا العنوان بعد.</string>
+    <string name="theintrodb_check_no_tmdb">هذا العنوان غير مطابق مع TMDB، لذا لا يمكن التحقق من TheIntroDB. يمكن لـ «تعيين اسم TMDB» إصلاح ذلك.</string>
+    <string name="theintrodb_check_tmdb_id">معرّف TMDB <xliff:g id="id">%1$d</xliff:g></string>
+    <string name="files_title">الملفات</string>
+    <string name="files_empty">لا توجد ملفات فيديو أو صوت في هذا المجلد.</string>
+    <string name="files_folder_unavailable">تعذّر فتح هذا المجلد.</string>
+    <string name="files_modified">تاريخ التعديل</string>
+    <string name="files_sort_ascending">تصاعدي</string>
+    <string name="files_sort_descending">تنازلي</string>
+    <string name="files_delete_failed">تعذر حذف هذا الملف.</string>
+    <string name="files_manage">إدارة المجلدات</string>
+    <string name="files_places_none">لم تُضف أي مجلدات بعد. يعرض قسم الملفات مساحة تخزين هذا الجهاز وأعلى مستوى في كل خادم.</string>
+    <string name="files_add_folder">إضافة مجلد</string>
+    <string name="files_add_this_folder">إضافة هذا المجلد</string>
+    <string name="files_folder_added">تمت الإضافة</string>
+    <string name="files_add_jellyfin">إضافة خادم Jellyfin</string>
+    <string name="files_no_subfolders">لا توجد مجلدات هنا.</string>
+    <string name="files_select_all">تحديد الكل</string>
+    <string name="files_select_none">إلغاء التحديد</string>
+    <plurals name="files_add_selected">
+        <item quantity="zero">إضافة <xliff:g id="count">%1$d</xliff:g> مجلد</item>
+        <item quantity="one">إضافة <xliff:g id="count">%1$d</xliff:g> مجلد</item>
+        <item quantity="two">إضافة <xliff:g id="count">%1$d</xliff:g> مجلدين</item>
+        <item quantity="few">إضافة <xliff:g id="count">%1$d</xliff:g> مجلدات</item>
+        <item quantity="many">إضافة <xliff:g id="count">%1$d</xliff:g> مجلدًا</item>
+        <item quantity="other">إضافة <xliff:g id="count">%1$d</xliff:g> مجلد</item>
+    </plurals>
 </resources>

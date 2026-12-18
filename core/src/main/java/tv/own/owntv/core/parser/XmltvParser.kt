@@ -10,9 +10,10 @@ import java.io.IOException
 import java.io.InputStream
 import java.io.PushbackInputStream
 import java.util.zip.GZIPInputStream
+import org.tukaani.xz.XZInputStream
 
 /**
- * Streaming XMLTV guide parser. XMLTV files are large (and often gzipped), so this pulls events with
+ * Streaming XMLTV guide parser. XMLTV files are large (and often gzip- or XZ-compressed), so this pulls events with
  * [XmlPullParser] and pushes each `<channel>` / `<programme>` to a callback instead of building a
  * tree — the caller stores them in chunks and filters to a time window.
  */
@@ -20,12 +21,18 @@ object XmltvParser {
     private const val TAG = "XmltvParser"
     private const val STREAM_LOG_ITEM_STEP = 10_000
 
+    /** `FD 37 7A 58 5A 00`, the start of every XZ file. */
+    private val XZ_MAGIC = byteArrayOf(0xFD.toByte(), 0x37, 0x7A, 0x58, 0x5A, 0x00)
+
+    /** 128 MiB, twice what the largest standard XZ preset (xz -9) needs to unpack. */
+    private const val XZ_MEMORY_LIMIT_KIB = 128 * 1024
+
     /**
      * Parse an XMLTV stream. [onChannel] gets (id, displayName, iconUrl — the feed's `<icon src>`
      * channel logo, null when absent or not an http(s) URL); [onProgramme] gets
      * (channelId, startMs, stopMs, title, description, details — the optional [EpgDetails]). If
      * [channelFilter] is present, programmes whose normalized channel id is not in the set are skipped
-     * before child parsing. Gzip is detected from the magic bytes.
+     * before child parsing. Gzip and XZ are detected from the magic bytes.
      */
     suspend fun parse(
         input: InputStream,
@@ -43,7 +50,7 @@ object XmltvParser {
         val seenChannelIds = HashSet<String>()
         val metrics = ParseMetrics()
         val ctx = currentCoroutineContext()
-        val stream = maybeGunzip(input)
+        val stream = maybeDecompress(input)
         val parser = Xml.newPullParser()
         parser.setFeature(XmlPullParser.FEATURE_PROCESS_NAMESPACES, false)
         // Relaxed mode: real-world XMLTV feeds are frequently malformed (mismatched/unclosed tags, stray or
@@ -365,13 +372,26 @@ object XmltvParser {
      */
     private fun parseTime(raw: String?): Long = parseXmltvTime(raw)
 
-    private fun maybeGunzip(input: InputStream): InputStream {
-        val pb = PushbackInputStream(input, 2)
-        val sig = ByteArray(2)
-        val n = pb.read(sig, 0, 2)
+    /** [input] unpacked when it is gzip or XZ (told apart by their magic bytes), else unchanged. */
+    internal fun maybeDecompress(input: InputStream): InputStream {
+        val pb = PushbackInputStream(input, XZ_MAGIC.size)
+        val sig = ByteArray(XZ_MAGIC.size)
+        var n = 0
+        while (n < sig.size) {
+            val r = pb.read(sig, n, sig.size - n)
+            if (r < 0) break
+            n += r
+        }
         if (n > 0) pb.unread(sig, 0, n)
-        val gzipped = n == 2 && sig[0] == 0x1f.toByte() && sig[1] == 0x8b.toByte()
-        return if (gzipped) GZIPInputStream(pb) else pb
+        val gzipped = n >= 2 && sig[0] == 0x1f.toByte() && sig[1] == 0x8b.toByte()
+        val xz = n == XZ_MAGIC.size && sig.contentEquals(XZ_MAGIC)
+        return when {
+            gzipped -> GZIPInputStream(pb)
+            // The memory limit refuses a file that asks for a dictionary no guide needs (xz -9 uses 64 MiB)
+            // instead of letting it run the app out of memory.
+            xz -> XZInputStream(pb, XZ_MEMORY_LIMIT_KIB)
+            else -> pb
+        }
     }
 
     private data class ParseMetrics(

@@ -90,6 +90,10 @@
     <string name="content_add_favourite">Add to Favorites</string>
     <!-- Translators: Context-menu option to remove a movie/series/channel from Favorites. -->
     <string name="content_remove_favourite">Remove from Favorites</string>
+    <!-- Translators: Short notice after the remote's Favorite shortcut added a channel, film or show. %1$s is its name. -->
+    <string name="content_favourite_added_named">Added to Favorites: <xliff:g id="title">%1$s</xliff:g></string>
+    <!-- Translators: Short notice after the remote's Favorite shortcut removed a channel, film or show. %1$s is its name. -->
+    <string name="content_favourite_removed_named">Removed from Favorites: <xliff:g id="title">%1$s</xliff:g></string>
     <!-- Translators: Context-menu option to mark a movie/episode as watched. -->
     <string name="content_mark_watched">Mark as watched</string>
     <!-- Translators: Context-menu option to mark a movie/episode as unwatched. -->
@@ -360,6 +364,8 @@
     <string name="content_downloads_delete_title">Delete “<xliff:g id="name">%1$s</xliff:g>”?</string>
     <!-- Translators: Body of the question before a film or episode download is deleted from the device. -->
     <string name="content_downloads_delete_message">Removes the file from this device. It can be downloaded again later.</string>
+    <!-- Translators: Downloads screen: confirmation text when deleting a finished download that was saved to a download server. Only the entry is removed; the file on the server is kept. -->
+    <string name="content_downloads_delete_message_server">Removes it from your downloads. The file stays on the server.</string>
     <!-- Translators: Why a download failed: the TV provider says every connection the account allows is in use. -->
     <string name="content_downloads_reason_account_busy">Account busy: another stream is using the connection</string>
     <!-- Translators: Why a download failed: the server refused the link (expired, blocked or busy; it does not say which). -->
@@ -704,4 +710,53 @@
     <string name="content_poster_size">Poster size</string>
     <!-- Translators: Small heading on a movie's page above more posters from the same category: "More in Disney+ Kids Movies". Shown in capitals by the style. -->
     <string name="content_vod_more_in">More in <xliff:g id="category">%1$s</xliff:g></string>
+    <!-- Translators: Long-press menu action on a film, series or episode: asks TheIntroDB whether it has skip times. TheIntroDB is a service name. -->
+    <string name="content_check_theintrodb">Check TheIntroDB</string>
+    <!-- Translators: Result of Check TheIntroDB. 'parts' is a list such as 'Intro • End credits'. -->
+    <string name="theintrodb_check_found">TheIntroDB has skip times for: <xliff:g id="parts">%1$s</xliff:g></string>
+    <!-- Translators: Result of Check TheIntroDB when no times were submitted yet. -->
+    <string name="theintrodb_check_none">TheIntroDB knows this title but has no skip times for it yet.</string>
+    <!-- Translators: Result of Check TheIntroDB when the title is not in TheIntroDB at all. -->
+    <string name="theintrodb_check_unlisted">TheIntroDB doesn’t list this title yet.</string>
+    <!-- Translators: Result of Check TheIntroDB when the title has no TMDB match. 'Set TMDB name' is another action in the same menu. -->
+    <string name="theintrodb_check_no_tmdb">This title isn’t matched with TMDB, so TheIntroDB can’t be checked. Set TMDB name can fix the match.</string>
+    <!-- Translators: The title's TMDB identifier shown in the Check TheIntroDB result, e.g. 'TMDB ID 1399'. -->
+    <string name="theintrodb_check_tmdb_id">TMDB ID <xliff:g id="id">%1$d</xliff:g></string>
+    <!-- Translators: Name of the section for browsing videos and audio on this device. -->
+    <string name="files_title">Files</string>
+    <!-- Translators: Empty state in a folder with no supported media. -->
+    <string name="files_empty">No videos or audio files in this folder.</string>
+    <!-- Translators: Shown when the selected folder cannot be read. -->
+    <string name="files_folder_unavailable">Couldn’t open this folder.</string>
+    <!-- Translators: Sort option using the date a file was last modified. -->
+    <string name="files_modified">Date modified</string>
+    <!-- Translators: Sort direction from smallest or earliest to largest or latest, or A to Z. -->
+    <string name="files_sort_ascending">Ascending</string>
+    <!-- Translators: Sort direction from largest or latest to smallest or earliest, or Z to A. -->
+    <string name="files_sort_descending">Descending</string>
+    <!-- Translators: Shown when a local video or audio file could not be deleted. -->
+    <string name="files_delete_failed">Couldn’t delete this file.</string>
+    <!-- Translators: Button at the top right of Files that opens the list of folders added to Files. -->
+    <string name="files_manage">Manage folders</string>
+    <!-- Translators: Shown in Manage folders when no folder has been added yet. -->
+    <string name="files_places_none">No folders added yet. Files shows this device’s storage and the top of each server.</string>
+    <!-- Translators: Action in Manage folders that starts adding a folder (from this device, Jellyfin or WebDAV). -->
+    <string name="files_add_folder">Add folder</string>
+    <!-- Translators: Button while browsing: add the folder that is open to Files. -->
+    <string name="files_add_this_folder">Add this folder</string>
+    <!-- Translators: Shown in place of “Add this folder” when the open folder is already in Files. -->
+    <string name="files_folder_added">Added</string>
+    <!-- Translators: Action that goes to Settings to add a Jellyfin server. Jellyfin is a product name; keep it as is. -->
+    <string name="files_add_jellyfin">Add Jellyfin server</string>
+    <!-- Translators: Shown while browsing for a folder to add when the open folder has no folders inside. -->
+    <string name="files_no_subfolders">No folders in here.</string>
+    <!-- Translators: Button while browsing for folders to add: tick every folder in the list. -->
+    <string name="files_select_all">Select all</string>
+    <!-- Translators: Button while browsing for folders to add, shown once every folder is ticked: untick them all. -->
+    <string name="files_select_none">Clear selection</string>
+    <!-- Translators: Button while browsing: add all the ticked folders to Files at once. 'count' is how many are ticked. -->
+    <plurals name="files_add_selected">
+        <item quantity="one">Add <xliff:g id="count">%1$d</xliff:g> folder</item>
+        <item quantity="other">Add <xliff:g id="count">%1$d</xliff:g> folders</item>
+    </plurals>
 </resources>

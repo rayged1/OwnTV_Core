@@ -29,7 +29,7 @@
     <string name="setup_get_started">Empezar</string>
     <string name="setup_display_size_title">Ajusta el tamaño para leer cómodamente</string>
     <string name="setup_before_you_start">Antes de empezar</string>
-    <string name="setup_disclaimer">OwnTV es únicamente un reproductor multimedia. No incluye canales, listas de reproducción ni contenido. Eres responsable de añadir tus propias fuentes Xtream, M3U o Stalker a las que tengas acceso legal.</string>
+    <string name="setup_disclaimer">OwnTV es únicamente un reproductor multimedia. No incluye canales, listas de reproducción ni contenido. Eres responsable de añadir tus propias fuentes Xtream, M3U, Stalker o Jellyfin a las que tengas acceso legal.</string>
     <string name="setup_i_understand">Lo entiendo</string>
     <string name="setup_set_up_owntv">Configurar OwnTV</string>
     <string name="setup_setup_choice_description">Empieza de cero o recupera tus perfiles, listas de reproducción y favoritos desde un archivo de copia de seguridad u otro dispositivo.</string>
@@ -97,7 +97,7 @@
     <string name="setup_edit_source">Editar fuente</string>
     <string name="setup_edit_from_phone">Editar desde otro dispositivo</string>
     <string name="setup_edit_source_description">Actualiza los datos de esta fuente o cambia el ajuste de actualización automática.</string>
-    <string name="setup_byo_source_description">OwnTV es un reproductor: añade tu propia fuente Xtream, M3U o Stalker.</string>
+    <string name="setup_byo_source_description">OwnTV es un reproductor: añade tu propia fuente Xtream, M3U, Stalker o Jellyfin.</string>
     <string name="setup_xtream">Xtream</string>
     <string name="setup_m3u">M3U / M3U8</string>
     <string name="setup_stalker_mac">Stalker (MAC)</string>
@@ -115,6 +115,7 @@
     <string name="setup_playlist_example">http://…/playlist.m3u</string>
     <string name="setup_playlist_file_unavailable">No se ha podido abrir el archivo de la lista de reproducción. Vuelve a elegirlo; puede que se haya movido.</string>
     <string name="setup_playlist_path_unsupported">Esta ruta de lista de reproducción local no es compatible.</string>
+    <string name="setup_invalid_address">Esta dirección no es válida. Debe empezar por http:// o https://.</string>
     <string name="setup_local_file_choose">Elegir un archivo .m3u / .m3u8 local…</string>
     <string name="setup_local_file_prefix">Archivo local: <xliff:g id="name">%1$s</xliff:g></string>
     <string name="setup_portal_url">URL del portal</string>
@@ -181,6 +182,7 @@
     <string name="companion_saved_page_title">OwnTV — Enviado</string>
     <string name="companion_saved_heading">Enviado al televisor ✓</string>
     <string name="companion_saved_source_body"><xliff:g id="name">%1$s</xliff:g> ya está en la pantalla Añadir fuente del televisor. Comprueba allí los datos y pulsa Iniciar importación con el mando.</string>
+    <string name="companion_saved_server_body"><xliff:g id="name">%1$s</xliff:g> ya está en la pantalla Añadir fuente del televisor. Comprueba allí los datos y pulsa Guardar con el mando.</string>
     <string name="companion_saved_send_another">Enviar otra fuente</string>
     <string name="companion_edit_page_title">OwnTV — Editar fuente</string>
     <string name="companion_edit_heading">Editar <xliff:g id="name">%1$s</xliff:g></string>

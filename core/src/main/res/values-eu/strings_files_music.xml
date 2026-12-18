@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="files_music_albums">Albumak</string>
+    <string name="files_music_songs">Abestiak</string>
+    <plurals name="files_music_song_count">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> abesti</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> abesti</item>
+    </plurals>
+    <string name="files_music_empty_library">Oraindik ez dago musikarik zerbitzari honetan.</string>
+    <string name="files_music_empty_played">Erreproduzitzen dituzun abestiak hemen agertuko dira.</string>
+    <string name="files_music_empty_folder">Oraindik ez dago ezer hemen.</string>
+    <string name="files_music_unreachable">Ezin izan da Jellyfin zerbitzarira iritsi.</string>
+    <string name="files_delete_message">Fitxategia betiko kenduko da bere biltegitik.</string>
+</resources>

@@ -156,6 +156,14 @@ object RecordingSchedule {
         else -> maxOf(recording.startMs, now)
     }
 
+    /**
+     * Whether Retry on a failed or missed recording can still record anything: only while its window
+     * is open. Past it, a retry would only be closed out as missed again.
+     */
+    fun canRetry(recording: RecordingEntity, now: Long): Boolean =
+        (recording.status == RecordingStatus.FAILED || recording.status == RecordingStatus.MISSED) &&
+            now < recording.stopMs
+
     private const val MINUTE_MS = 60_000L
     private const val DAY_MS = 24 * 60 * MINUTE_MS
 

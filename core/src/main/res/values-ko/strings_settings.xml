@@ -113,6 +113,8 @@
     <string name="settings_remote_action_page_last">마지막 항목 방향으로 페이지</string>
     <string name="settings_remote_action_jump_first">첫 항목으로 이동</string>
     <string name="settings_remote_action_jump_last">마지막 항목으로 이동</string>
+    <string name="settings_remote_action_toggle_favorite">즐겨찾기 추가/삭제</string>
+    <string name="settings_remote_action_record_or_download">녹화 또는 다운로드</string>
     <string name="settings_large_skips_warning">건너뛸 항목 수가 크면 짧은 목록을 지나칠 수 있고 사양이 낮은 TV에서는 움직임이 불안정하게 느껴질 수 있습니다.</string>
     <string name="settings_weather">날씨</string>
     <string name="settings_show_weather">날씨 표시</string>
@@ -138,6 +140,7 @@
     <string name="settings_allowance_minute">분</string>
     <string name="settings_allowance_hour">시간</string>
     <string name="settings_allowance_day">일</string>
+    <string name="settings_allowance_unlimited">일일 한도 없음</string>
     <plurals name="settings_allowance_value">
         <item quantity="other"><xliff:g id="remaining">%1$d</xliff:g> / <xliff:g id="limit">%2$d</xliff:g> 남음</item>
     </plurals>
@@ -239,7 +242,7 @@
     <string name="settings_mini_player_root_description">고정된 미니 플레이어의 크기와 위치</string>
     <string name="settings_pip_on_leave">앱을 나갈 때 화면 속 화면</string>
     <string name="settings_pip_on_leave_description">홈을 누르면 동영상이 작은 창에서 계속 재생됩니다</string>
-    <string name="settings_prefer_sdr_description">스트림에 SDR과 HDR 화면이 모두 있으면 SDR을 재생합니다. HDR이 바래 보이거나 너무 어둡게 보이는 TV를 위한 설정입니다. HDR만 있는 스트림은 HDR로 유지됩니다. ExoPlayer 전용.</string>
+    <string name="settings_prefer_sdr_description">스트림에 SDR과 HDR 화면이 모두 있으면 SDR을 재생합니다. HDR이 바래 보이거나 너무 어둡게 보이는 TV를 위한 설정입니다. HDR만 있는 스트림은 HDR로 유지됩니다. ExoPlayer와 mpv 모두에서 작동합니다.</string>
     <string name="settings_auto_frame_rate_films">영화 및 시리즈 자동 프레임 레이트</string>
     <string name="settings_auto_frame_rate_films_description">전체 화면에서 영화나 에피소드에 맞게 TV 화면 주사율(24/25/50/60fps)을 조정하고 종료할 때 복원합니다.</string>
     <string name="settings_auto_frame_rate_live">실시간 TV 자동 프레임 레이트</string>
@@ -248,6 +251,8 @@
     <string name="settings_afr_pause_description">영화만 해당. TV가 새 화면 모드에 다시 동기화해야 할 때, 시작 부분이 검은 화면에서 사라지지 않도록 영화가 이 시간만큼 기다립니다. 매끄러운 전환에서는 일시정지하지 않습니다.</string>
     <string name="settings_afr_resolution">해상도 맞추기</string>
     <string name="settings_afr_resolution_description">영화만 해당. 영화를 위해 화면 모드가 바뀔 때 TV를 영화의 해상도로도 전환합니다(4K TV에서 HD 영화는 1080p). 시작할 때의 해상도보다 높아지지는 않습니다. 끄면 해상도는 그대로 두고 TV가 업스케일하며, 보통 이쪽이 화질이 더 좋습니다.</string>
+    <string name="settings_free_frame_timing">자유 프레임 타이밍</string>
+    <string name="settings_free_frame_timing_description">ExoPlayer에서는 끊기지만 mpv에서는 부드러운 영상용입니다. ExoPlayer는 보통 각 프레임을 Android가 화면에 대해 보고하는 화면 주사율에 맞춥니다. 일부 TV는 다른 주사율로 영상을 표시하며(Android는 60Hz로 보고하지만 실제로는 50Hz 등), 그런 TV에서는 프레임이 화면에 머무는 시간이 고르지 않아 움직임이 끊깁니다. 켜기: ExoPlayer가 각 프레임을 그 프레임의 시간에 표시합니다. 달라지는 것이 없으면 꺼 두세요. 다음 채널 또는 영화부터 적용됩니다.</string>
     <string name="settings_surround_sound">서라운드 사운드</string>
     <string name="settings_surround_description_mobile">이 기기에 연결된 실제 5.1/7.1 리시버를 사용할 때 Dolby/DTS를 서라운드(5.1/7.1)로 디코딩합니다. 내장 스피커, 헤드폰 또는 스테레오 사운드바를 사용한다면 끄세요. 다채널 오디오가 영상보다 지연될 수 있습니다. 싱크가 어긋나면 플레이어의 오디오 메뉴 → A/V 동기화에서 미세 조정하세요.</string>
     <string name="settings_audio_passthrough">Dolby/DTS 패스스루</string>
@@ -467,9 +472,9 @@
     <string name="settings_reset_saved_volume_confirm">저장된 음량을 초기화할까요?</string>
     <string name="settings_reset_saved_volume_confirm_description">모든 채널, 영화, 에피소드가 기본 음량으로 돌아갑니다. 저장된 화면 확대 설정은 유지됩니다. 개별 항목은 언제든지 플레이어에서 다시 설정할 수 있습니다.</string>
     <string name="settings_reset_saved_audio_delay">저장된 A/V 동기화 초기화</string>
-    <string name="settings_reset_saved_audio_delay_description">플레이어에서 ‘이 지연 시간 기억’을 선택하면 해당 채널, 영화 또는 에피소드의 음성 동기화가 저장됩니다. 초기화하면 모두 위 설정을 다시 따릅니다.</string>
+    <string name="settings_reset_saved_audio_delay_description">모든 프로필에서 공유. 플레이어에서 ‘이 지연 시간 기억’을 선택하면 해당 채널, 영화 또는 에피소드의 음성 동기화가 저장됩니다. 초기화하면 모두 위 설정을 다시 따릅니다.</string>
     <string name="settings_reset_saved_audio_delay_confirm">저장된 A/V 동기화를 초기화할까요?</string>
-    <string name="settings_reset_saved_audio_delay_confirm_description">모든 채널, 영화, 에피소드가 위의 음성 동기화로 돌아갑니다. 저장된 확대/축소와 음량은 유지됩니다. 개별 값은 언제든 플레이어에서 다시 설정할 수 있습니다.</string>
+    <string name="settings_reset_saved_audio_delay_confirm_description">모든 프로필에서 공유. 모든 채널, 영화, 에피소드가 위의 음성 동기화로 돌아갑니다. 저장된 확대/축소와 음량은 유지됩니다. 개별 값은 언제든 플레이어에서 다시 설정할 수 있습니다.</string>
     <string name="settings_seek_step">탐색 간격</string>
     <string name="settings_seek_step_description">영화나 에피소드에서 되감기와 빨리 감기가 이동하는 거리입니다.</string>
     <string name="settings_vod_buffer">영화 버퍼</string>
@@ -981,7 +986,7 @@
     <string name="settings_move_category_keep">“<xliff:g id="name">%1$s</xliff:g>”에도 유지</string>
     <string name="settings_move_category_action">이동</string>
     <string name="settings_dns_description">도메인 조회에 사용자 지정 DNS 서버 사용</string>
-    <string name="settings_dns_toggle_description">모든 OwnTV 도메인 조회에 사용자 지정 DNS 서버를 사용합니다.</string>
+    <string name="settings_dns_toggle_description">OwnTV와 ExoPlayer에 맞춤 DNS를 사용합니다. mpv는 시스템 DNS를 사용합니다.</string>
     <string name="settings_dns_use_custom">사용자 지정 DNS 사용</string>
     <string name="settings_dns_server_missing">사용자 지정 DNS가 활성화되어 있지만 서버가 설정되지 않았습니다. 서버 주소를 입력하고 저장을 선택하거나 이 기능을 끄세요.</string>
     <string name="settings_dns_server">DNS 서버</string>
@@ -1159,6 +1164,16 @@
     <string name="settings_data_saver">데이터 절약</string>
     <string name="settings_data_saver_description">모바일 데이터로는 재생하지 않습니다</string>
     <string name="settings_gesture_sensitivity">제스처 민감도</string>
+    <string name="settings_swipe_sideways_live">실시간 TV에서 좌우로 스와이프</string>
+    <string name="settings_swipe_sideways_live_description">다시보기에서 되감거나 이전 또는 다음 채널로 전환합니다</string>
+    <string name="settings_swipe_sideways_seek">되감기 및 빨리 감기</string>
+    <string name="settings_swipe_sideways_channel">이전 또는 다음 채널</string>
+    <string name="settings_swipe_down">아래로 스와이프</string>
+    <string name="settings_swipe_down_description">플레이어를 축소하거나 실시간 TV에서 채널 목록을 엽니다</string>
+    <string name="settings_swipe_down_mini_player">미니 플레이어</string>
+    <string name="settings_swipe_down_channels">채널 목록</string>
+    <string name="settings_swipe_levels">밝기 및 볼륨 스와이프</string>
+    <string name="settings_swipe_levels_description">왼쪽 가장자리를 스와이프하면 밝기, 오른쪽 가장자리는 볼륨이 조절됩니다</string>
     <string name="settings_downloads_wifi_only">Wi-Fi에서만 다운로드</string>
     <string name="settings_downloads_wifi_only_description">모바일 데이터 대신 Wi-Fi를 기다립니다</string>
     <string name="settings_mini_player_style_description">목록을 둘러볼 때 재생이 따라오는 방식</string>
@@ -1468,6 +1483,7 @@
     <string name="settings_line_zoom">재생 시작 시 화면비와 확대</string>
     <string name="settings_line_saved_zoom">플레이어에서 바꾼 확대</string>
     <string name="settings_line_films_only">영화만</string>
+    <string name="settings_line_free_frame_timing">ExoPlayer는 끊기고 mpv는 부드러울 때</string>
     <string name="settings_line_volume">100%%를 넘으면 작은 스트림을 증폭</string>
     <string name="settings_line_saved_volume">플레이어에서 바꾼 볼륨</string>
     <string name="settings_line_surround">TV가 받는 그대로 5.1 및 7.1</string>
@@ -1476,7 +1492,7 @@
     <string name="settings_line_leveling">모든 채널을 같은 음량으로</string>
     <string name="settings_line_audio_sync">오디오를 앞당기거나 늦춤</string>
     <string name="settings_line_output_audio_delay">현재 출력의 추가 지연</string>
-    <string name="settings_line_saved_audio_sync">플레이어에서 기억한 지연</string>
+    <string name="settings_line_saved_audio_sync">모든 프로필에서 공유</string>
     <string name="settings_line_audio_lang">스트림에 있으면 이 트랙 재생</string>
     <string name="settings_line_sub_lang">이 언어의 자막 켜기</string>
     <string name="settings_line_sub_style">크기, 색상, 위치, 배경</string>
@@ -1509,7 +1525,7 @@
     <string name="settings_line_measured_stats">실시간 fps, 비트레이트, 드롭 프레임</string>
     <string name="settings_line_logging">버그 신고용 전체 기록</string>
     <string name="settings_help_profiles">시청자마다 즐겨찾기, 시청 기록, 이어 보기 위치, 홈 행을 따로 가집니다. 키즈 모드는 허용한 카테고리만 보여 주고, PIN을 설정하면 다른 사람이 프로필을 열 수 없습니다.</string>
-    <string name="settings_help_playlists">링크, Xtream 로그인, Stalker 포털 또는 파일로 재생목록을 추가하고, 다시 동기화하거나 삭제합니다.</string>
+    <string name="settings_help_playlists">링크, Xtream 로그인, Stalker 포털, Jellyfin 서버 또는 파일로 재생목록을 추가하고, 다시 동기화하거나 삭제합니다.</string>
     <string name="settings_help_epg_sources">링크로 XMLTV 가이드 피드를 추가하고 새로 고치거나 삭제합니다. 피드는 TV 가이드와 실시간 TV의 프로그램 줄을 채웁니다.</string>
     <string name="settings_help_guide_days">가이드가 앞으로 며칠분의 프로그램을 보관할지 정합니다. 일수가 적을수록 가이드 새로 고침이 빠르고 데이터베이스가 작아집니다.</string>
     <string name="settings_help_catchup_timezone">다시보기는 제공자의 아카이브에서 프로그램을 재생합니다. 자동은 제공자가 알려 주는 시간대를 사용하고, 알려 주지 않으면 TV 자체 시계를 따릅니다. 그래도 다시보기가 잘못된 시간에 시작되면 고정 UTC 오프셋을 선택하세요. 다시보기에 쓸 플레이어도 여기서 고릅니다.</string>
@@ -1614,9 +1630,8 @@
     </plurals>
     <string name="settings_line_add_from_phone">다른 기기의 브라우저에서 양식 작성</string>
     <string name="settings_add_type_here">여기서 입력</string>
-    <string name="settings_line_add_type_here">리모컨으로 Xtream, M3U 또는 Stalker 입력</string>
+    <string name="settings_line_add_type_here">리모컨으로 Xtream, M3U, Stalker 또는 Jellyfin 입력</string>
     <string name="settings_help_add_from_phone">같은 Wi-Fi에 있는 아무 기기(휴대폰, 컴퓨터 또는 다른 TV)의 브라우저에서 주소를 열거나 코드를 스캔하고, 재생목록을 작성해 이곳으로 보내세요. 리모컨으로 URL을 입력하는 것보다 훨씬 빠릅니다.</string>
-    <string name="settings_help_add_type_here">리모컨으로 Xtream 로그인, M3U 주소 또는 Stalker 포털을 입력한 뒤 패널에서 가져오기를 시작하세요.</string>
     <string name="settings_remote_waiting">다른 기기를 기다리는 중</string>
     <string name="settings_remote_nothing_yet">아직 받은 것이 없습니다</string>
     <string name="settings_remote_new_pin">새 PIN</string>
@@ -1628,7 +1643,7 @@
     <string name="settings_help_edit_from_phone">같은 Wi-Fi에 있는 휴대전화, 태블릿 또는 컴퓨터의 브라우저에서 이 재생목록을 엽니다. 비밀번호, MAC 주소, M3U 재생목록 주소는 그곳에 표시되지 않습니다. 비워 두면 유지됩니다. 보낸 내용이 이 화면에 채워지며, 저장을 누르기 전에는 아무것도 바뀌지 않습니다.</string>
     <string name="settings_key_stop_back">중지하고 돌아가기</string>
     <string name="settings_source_type">유형</string>
-    <string name="settings_line_source_type">Xtream, M3U 또는 Stalker 포털</string>
+    <string name="settings_line_source_type">Xtream, M3U, Stalker 포털, Jellyfin, WebDAV 또는 SMB</string>
     <string name="settings_choose_local_file">로컬 파일 선택…</string>
     <string name="settings_line_local_file">이 TV의 .m3u 또는 .m3u8</string>
     <string name="settings_form_optional">선택 사항</string>
@@ -1697,7 +1712,7 @@
     </plurals>
     <string name="settings_catchup_timezone_label">시간대</string>
     <string name="settings_help_add_from_phone_mobile">같은 Wi-Fi에 있는 아무 기기(컴퓨터, 태블릿 또는 TV)의 브라우저에서 주소를 열거나 코드를 스캔하고, 재생목록을 작성해 이곳으로 보내세요. 휴대폰으로 URL을 입력하는 것보다 훨씬 빠릅니다.</string>
-    <string name="settings_line_add_type_here_mobile">Xtream, M3U 또는 Stalker</string>
+    <string name="settings_line_add_type_here_mobile">Xtream, M3U, Stalker 또는 Jellyfin</string>
     <string name="setup_local_file_hint_mobile">이 휴대폰의 .m3u 또는 .m3u8</string>
     <plurals name="settings_sources_count">
         <item quantity="other">소스 <xliff:g id="count">%1$d</xliff:g>개</item>
@@ -1709,7 +1724,7 @@
     </plurals>
     <string name="settings_customize_hold_note_mobile">행을 길게 누르기: 이름 변경 · 이동 · 숨기기 · 또는 범위를 시작해 여러 개를 한 번에 변경</string>
     <string name="settings_line_quick_channel_numbers_mobile">번호를 입력해 채널 전환</string>
-    <string name="settings_line_playlists_mobile">M3U / Xtream / Stalker 추가, 다시 동기화 또는 삭제</string>
+    <string name="settings_line_playlists_mobile">M3U / Xtream / Stalker / Jellyfin 추가, 다시 동기화 또는 삭제</string>
     <string name="settings_line_accent_mobile">모든 곳의 버튼, 강조, 바에 색을 입힘</string>
     <string name="settings_line_glass_bg_mobile">반투명 바와 시트, 배경 사진</string>
     <string name="settings_line_popup_size_mobile">글자는 그대로 두고 시트와 메뉴 크기 조절</string>
@@ -1739,4 +1754,35 @@
     <plurals name="settings_epg_line_catchup">
         <item quantity="other"><xliff:g id="count">%1$s</xliff:g>개 채널 다시보기</item>
     </plurals>
+    <string name="settings_skip_group">인트로 및 크레딧 건너뛰기</string>
+    <string name="settings_skip_intro">인트로</string>
+    <string name="settings_skip_recap">요약</string>
+    <string name="settings_skip_credits">엔딩 크레딧</string>
+    <string name="settings_skip_preview">예고</string>
+    <string name="settings_line_skip_part">끄기, 버튼 또는 자동 건너뛰기</string>
+    <string name="settings_skip_part_description">이 부분이 재생될 때의 동작입니다. 시간은 시청자가 공유하는 TheIntroDB에서 가져오며, 영화 및 시리즈 정보로 매칭된 영화와 에피소드에 적용됩니다.</string>
+    <string name="settings_skip_mode_button">버튼 표시</string>
+    <string name="settings_skip_mode_auto">자동으로 건너뛰기</string>
+    <string name="settings_skip_button_show">건너뛰기 버튼</string>
+    <string name="settings_line_skip_button_show">버튼이 화면에 표시되는 시간</string>
+    <string name="settings_skip_button_start">처음 10초</string>
+    <string name="settings_skip_button_start_30">처음 30초</string>
+    <string name="settings_skip_button_whole">전체 구간</string>
+    <string name="settings_theintrodb_account">TheIntroDB 계정</string>
+    <string name="settings_line_theintrodb">더 많은 조회를 위한 선택 키</string>
+    <string name="settings_theintrodb_api_key">TheIntroDB API 키</string>
+    <string name="settings_theintrodb_key_steps">필요하지 않습니다. 키 없이도 작동합니다. 직접 키를 쓰려면 theintrodb.org에 로그인하고 “Docs”를 연 다음 “Your API Key”를 복사하세요.</string>
+    <string name="settings_theintrodb_check">키 확인</string>
+    <string name="settings_theintrodb_connected">연결됨 · 제출: <xliff:g id="count">%1$d</xliff:g></string>
+    <string name="settings_theintrodb_no_key">키 없음 · 이 네트워크의 무료 한도</string>
+    <string name="settings_theintrodb_invalid">키가 거부되었습니다</string>
+    <string name="settings_theintrodb_unreachable">TheIntroDB에 연결할 수 없습니다</string>
+    <string name="settings_theintrodb_key_received">TheIntroDB 키를 받았습니다</string>
+    <string name="settings_theintrodb_attribution">건너뛰기 시간은 TheIntroDB와 커뮤니티가 제공합니다. 이 제품은 TheIntroDB의 보증을 받지 않았습니다.</string>
+    <string name="settings_heading_metadata">메타데이터</string>
+    <string name="settings_tmdb">TMDB</string>
+    <string name="settings_theintrodb">TheIntroDB</string>
+    <string name="settings_theintrodb_root_description">인트로, 요약, 크레딧 건너뛰기</string>
+    <string name="settings_theintrodb_contribute">TheIntroDB에 모든 영화와 시리즈가 있는 것은 아닙니다. 시간은 시청자가 추가합니다. 빠진 작품은 직접 추가할 수 있습니다. theintrodb.org에 로그인해 시간을 제출하면 모두가 건너뛰기 버튼을 쓸 수 있습니다.</string>
+    <string name="settings_verify_mpv_certificates">mpv에서 인증서 확인</string>
 </resources>

@@ -68,6 +68,7 @@
     <string name="player_image_track"><xliff:g id="label">%1$s</xliff:g> · graficzne</string>
     <string name="player_av_sync">Synchronizacja A/V</string>
     <string name="player_av_sync_remember">Zapamiętaj to opóźnienie</string>
+    <string name="player_av_sync_tunneled">Opóźnienie dźwięku <xliff:g id="delay">%1$s</xliff:g> nie działa przy włączonym tunelowaniu.</string>
     <string name="player_no_offset">Brak opóźnienia</string>
     <string name="player_subtitles_later">Napisy wyświetlane później</string>
     <string name="player_subtitles_earlier">Napisy wyświetlane wcześniej</string>
@@ -311,6 +312,8 @@
     <string name="player_sleep_timer_screen_off_unavailable">To urządzenie nie pozwala aplikacjom wyłączać ekranu.</string>
     <string name="player_pip_expand">Powiększ</string>
     <string name="player_error_cast_unsupported">Urządzenie, na które przesyłasz, nie może odtworzyć tego strumienia. Wiele kanałów na żywo używa formatu, którego nie obsługuje — odtwórz go na telefonie.</string>
+    <string name="player_error_cast_connection_lost">Utracono połączenie z urządzeniem, na które przesyłasz. Sprawdź, czy jest włączone i w tej samej sieci Wi-Fi, a potem spróbuj ponownie.</string>
+    <string name="player_error_file_gone">Tego pliku nie ma już na serwerze. Mógł zostać przeniesiony lub usunięty.</string>
     <string name="player_cast_playing_on">Odtwarzanie na <xliff:g id="device">%1$s</xliff:g></string>
     <string name="multiview_button">Multiview</string>
     <string name="multiview_add_channel">Dodaj kanał</string>
@@ -346,4 +349,35 @@
     <string name="player_trailer_open_youtube">Otwórz w YouTube</string>
     <string name="player_lock_screen">Zablokuj ekran</string>
     <string name="player_hold_to_unlock">Przytrzymaj, aby odblokować</string>
+    <string name="player_skip_intro">Pomiń czołówkę</string>
+    <string name="player_skip_recap">Pomiń streszczenie</string>
+    <string name="player_skip_credits">Pomiń napisy</string>
+    <string name="player_skip_preview">Pomiń zapowiedź</string>
+    <string name="player_skipped_intro">Pominięto czołówkę</string>
+    <string name="player_skipped_recap">Pominięto streszczenie</string>
+    <string name="player_skipped_credits">Pominięto napisy</string>
+    <string name="player_skipped_preview">Pominięto zapowiedź</string>
+    <string name="player_watch_credits">Oglądaj napisy</string>
+    <string name="player_keep_credits">Naciśnij dowolny klawisz, aby obejrzeć napisy</string>
+    <string name="player_keep_credits_mobile">Dotknij, aby obejrzeć napisy</string>
+    <string name="player_rotate_screen">Obróć ekran</string>
+    <string name="audio_lyrics">Tekst utworu</string>
+    <string name="audio_up_next">Następne</string>
+    <string name="audio_no_lyrics">Brak tekstu utworu</string>
+    <string name="audio_online_lyrics">Szukaj tekstów utworów online</string>
+    <string name="audio_online_covers">Szukaj okładek albumów online</string>
+    <string name="audio_back_keeps_playing">Muzyka gra dalej po Wstecz</string>
+    <string name="audio_back_keeps_playing_description">Włączone: Wstecz zmniejsza odtwarzacz muzyki do paska u góry, a muzyka gra dalej. Wyłączone: Wstecz zatrzymuje muzykę.</string>
+    <string name="audio_back_keeps_playing_description_mobile">Włączone: Wstecz zmniejsza odtwarzacz muzyki do miniodtwarzacza, a muzyka gra dalej. Wyłączone: Wstecz zatrzymuje muzykę.</string>
+    <string name="audio_shuffle">Losowa kolejność</string>
+    <string name="audio_repeat">Powtarzanie</string>
+    <string name="audio_repeat_all">Powtarzaj wszystko</string>
+    <string name="audio_repeat_one">Powtarzaj utwór</string>
+    <string name="audio_source_file">Tekst: plik</string>
+    <string name="audio_source_online">Tekst: LRCLIB</string>
+    <string name="audio_minimize">Minimalizuj</string>
+    <string name="audio_lyrics_synced">Zsynchronizowany tekst</string>
+    <string name="audio_album">Album</string>
+    <string name="audio_track">Utwór</string>
+    <string name="audio_file">Plik</string>
 </resources>

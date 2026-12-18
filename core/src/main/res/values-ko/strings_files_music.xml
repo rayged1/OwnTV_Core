@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="files_music_albums">앨범</string>
+    <string name="files_music_songs">노래</string>
+    <plurals name="files_music_song_count">
+        <item quantity="other">노래 <xliff:g id="count">%1$d</xliff:g>곡</item>
+    </plurals>
+    <string name="files_music_empty_library">이 서버에는 아직 음악이 없습니다.</string>
+    <string name="files_music_empty_played">재생한 노래가 여기에 표시됩니다.</string>
+    <string name="files_music_empty_folder">아직 아무것도 없습니다.</string>
+    <string name="files_music_unreachable">Jellyfin 서버에 연결할 수 없습니다.</string>
+    <string name="files_delete_message">파일이 저장소에서 영구적으로 삭제됩니다.</string>
+</resources>

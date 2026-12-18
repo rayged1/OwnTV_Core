@@ -19,6 +19,7 @@ class MpvLoadOptionsTest {
         budget: PlayerBudget? = this.budget,
         brokenTimestamps: Boolean = false,
         directRender: Boolean = true,
+        hardwareDecode: Boolean = true,
         archive: Boolean = false,
         forceFullProbe: Boolean = false,
         tolerant: Boolean = false,
@@ -27,7 +28,8 @@ class MpvLoadOptionsTest {
     ) = MpvLoadOptions.Input(
         url = url, live = live, knownHlsHost = knownHlsHost, prerollSecs = prerollSecs, liveBufferSecs = null,
         filmBufferSecs = filmBufferSecs, filmNetworkTimeoutSecs = filmNetworkTimeoutSecs, budget = budget,
-        cacheTrimmed = false, brokenTimestamps = brokenTimestamps, directRender = directRender, archive = archive,
+        cacheTrimmed = false, brokenTimestamps = brokenTimestamps, directRender = directRender,
+        hardwareDecode = hardwareDecode, archive = archive,
         forceFullProbe = forceFullProbe, tolerant = tolerant,
     )
 
@@ -87,6 +89,9 @@ class MpvLoadOptionsTest {
         val r = MpvLoadOptions.of(input(url = "http://panel.example/timeshift/u/p/60/2026-10-21:10-00/1.ts", live = false, archive = true))
         assertFalse(r.trimmed)
         assertEquals("wait_keyframe=1", r.value("vd-lavc-o"))
+        // Only a hardware decoder has the option: the software decoder an archive falls back to would log
+        // "AVOption 'wait_keyframe' not found" on every open.
+        assertEquals("", MpvLoadOptions.of(input(url = "http://panel.example/timeshift/u/p/60/2026-10-21:10-00/1.ts", live = false, archive = true, hardwareDecode = false)).value("vd-lavc-o"))
         // Probes on past a long GOP to the first SPS, or the hardware decoder opens with no picture size.
         assertEquals(MpvLoadOptions.ARCHIVE_PROBE_BYTES, r.value("demuxer-lavf-probesize"))
         assertEquals(MpvLoadOptions.ARCHIVE_ANALYZE_SECS, r.value("demuxer-lavf-analyzeduration"))

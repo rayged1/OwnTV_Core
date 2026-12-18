@@ -8,6 +8,17 @@ import kotlinx.coroutines.flow.Flow
 import tv.own.owntv.core.database.entity.WatchHistoryEntity
 import tv.own.owntv.core.model.MediaType
 
+/** A history row `h` whose channel, film, series or episode is still in the database. */
+private const val STILL_EXISTS =
+    "CASE h.mediaType " +
+        "WHEN 'LIVE' THEN EXISTS(SELECT 1 FROM channels WHERE id = h.itemId) " +
+        "WHEN 'MOVIE' THEN EXISTS(SELECT 1 FROM movies WHERE id = h.itemId) " +
+        "WHEN 'SERIES' THEN EXISTS(SELECT 1 FROM series WHERE id = h.itemId) " +
+        "WHEN 'EPISODE' THEN EXISTS(SELECT 1 FROM episodes WHERE id = h.itemId) " +
+        "ELSE 0 END"
+
+data class ItemTime(val itemId: Long, val at: Long)
+
 /** Write side of watch history; the recently-watched content rows live in the content DAOs (joins). */
 @Dao
 interface HistoryDao {
@@ -69,12 +80,24 @@ interface HistoryDao {
     @Query("SELECT COUNT(*) FROM watch_history WHERE profileId = :profileId AND mediaType = :type")
     fun count(profileId: Long, type: MediaType): Flow<Int>
 
-    /** The single most-recently-watched item (any type) — drives the top-bar Continue chip. */
-    @Query("SELECT * FROM watch_history WHERE profileId = :profileId ORDER BY watchedAt DESC LIMIT 1")
+    /** When each item of one type was last watched, so a merge writes only what actually moved on. */
+    @Query("SELECT itemId, watchedAt AS at FROM watch_history WHERE profileId = :profileId AND mediaType = :type")
+    suspend fun watchedTimes(profileId: Long, type: MediaType): List<ItemTime>
+
+    /**
+     * The single most-recently-watched item (any type) — drives the top-bar Continue chip. Only items
+     * that still exist: history rows outlive a deleted playlist (they are keyed by item, not by a
+     * foreign key), and an orphan here named a channel that was gone. Reading the content tables also
+     * makes the chip move on the moment a playlist is deleted.
+     */
+    @Query("SELECT * FROM watch_history h WHERE h.profileId = :profileId AND $STILL_EXISTS ORDER BY h.watchedAt DESC LIMIT 1")
     fun observeMostRecent(profileId: Long): Flow<WatchHistoryEntity?>
 
-    /** The most-recently-watched item of one type — the TV rail's details line (Last channel, Resume …). */
-    @Query("SELECT * FROM watch_history WHERE profileId = :profileId AND mediaType = :type ORDER BY watchedAt DESC LIMIT 1")
+    /** The most-recently-watched item of one type that still exists — the TV rail's details line (Last channel, Resume …). */
+    @Query(
+        "SELECT * FROM watch_history h WHERE h.profileId = :profileId AND h.mediaType = :type AND $STILL_EXISTS " +
+            "ORDER BY h.watchedAt DESC LIMIT 1",
+    )
     fun observeMostRecentOfType(profileId: Long, type: MediaType): Flow<WatchHistoryEntity?>
 
     /** One profile's history rows, so a "clear" can record each deletion before it happens. */

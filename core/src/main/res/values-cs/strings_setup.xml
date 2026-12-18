@@ -29,7 +29,7 @@
     <string name="setup_get_started">Začít</string>
     <string name="setup_display_size_title">Nastav si pohodlné čtení</string>
     <string name="setup_before_you_start">Než začnete</string>
-    <string name="setup_disclaimer">OwnTV je pouze přehrávač médií. Neobsahuje žádné kanály, playlisty ani obsah. Za přidání vlastních legálně dostupných zdrojů Xtream, M3U nebo Stalker odpovídáte vy.</string>
+    <string name="setup_disclaimer">OwnTV je pouze přehrávač médií. Neobsahuje žádné kanály, playlisty ani obsah. Za přidání vlastních legálně dostupných zdrojů Xtream, M3U, Stalker nebo Jellyfin odpovídáte vy.</string>
     <string name="setup_i_understand">Rozumím</string>
     <string name="setup_set_up_owntv">Nastavení OwnTV</string>
     <string name="setup_setup_choice_description">Začněte od začátku, nebo obnovte profily, playlisty a oblíbené ze souboru zálohy či z jiného zařízení.</string>
@@ -100,7 +100,7 @@
     <string name="setup_edit_source">Upravit zdroj</string>
     <string name="setup_edit_from_phone">Upravit z jiného zařízení</string>
     <string name="setup_edit_source_description">Aktualizujte údaje tohoto zdroje nebo změňte nastavení jeho automatické aktualizace.</string>
-    <string name="setup_byo_source_description">OwnTV je přehrávač — přidejte vlastní zdroj Xtream, M3U nebo Stalker.</string>
+    <string name="setup_byo_source_description">OwnTV je přehrávač — přidejte vlastní zdroj Xtream, M3U, Stalker nebo Jellyfin.</string>
     <string name="setup_xtream">Xtream</string>
     <string name="setup_m3u">M3U / M3U8</string>
     <string name="setup_stalker_mac">Stalker (MAC)</string>
@@ -118,6 +118,7 @@
     <string name="setup_playlist_example">http://…/playlist.m3u</string>
     <string name="setup_playlist_file_unavailable">Soubor playlistu se nepodařilo otevřít. Vyberte jej znovu, mohl být přesunut.</string>
     <string name="setup_playlist_path_unsupported">Tato cesta k místnímu playlistu není podporována.</string>
+    <string name="setup_invalid_address">Tato adresa není platná. Musí začínat http:// nebo https://.</string>
     <string name="setup_local_file_choose">Vybrat místní soubor .m3u / .m3u8…</string>
     <string name="setup_local_file_prefix">Místní soubor: <xliff:g id="name">%1$s</xliff:g></string>
     <string name="setup_portal_url">Adresa URL portálu</string>
@@ -184,6 +185,7 @@
     <string name="companion_saved_page_title">OwnTV — Odesláno</string>
     <string name="companion_saved_heading">Odesláno do televizoru ✓</string>
     <string name="companion_saved_source_body"><xliff:g id="name">%1$s</xliff:g> je nyní na obrazovce Přidat zdroj v televizoru. Zkontrolujte tam údaje a pomocí dálkového ovladače stiskněte Spustit import.</string>
+    <string name="companion_saved_server_body"><xliff:g id="name">%1$s</xliff:g> je nyní na obrazovce Přidat zdroj v televizoru. Zkontrolujte tam údaje a pomocí dálkového ovladače stiskněte Uložit.</string>
     <string name="companion_saved_send_another">Odeslat další zdroj</string>
     <string name="companion_edit_page_title">OwnTV — Upravit zdroj</string>
     <string name="companion_edit_heading">Upravit <xliff:g id="name">%1$s</xliff:g></string>

@@ -68,6 +68,7 @@
     <string name="player_image_track"><xliff:g id="label">%1$s</xliff:g> · kép</string>
     <string name="player_av_sync">A/V-szinkron</string>
     <string name="player_av_sync_remember">Ennek a késleltetésnek a megjegyzése</string>
+    <string name="player_av_sync_tunneled">Aktív alagútmódban a <xliff:g id="delay">%1$s</xliff:g> hangkésleltetés nem érvényesül.</string>
     <string name="player_no_offset">Nincs eltolás</string>
     <string name="player_subtitles_later">A feliratok később jelennek meg</string>
     <string name="player_subtitles_earlier">A feliratok korábban jelennek meg</string>
@@ -297,6 +298,8 @@
     <string name="player_sleep_timer_screen_off_unavailable">Ez az eszköz nem engedi, hogy alkalmazások kikapcsolják a képernyőt.</string>
     <string name="player_pip_expand">Nagyítás</string>
     <string name="player_error_cast_unsupported">Az az eszköz, amelyre átküldöd, nem tudja lejátszani ezt az adást. Sok élő csatorna olyan formátumot használ, amelyet nem támogat – játszd le inkább a telefonon.</string>
+    <string name="player_error_cast_connection_lost">Megszakadt a kapcsolat azzal az eszközzel, amelyre átküldöd. Ellenőrizd, hogy be van-e kapcsolva és ugyanazon a Wi-Fi-hálózaton van-e, majd próbáld újra.</string>
+    <string name="player_error_file_gone">Ez a fájl már nincs a szerveren. Lehet, hogy áthelyezték vagy törölték.</string>
     <string name="player_cast_playing_on">Lejátszás itt: <xliff:g id="device">%1$s</xliff:g></string>
     <string name="multiview_button">Többnézet</string>
     <string name="multiview_add_channel">Csatorna hozzáadása</string>
@@ -328,4 +331,35 @@
     <string name="player_trailer_open_youtube">Megnyitás a YouTube-on</string>
     <string name="player_lock_screen">Képernyő zárolása</string>
     <string name="player_hold_to_unlock">Tartsa lenyomva a feloldáshoz</string>
+    <string name="player_skip_intro">Intró kihagyása</string>
+    <string name="player_skip_recap">Összefoglaló kihagyása</string>
+    <string name="player_skip_credits">Stáblista kihagyása</string>
+    <string name="player_skip_preview">Előzetes kihagyása</string>
+    <string name="player_skipped_intro">Intró kihagyva</string>
+    <string name="player_skipped_recap">Összefoglaló kihagyva</string>
+    <string name="player_skipped_credits">Stáblista kihagyva</string>
+    <string name="player_skipped_preview">Előzetes kihagyva</string>
+    <string name="player_watch_credits">Stáblista megtekintése</string>
+    <string name="player_keep_credits">Nyomjon meg egy gombot a stáblista megtekintéséhez</string>
+    <string name="player_keep_credits_mobile">Koppintson a stáblista megtekintéséhez</string>
+    <string name="player_rotate_screen">Képernyő elforgatása</string>
+    <string name="audio_lyrics">Dalszöveg</string>
+    <string name="audio_up_next">Következik</string>
+    <string name="audio_no_lyrics">Nincs elérhető dalszöveg</string>
+    <string name="audio_online_lyrics">Dalszövegek keresése az interneten</string>
+    <string name="audio_online_covers">Albumborítók keresése az interneten</string>
+    <string name="audio_back_keeps_playing">Zene folytatása a Vissza gombnál</string>
+    <string name="audio_back_keeps_playing_description">Be: a Vissza a zenelejátszót a felső sávba kicsinyíti, és a zene szól tovább. Ki: a Vissza leállítja a zenét.</string>
+    <string name="audio_back_keeps_playing_description_mobile">Be: a Vissza a zenelejátszót a minilejátszóba kicsinyíti, és a zene szól tovább. Ki: a Vissza leállítja a zenét.</string>
+    <string name="audio_shuffle">Véletlen sorrend</string>
+    <string name="audio_repeat">Ismétlés</string>
+    <string name="audio_repeat_all">Összes ismétlése</string>
+    <string name="audio_repeat_one">Dal ismétlése</string>
+    <string name="audio_source_file">Dalszöveg: fájl</string>
+    <string name="audio_source_online">Dalszöveg: LRCLIB</string>
+    <string name="audio_minimize">Kis méret</string>
+    <string name="audio_lyrics_synced">Időzített dalszöveg</string>
+    <string name="audio_album">Album</string>
+    <string name="audio_track">Dal</string>
+    <string name="audio_file">Fájl</string>
 </resources>

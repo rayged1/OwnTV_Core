@@ -24,7 +24,8 @@ private const val RECHECK_MS = 5_000L
 fun Flow<List<String?>>.missingFiles(context: Context): Flow<Set<String>> = transformLatest { paths ->
     while (true) {
         emit(withContext(Dispatchers.IO) {
-            paths.filterNotNull().filter { MediaTarget.of(context, it)?.exists() != true }.toSet()
+            paths.filterNotNull().filterNot { tv.own.owntv.core.download.isServerDownload(it) || tv.own.owntv.core.download.RemoteFileRelay.isRemote(it) }
+                .filter { MediaTarget.of(context, it)?.exists() != true }.toSet()
         })
         delay(RECHECK_MS)
     }

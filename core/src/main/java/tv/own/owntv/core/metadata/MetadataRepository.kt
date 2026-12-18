@@ -29,6 +29,8 @@ class MetadataRepository(
     private val settings: SettingsRepository,
     private val overrideStore: MetadataOverrideStore,
     private val profileDao: ProfileDao,
+    private val sourceDao: tv.own.owntv.core.database.dao.SourceDao,
+    private val jellyfin: tv.own.owntv.core.jellyfin.JellyfinClient,
 ) {
     /** Guards [healNegativeMatchesOnce] so the DataStore read happens once per process, not per resolve. */
     private val healNeeded = java.util.concurrent.atomic.AtomicBoolean(true)
@@ -77,6 +79,14 @@ class MetadataRepository(
         val matchKey = maturityMatchKey(localKey, includeAdult)
         val lang = currentLang()
         val now = System.currentTimeMillis()
+        // A Jellyfin title carries its own TMDB id, so it is never searched for by name — unless the
+        // user typed a name to search with, which wins as it does for every other playlist.
+        if (tv.own.owntv.core.jellyfin.isJellyfinCatalogItem(movie.streamUrl) && overrideStore.get(localKey) == null) {
+            val id = dao.getMatch(matchKey)?.tmdbId
+                ?: jellyfinTmdbId(movie.sourceId, movie.remoteId, matchKey, TYPE_MOVIE) ?: return null
+            dao.getCache(cacheKey(id, lang))?.takeIf { it.isUsable() }?.let { return it }
+            return fetchAndCache(id, lang, matchKey)
+        }
 
         // 1. Consult the local→tmdb mapping (incl. negative cache) before hitting the network.
         dao.getMatch(matchKey)?.let { match ->
@@ -125,6 +135,14 @@ class MetadataRepository(
         val matchKey = maturityMatchKey(localKey, includeAdult)
         val lang = currentLang()
         val now = System.currentTimeMillis()
+        if (sourceDao.getById(series.sourceId)?.type == tv.own.owntv.core.model.SourceType.JELLYFIN &&
+            overrideStore.get(localKey) == null
+        ) {
+            val id = dao.getMatch(matchKey)?.tmdbId
+                ?: jellyfinTmdbId(series.sourceId, series.remoteId, matchKey, TYPE_TV) ?: return null
+            dao.getCache(tvCacheKey(id, lang))?.takeIf { it.isUsable() }?.let { return it }
+            return fetchAndCacheTv(id, lang, null)
+        }
 
         dao.getMatch(matchKey)?.let { match ->
             val ttl = if (match.tmdbId == null) NEGATIVE_TTL_MS else POSITIVE_TTL_MS
@@ -500,6 +518,22 @@ class MetadataRepository(
      * re-searches from scratch (manual "Refetch TMDB details"). Does NOT resolve; the caller
      * re-triggers [resolveMovie] afterwards.
      */
+    /**
+     * Asks the Jellyfin server again for a title's TMDB id — after "Refetch details" cleared the match
+     * the sync wrote — and stores it as that match. Null when the server lists none or is unreachable.
+     */
+    private suspend fun jellyfinTmdbId(sourceId: Long, remoteId: String?, matchKey: String, type: String): Int? {
+        val source = sourceDao.getById(sourceId) ?: return null
+        val item = remoteId ?: return null
+        val tmdb = try {
+            jellyfin.itemsByIds(source, listOf(item)).firstOrNull()?.tmdbId
+        } catch (_: java.io.IOException) {
+            return null
+        } ?: return null
+        dao.upsertMatch(MetadataMatchEntity(matchKey, type, tmdbId = tmdb, confidence = 1.0, updatedAt = System.currentTimeMillis()))
+        return tmdb
+    }
+
     suspend fun clearMovie(movie: MovieEntity) {
         val localKey = movieLocalKey(movie)
         val lang = currentLang()
@@ -688,9 +722,10 @@ class MetadataRepository(
         /**
          * Bump when a matcher change makes previously cached misses wrong — existing installs then drop
          * their negative rows once ([healNegativeMatchesOnce]). 1 = scoring against `original_title`;
-         * 2 = a trailing " - CAM" (and kin) stripped from the search title.
+         * 2 = a trailing " - CAM" (and kin) stripped from the search title; 3 = hyphen-joined tags
+         * ("AR-ST:"), en/em-dash prefixes ("FR – ") and no-break spaces stripped from it.
          */
-        private const val MATCH_HEURISTICS_VERSION = 2
+        private const val MATCH_HEURISTICS_VERSION = 4
 
         /**
          * Focus debounce for on-demand metadata resolves, shared by the movie / series / episode panes.

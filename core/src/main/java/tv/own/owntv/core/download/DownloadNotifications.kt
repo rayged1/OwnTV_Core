@@ -27,6 +27,7 @@ internal object DownloadNotifications {
         progress: DownloadProgress?,
         localeStore: LocaleStore,
         showTitle: Boolean = true,
+        notificationId: Int = NOTIFICATION_ID,
     ): ForegroundInfo {
         val localized = localizedContext(context, localeStore)
         ensureChannel(context, localized)
@@ -46,9 +47,9 @@ internal object DownloadNotifications {
         }
         val notification = builder.build()
         return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            ForegroundInfo(NOTIFICATION_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC)
+            ForegroundInfo(notificationId, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC)
         } else {
-            ForegroundInfo(NOTIFICATION_ID, notification)
+            ForegroundInfo(notificationId, notification)
         }
     }
 

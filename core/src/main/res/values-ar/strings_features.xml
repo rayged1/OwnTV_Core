@@ -11,6 +11,8 @@
     <string name="profiles_kids_description">تصفح مبسّط وآمن</string>
     <string name="profiles_allow_downloads">السماح بالتنزيلات</string>
     <string name="profiles_allow_downloads_description">عند الإيقاف تُخفى كل أزرار التنزيل لهذا الملف الشخصي</string>
+    <string name="profiles_save_history">حفظ سجل المشاهدة</string>
+    <string name="profiles_save_history_description">عند الإيقاف لا يظهر ما يشاهده هذا الملف الشخصي في سجل المشاهدة ومتابعة المشاهدة. تبقى مواضع الاستئناف محفوظة</string>
     <string name="profiles_remove_pin">إزالة قفل PIN</string>
     <string name="profiles_no_pin">يمكن فتح هذا الملف الشخصي من دون PIN</string>
     <string name="profiles_change_pin">تغيير PIN (اتركه فارغًا للاحتفاظ بالحالي)</string>
@@ -259,6 +261,7 @@
     <string name="recording_scheduled_for">سيسجّل <xliff:g id="time">%1$s</xliff:g></string>
     <string name="recording_badge">REC</string>
     <string name="recording_pill_line">يجري تسجيل <xliff:g id="title">%1$s</xliff:g></string>
+    <string name="recording_stopped_named">توقّف التسجيل: <xliff:g id="title">%1$s</xliff:g></string>
     <string name="recording_pill_line_locked">يجري التسجيل من فئة مقفلة</string>
     <string name="recording_clash_with">يتعارض مع <xliff:g id="programme">%1$s</xliff:g></string>
     <string name="recording_settings_group">التسجيل</string>

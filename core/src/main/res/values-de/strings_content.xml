@@ -49,6 +49,8 @@
     <string name="content_media_press_back">Zum Schließen Zurück drücken</string>
     <string name="content_add_favourite">Zu Favoriten hinzufügen</string>
     <string name="content_remove_favourite">Aus Favoriten entfernen</string>
+    <string name="content_favourite_added_named">Zu Favoriten hinzugefügt: <xliff:g id="title">%1$s</xliff:g></string>
+    <string name="content_favourite_removed_named">Aus Favoriten entfernt: <xliff:g id="title">%1$s</xliff:g></string>
     <string name="content_mark_watched">Als angesehen markieren</string>
     <string name="content_mark_unwatched">Als nicht angesehen markieren</string>
     <string name="content_move">Verschieben</string>
@@ -191,6 +193,7 @@
     <string name="content_downloads_file_missing">Datei fehlt: Sie ist nicht mehr auf dem Laufwerk</string>
     <string name="content_downloads_delete_title">„<xliff:g id="name">%1$s</xliff:g>“ löschen?</string>
     <string name="content_downloads_delete_message">Entfernt die Datei von diesem Gerät. Du kannst sie später erneut herunterladen.</string>
+    <string name="content_downloads_delete_message_server">Entfernt den Eintrag aus deinen Downloads. Die Datei bleibt auf dem Server.</string>
     <string name="content_downloads_reason_account_busy">Konto ausgelastet: Ein anderer Stream nutzt die Verbindung</string>
     <string name="content_downloads_reason_refused">Der Server hat den Link abgelehnt</string>
     <string name="content_downloads_reason_not_found">Der Server hat diese Datei nicht mehr</string>
@@ -378,4 +381,30 @@
     <string name="content_season_specials">Specials</string>
     <string name="content_poster_size">Postergröße</string>
     <string name="content_vod_more_in">Mehr in <xliff:g id="category">%1$s</xliff:g></string>
+    <string name="content_check_theintrodb">TheIntroDB prüfen</string>
+    <string name="theintrodb_check_found">TheIntroDB hat Zeiten für: <xliff:g id="parts">%1$s</xliff:g></string>
+    <string name="theintrodb_check_none">TheIntroDB kennt diesen Titel, hat aber noch keine Zeiten dafür.</string>
+    <string name="theintrodb_check_unlisted">TheIntroDB führt diesen Titel noch nicht.</string>
+    <string name="theintrodb_check_no_tmdb">Dieser Titel ist nicht mit TMDB verknüpft, daher kann TheIntroDB nicht geprüft werden. „TMDB-Namen festlegen“ kann das beheben.</string>
+    <string name="theintrodb_check_tmdb_id">TMDB-ID <xliff:g id="id">%1$d</xliff:g></string>
+    <string name="files_title">Dateien</string>
+    <string name="files_empty">Dieser Ordner enthält keine Videos oder Audiodateien.</string>
+    <string name="files_folder_unavailable">Dieser Ordner konnte nicht geöffnet werden.</string>
+    <string name="files_modified">Änderungsdatum</string>
+    <string name="files_sort_ascending">Aufsteigend</string>
+    <string name="files_sort_descending">Absteigend</string>
+    <string name="files_delete_failed">Diese Datei konnte nicht gelöscht werden.</string>
+    <string name="files_manage">Ordner verwalten</string>
+    <string name="files_places_none">Noch keine Ordner hinzugefügt. Dateien zeigt den Speicher dieses Geräts und die oberste Ebene jedes Servers.</string>
+    <string name="files_add_folder">Ordner hinzufügen</string>
+    <string name="files_add_this_folder">Diesen Ordner hinzufügen</string>
+    <string name="files_folder_added">Hinzugefügt</string>
+    <string name="files_add_jellyfin">Jellyfin-Server hinzufügen</string>
+    <string name="files_no_subfolders">Hier sind keine Ordner.</string>
+    <string name="files_select_all">Alle auswählen</string>
+    <string name="files_select_none">Auswahl aufheben</string>
+    <plurals name="files_add_selected">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> Ordner hinzufügen</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> Ordner hinzufügen</item>
+    </plurals>
 </resources>

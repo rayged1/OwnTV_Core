@@ -68,6 +68,7 @@
     <string name="player_image_track"><xliff:g id="label">%1$s</xliff:g> · billede</string>
     <string name="player_av_sync">A/V-synkronisering</string>
     <string name="player_av_sync_remember">Husk denne forsinkelse</string>
+    <string name="player_av_sync_tunneled">Lydforsinkelsen på <xliff:g id="delay">%1$s</xliff:g> bruges ikke, når tunneling er aktiv.</string>
     <string name="player_no_offset">Ingen forskydning</string>
     <string name="player_subtitles_later">Undertekster vises senere</string>
     <string name="player_subtitles_earlier">Undertekster vises tidligere</string>
@@ -297,6 +298,8 @@
     <string name="player_sleep_timer_screen_off_unavailable">Denne enhed tillader ikke apps at slukke skærmen.</string>
     <string name="player_pip_expand">Forstør</string>
     <string name="player_error_cast_unsupported">Enheden, du caster til, kan ikke afspille dette stream. Mange live-kanaler bruger et format, den ikke understøtter – afspil det i stedet på din telefon.</string>
+    <string name="player_error_cast_connection_lost">Forbindelsen til enheden, du caster til, blev afbrudt. Tjek, at den er tændt og på samme Wi-Fi, og prøv igen.</string>
+    <string name="player_error_file_gone">Denne fil findes ikke længere på serveren. Den kan være flyttet eller slettet.</string>
     <string name="player_cast_playing_on">Afspilles på <xliff:g id="device">%1$s</xliff:g></string>
     <string name="multiview_button">Multivisning</string>
     <string name="multiview_add_channel">Tilføj kanal</string>
@@ -328,4 +331,35 @@
     <string name="player_trailer_open_youtube">Åbn i YouTube</string>
     <string name="player_lock_screen">Lås skærmen</string>
     <string name="player_hold_to_unlock">Hold for at låse op</string>
+    <string name="player_skip_intro">Spring intro over</string>
+    <string name="player_skip_recap">Spring resumé over</string>
+    <string name="player_skip_credits">Spring rulletekster over</string>
+    <string name="player_skip_preview">Spring forhåndsvisning over</string>
+    <string name="player_skipped_intro">Intro sprunget over</string>
+    <string name="player_skipped_recap">Resumé sprunget over</string>
+    <string name="player_skipped_credits">Rulletekster sprunget over</string>
+    <string name="player_skipped_preview">Forhåndsvisning sprunget over</string>
+    <string name="player_watch_credits">Se rulletekster</string>
+    <string name="player_keep_credits">Tryk på en vilkårlig tast for at se rulleteksterne</string>
+    <string name="player_keep_credits_mobile">Tryk for at se rulleteksterne</string>
+    <string name="player_rotate_screen">Rotér skærmen</string>
+    <string name="audio_lyrics">Sangtekst</string>
+    <string name="audio_up_next">Næste</string>
+    <string name="audio_no_lyrics">Ingen sangtekst tilgængelig</string>
+    <string name="audio_online_lyrics">Find sangtekster online</string>
+    <string name="audio_online_covers">Find albumcovers online</string>
+    <string name="audio_back_keeps_playing">Fortsæt musikken ved Tilbage</string>
+    <string name="audio_back_keeps_playing_description">Til: Tilbage gør musikafspilleren til linjen øverst, og musikken spiller videre. Fra: Tilbage stopper musikken.</string>
+    <string name="audio_back_keeps_playing_description_mobile">Til: Tilbage gør musikafspilleren til miniafspilleren, og musikken spiller videre. Fra: Tilbage stopper musikken.</string>
+    <string name="audio_shuffle">Bland</string>
+    <string name="audio_repeat">Gentag</string>
+    <string name="audio_repeat_all">Gentag alle</string>
+    <string name="audio_repeat_one">Gentag én</string>
+    <string name="audio_source_file">Sangtekst: fil</string>
+    <string name="audio_source_online">Sangtekst: LRCLIB</string>
+    <string name="audio_minimize">Minimér</string>
+    <string name="audio_lyrics_synced">Synkroniseret sangtekst</string>
+    <string name="audio_album">Album</string>
+    <string name="audio_track">Nummer</string>
+    <string name="audio_file">Fil</string>
 </resources>

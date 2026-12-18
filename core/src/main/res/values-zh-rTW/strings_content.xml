@@ -46,6 +46,8 @@
     <string name="content_media_press_back">按下返回鍵以關閉</string>
     <string name="content_add_favourite">加入我的最愛</string>
     <string name="content_remove_favourite">從我的最愛中移除</string>
+    <string name="content_favourite_added_named">已加入我的最愛：<xliff:g id="title">%1$s</xliff:g></string>
+    <string name="content_favourite_removed_named">已從我的最愛中移除：<xliff:g id="title">%1$s</xliff:g></string>
     <string name="content_mark_watched">標示為已觀看</string>
     <string name="content_mark_unwatched">標示為未觀看</string>
     <string name="content_move">移動</string>
@@ -183,6 +185,7 @@
     <string name="content_downloads_file_missing">檔案遺失：它已不在磁碟機上</string>
     <string name="content_downloads_delete_title">要刪除「<xliff:g id="name">%1$s</xliff:g>」嗎？</string>
     <string name="content_downloads_delete_message">從此裝置移除該檔案。之後可以重新下載。</string>
+    <string name="content_downloads_delete_message_server">從下載清單中移除。檔案仍保留在伺服器上。</string>
     <string name="content_downloads_reason_account_busy">帳戶忙碌中：另一個串流正在使用此連線</string>
     <string name="content_downloads_reason_refused">伺服器拒絕了此連結</string>
     <string name="content_downloads_reason_not_found">伺服器上已沒有此檔案</string>
@@ -362,4 +365,29 @@
     <string name="content_season_specials">特別篇</string>
     <string name="content_poster_size">海報大小</string>
     <string name="content_vod_more_in"><xliff:g id="category">%1$s</xliff:g> 中的更多內容</string>
+    <string name="content_check_theintrodb">檢查 TheIntroDB</string>
+    <string name="theintrodb_check_found">TheIntroDB 有以下時間：<xliff:g id="parts">%1$s</xliff:g></string>
+    <string name="theintrodb_check_none">TheIntroDB 收錄了此作品，但尚無時間。</string>
+    <string name="theintrodb_check_unlisted">TheIntroDB 尚未收錄此作品。</string>
+    <string name="theintrodb_check_no_tmdb">此作品未與 TMDB 配對，因此無法檢查 TheIntroDB。「設定 TMDB 名稱」可修正配對。</string>
+    <string name="theintrodb_check_tmdb_id">TMDB ID <xliff:g id="id">%1$d</xliff:g></string>
+    <string name="files_title">檔案</string>
+    <string name="files_empty">此資料夾中沒有影片或音訊檔案。</string>
+    <string name="files_folder_unavailable">無法開啟此資料夾。</string>
+    <string name="files_modified">修改日期</string>
+    <string name="files_sort_ascending">遞增</string>
+    <string name="files_sort_descending">遞減</string>
+    <string name="files_delete_failed">無法刪除這個檔案。</string>
+    <string name="files_manage">管理資料夾</string>
+    <string name="files_places_none">尚未新增資料夾。「檔案」會顯示此裝置的儲存空間和每台伺服器的最上層。</string>
+    <string name="files_add_folder">新增資料夾</string>
+    <string name="files_add_this_folder">新增此資料夾</string>
+    <string name="files_folder_added">已新增</string>
+    <string name="files_add_jellyfin">新增 Jellyfin 伺服器</string>
+    <string name="files_no_subfolders">這裡沒有資料夾。</string>
+    <string name="files_select_all">全選</string>
+    <string name="files_select_none">清除選取</string>
+    <plurals name="files_add_selected">
+        <item quantity="other">新增 <xliff:g id="count">%1$d</xliff:g> 個資料夾</item>
+    </plurals>
 </resources>

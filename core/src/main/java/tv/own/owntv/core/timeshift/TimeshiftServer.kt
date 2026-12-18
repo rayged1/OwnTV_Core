@@ -1,11 +1,11 @@
 package tv.own.owntv.core.timeshift
 
 import java.io.BufferedReader
+import java.io.IOException
 import java.io.InputStreamReader
 import java.net.InetAddress
 import java.net.ServerSocket
 import java.net.Socket
-import java.net.SocketException
 import java.util.concurrent.ConcurrentHashMap
 import kotlin.concurrent.thread
 
@@ -65,13 +65,19 @@ object TimeshiftServer {
         val server = ServerSocket(0, BACKLOG, InetAddress.getByName(HOST))
         socket = server
         thread(name = "owntv-timeshift-server", isDaemon = true) {
-            while (!server.isClosed) {
-                val client = try {
-                    server.accept()
-                } catch (_: SocketException) {
-                    break
+            // However the loop ends, the socket is closed with it: left open, its port was handed out for
+            // the rest of the run with nothing accepting on it. The next [urlFor] starts a new one.
+            try {
+                while (!server.isClosed) {
+                    val client = try {
+                        server.accept()
+                    } catch (_: IOException) {
+                        break
+                    }
+                    thread(name = "owntv-timeshift-client", isDaemon = true) { serve(client) }
                 }
-                thread(name = "owntv-timeshift-client", isDaemon = true) { serve(client) }
+            } finally {
+                runCatching { server.close() }
             }
         }
         return server.localPort
@@ -81,6 +87,9 @@ object TimeshiftServer {
         client.use { s ->
             runCatching {
                 s.tcpNoDelay = true
+                // Bounds the wait for the request only: after it, this side only writes. A connection that
+                // never sends one would otherwise hold its thread for the rest of the run.
+                s.soTimeout = requestTimeoutMs
                 val reader = BufferedReader(InputStreamReader(s.getInputStream(), Charsets.ISO_8859_1))
                 val requestLine = reader.readLine() ?: return
                 // Drain the headers; nothing in them changes the answer (a Range is answered with the whole stream).
@@ -137,6 +146,9 @@ object TimeshiftServer {
             // A player that closes its socket (a seek, a zap, a stop) ends here with a broken pipe: normal.
         }
     }
+
+    /** How long a connection may take to send its request; a player sends it at once. */
+    @Volatile internal var requestTimeoutMs = 10_000
 
     private const val HOST = "127.0.0.1"
     private const val LIVE = "live"

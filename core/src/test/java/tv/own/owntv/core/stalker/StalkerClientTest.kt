@@ -1,6 +1,8 @@
 package tv.own.owntv.core.stalker
 
 import kotlinx.coroutines.runBlocking
+import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.ResponseBody.Companion.toResponseBody
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -381,5 +383,94 @@ class StalkerClientTest {
         assertEquals(0, StalkerClient.archiveDays("0"))
         assertEquals(0, StalkerClient.archiveDays("-5"))
         assertEquals(0, StalkerClient.archiveDays("lots"))
+    }
+
+    // ---- film / episode file cmd ----
+
+    /** A portal that lists the storage URL as the file's cmd: create_link only answers the file id. */
+    @Test
+    fun vodFileCmd_urlCmdBecomesFileIdPath() {
+        val row = mapOf(
+            "id" to "1276510", "video_id" to "194054", "protocol" to "custom", "tmp_link_type" to "flussonic",
+            "is_file" to "true", "cmd" to "http://cdn.example:55034/abc/video.m3u8",
+        )
+        assertEquals("/media/file_1276510.mpg", StalkerClient.vodFileCmd(row, "194054"))
+    }
+
+    /** A film's file row marked only by its video_id, as a MAG box sees it. */
+    @Test
+    fun vodFileCmd_rowOfThisFilmByVideoId() {
+        val row = mapOf("id" to "2864686", "video_id" to "340945", "protocol" to "custom", "cmd" to "http://cdn.example/x/video.m3u8")
+        assertEquals("/media/file_2864686.mpg", StalkerClient.vodFileCmd(row, "340945"))
+    }
+
+    @Test
+    fun vodFileCmd_keepsMediaPathCmd() {
+        assertEquals("/media/file_998882.mpg", StalkerClient.vodFileCmd(mapOf("id" to "998882", "cmd" to "/media/file_998882.mpg"), "45258"))
+        assertEquals("ffmpeg /media/7.mpg", StalkerClient.vodFileCmd(mapOf("id" to "9", "is_file" to "1", "cmd" to "ffmpeg /media/7.mpg"), "45258"))
+    }
+
+    @Test
+    fun vodFileCmd_fileWithoutCmdUsesItsId() {
+        assertEquals("/media/file_42.mpg", StalkerClient.vodFileCmd(mapOf("id" to "42", "is_file" to "true"), "7"))
+    }
+
+    /** Another title's file is never linked, whatever else the row says. */
+    @Test
+    fun vodFileCmd_rowOfAnotherTitleIsNull() {
+        val row = mapOf("id" to "2864686", "video_id" to "111", "is_file" to "true", "cmd" to "/media/file_2864686.mpg")
+        assertNull(StalkerClient.vodFileCmd(row, "340945"))
+    }
+
+    /** An Xtream-backed portal ignores movie_id and lists catalogue titles: id and cmd, no file marks. */
+    @Test
+    fun vodFileCmd_catalogueTitleIsNull() {
+        val row = mapOf("id" to "2193224", "name" to "Another film (2026)", "cmd" to "eyJ0eXBlIjoibW92aWUiLCJzdHJlYW1faWQiOiIyMTkzMjI0In0=")
+        assertNull(StalkerClient.vodFileCmd(row, "2181106"))
+    }
+
+    /** Season and episode rows have an id but are not files: nothing to link. */
+    @Test
+    fun vodFileCmd_seasonOrEpisodeRowIsNull() {
+        assertNull(StalkerClient.vodFileCmd(mapOf("id" to "50212", "is_season" to "true"), "1"))
+        assertNull(StalkerClient.vodFileCmd(mapOf("id" to "1134113", "is_episode" to "true"), "1"))
+        assertNull(StalkerClient.vodFileCmd(emptyMap(), "1"))
+    }
+
+    // ---- the file lookup as the portal answers it ----
+
+    /** A client whose every request is answered with [body]. */
+    private fun clientAnswering(body: String) = StalkerClient(
+        okhttp3.OkHttpClient.Builder().addInterceptor { chain ->
+            okhttp3.Response.Builder()
+                .request(chain.request()).protocol(okhttp3.Protocol.HTTP_1_1).code(200).message("OK")
+                .body(body.toResponseBody("application/json".toMediaType()))
+                .build()
+        }.build(),
+    )
+
+    private fun lookup(body: String, movieId: String) = runBlocking {
+        clientAnswering(body).getVodEpisodeFileCmd("http://portal/portal.php", "00:1A:79:AA:BB:CC", "t", null, movieId, "0", "0")
+    }
+
+    @Test
+    fun fileLookup_portalListingOtherTitlesFindsNoFile() {
+        val body = """{"js":{"total_items":2,"max_page_items":14,"data":[
+            {"id":"2193224","name":"Another film","cmd":"eyJhIjoxfQ==","video_id":null,"is_file":null},
+            {"id":"2193557","name":"A third film","cmd":"eyJiIjoyfQ=="}]}}"""
+        assertEquals(StalkerClient.VodFileLookup(null, listsOtherTitles = true), lookup(body, "2181106"))
+    }
+
+    @Test
+    fun fileLookup_filmWithAFileLinksIt() {
+        val body = """{"js":{"total_items":1,"max_page_items":14,"data":[
+            {"id":"2864686","video_id":"340945","protocol":"custom","tmp_link_type":"flussonic","cmd":"http://cdn/x/video.m3u8"}]}}"""
+        assertEquals(StalkerClient.VodFileLookup("/media/file_2864686.mpg"), lookup(body, "340945"))
+    }
+
+    @Test
+    fun fileLookup_emptyListIsNotOtherTitles() {
+        val body = """{"js":{"total_items":0,"max_page_items":14,"data":[]}}"""
+        assertEquals(StalkerClient.VodFileLookup(null, listsOtherTitles = false), lookup(body, "340945"))
     }
 }

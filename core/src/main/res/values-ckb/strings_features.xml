@@ -11,6 +11,8 @@
     <string name="profiles_kids_description">گەڕانی ئاسان, سەلامەت</string>
     <string name="profiles_allow_downloads">ڕێگەدان بە داگرتن</string>
     <string name="profiles_allow_downloads_description">کوژاندنەوەی هەموو دوگمەکانی داگرتن بۆ ئەم پرۆفایلە دەشارێتەوە</string>
+    <string name="profiles_save_history">پاشەکەوتکردنی مێژووی سەیرکردن</string>
+    <string name="profiles_save_history_description">کوژاندنەوە ئەوەی ئەم پرۆفایلە سەیری دەکات لە مێژوو و بەردەوامبوون لە سەیرکردن دوور دەخاتەوە. خاڵەکانی بەردەوامبوون هێشتا پاشەکەوت دەکرێن</string>
     <string name="profiles_remove_pin">لابردنی قوفڵی PIN</string>
     <string name="profiles_no_pin">ئەم پرۆفایلە بەبێ PIN دەکرێتەوە</string>
     <string name="profiles_change_pin">گۆڕینی PIN (بەتاڵ = هێشتنەوە)</string>
@@ -218,6 +220,7 @@
     <string name="recording_scheduled_for">تۆمار دەکرێت <xliff:g id="time">%1$s</xliff:g></string>
     <string name="recording_badge">REC</string>
     <string name="recording_pill_line">لە تۆمارکردندایە <xliff:g id="title">%1$s</xliff:g></string>
+    <string name="recording_stopped_named">تۆمارکردن وەستا: <xliff:g id="title">%1$s</xliff:g></string>
     <string name="recording_pill_line_locked">لە پۆلێکی قوفڵکراوەوە تۆمار دەکرێت</string>
     <string name="recording_clash_with">کاتەکەی تێکەڵ دەبێت لەگەڵ <xliff:g id="programme">%1$s</xliff:g></string>
     <string name="recording_settings_group">تۆمارکردن</string>

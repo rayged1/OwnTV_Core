@@ -113,6 +113,8 @@
     <string name="settings_remote_action_page_last">Lapozás az utolsó elemek felé</string>
     <string name="settings_remote_action_jump_first">Ugrás az első elemre</string>
     <string name="settings_remote_action_jump_last">Ugrás az utolsó elemre</string>
+    <string name="settings_remote_action_toggle_favorite">Kedvenc hozzáadása vagy eltávolítása</string>
+    <string name="settings_remote_action_record_or_download">Felvétel vagy letöltés</string>
     <string name="settings_large_skips_warning">A nagy ugrások túllőnek a rövid listákon, és gyengébb TV-ken akadozónak tűnhetnek.</string>
     <string name="settings_weather">Időjárás</string>
     <string name="settings_show_weather">Időjárás megjelenítése</string>
@@ -138,6 +140,7 @@
     <string name="settings_allowance_minute">Perc</string>
     <string name="settings_allowance_hour">Óra</string>
     <string name="settings_allowance_day">Nap</string>
+    <string name="settings_allowance_unlimited">Nincs napi korlát</string>
     <plurals name="settings_allowance_value">
         <item quantity="one"><xliff:g id="remaining">%1$d</xliff:g> / <xliff:g id="limit">%2$d</xliff:g> maradt</item>
         <item quantity="other"><xliff:g id="remaining">%1$d</xliff:g> / <xliff:g id="limit">%2$d</xliff:g> maradt</item>
@@ -285,7 +288,7 @@
     <string name="settings_mini_player_root_description">A dokkolt mini lejátszó mérete és pozíciója</string>
     <string name="settings_pip_on_leave">Kép a képben az alkalmazás elhagyásakor</string>
     <string name="settings_pip_on_leave_description">A videó egy kis ablakban folytatódik, ha megnyomod a Kezdőlap gombot</string>
-    <string name="settings_prefer_sdr_description">Ha egy stream SDR és HDR képet is kínál, az SDR kép játszódik le: olyan tévéhez, amelyen a HDR fakónak vagy túl sötétnek tűnik. A csak HDR-es stream HDR marad. Csak ExoPlayer.</string>
+    <string name="settings_prefer_sdr_description">Ha egy stream SDR és HDR képet is kínál, az SDR kép játszódik le: olyan tévéhez, amelyen a HDR fakónak vagy túl sötétnek tűnik. A csak HDR-es stream HDR marad. Az ExoPlayer és az mpv is támogatja.</string>
     <string name="settings_auto_frame_rate_films">Automatikus képkockasebesség filmekhez és sorozatokhoz</string>
     <string name="settings_auto_frame_rate_films_description">Teljes képernyőn a TV frissítési frekvenciáját a filmhez vagy epizódhoz igazítja (24/25/50/60 fps), kilépéskor pedig visszaállítja.</string>
     <string name="settings_auto_frame_rate_live">Automatikus képkockasebesség élő TV-hez</string>
@@ -294,6 +297,8 @@
     <string name="settings_afr_pause_description">Csak filmeknél. Ha a tévének újra kell szinkronizálnia egy új kijelzőmódra, a film ennyit vár, hogy az eleje ne vesszen el a fekete képben. Zökkenőmentes váltásnál sosem áll meg.</string>
     <string name="settings_afr_resolution">Felbontás igazítása</string>
     <string name="settings_afr_resolution_description">Csak filmeknél. Ha egy filmhez változik a kijelzőmód, a tévé a film felbontására is átvált – HD filmnél 1080p-re egy 4K-s tévén –, de sosem a kezdeti felbontás fölé. Kikapcsolva a felbontás marad, és a tévé skáláz fel, ami általában jobb képet ad.</string>
+    <string name="settings_free_frame_timing">Szabad képkocka-időzítés</string>
+    <string name="settings_free_frame_timing_description">Olyan képhez, amely ExoPlayerrel akadozik, mpv-vel viszont folyamatos. Az ExoPlayer általában minden képkockát ahhoz a frissítési frekvenciához igazít, amelyet az Android a képernyőhöz jelez. Egyes tévék más frekvencián jelenítik meg a videót – 50 Hz-en, miközben az Android 60 Hz-et jelez –, és ott a képkockák egyenlőtlen ideig maradnak a képernyőn, így a mozgás akadozik. Be: az ExoPlayer ehelyett minden képkockát a saját idejében jelenít meg. Ha semmi sem változik, hagyja kikapcsolva. A következő csatornától vagy filmtől érvényes.</string>
     <string name="settings_auto_frame_rate_warning_suffix">Ezen a TV-n nem ajánlott: Android 12 alatt a frekvencia nem váltható zökkenőmentesen.</string>
     <string name="settings_auto_frame_rate_warning_title">Ezen a TV-n nem ajánlott</string>
     <string name="settings_auto_frame_rate_warning_title_mobile">Ezen az eszközön nem ajánlott</string>
@@ -521,9 +526,9 @@
     <string name="settings_reset_saved_volume_confirm">Visszaállítod a mentett hangerőt?</string>
     <string name="settings_reset_saved_volume_confirm_description">Minden csatorna, film és epizód visszatér az alapértelmezett hangerőhöz. A mentett nagyítási beállítások megmaradnak. Bármikor beállíthatsz újra egyedit a lejátszóból.</string>
     <string name="settings_reset_saved_audio_delay">Mentett hangszinkron visszaállítása</string>
-    <string name="settings_reset_saved_audio_delay_description">Ha a lejátszóban a „Jegyezze meg ezt a késleltetést” lehetőséget választod, a hangszinkron elmentődik az adott csatornához, filmhez vagy epizódhoz. A visszaállítás után minden újra a fenti beállítást követi.</string>
+    <string name="settings_reset_saved_audio_delay_description">Minden profilra érvényes. Ha a lejátszóban a „Jegyezze meg ezt a késleltetést” lehetőséget választod, a hangszinkron elmentődik az adott csatornához, filmhez vagy epizódhoz. A visszaállítás után minden újra a fenti beállítást követi.</string>
     <string name="settings_reset_saved_audio_delay_confirm">Visszaállítod a mentett hangszinkront?</string>
-    <string name="settings_reset_saved_audio_delay_confirm_description">Minden csatorna, film és epizód visszatér a fenti hangszinkronhoz. A mentett nagyítási és hangerő-beállítások megmaradnak. Bármikor beállíthatsz újra egyedit a lejátszóból.</string>
+    <string name="settings_reset_saved_audio_delay_confirm_description">Minden profilra érvényes. Minden csatorna, film és epizód visszatér a fenti hangszinkronhoz. A mentett nagyítási és hangerő-beállítások megmaradnak. Bármikor beállíthatsz újra egyedit a lejátszóból.</string>
     <string name="settings_seek_step">Tekerés lépésköze</string>
     <string name="settings_seek_step_description">Mennyit ugrik a vissza- és az előretekerés egy filmben vagy epizódban.</string>
     <string name="settings_vod_buffer">Filmpuffer</string>
@@ -1038,7 +1043,7 @@
     <string name="settings_move_category_keep">Maradjon a(z) „<xliff:g id="name">%1$s</xliff:g>” kategóriában is</string>
     <string name="settings_move_category_action">Áthelyezés</string>
     <string name="settings_dns_description">Egyéni DNS-kiszolgáló használata a domainek feloldásához</string>
-    <string name="settings_dns_toggle_description">Az OwnTV összes domainfeloldása egyéni DNS-kiszolgálón keresztül történjen.</string>
+    <string name="settings_dns_toggle_description">Egyéni DNS használata az OwnTV és az ExoPlayer számára. Az mpv a rendszer DNS-ét használja.</string>
     <string name="settings_dns_use_custom">Egyéni DNS használata</string>
     <string name="settings_dns_server_missing">Az egyéni DNS be van kapcsolva, de nincs beállítva kiszolgáló. Adj meg egy kiszolgálócímet és válaszd a Mentést, vagy kapcsold ki ezt.</string>
     <string name="settings_dns_server">DNS-kiszolgáló</string>
@@ -1180,6 +1185,16 @@
     <string name="settings_data_saver">Adatforgalom-csökkentés</string>
     <string name="settings_data_saver_description">Ne játssz le mobiladaton</string>
     <string name="settings_gesture_sensitivity">Mozdulatok érzékenysége</string>
+    <string name="settings_swipe_sideways_live">Balra vagy jobbra húzás az Élő TV-ben</string>
+    <string name="settings_swipe_sideways_live_description">Visszatekerés a visszanézésben, vagy váltás az előző vagy következő csatornára</string>
+    <string name="settings_swipe_sideways_seek">Vissza- és előretekerés</string>
+    <string name="settings_swipe_sideways_channel">Előző vagy következő csatorna</string>
+    <string name="settings_swipe_down">Lefelé húzás</string>
+    <string name="settings_swipe_down_description">A lejátszó kicsinyítése, vagy az Élő TV-ben a csatornalista megnyitása</string>
+    <string name="settings_swipe_down_mini_player">Mini lejátszó</string>
+    <string name="settings_swipe_down_channels">Csatornalista</string>
+    <string name="settings_swipe_levels">Fényerő és hangerő húzással</string>
+    <string name="settings_swipe_levels_description">Húzzon a bal szélen a fényerőhöz, a jobb szélen a hangerőhöz</string>
     <string name="settings_downloads_wifi_only">Letöltés csak Wi-Fin</string>
     <string name="settings_downloads_wifi_only_description">Várj a Wi-Fire mobiladat helyett</string>
     <string name="settings_mini_player_style_description">Hogyan követ a lejátszás, amíg böngészel</string>
@@ -1496,6 +1511,7 @@
     <string name="settings_line_zoom">Képarány és nagyítás lejátszás indításakor</string>
     <string name="settings_line_saved_zoom">A lejátszóban módosított nagyítás</string>
     <string name="settings_line_films_only">Csak filmek</string>
+    <string name="settings_line_free_frame_timing">Ha az ExoPlayer akad, de az mpv nem</string>
     <string name="settings_line_volume">100%% fölött a halk adások felerősödnek</string>
     <string name="settings_line_saved_volume">A lejátszóban módosított hangerő</string>
     <string name="settings_line_surround">5.1 és 7.1, ahogy a tévé kapja</string>
@@ -1504,7 +1520,7 @@
     <string name="settings_line_leveling">Minden csatorna ugyanolyan hangos</string>
     <string name="settings_line_audio_sync">A hang előbbre vagy későbbre tolása</string>
     <string name="settings_line_output_audio_delay">Extra késleltetés az aktuális kimenethez</string>
-    <string name="settings_line_saved_audio_sync">A lejátszóban megjegyzett késleltetések</string>
+    <string name="settings_line_saved_audio_sync">Minden profilra érvényes</string>
     <string name="settings_line_audio_lang">Ezt a sávot játssza, ha az adásban van</string>
     <string name="settings_line_sub_lang">Feliratok bekapcsolása ezen a nyelven</string>
     <string name="settings_line_sub_style">Méret, szín, pozíció, háttér</string>
@@ -1537,7 +1553,7 @@
     <string name="settings_line_measured_stats">Élő fps, bitráta és eldobott képkockák</string>
     <string name="settings_line_logging">Teljes napló hibajelentésekhez</string>
     <string name="settings_help_profiles">Minden nézőnek saját kedvencei, előzményei, folytatási pontjai és kezdőlapsorai vannak. A gyerekmód csak az engedélyezett kategóriákat mutatja; a PIN-kód megakadályozza, hogy más megnyissa a profilt.</string>
-    <string name="settings_help_playlists">Adjon hozzá lejátszási listát hivatkozásból, Xtream-bejelentkezésből, Stalker-portálról vagy fájlból, szinkronizálja újra, vagy távolítsa el.</string>
+    <string name="settings_help_playlists">Adjon hozzá lejátszási listát hivatkozásból, Xtream-bejelentkezésből, Stalker-portálról, Jellyfin-szerverről vagy fájlból, szinkronizálja újra, vagy távolítsa el.</string>
     <string name="settings_help_epg_sources">Adjon hozzá XMLTV-műsorforrást a hivatkozásával, frissítse vagy távolítsa el. A források töltik meg a tévéműsort és az élő tévé műsorsorait.</string>
     <string name="settings_help_guide_days">Hány nap műsorát tárolja előre a műsorújság. Kevesebb nap gyorsabb frissítést és kisebb adatbázist jelent.</string>
     <string name="settings_help_catchup_timezone">A visszanézés a szolgáltató archívumából játssza le a műsorokat. Az Automatikus a szolgáltató által jelzett időzónát használja, ha pedig az nem jelez semmit, a tévé saját óráját; ha a visszanézés így is rossz időben indul, válasszon rögzített UTC-eltolást. Itt választhatja ki azt is, melyik lejátszót használja.</string>
@@ -1648,9 +1664,8 @@
     </plurals>
     <string name="settings_line_add_from_phone">Töltsd ki az űrlapot egy másik eszköz böngészőjében</string>
     <string name="settings_add_type_here">Beírás itt</string>
-    <string name="settings_line_add_type_here">Xtream, M3U vagy Stalker a távirányítóval</string>
+    <string name="settings_line_add_type_here">Xtream, M3U, Stalker vagy Jellyfin a távirányítóval</string>
     <string name="settings_help_add_from_phone">Nyisd meg a címet vagy olvasd be a kódot bármelyik eszköz böngészőjében ugyanazon a Wi-Fin – telefonon, számítógépen vagy egy másik tévén –, töltsd ki ott a lejátszási listát, és küldd ide. Sokkal gyorsabb, mint a távirányítóval URL-t gépelni.</string>
-    <string name="settings_help_add_type_here">Írj be a távirányítóval egy Xtream-belépést, M3U-címet vagy Stalker-portált, majd indítsd az importálást a panelről.</string>
     <string name="settings_remote_waiting">Várakozás a másik eszközre</string>
     <string name="settings_remote_nothing_yet">Még nem érkezett semmi</string>
     <string name="settings_remote_new_pin">Új PIN</string>
@@ -1662,7 +1677,7 @@
     <string name="settings_help_edit_from_phone">Megnyitja ezt a lejátszási listát egy böngészőben egy telefonon, táblagépen vagy számítógépen ugyanazon a Wi-Fi-n. A jelszavak, MAC-címek és M3U-listacímek ott soha nem jelennek meg: hagyd őket üresen a megtartásukhoz. Amit elküldesz, kitölti ezt a képernyőt, és semmi sem változik, amíg meg nem nyomod a Mentés gombot.</string>
     <string name="settings_key_stop_back">Leállítás és vissza</string>
     <string name="settings_source_type">Típus</string>
-    <string name="settings_line_source_type">Xtream, M3U vagy Stalker-portál</string>
+    <string name="settings_line_source_type">Xtream, M3U, Stalker-portál, Jellyfin, WebDAV vagy SMB</string>
     <string name="settings_choose_local_file">Helyi fájl kiválasztása…</string>
     <string name="settings_line_local_file">.m3u vagy .m3u8 ezen a tévén</string>
     <string name="settings_form_optional">Nem kötelező</string>
@@ -1733,7 +1748,7 @@
     </plurals>
     <string name="settings_catchup_timezone_label">Időzóna</string>
     <string name="settings_help_add_from_phone_mobile">Nyisd meg a címet vagy olvasd be a kódot bármelyik eszköz böngészőjében ugyanazon a Wi-Fin – számítógépen, táblagépen vagy tévén –, töltsd ki ott a lejátszási listát, és küldd ide. Sokkal gyorsabb, mint telefonon URL-t gépelni.</string>
-    <string name="settings_line_add_type_here_mobile">Xtream, M3U vagy Stalker</string>
+    <string name="settings_line_add_type_here_mobile">Xtream, M3U, Stalker vagy Jellyfin</string>
     <string name="setup_local_file_hint_mobile">.m3u vagy .m3u8 ezen a telefonon</string>
     <plurals name="settings_sources_count">
         <item quantity="one"><xliff:g id="count">%1$d</xliff:g> forrás</item>
@@ -1747,7 +1762,7 @@
     </plurals>
     <string name="settings_customize_hold_note_mobile">Tarts lenyomva egy sort: Átnevezés · Áthelyezés · Elrejtés · vagy kezdj egy tartományt, hogy egyszerre többet módosíts.</string>
     <string name="settings_line_quick_channel_numbers_mobile">Írj be egy számot a csatornaváltáshoz</string>
-    <string name="settings_line_playlists_mobile">M3U / Xtream / Stalker hozzáadása, újraszinkronizálása vagy törlése</string>
+    <string name="settings_line_playlists_mobile">M3U / Xtream / Stalker / Jellyfin hozzáadása, újraszinkronizálása vagy törlése</string>
     <string name="settings_line_accent_mobile">Mindenhol színezi a gombokat, kiemeléseket és sávokat</string>
     <string name="settings_line_glass_bg_mobile">Matt sávok és lapok, háttérkép</string>
     <string name="settings_line_popup_size_mobile">Lapok és menük méretezése a szöveg módosítása nélkül</string>
@@ -1779,4 +1794,35 @@
         <item quantity="one">visszanézés <xliff:g id="count">%1$s</xliff:g> csatornán</item>
         <item quantity="other">visszanézés <xliff:g id="count">%1$s</xliff:g> csatornán</item>
     </plurals>
+    <string name="settings_skip_group">Intró és stáblista kihagyása</string>
+    <string name="settings_skip_intro">Intró</string>
+    <string name="settings_skip_recap">Összefoglaló</string>
+    <string name="settings_skip_credits">Stáblista</string>
+    <string name="settings_skip_preview">Előzetes</string>
+    <string name="settings_line_skip_part">Ki, gomb vagy automatikus kihagyás</string>
+    <string name="settings_skip_part_description">Mi történjen, amikor ez a rész megy. Az időpontok a TheIntroDB-ből származnak, nézők osztják meg őket, a film- és sorozatadatokkal párosított filmekhez és epizódokhoz.</string>
+    <string name="settings_skip_mode_button">Gomb megjelenítése</string>
+    <string name="settings_skip_mode_auto">Automatikus kihagyás</string>
+    <string name="settings_skip_button_show">Kihagyás gomb</string>
+    <string name="settings_line_skip_button_show">Meddig marad a gomb a képernyőn</string>
+    <string name="settings_skip_button_start">Első 10 másodperc</string>
+    <string name="settings_skip_button_start_30">Első 30 másodperc</string>
+    <string name="settings_skip_button_whole">Az egész rész</string>
+    <string name="settings_theintrodb_account">TheIntroDB-fiók</string>
+    <string name="settings_line_theintrodb">Opcionális kulcs több lekérdezéshez</string>
+    <string name="settings_theintrodb_api_key">TheIntroDB API-kulcs</string>
+    <string name="settings_theintrodb_key_steps">Nem szükséges: az időpontok kulcs nélkül is működnek. Saját kulcshoz jelentkezzen be a theintrodb.org oldalon, nyissa meg a „Docs” részt, és másolja ki a „Your API Key” értéket.</string>
+    <string name="settings_theintrodb_check">Kulcs ellenőrzése</string>
+    <string name="settings_theintrodb_connected">Csatlakozva · beküldések: <xliff:g id="count">%1$d</xliff:g></string>
+    <string name="settings_theintrodb_no_key">Nincs kulcs · a hálózat ingyenes kerete</string>
+    <string name="settings_theintrodb_invalid">A kulcsot nem fogadta el</string>
+    <string name="settings_theintrodb_unreachable">A TheIntroDB nem érhető el</string>
+    <string name="settings_theintrodb_key_received">TheIntroDB-kulcs megérkezett</string>
+    <string name="settings_theintrodb_attribution">A kihagyási időpontokat a TheIntroDB és közössége biztosítja. Ezt a terméket a TheIntroDB nem támogatja.</string>
+    <string name="settings_heading_metadata">Metaadatok</string>
+    <string name="settings_tmdb">TMDB</string>
+    <string name="settings_theintrodb">TheIntroDB</string>
+    <string name="settings_theintrodb_root_description">Intró, összefoglaló és stáblista kihagyása</string>
+    <string name="settings_theintrodb_contribute">A TheIntroDB nem tartalmaz minden filmet és sorozatot: az időpontokat nézők adják hozzá. Ha valami hiányzik, te is hozzáadhatod – jelentkezz be a theintrodb.org oldalon és küldd be az időpontokat, így mindenki megkapja a kihagyás gombot.</string>
+    <string name="settings_verify_mpv_certificates">Tanúsítványok ellenőrzése az mpv-ben</string>
 </resources>

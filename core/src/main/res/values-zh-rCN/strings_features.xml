@@ -11,6 +11,8 @@
     <string name="profiles_kids_description">简洁、安全的浏览体验</string>
     <string name="profiles_allow_downloads">允许下载</string>
     <string name="profiles_allow_downloads_description">关闭后，此个人资料将隐藏所有下载按钮</string>
+    <string name="profiles_save_history">保存观看记录</string>
+    <string name="profiles_save_history_description">关闭后，此个人资料观看的内容不会出现在观看记录和继续观看中。续播位置仍会保存</string>
     <string name="profiles_remove_pin">移除 PIN 锁</string>
     <string name="profiles_no_pin">此用户档案无需 PIN 即可打开</string>
     <string name="profiles_change_pin">更改 PIN（留空则保留原 PIN）</string>
@@ -209,6 +211,7 @@
     <string name="recording_scheduled_for">将于 <xliff:g id="time">%1$s</xliff:g> 录制</string>
     <string name="recording_badge">REC</string>
     <string name="recording_pill_line">正在录制 <xliff:g id="title">%1$s</xliff:g></string>
+    <string name="recording_stopped_named">已停止录制：<xliff:g id="title">%1$s</xliff:g></string>
     <string name="recording_pill_line_locked">正在从已锁定的分类录制</string>
     <string name="recording_clash_with">与 <xliff:g id="programme">%1$s</xliff:g> 冲突</string>
     <string name="recording_settings_group">录制</string>

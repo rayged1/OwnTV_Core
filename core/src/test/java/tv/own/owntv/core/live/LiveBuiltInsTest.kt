@@ -37,4 +37,18 @@ class LiveBuiltInsTest {
         listOf(LiveKey.Favorites, LiveKey.History, LiveKey.Folder(3), LiveKey.Custom("x")).forEach { assertTrue(none.shows(it)) }
         assertTrue(LiveBuiltIns().shows(LiveKey.All))
     }
+
+    @Test
+    fun `All channels stays while channels with no category exist, whatever the user hid`() {
+        val hidden = LiveBuiltIns(showAll = false, showCatchup = false)
+        val kept = hidden.keepingAllFor(hasUncategorised = true)
+        assertTrue(kept.shows(LiveKey.All))
+        assertFalse("Catch-up stays as the user set it", kept.shows(LiveKey.Catchup))
+        assertEquals(hidden, hidden.keepingAllFor(hasUncategorised = false))
+        assertEquals(LiveBuiltIns(), LiveBuiltIns().keepingAllFor(hasUncategorised = true))
+        assertEquals(
+            LiveKey.All,
+            land(Row(LiveKey.Favorites), Row(LiveKey.History), *listOf(LiveKey.All).filter(kept::shows).map { Row(it) }.toTypedArray()),
+        )
+    }
 }

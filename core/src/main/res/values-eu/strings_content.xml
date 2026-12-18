@@ -49,6 +49,8 @@
     <string name="content_media_press_back">Sakatu Atzera ixteko</string>
     <string name="content_add_favourite">Gehitu gogokoetara</string>
     <string name="content_remove_favourite">Kendu gogokoetatik</string>
+    <string name="content_favourite_added_named">Gogokoetara gehituta: <xliff:g id="title">%1$s</xliff:g></string>
+    <string name="content_favourite_removed_named">Gogokoetatik kenduta: <xliff:g id="title">%1$s</xliff:g></string>
     <string name="content_mark_watched">Markatu ikusitako gisa</string>
     <string name="content_mark_unwatched">Markatu ikusi gabeko gisa</string>
     <string name="content_move">Mugitu</string>
@@ -260,6 +262,7 @@
     <string name="content_downloads_file_missing">Fitxategia falta da: ez dago jada unitatean</string>
     <string name="content_downloads_delete_title">Ezabatu “<xliff:g id="name">%1$s</xliff:g>”?</string>
     <string name="content_downloads_delete_message">Fitxategia gailu honetatik kentzen du. Geroago berriro deskarga daiteke.</string>
+    <string name="content_downloads_delete_message_server">Zure deskargetatik kentzen du. Fitxategia zerbitzarian geratzen da.</string>
     <string name="content_downloads_reason_account_busy">Kontua lanpetuta: beste jario batek konexioa erabiltzen du</string>
     <string name="content_downloads_reason_refused">Zerbitzariak esteka baztertu du</string>
     <string name="content_downloads_reason_not_found">Zerbitzariak ez du fitxategi hau jada</string>
@@ -378,4 +381,30 @@
     <string name="content_season_specials">Bereziak</string>
     <string name="content_poster_size">Posterren tamaina</string>
     <string name="content_vod_more_in">Gehiago hemen: <xliff:g id="category">%1$s</xliff:g></string>
+    <string name="content_check_theintrodb">Egiaztatu TheIntroDB</string>
+    <string name="theintrodb_check_found">TheIntroDBk denborak ditu hauentzat: <xliff:g id="parts">%1$s</xliff:g></string>
+    <string name="theintrodb_check_none">TheIntroDBk izenburu hau ezagutzen du, baina oraindik ez du denborarik.</string>
+    <string name="theintrodb_check_unlisted">TheIntroDBk ez du oraindik izenburu hau.</string>
+    <string name="theintrodb_check_no_tmdb">Izenburu hau ez dago TMDBrekin lotuta, beraz ezin da TheIntroDB egiaztatu. «Ezarri TMDB izena» aukerak konpon dezake.</string>
+    <string name="theintrodb_check_tmdb_id">TMDB IDa <xliff:g id="id">%1$d</xliff:g></string>
+    <string name="files_title">Fitxategiak</string>
+    <string name="files_empty">Karpeta honetan ez dago bideo- edo audio-fitxategirik.</string>
+    <string name="files_folder_unavailable">Ezin izan da karpeta hau ireki.</string>
+    <string name="files_modified">Aldatze-data</string>
+    <string name="files_sort_ascending">Goranzkoa</string>
+    <string name="files_sort_descending">Beheranzkoa</string>
+    <string name="files_delete_failed">Ezin izan da fitxategia ezabatu.</string>
+    <string name="files_manage">Kudeatu karpetak</string>
+    <string name="files_places_none">Oraindik ez da karpetarik gehitu. Fitxategiak atalak gailu honen biltegiratzea eta zerbitzari bakoitzaren goiko maila erakusten ditu.</string>
+    <string name="files_add_folder">Gehitu karpeta</string>
+    <string name="files_add_this_folder">Gehitu karpeta hau</string>
+    <string name="files_folder_added">Gehituta</string>
+    <string name="files_add_jellyfin">Gehitu Jellyfin zerbitzaria</string>
+    <string name="files_no_subfolders">Ez dago karpetarik hemen.</string>
+    <string name="files_select_all">Hautatu denak</string>
+    <string name="files_select_none">Garbitu hautapena</string>
+    <plurals name="files_add_selected">
+        <item quantity="one">Gehitu <xliff:g id="count">%1$d</xliff:g> karpeta</item>
+        <item quantity="other">Gehitu <xliff:g id="count">%1$d</xliff:g> karpeta</item>
+    </plurals>
 </resources>

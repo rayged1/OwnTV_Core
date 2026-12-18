@@ -46,6 +46,8 @@
     <string name="content_media_press_back">按返回键关闭</string>
     <string name="content_add_favourite">添加到收藏夹</string>
     <string name="content_remove_favourite">从收藏夹中移除</string>
+    <string name="content_favourite_added_named">已添加到收藏夹：<xliff:g id="title">%1$s</xliff:g></string>
+    <string name="content_favourite_removed_named">已从收藏夹中移除：<xliff:g id="title">%1$s</xliff:g></string>
     <string name="content_mark_watched">标记为已观看</string>
     <string name="content_mark_unwatched">标记为未观看</string>
     <string name="content_move">移动</string>
@@ -183,6 +185,7 @@
     <string name="content_downloads_file_missing">文件丢失：它已不在驱动器上</string>
     <string name="content_downloads_delete_title">删除“<xliff:g id="name">%1$s</xliff:g>”？</string>
     <string name="content_downloads_delete_message">从此设备移除该文件。之后可以重新下载。</string>
+    <string name="content_downloads_delete_message_server">从下载列表中移除。文件仍保留在服务器上。</string>
     <string name="content_downloads_reason_account_busy">账户繁忙：另一个串流正在使用该连接</string>
     <string name="content_downloads_reason_refused">服务器拒绝了该链接</string>
     <string name="content_downloads_reason_not_found">服务器上已没有此文件</string>
@@ -362,4 +365,29 @@
     <string name="content_season_specials">特别篇</string>
     <string name="content_poster_size">海报大小</string>
     <string name="content_vod_more_in"><xliff:g id="category">%1$s</xliff:g> 中的更多内容</string>
+    <string name="content_check_theintrodb">检查 TheIntroDB</string>
+    <string name="theintrodb_check_found">TheIntroDB 有以下时间：<xliff:g id="parts">%1$s</xliff:g></string>
+    <string name="theintrodb_check_none">TheIntroDB 收录了此作品，但还没有时间。</string>
+    <string name="theintrodb_check_unlisted">TheIntroDB 尚未收录此作品。</string>
+    <string name="theintrodb_check_no_tmdb">此作品未与 TMDB 匹配，因此无法检查 TheIntroDB。“设置 TMDB 名称”可修正匹配。</string>
+    <string name="theintrodb_check_tmdb_id">TMDB ID <xliff:g id="id">%1$d</xliff:g></string>
+    <string name="files_title">文件</string>
+    <string name="files_empty">此文件夹中没有视频或音频文件。</string>
+    <string name="files_folder_unavailable">无法打开此文件夹。</string>
+    <string name="files_modified">修改日期</string>
+    <string name="files_sort_ascending">升序</string>
+    <string name="files_sort_descending">降序</string>
+    <string name="files_delete_failed">无法删除此文件。</string>
+    <string name="files_manage">管理文件夹</string>
+    <string name="files_places_none">尚未添加文件夹。“文件”会显示此设备的存储空间和每台服务器的顶层。</string>
+    <string name="files_add_folder">添加文件夹</string>
+    <string name="files_add_this_folder">添加此文件夹</string>
+    <string name="files_folder_added">已添加</string>
+    <string name="files_add_jellyfin">添加 Jellyfin 服务器</string>
+    <string name="files_no_subfolders">这里没有文件夹。</string>
+    <string name="files_select_all">全选</string>
+    <string name="files_select_none">清除选择</string>
+    <plurals name="files_add_selected">
+        <item quantity="other">添加 <xliff:g id="count">%1$d</xliff:g> 个文件夹</item>
+    </plurals>
 </resources>

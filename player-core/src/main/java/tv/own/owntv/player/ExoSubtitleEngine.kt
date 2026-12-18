@@ -2,6 +2,7 @@ package tv.own.owntv.player
 
 import android.content.Context
 import android.view.Surface
+import androidx.core.net.toUri
 import androidx.media3.common.C
 import androidx.media3.common.MediaItem
 import androidx.media3.common.PlaybackException
@@ -373,7 +374,7 @@ class ExoSubtitleEngine(
      *  [fallback] = engine-fallback playback after a terminal mpv failure: no subtitle is auto-selected
      *  (pass subLang = null, subTypeIndex = -1) and errors are worded as engine failures. */
     fun start(
-        url: String, positionMs: Long, surface: Surface, subLang: String?, subTypeIndex: Int,
+        url: String, positionMs: Long, surface: Surface?, subLang: String?, subTypeIndex: Int,
         fallback: Boolean = false,
         // External subtitle files to side-load from the first prepare (engine toggle carry-over);
         // [selectExternalLabel] names the one to select, or null to attach them all unselected.
@@ -431,13 +432,15 @@ class ExoSubtitleEngine(
         val wantStereo = !AudioOutputPolicy.allowsMultichannel(surroundMode)
         val wantNetwork = NetworkBuild(filmBufferSecs, filmTimeoutSecs, filmTargetBytes())
         val wantPassthrough = passthroughAllowed
-        if (player != null && (builtForSoftware != softwarePreferred || builtForStereo != wantStereo || builtForNetwork != wantNetwork || builtForPassthrough != wantPassthrough)) {
+        val wantFreeTiming = freeFrameTiming
+        if (player != null && (builtForSoftware != softwarePreferred || builtForStereo != wantStereo || builtForNetwork != wantNetwork || builtForPassthrough != wantPassthrough ||
+                builtForFreeTiming != wantFreeTiming)) {
             android.util.Log.i(TAG, "rebuilding ExoPlayer for ${if (softwarePreferred) "software" else "hardware"} decode, ${if (wantStereo) "stereo" else "device"} audio")
             player?.release()
             boost.release() // bound to the outgoing player's audio session
             player = null
         }
-        val p = player ?: build().also { player = it; builtForSoftware = softwarePreferred; builtForStereo = wantStereo; builtForNetwork = wantNetwork; builtForPassthrough = wantPassthrough }
+        val p = player ?: build().also { player = it; builtForSoftware = softwarePreferred; builtForStereo = wantStereo; builtForNetwork = wantNetwork; builtForPassthrough = wantPassthrough; builtForFreeTiming = wantFreeTiming }
         // Both are plain setters, so a cached player picks up a setting changed since it was built —
         // no rebuild needed for either (unlike the renderer factory and the audio sink above).
         p.setVideoChangeFrameRateStrategy(
@@ -458,7 +461,9 @@ class ExoSubtitleEngine(
     }
 
     private fun buildMediaItem(url: String): MediaItem {
-        val builder = MediaItem.Builder().setUri(url)
+        // A raw path can contain URI delimiters in its filename. Only encode filesystem paths.
+        val uri = if (url.startsWith('/')) android.net.Uri.fromFile(java.io.File(url)) else url.toUri()
+        val builder = MediaItem.Builder().setUri(uri)
         // A protected item. Single-session: a film's content key does not rotate, unlike a live
         // channel's, so there is nothing to renew mid-playback.
         drmConfig?.let { builder.setDrmConfiguration(it.toMediaDrmConfiguration(multiSession = false)) }
@@ -617,6 +622,7 @@ class ExoSubtitleEngine(
     /** Whether the cached player's audio sink was pinned to stereo PCM. See the rebuild check in `start`. */
     private var builtForStereo = false
     private var builtForPassthrough = true
+    private var builtForFreeTiming = false
 
     /** What the cached player's network side was built with. See the rebuild check in `start`. */
     private var builtForNetwork = NetworkBuild(0, 0, 0)
@@ -737,6 +743,7 @@ class ExoSubtitleEngine(
             softwareFirst = softwarePreferred,
             audioDelay = audioDelay,
             passthrough = passthroughAllowed,
+            freeFrameTiming = freeFrameTiming,
         )
         // Blu-ray `.m2ts` (the PGS case this engine exists for) carries DTS on HDMV stream types
         // the stock TS reader skips; and a longer timestamp search finds the duration of files whose first
@@ -751,7 +758,11 @@ class ExoSubtitleEngine(
                     DefaultMediaSourceFactory(dataSource, extractors),
                     androidx.media3.exoplayer.hls.HlsMediaSource.Factory(dataSource)
                         .setPlaylistParserFactory(SdrVariants.ParserFactory { true }),
-                ) { preferSdr }.setDrmSessionManagerProvider(tv.own.owntv.core.drm.InlineClearKeyDrmProvider),
+                ) { preferSdr }.setDrmSessionManagerProvider(
+                    tv.own.owntv.core.drm.InlineClearKeyDrmProvider(
+                        OkHttpDataSource.Factory(client).setUserAgent(HttpClient.DEFAULT_USER_AGENT),
+                    ),
+                ),
             )
             .setLoadControl(loadControl)
             .setTrackSelector(trackSelector)
@@ -891,6 +902,9 @@ class ExoSubtitleEngine(
 
     /** May this engine bitstream Dolby/DTS, pushed in by [OwnTVPlayer]; read at build time. */
     @Volatile var passthroughAllowed = true
+
+    /** Settings → Frame rate → free frame timing, pushed in by [OwnTVPlayer]; read at build time. */
+    @Volatile var freeFrameTiming = false
 
     /** Settings → background playback, pushed in by [OwnTVPlayer]; read at build time. On, the player
      *  keeps the CPU and Wi-Fi awake while playing, so a phone with its screen off can still reconnect. */

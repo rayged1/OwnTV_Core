@@ -204,4 +204,12 @@ class RecordingScheduleTest {
         assertNull(RecordingSchedule.wakeAtFor(row(1), now = ten + 1))
         assertNull(RecordingSchedule.wakeAtFor(row(1, status = RecordingStatus.COMPLETED), now = nine - minute))
     }
+
+    @Test
+    fun `a failed or missed recording can be retried only while its window is open`() {
+        assertTrue(RecordingSchedule.canRetry(row(1, status = RecordingStatus.FAILED), now = ten - 1))
+        assertTrue(RecordingSchedule.canRetry(row(1, status = RecordingStatus.MISSED), now = ten - 1))
+        assertFalse(RecordingSchedule.canRetry(row(1, status = RecordingStatus.FAILED), now = ten + 1))
+        assertFalse(RecordingSchedule.canRetry(row(1, status = RecordingStatus.COMPLETED), now = ten - 1))
+    }
 }

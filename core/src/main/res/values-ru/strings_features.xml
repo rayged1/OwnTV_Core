@@ -11,6 +11,8 @@
     <string name="profiles_kids_description">Упрощённый и безопасный просмотр</string>
     <string name="profiles_allow_downloads">Разрешить загрузки</string>
     <string name="profiles_allow_downloads_description">Если выключено, в этом профиле скрыты все кнопки скачивания</string>
+    <string name="profiles_save_history">Сохранять историю просмотра</string>
+    <string name="profiles_save_history_description">Если выключено, то, что смотрит этот профиль, не попадает в Историю и в Продолжить просмотр. Места для продолжения по-прежнему сохраняются</string>
     <string name="profiles_remove_pin">Удалить блокировку с помощью PIN</string>
     <string name="profiles_no_pin">Этот профиль открывается без PIN</string>
     <string name="profiles_change_pin">Изменить PIN (пусто = сохранить текущий)</string>
@@ -239,6 +241,7 @@
     <string name="recording_scheduled_for">Запишется <xliff:g id="time">%1$s</xliff:g></string>
     <string name="recording_badge">REC</string>
     <string name="recording_pill_line">Идёт запись: <xliff:g id="title">%1$s</xliff:g></string>
+    <string name="recording_stopped_named">Запись остановлена: <xliff:g id="title">%1$s</xliff:g></string>
     <string name="recording_pill_line_locked">Запись из заблокированной категории</string>
     <string name="recording_clash_with">Пересекается с <xliff:g id="programme">%1$s</xliff:g></string>
     <string name="recording_settings_group">Запись</string>

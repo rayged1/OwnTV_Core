@@ -4,7 +4,7 @@ package tv.own.owntv.core.model
 enum class MediaType { LIVE, MOVIE, SERIES, EPISODE }
 
 /** How a source delivers its content. */
-enum class SourceType { M3U, XTREAM, LOCAL_BACKUP, STALKER }
+enum class SourceType { M3U, XTREAM, LOCAL_BACKUP, STALKER, JELLYFIN }
 
 /**
  * What we know about an Xtream provider's HLS support, from `user_info.allowed_output_formats`.

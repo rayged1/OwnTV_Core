@@ -31,10 +31,10 @@ class ArchiveDropCheckTest {
 
     @Test
     fun eachDecodePathHasItsOwnAnswer() {
-        assertEquals(ArchiveDropCheck.Action.DIRECT, ArchiveDropCheck.action("mediacodec-copy", triedDirect = false))
-        assertEquals(ArchiveDropCheck.Action.NONE, ArchiveDropCheck.action("mediacodec-copy", triedDirect = true))
-        assertEquals(ArchiveDropCheck.Action.EXOPLAYER, ArchiveDropCheck.action("no", triedDirect = false))
-        assertEquals(ArchiveDropCheck.Action.NONE, ArchiveDropCheck.action("mediacodec", triedDirect = false))
-        assertEquals(ArchiveDropCheck.Action.NONE, ArchiveDropCheck.action(null, triedDirect = false))
+        // The copy path is only reached after the direct one failed, so neither it nor software goes back there.
+        assertEquals(ArchiveDropCheck.Action.EXOPLAYER, ArchiveDropCheck.action("mediacodec-copy"))
+        assertEquals(ArchiveDropCheck.Action.EXOPLAYER, ArchiveDropCheck.action("no"))
+        assertEquals(ArchiveDropCheck.Action.NONE, ArchiveDropCheck.action("mediacodec"))
+        assertEquals(ArchiveDropCheck.Action.NONE, ArchiveDropCheck.action(null))
     }
 }

@@ -29,7 +29,7 @@
     <string name="setup_get_started">Başlayın</string>
     <string name="setup_display_size_title">Rahat okunacak boyutu seçin</string>
     <string name="setup_before_you_start">Başlamadan önce</string>
-    <string name="setup_disclaimer">OwnTV yalnızca bir medya oynatıcısıdır. Hiçbir kanal, oynatma listesi veya içerik içermez. Yasal olarak erişebildiğiniz kendi Xtream, M3U veya Stalker kaynaklarınızı eklemek sizin sorumluluğunuzdadır.</string>
+    <string name="setup_disclaimer">OwnTV yalnızca bir medya oynatıcısıdır. Hiçbir kanal, oynatma listesi veya içerik içermez. Yasal olarak erişebildiğiniz kendi Xtream, M3U, Stalker veya Jellyfin kaynaklarınızı eklemek sizin sorumluluğunuzdadır.</string>
     <string name="setup_i_understand">Anladım</string>
     <string name="setup_set_up_owntv">OwnTV\'yi kurun</string>
     <string name="setup_setup_choice_description">Sıfırdan başlayın veya profillerinizi, oynatma listelerinizi ve favorilerinizi bir yedekleme dosyasından ya da başka bir cihazdan geri getirin.</string>
@@ -94,7 +94,7 @@
     <string name="setup_edit_source">Kaynağı düzenle</string>
     <string name="setup_edit_from_phone">Başka bir cihazdan düzenle</string>
     <string name="setup_edit_source_description">Bu kaynağın bilgilerini güncelleyin veya otomatik yenileme ayarını değiştirin.</string>
-    <string name="setup_byo_source_description">OwnTV bir oynatıcıdır — kendi Xtream, M3U veya Stalker kaynağınızı ekleyin.</string>
+    <string name="setup_byo_source_description">OwnTV bir oynatıcıdır — kendi Xtream, M3U, Stalker veya Jellyfin kaynağınızı ekleyin.</string>
     <string name="setup_xtream">Xtream</string>
     <string name="setup_m3u">M3U / M3U8</string>
     <string name="setup_stalker_mac">Stalker (MAC)</string>
@@ -112,6 +112,7 @@
     <string name="setup_playlist_example">http://…/oynatma-listesi.m3u</string>
     <string name="setup_playlist_file_unavailable">Oynatma listesi dosyası açılamadı. Taşınmış olabilir; dosyayı yeniden seçin.</string>
     <string name="setup_playlist_path_unsupported">Bu yerel oynatma listesi yolu desteklenmiyor.</string>
+    <string name="setup_invalid_address">Bu adres geçerli değil. http:// veya https:// ile başlamalıdır.</string>
     <string name="setup_local_file_choose">Yerel bir .m3u / .m3u8 dosyası seçin…</string>
     <string name="setup_local_file_prefix">Yerel dosya: <xliff:g id="name">%1$s</xliff:g></string>
     <string name="setup_portal_url">Portal URL\'si</string>
@@ -178,6 +179,7 @@
     <string name="companion_saved_page_title">OwnTV — Gönderildi</string>
     <string name="companion_saved_heading">TV\'nize gönderildi ✓</string>
     <string name="companion_saved_source_body"><xliff:g id="name">%1$s</xliff:g> artık TV\'deki Kaynak ekle ekranında. Bilgileri orada kontrol edin ve uzaktan kumandayla İçe Aktarmayı Başlat düğmesine basın.</string>
+    <string name="companion_saved_server_body"><xliff:g id="name">%1$s</xliff:g> artık TV\'deki Kaynak ekle ekranında. Bilgileri orada kontrol edin ve uzaktan kumandayla Kaydet düğmesine basın.</string>
     <string name="companion_saved_send_another">Başka bir kaynak gönder</string>
     <string name="companion_edit_page_title">OwnTV — Kaynağı düzenle</string>
     <string name="companion_edit_heading">Düzenle: <xliff:g id="name">%1$s</xliff:g></string>

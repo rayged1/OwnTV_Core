@@ -49,6 +49,8 @@
     <string name="content_media_press_back">বন্ধ করতে Back চাপুন</string>
     <string name="content_add_favourite">পছন্দেরগুলোতে যোগ করুন</string>
     <string name="content_remove_favourite">পছন্দেরগুলো থেকে সরান</string>
+    <string name="content_favourite_added_named">পছন্দেরগুলোতে যোগ হয়েছে: <xliff:g id="title">%1$s</xliff:g></string>
+    <string name="content_favourite_removed_named">পছন্দেরগুলো থেকে সরানো হয়েছে: <xliff:g id="title">%1$s</xliff:g></string>
     <string name="content_mark_watched">দেখা হয়েছে হিসেবে চিহ্নিত করুন</string>
     <string name="content_mark_unwatched">দেখা হয়নি হিসেবে চিহ্নিত করুন</string>
     <string name="content_move">সরান</string>
@@ -191,6 +193,7 @@
     <string name="content_downloads_file_missing">ফাইল নেই: এটি আর ড্রাইভে নেই</string>
     <string name="content_downloads_delete_title">“<xliff:g id="name">%1$s</xliff:g>” মুছবেন?</string>
     <string name="content_downloads_delete_message">এই ডিভাইস থেকে ফাইলটি সরিয়ে দেয়। পরে আবার ডাউনলোড করা যাবে।</string>
+    <string name="content_downloads_delete_message_server">এটি আপনার ডাউনলোড থেকে সরিয়ে দেয়। ফাইলটি সার্ভারেই থেকে যায়।</string>
     <string name="content_downloads_reason_account_busy">অ্যাকাউন্ট ব্যস্ত: অন্য একটি স্ট্রিম সংযোগটি ব্যবহার করছে</string>
     <string name="content_downloads_reason_refused">সার্ভার লিংকটি প্রত্যাখ্যান করেছে</string>
     <string name="content_downloads_reason_not_found">সার্ভারে এই ফাইলটি আর নেই</string>
@@ -378,4 +381,30 @@
     <string name="content_season_specials">বিশেষ পর্ব</string>
     <string name="content_poster_size">পোস্টারের আকার</string>
     <string name="content_vod_more_in"><xliff:g id="category">%1$s</xliff:g>-এ আরও</string>
+    <string name="content_check_theintrodb">TheIntroDB যাচাই করুন</string>
+    <string name="theintrodb_check_found">TheIntroDB-তে এগুলোর সময় আছে: <xliff:g id="parts">%1$s</xliff:g></string>
+    <string name="theintrodb_check_none">TheIntroDB এই শিরোনামটি চেনে, তবে এখনও এর সময় নেই।</string>
+    <string name="theintrodb_check_unlisted">TheIntroDB-তে এই শিরোনামটি এখনও নেই।</string>
+    <string name="theintrodb_check_no_tmdb">এই শিরোনামটি TMDB-এর সঙ্গে মেলানো হয়নি, তাই TheIntroDB যাচাই করা যাবে না। “TMDB নাম সেট করুন” এটি ঠিক করতে পারে।</string>
+    <string name="theintrodb_check_tmdb_id">TMDB আইডি <xliff:g id="id">%1$d</xliff:g></string>
+    <string name="files_title">ফাইল</string>
+    <string name="files_empty">এই ফোল্ডারে কোনো ভিডিও বা অডিও ফাইল নেই।</string>
+    <string name="files_folder_unavailable">এই ফোল্ডারটি খোলা যায়নি।</string>
+    <string name="files_modified">পরিবর্তনের তারিখ</string>
+    <string name="files_sort_ascending">ছোট থেকে বড়</string>
+    <string name="files_sort_descending">বড় থেকে ছোট</string>
+    <string name="files_delete_failed">এই ফাইলটি মুছতে পারেনি।</string>
+    <string name="files_manage">ফোল্ডার পরিচালনা</string>
+    <string name="files_places_none">এখনো কোনো ফোল্ডার যোগ করা হয়নি। ফাইল এই ডিভাইসের স্টোরেজ এবং প্রতিটি সার্ভারের শীর্ষ স্তর দেখায়।</string>
+    <string name="files_add_folder">ফোল্ডার যোগ করুন</string>
+    <string name="files_add_this_folder">এই ফোল্ডারটি যোগ করুন</string>
+    <string name="files_folder_added">যোগ করা হয়েছে</string>
+    <string name="files_add_jellyfin">Jellyfin সার্ভার যোগ করুন</string>
+    <string name="files_no_subfolders">এখানে কোনো ফোল্ডার নেই।</string>
+    <string name="files_select_all">সব নির্বাচন করুন</string>
+    <string name="files_select_none">নির্বাচন মুছুন</string>
+    <plurals name="files_add_selected">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> টি ফোল্ডার যোগ করুন</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> টি ফোল্ডার যোগ করুন</item>
+    </plurals>
 </resources>

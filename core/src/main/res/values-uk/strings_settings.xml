@@ -117,6 +117,8 @@
     <string name="settings_remote_action_page_last">Сторінка до останніх елементів</string>
     <string name="settings_remote_action_jump_first">Перейти до першого елемента</string>
     <string name="settings_remote_action_jump_last">Перейти до останнього елемента</string>
+    <string name="settings_remote_action_toggle_favorite">Додати в обране або прибрати</string>
+    <string name="settings_remote_action_record_or_download">Записати або завантажити</string>
     <string name="settings_large_skips_warning">Великі пропуски проскакують короткі списки й можуть здаватися стрибкоподібними на слабких телевізорах.</string>
     <string name="settings_weather">Погода</string>
     <string name="settings_show_weather">Показувати погоду</string>
@@ -142,6 +144,7 @@
     <string name="settings_allowance_minute">Хвилина</string>
     <string name="settings_allowance_hour">Година</string>
     <string name="settings_allowance_day">День</string>
+    <string name="settings_allowance_unlimited">Без денного ліміту</string>
     <plurals name="settings_allowance_value">
         <item quantity="one">Залишилося <xliff:g id="remaining">%1$d</xliff:g> / <xliff:g id="limit">%2$d</xliff:g></item>
         <item quantity="few">Залишилося <xliff:g id="remaining">%1$d</xliff:g> / <xliff:g id="limit">%2$d</xliff:g></item>
@@ -293,7 +296,7 @@
     <string name="settings_preview_on_ok_description">OK відтворює канал у перегляді, повторне OK відкриває його на весь екран</string>
     <string name="settings_mini_player_root">Мініплеєр</string>
     <string name="settings_mini_player_root_description">Розмір і позиція закріпленого мініплеєра</string>
-    <string name="settings_prefer_sdr_description">Коли потік пропонує і SDR, і HDR, відтворювати SDR: для телевізора, де HDR виглядає вицвілим або надто темним. Потік лише з HDR залишається HDR. Лише ExoPlayer.</string>
+    <string name="settings_prefer_sdr_description">Коли потік пропонує і SDR, і HDR, відтворювати SDR: для телевізора, де HDR виглядає вицвілим або надто темним. Потік лише з HDR залишається HDR. Працює в ExoPlayer та mpv.</string>
     <string name="settings_pip_on_leave">Картинка в картинці при виході із застосунку</string>
     <string name="settings_pip_on_leave_description">Продовжувати відео в невеликому вікні, коли ви натискаєте «Додому»</string>
     <string name="settings_auto_frame_rate_films">Автоматична частота кадрів для фільмів і серіалів</string>
@@ -304,6 +307,8 @@
     <string name="settings_afr_pause_description">Лише для фільмів. Коли телевізор має повторно синхронізуватися з новим режимом екрана, фільм чекає цей час, щоб початок не загубився за чорним екраном. Плавне перемикання ніколи не робить паузи.</string>
     <string name="settings_afr_resolution">Підлаштовувати роздільну здатність</string>
     <string name="settings_afr_resolution_description">Лише для фільмів. Коли режим екрана змінюється для фільму, телевізор також перемикається на його роздільну здатність — 1080p для HD-фільму на 4K-телевізорі — але ніколи не вище за ту, з якої почав. Вимкнено: роздільна здатність не змінюється, а телевізор її масштабує, що зазвичай дає кращу картинку.</string>
+    <string name="settings_free_frame_timing">Вільна подача кадрів</string>
+    <string name="settings_free_frame_timing_description">Для зображення, яке смикається в ExoPlayer, але плавне в mpv. Зазвичай ExoPlayer підлаштовує кожен кадр під частоту оновлення, яку Android повідомляє для екрана. Деякі телевізори показують відео з іншою частотою — 50 Гц, коли Android повідомляє 60 Гц, — і там кадри тримаються на екрані нерівний час, тож рух смикається. Увімкнено: ExoPlayer показує кожен кадр у його власний час. Якщо нічого не змінюється, залиште вимкненим. Діє з наступного каналу чи фільму.</string>
     <string name="settings_auto_frame_rate_warning_suffix">Не рекомендується на цьому телевізорі: до Android 12 частоту не можна змінити плавно.</string>
     <string name="settings_auto_frame_rate_warning_title">Не рекомендується на цьому телевізорі</string>
     <string name="settings_auto_frame_rate_warning_title_mobile">Не рекомендується на цьому пристрої</string>
@@ -532,9 +537,9 @@
     <string name="settings_reset_saved_volume_confirm">Скинути збережену гучність?</string>
     <string name="settings_reset_saved_volume_confirm_description">Кожен канал, фільм і епізод повернеться до типової гучності. Збережений масштаб зберігається. Окремий масштаб завжди можна задати знову з плеєра.</string>
     <string name="settings_reset_saved_audio_delay">Скинути збережену синхронізацію звуку</string>
-    <string name="settings_reset_saved_audio_delay_description">Вибір «Запам’ятати цю затримку» в плеєрі зберігає синхронізацію звуку для цього каналу, фільму чи епізоду. Скидання змушує все знову дотримуватися налаштування вище.</string>
+    <string name="settings_reset_saved_audio_delay_description">Спільне для всіх профілів. Вибір «Запам’ятати цю затримку» в плеєрі зберігає синхронізацію звуку для цього каналу, фільму чи епізоду. Скидання змушує все знову дотримуватися налаштування вище.</string>
     <string name="settings_reset_saved_audio_delay_confirm">Скинути збережену синхронізацію звуку?</string>
-    <string name="settings_reset_saved_audio_delay_confirm_description">Кожен канал, фільм і епізод повернеться до синхронізації звуку вище. Збережені масштаб і гучність зберігаються. Окремі значення завжди можна задати знову з плеєра.</string>
+    <string name="settings_reset_saved_audio_delay_confirm_description">Спільне для всіх профілів. Кожен канал, фільм і епізод повернеться до синхронізації звуку вище. Збережені масштаб і гучність зберігаються. Окремі значення завжди можна задати знову з плеєра.</string>
     <string name="settings_seek_step">Крок перемотки</string>
     <string name="settings_seek_step_description">На скільки перемотка вперед і назад стрибає у фільмі чи епізоді.</string>
     <string name="settings_vod_buffer">Буфер фільмів</string>
@@ -1079,7 +1084,7 @@
     <string name="settings_move_category_keep">Залишити також у «<xliff:g id="name">%1$s</xliff:g>»</string>
     <string name="settings_move_category_action">Перемістити</string>
     <string name="settings_dns_description">Використовувати власний DNS-сервер для пошуку доменів</string>
-    <string name="settings_dns_toggle_description">Розв’язувати всі запити доменів OwnTV через власний DNS-сервер.</string>
+    <string name="settings_dns_toggle_description">Використовувати власний DNS для OwnTV і ExoPlayer. mpv використовує системний DNS.</string>
     <string name="settings_dns_use_custom">Використовувати власний DNS</string>
     <string name="settings_dns_server_missing">Власний DNS увімкнено, але сервер не налаштовано. Введіть адресу сервера й виберіть «Зберегти» або вимкніть цю опцію.</string>
     <string name="settings_dns_server">DNS-сервер</string>
@@ -1223,6 +1228,16 @@
     <string name="settings_data_saver">Економія трафіку</string>
     <string name="settings_data_saver_description">Не передавати потік через мобільний інтернет</string>
     <string name="settings_gesture_sensitivity">Чутливість жестів</string>
+    <string name="settings_swipe_sideways_live">Проведення вліво чи вправо в ТБ наживо</string>
+    <string name="settings_swipe_sideways_live_description">Перемотування архівом або перехід на попередній чи наступний канал</string>
+    <string name="settings_swipe_sideways_seek">Перемотування назад і вперед</string>
+    <string name="settings_swipe_sideways_channel">Попередній або наступний канал</string>
+    <string name="settings_swipe_down">Проведення вниз</string>
+    <string name="settings_swipe_down_description">Зменшити плеєр або відкрити список каналів у ТБ наживо</string>
+    <string name="settings_swipe_down_mini_player">Мініплеєр</string>
+    <string name="settings_swipe_down_channels">Список каналів</string>
+    <string name="settings_swipe_levels">Яскравість і гучність проведенням</string>
+    <string name="settings_swipe_levels_description">Проводьте біля лівого краю для яскравості та біля правого — для гучності</string>
     <string name="settings_downloads_wifi_only">Завантажувати лише через Wi-Fi</string>
     <string name="settings_downloads_wifi_only_description">Чекати на Wi-Fi замість використання мобільного інтернету</string>
     <string name="settings_mini_player_style_description">Як відтворення слідує за вами під час перегляду</string>
@@ -1552,6 +1567,7 @@
     <string name="settings_line_zoom">Формат і масштаб на початку відтворення</string>
     <string name="settings_line_saved_zoom">Масштаб, який ви змінили в плеєрі</string>
     <string name="settings_line_films_only">Лише фільми</string>
+    <string name="settings_line_free_frame_timing">Якщо ExoPlayer смикається, а mpv ні</string>
     <string name="settings_line_volume">Понад 100%% тихі потоки підсилюються</string>
     <string name="settings_line_saved_volume">Гучність, яку ви змінили в плеєрі</string>
     <string name="settings_line_surround">5.1 і 7.1 так, як їх отримує телевізор</string>
@@ -1560,7 +1576,7 @@
     <string name="settings_line_leveling">Кожен канал з однаковою гучністю</string>
     <string name="settings_line_audio_sync">Зсув звуку раніше чи пізніше</string>
     <string name="settings_line_output_audio_delay">Додаткова затримка для виходу, що відтворює зараз</string>
-    <string name="settings_line_saved_audio_sync">Затримки, які ви запам’ятали в плеєрі</string>
+    <string name="settings_line_saved_audio_sync">Спільне для всіх профілів</string>
     <string name="settings_line_audio_lang">Відтворює цю доріжку, коли вона є в потоці</string>
     <string name="settings_line_sub_lang">Вмикати субтитри цією мовою</string>
     <string name="settings_line_sub_style">Розмір, колір, позиція, фон</string>
@@ -1593,7 +1609,7 @@
     <string name="settings_line_measured_stats">К/с, бітрейт і пропущені кадри наживо</string>
     <string name="settings_line_logging">Повний журнал для звітів про помилки</string>
     <string name="settings_help_profiles">Кожен глядач має власне обране, історію перегляду, точки продовження й рядки головної. Дитячий режим показує лише дозволені вами категорії; PIN-код не дає нікому іншому відкрити профіль.</string>
-    <string name="settings_help_playlists">Додайте плейлист із посилання, входу Xtream, порталу Stalker чи файлу, синхронізуйте його знову або видаліть.</string>
+    <string name="settings_help_playlists">Додайте плейлист із посилання, входу Xtream, порталу Stalker, сервера Jellyfin чи файлу, синхронізуйте його знову або видаліть.</string>
     <string name="settings_help_epg_sources">Додайте стрічку програми передач XMLTV за її посиланням, оновіть її або видаліть. Стрічки заповнюють програму передач і рядки передач у ТБ наживо.</string>
     <string name="settings_help_guide_days">На скільки днів уперед програма передач зберігає передачі. Менше днів прискорює оновлення програми й зменшує базу даних.</string>
     <string name="settings_help_catchup_timezone">Архів відтворює передачі з архіву вашого провайдера. «Автоматично» використовує часовий пояс, який повідомляє провайдер, або власний годинник телевізора, якщо він його не повідомляє; виберіть фіксований зсув UTC, якщо архів і далі починається в хибний час. Тут також вибирають, який плеєр використовує архів.</string>
@@ -1716,9 +1732,8 @@
     </plurals>
     <string name="settings_line_add_from_phone">Заповніть форму в браузері на іншому пристрої</string>
     <string name="settings_add_type_here">Ввести тут</string>
-    <string name="settings_line_add_type_here">Xtream, M3U або Stalker пультом</string>
+    <string name="settings_line_add_type_here">Xtream, M3U, Stalker або Jellyfin пультом</string>
     <string name="settings_help_add_from_phone">Відкрийте адресу або відскануйте код у браузері на будь-якому пристрої в тій самій мережі Wi-Fi — телефоні, комп’ютері чи іншому телевізорі — заповніть там свій плейлист і надішліть сюди. Набагато швидше, ніж вводити URL пультом.</string>
-    <string name="settings_help_add_type_here">Введіть вхід Xtream, адресу M3U або портал Stalker пультом, потім запустіть імпорт з панелі.</string>
     <string name="settings_remote_waiting">Очікування іншого пристрою</string>
     <string name="settings_remote_nothing_yet">Поки нічого не отримано</string>
     <string name="settings_remote_new_pin">Новий PIN-код</string>
@@ -1730,7 +1745,7 @@
     <string name="settings_help_edit_from_phone">Відкриває цей плейлист у браузері на телефоні, планшеті чи комп’ютері в тій самій мережі Wi-Fi. Паролі, MAC-адреси й адреси плейлистів M3U там ніколи не показуються: залиште їх порожніми, щоб зберегти. Те, що ви надсилаєте, заповнює цей екран, і нічого не змінюється, доки ви не натиснете «Зберегти».</string>
     <string name="settings_key_stop_back">Зупинити й повернутися</string>
     <string name="settings_source_type">Тип</string>
-    <string name="settings_line_source_type">Xtream, M3U або портал Stalker</string>
+    <string name="settings_line_source_type">Xtream, M3U, портал Stalker, Jellyfin, WebDAV або SMB</string>
     <string name="settings_choose_local_file">Вибрати локальний файл…</string>
     <string name="settings_line_local_file">.m3u або .m3u8 на цьому телевізорі</string>
     <string name="settings_form_optional">Необов’язково</string>
@@ -1791,7 +1806,7 @@
     <string name="settings_line_guide_size_mobile">Скільки часу сітка показує одразу</string>
     <string name="settings_line_download_folder_mobile">Куди потрапляють фільми, епізоди й записи</string>
     <string name="settings_help_add_from_phone_mobile">Відкрийте адресу або відскануйте код у браузері на будь-якому пристрої в тій самій мережі Wi-Fi — комп’ютері, планшеті чи телевізорі — заповніть там свій плейлист і надішліть сюди. Набагато швидше, ніж вводити URL на телефоні.</string>
-    <string name="settings_line_add_type_here_mobile">Xtream, M3U або Stalker</string>
+    <string name="settings_line_add_type_here_mobile">Xtream, M3U, Stalker або Jellyfin</string>
     <string name="setup_local_file_hint_mobile">.m3u або .m3u8 на цьому телефоні</string>
     <plurals name="settings_sources_count">
         <item quantity="one"><xliff:g id="count">%1$d</xliff:g> джерело</item>
@@ -1823,7 +1838,7 @@
         <item quantity="other"><xliff:g id="count">%1$d</xliff:g> приховано</item>
     </plurals>
     <string name="settings_line_quick_channel_numbers_mobile">Введіть номер, щоб перемкнути</string>
-    <string name="settings_line_playlists_mobile">Додавайте, синхронізуйте знову чи видаляйте M3U / Xtream / Stalker</string>
+    <string name="settings_line_playlists_mobile">Додавайте, синхронізуйте знову чи видаляйте M3U / Xtream / Stalker / Jellyfin</string>
     <string name="settings_line_accent_mobile">Тонує кнопки, виділення й панелі всюди</string>
     <string name="settings_line_glass_bg_mobile">Матові панелі й аркуші, фонове зображення</string>
     <string name="settings_line_popup_size_mobile">Масштаб аркушів і меню без зміни їхнього тексту</string>
@@ -1859,4 +1874,35 @@
         <item quantity="many">архів на <xliff:g id="count">%1$s</xliff:g></item>
         <item quantity="other">архів на <xliff:g id="count">%1$s</xliff:g></item>
     </plurals>
+    <string name="settings_skip_group">Пропуск заставки й титрів</string>
+    <string name="settings_skip_intro">Заставка</string>
+    <string name="settings_skip_recap">Переказ</string>
+    <string name="settings_skip_credits">Фінальні титри</string>
+    <string name="settings_skip_preview">Анонс</string>
+    <string name="settings_line_skip_part">Вимк., кнопка або автоматичний пропуск</string>
+    <string name="settings_skip_part_description">Що відбувається, коли йде ця частина. Час береться з TheIntroDB, ним діляться глядачі, для фільмів і серій, зіставлених із даними про фільми й серіали.</string>
+    <string name="settings_skip_mode_button">Показувати кнопку</string>
+    <string name="settings_skip_mode_auto">Пропускати автоматично</string>
+    <string name="settings_skip_button_show">Кнопка пропуску</string>
+    <string name="settings_line_skip_button_show">Скільки кнопка лишається на екрані</string>
+    <string name="settings_skip_button_start">Перші 10 секунд</string>
+    <string name="settings_skip_button_start_30">Перші 30 секунд</string>
+    <string name="settings_skip_button_whole">Усю частину</string>
+    <string name="settings_theintrodb_account">Обліковий запис TheIntroDB</string>
+    <string name="settings_line_theintrodb">Необов’язковий ключ для більшої кількості запитів</string>
+    <string name="settings_theintrodb_api_key">API-ключ TheIntroDB</string>
+    <string name="settings_theintrodb_key_steps">Не обов’язковий: час працює й без ключа. Щоб використати власний, увійдіть на theintrodb.org, відкрийте «Docs» і скопіюйте «Your API Key».</string>
+    <string name="settings_theintrodb_check">Перевірити ключ</string>
+    <string name="settings_theintrodb_connected">Під’єднано · надіслано: <xliff:g id="count">%1$d</xliff:g></string>
+    <string name="settings_theintrodb_no_key">Без ключа · безкоштовний ліміт цієї мережі</string>
+    <string name="settings_theintrodb_invalid">Ключ не прийнято</string>
+    <string name="settings_theintrodb_unreachable">Не вдалося зв’язатися з TheIntroDB</string>
+    <string name="settings_theintrodb_key_received">Ключ TheIntroDB отримано</string>
+    <string name="settings_theintrodb_attribution">Час для пропуску надають TheIntroDB і його спільнота. Цей продукт не схвалено TheIntroDB.</string>
+    <string name="settings_heading_metadata">Метадані</string>
+    <string name="settings_tmdb">TMDB</string>
+    <string name="settings_theintrodb">TheIntroDB</string>
+    <string name="settings_theintrodb_root_description">Пропуск заставки, переказу й титрів</string>
+    <string name="settings_theintrodb_contribute">У TheIntroDB є не всі фільми й серіали: час додають глядачі. Якщо чогось бракує, ви можете додати самі — увійдіть на theintrodb.org і надішліть час, і кнопка пропуску з’явиться в усіх.</string>
+    <string name="settings_verify_mpv_certificates">Перевіряти сертифікати в mpv</string>
 </resources>

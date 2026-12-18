@@ -172,6 +172,9 @@ interface LiveEngines {
     /** The Stalker re-resolve hook, installed on both engines, or cleared with null. */
     fun setReconnectProvider(provider: ReconnectUrlProvider?)
 
+    /** Whether ExoPlayer may give a slideshow up to another engine (see [LivePreviewEngine.slideshowHandOff]). */
+    fun setSlideshowHandOff(check: () -> Boolean) {}
+
     /** How far into its current stream the live engine on screen is — for a saved copy's clock. */
     fun positionMs(onExo: Boolean): Long = 0L
 }
@@ -257,6 +260,10 @@ class EnginePair(private val exo: LivePreviewEngine, private val mpv: OwnTVPlaye
     override fun setReconnectProvider(provider: ReconnectUrlProvider?) {
         exo.reconnectUrlProvider = provider
         mpv.reconnectUrlProvider = provider
+    }
+
+    override fun setSlideshowHandOff(check: () -> Boolean) {
+        exo.slideshowHandOff = check
     }
 
     override fun positionMs(onExo: Boolean): Long = if (onExo) exo.livePositionMs() else mpv.position.value

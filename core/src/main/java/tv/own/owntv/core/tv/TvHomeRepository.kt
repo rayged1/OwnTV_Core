@@ -117,7 +117,7 @@ class TvHomeRepository(
 
     suspend fun publishMovieProgress(profileId: Long, movieId: Long, positionMs: Long, durationMs: Long) = withContext(Dispatchers.IO) {
         val enabled = settings.androidTvHomeEnabled.first()
-        if (profileId < 0 || !enabled) {
+        if (profileId < 0 || !enabled || !settings.savesHistory(profileId, MediaType.MOVIE)) {
             logD("publishMovieProgress skip profile=$profileId enabled=$enabled movieId=$movieId positionMs=$positionMs durationMs=$durationMs")
             return@withContext
         }
@@ -127,7 +127,7 @@ class TvHomeRepository(
 
     suspend fun publishEpisodeProgress(profileId: Long, episodeId: Long, positionMs: Long, durationMs: Long) = withContext(Dispatchers.IO) {
         val enabled = settings.androidTvHomeEnabled.first()
-        if (profileId < 0 || !enabled) {
+        if (profileId < 0 || !enabled || !settings.savesHistory(profileId, MediaType.EPISODE)) {
             logD("publishEpisodeProgress skip profile=$profileId enabled=$enabled episodeId=$episodeId positionMs=$positionMs durationMs=$durationMs")
             return@withContext
         }

@@ -42,6 +42,21 @@ class ExternalPlayerLauncher(private val context: Context) {
         httpHeaders: String? = null,
         /** Where to start, in ms — the item's saved resume point; 0 plays from the beginning. */
         startPositionMs: Long = 0L,
+    ): Boolean = launch(url, title, subtitle, userAgent, httpHeaders, startPositionMs, audio = false)
+
+    fun launchLocal(file: tv.own.owntv.core.files.LocalFile): Boolean = launch(
+        file.location, file.title, null, null, null, 0,
+        audio = file.kind == tv.own.owntv.core.files.LocalFileKind.AUDIO,
+    )
+
+    private fun launch(
+        url: String,
+        title: String?,
+        subtitle: String?,
+        userAgent: String?,
+        httpHeaders: String?,
+        startPositionMs: Long,
+        audio: Boolean,
     ): Boolean {
         val uri = uriFor(url)
         if (uri == null) {
@@ -53,7 +68,8 @@ class ExternalPlayerLauncher(private val context: Context) {
         // matched no activity at all and reported "no external player installed", even though the same
         // players happily took a movie's video/mp4. Falling back to `video/*`, and finally to the URI
         // with no type at all, gets live streams to the same players without touching the movie path.
-        for (mime in mimeCandidates(url)) {
+        val candidates = if (audio) listOf("audio/*", null) else mimeCandidates(url)
+        for (mime in candidates) {
             val intent = Intent(Intent.ACTION_VIEW)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_GRANT_READ_URI_PERMISSION)
             if (mime != null) intent.setDataAndType(uri, mime) else intent.data = uri

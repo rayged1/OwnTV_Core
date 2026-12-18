@@ -10,6 +10,8 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import tv.own.owntv.core.files.LocalFile
+import tv.own.owntv.core.files.LocalFileKind
 
 /**
  * The mpv engine driven end to end through [MpvCore]: what [OwnTVPlayer] does with mpv's END_FILE —
@@ -24,6 +26,56 @@ class MpvEngineTest {
     @Before
     fun setUp() {
         h = MpvHarness()
+    }
+
+    @Test
+    fun lateEndFromPreviousEntryCannotResetReplacement() {
+        h.playFilm(F1)
+        val old = h.core.entry
+        h.playFilm(F2)
+        val reset = h.player.surfaceResetToken.value
+        repeat(2) { h.core.taggedEnd(old) }
+        h.advance(OwnTVPlayer.CORE_RESET_SETTLE_MS + 100)
+        assertEquals(reset, h.player.surfaceResetToken.value)
+    }
+
+    @Test
+    fun lateLoadedCannotOpenReplacement() {
+        h.playFilm(F1)
+        val old = h.core.entry
+        h.playFilm(F2)
+        val reset = h.player.surfaceResetToken.value
+        h.core.taggedLoaded(old)
+        h.core.taggedEnd(h.core.entry)
+        h.advance(OwnTVPlayer.CORE_RESET_SETTLE_MS + 100)
+        assertTrue(h.player.surfaceResetToken.value > reset)
+    }
+
+    @Test
+    fun releaseInterruptsBlockedStopBeforeDestroy() {
+        h.playLive(A)
+        val old = h.core
+        val gate = java.util.concurrent.CountDownLatch(1)
+        old.holdStop = gate
+        try {
+            h.player.stop()
+            assertTrue(old.enteredStop.await(2, java.util.concurrent.TimeUnit.SECONDS))
+            h.player.release()
+            assertTrue(old.disposed.await(2, java.util.concurrent.TimeUnit.SECONDS))
+            assertEquals(1, old.stops)
+        } finally {
+            gate.countDown()
+        }
+    }
+
+    @Test
+    fun rejectedReplacementLeavesNoStopCredit() {
+        h.playLive(A)
+        h.opened()
+        h.core.rejectLoad = true
+        h.playLive(B)
+        val field = OwnTVPlayer::class.java.getDeclaredField("pendingStopEndFiles").apply { isAccessible = true }
+        assertEquals(0, (field.get(h.player) as PendingStopCredits).peek())
     }
 
     // --- END_FILE classification ------------------------------------------------------------------
@@ -89,6 +141,142 @@ class MpvEngineTest {
 
     // --- films ----------------------------------------------------------------------------------------
 
+    /** The next-episode card and the end-credits card read this title; without it neither appears. */
+    @Test
+    fun episodeQueueNamesTheNextEpisode() {
+        val episodes = listOf("S1 E1", "S1 E2").map { PlaylistItem("http://example.test/$it.mkv", MediaMeta(title = it)) }
+        h.player.playEpisodes(episodes, startIndex = 0)
+        h.settle()
+        assertEquals("S1 E2", h.player.nextUpTitle.value)
+
+        h.player.next()
+        h.settle()
+        assertEquals(null, h.player.nextUpTitle.value)
+    }
+
+    /** A video after a track leaves the audio-only mode the track switched on, with no help from the app. */
+    @Test
+    fun videoAfterAnAudioTrackLeavesAudioOnly() {
+        val file = LocalFile("/music/track.mp3", "track.mp3", LocalFileKind.AUDIO)
+        h.player.playEpisodes(listOf(PlaylistItem(file.location, MediaMeta(title = "track", kind = MediaKind.AUDIO, localFile = file))), 0)
+        h.settle()
+        assertTrue(h.player.audioOnly.value)
+
+        h.player.playEpisodes(listOf(PlaylistItem("http://example.test/film.mkv", MediaMeta(title = "film"))), 0)
+        h.settle()
+        assertFalse(h.player.audioOnly.value)
+    }
+
+    @Test
+    fun localAudioQueueContinuesWithoutAVideoSurface() {
+        val tracks = listOf("first.mp3", "second.flac").map { name ->
+            val file = LocalFile("/music/$name", name, LocalFileKind.AUDIO)
+            PlaylistItem(file.location, MediaMeta(title = file.title, kind = MediaKind.AUDIO, localFile = file))
+        }
+        h.player.detachSurface()
+        h.player.playEpisodes(tracks, startIndex = 0)
+        h.settle()
+        assertEquals(listOf(tracks[0].url), h.core.loads)
+        assertTrue(h.player.audioOnly.value)
+        assertTrue(h.player.audioOnlyMedia.value)
+        assertTrue(h.player.nav.value.hasNext)
+
+        h.player.next()
+        h.settle()
+        assertEquals(tracks.map { it.url }, h.core.loads)
+        assertEquals(tracks[1].meta, h.player.currentMeta.value)
+        assertTrue(h.player.nav.value.hasPrev)
+        assertFalse(h.player.nav.value.hasNext)
+    }
+
+    @Test
+    fun localAudioAppliesShuffleAndRepeatAtNaturalEnd() {
+        val tracks = listOf("first.mp3", "second.flac", "third.m4a").map { name ->
+            val file = LocalFile("/music/$name", name, LocalFileKind.AUDIO)
+            PlaylistItem(file.location, MediaMeta(title = file.title, kind = MediaKind.AUDIO, localFile = file))
+        }
+        h.player.detachSurface()
+        h.player.playEpisodes(tracks, startIndex = 2)
+        h.player.toggleAudioShuffle()
+        h.player.cycleAudioRepeat()
+        h.settle()
+
+        val order = h.player.audioQueue.value.items
+        assertEquals(tracks[2].meta, order.first())
+        assertEquals(tracks.map { it.meta }.toSet(), order.toSet())
+
+        h.opened(positionSecs = 24, durationSecs = 25)
+        h.core.endFile(MpvEndFileReason.EOF)
+        h.advance(OwnTVPlayer.DECODER_RELEASE_MS + 100)
+        assertEquals(order[1], h.player.currentMeta.value)
+
+        h.player.cycleAudioRepeat()
+        h.opened(positionSecs = 24, durationSecs = 25)
+        h.core.endFile(MpvEndFileReason.EOF)
+        h.advance(OwnTVPlayer.DECODER_RELEASE_MS + 100)
+        assertEquals(order[1], h.player.currentMeta.value)
+        assertEquals(order[1].localFile?.location, h.core.loads.last())
+        assertEquals(3, h.core.loads.size)
+    }
+
+    @Test
+    fun localFileSuppressesMpvSubtitleDiscoveryForThatLoadOnly() {
+        val file = LocalFile("/movies/Film.mkv", "Film.mkv", LocalFileKind.VIDEO)
+        h.player.playEpisodes(listOf(PlaylistItem(file.location, MediaMeta(localFile = file))), startIndex = 0)
+        h.settle()
+        val localLoad = h.core.commands.last { it.first() == "loadfile" }
+        assertEquals(listOf("loadfile", file.location, "replace", "-1", "sub-auto=no"), localLoad)
+
+        h.playFilm(F1)
+        assertEquals(listOf("loadfile", F1), h.core.commands.last { it.first() == "loadfile" })
+    }
+
+    @Test
+    fun coldAudioSessionUsesNoVideoOutputUntilASurfaceIsAttached() {
+        h = MpvHarness(attachInitially = false)
+        val file = LocalFile("/music/Track.flac", "Track.flac", LocalFileKind.AUDIO)
+        h.player.playEpisodes(
+            listOf(PlaylistItem(file.location, MediaMeta(kind = MediaKind.AUDIO, localFile = file))),
+            startIndex = 0,
+        )
+        h.settle()
+        assertEquals("null", h.core.props["vo"])
+        assertEquals("no", h.core.props["vid"])
+
+        h.player.exitAudioOnly()
+        h.player.stop()
+        h.settle()
+        assertEquals("null", h.core.props["vo"])
+        assertEquals("auto", h.core.props["vid"])
+
+        h.recreateSurface()
+        h.playFilm(F1)
+        assertEquals("mediacodec_embed", h.core.props["vo"])
+        assertEquals(F1, h.core.loads.last())
+    }
+
+    @Test
+    fun lastLocalAudioItemPublishesItsCompletedPositionAndStopsPlaying() {
+        val file = LocalFile("/music/Track.flac", "Track.flac", LocalFileKind.AUDIO)
+        h.player.detachSurface()
+        h.player.playEpisodes(
+            listOf(PlaylistItem(file.location, MediaMeta(kind = MediaKind.AUDIO, localFile = file))),
+            startIndex = 0,
+        )
+        h.settle()
+        h.opened(positionSecs = 24, durationSecs = 25)
+        assertTrue(h.player.isPlaying.value)
+        h.core.endFile(MpvEndFileReason.EOF)
+        h.advance(OwnTVPlayer.DECODER_RELEASE_MS + 100)
+        assertFalse(h.player.isPlaying.value)
+        assertEquals(25_000L, h.player.position.value)
+        assertEquals(listOf(file.location), h.core.loads)
+        h.player.togglePlayPause()
+        h.settle()
+        assertTrue(h.player.isPlaying.value)
+        assertEquals(listOf(file.location, file.location), h.core.loads)
+    }
+
     @Test
     fun filmCutMidStreamReloadsOnceThenShowsLostConnection() {
         h.playFilm(F1)
@@ -136,7 +324,8 @@ class MpvEngineTest {
     fun aCatchUpAfterAHardResetStillDecodesInHardware() {
         h.player.play(C1, isArchive = true)
         h.settle()
-        assertEquals("an archive opens on the copy path", "mediacodec-copy", h.core.props["hwdec"])
+        assertEquals("an archive opens on the direct hardware path", "mediacodec", h.core.props["hwdec"])
+        assertEquals("mediacodec_embed", h.core.props["vo"])
         // A dead programme (HTTP 404): END_FILE before FILE_LOADED, and mpv is rebuilt.
         h.core.endFile(MpvEndFileReason.ERROR, -13)
         h.settle()
@@ -145,7 +334,7 @@ class MpvEngineTest {
         h.advance(OwnTVPlayer.CORE_RESET_SETTLE_MS + 100)
         h.recreateSurface()
         assertEquals(listOf(C2), h.core.loads)
-        assertEquals("the rebuilt core keeps the hardware decoder", "mediacodec-copy", h.core.props["hwdec"])
+        assertEquals("the rebuilt core keeps the hardware decoder", "mediacodec", h.core.props["hwdec"])
     }
 
     @Test
@@ -192,23 +381,34 @@ class MpvEngineTest {
     }
 
     @Test
-    fun aCatchUpLosingFramesOnTheCopyPathReopensOnceOnTheDirectPath() {
+    fun aCatchUpIsAsLongAsItsProgrammeNotAsMpvGuesses() {
+        // A raw TS archive has no length of its own: FFmpeg guesses one from the bitrate, and a 285 min
+        // programme showed 1045 min with 17 hours left on the scrub bar.
+        h.player.play(C1, isArchive = true, programmeLengthMs = 30 * 60_000L)
+        h.settle()
+        assertEquals(30 * 60_000L, h.player.duration.value)
+        h.opened(positionSecs = 0)
+        h.core.property("duration", 1045L * 60)
+        h.settle()
+        assertEquals("the programme's own length stays", 30 * 60_000L, h.player.duration.value)
+        // A film keeps the engine's length.
+        h.playFilm(F1)
+        h.opened(positionSecs = 0, durationSecs = 5400)
+        assertEquals(5_400_000L, h.player.duration.value)
+    }
+
+    @Test
+    fun aCatchUpLosingFramesOnTheDirectPathStaysThere() {
         h.player.play(C1, isArchive = true)
         h.settle()
         h.opened(positionSecs = 0)
-        h.core.props["hwdec-current"] = "mediacodec-copy"
+        h.core.props["hwdec-current"] = "mediacodec"
         h.core.props["container-fps"] = 25.0
-        // Five frames in every twenty-five lost, as the copy path did on an Android 11 TV.
-        playFor(seconds = 40, dropsPerSecond = 5) { h.core.loads.size > 1 }
-        assertEquals("reopened once, from the start", listOf(C1, C1), h.core.loads)
-        assertEquals("on the direct hardware path", "mediacodec", h.core.props["hwdec"])
-        assertEquals("mediacodec_embed", h.core.props["vo"])
-        // Still losing frames there: nowhere better to go, so it stays.
-        h.opened(positionSecs = 0)
-        h.core.props["frame-drop-count"] = 0
-        h.core.props["container-fps"] = 25.0
+        // The direct hardware path has nowhere better to go.
         playFor(seconds = 60, dropsPerSecond = 5)
-        assertEquals(listOf(C1, C1), h.core.loads)
+        assertEquals(listOf(C1), h.core.loads)
+        assertEquals(0, h.core.stops)
+        assertEquals("mediacodec", h.core.props["hwdec"])
     }
 
     @Test
@@ -216,11 +416,11 @@ class MpvEngineTest {
         h.player.play(C1, isArchive = true)
         h.settle()
         h.opened(positionSecs = 0)
-        h.core.props["hwdec-current"] = "mediacodec-copy"
+        h.core.props["hwdec-current"] = "mediacodec"
         h.core.props["container-fps"] = 50.0
         playFor(seconds = 60, dropsPerSecond = 1)
         assertEquals(listOf(C1), h.core.loads)
-        assertEquals("mediacodec-copy", h.core.props["hwdec"])
+        assertEquals("mediacodec", h.core.props["hwdec"])
     }
 
     @Test
@@ -228,7 +428,15 @@ class MpvEngineTest {
         h.player.play(C1, isArchive = true)
         h.settle()
         h.opened(positionSecs = 0)
+        // The direct decoder never engaged, so the programme reopens in software...
         h.core.props["hwdec-current"] = "no"
+        h.advance(OwnTVPlayer.DECODE_CHECK_MS + 500)
+        assertEquals("reopened in software, from the start", listOf(C1, C1), h.core.loads)
+        assertEquals("no", h.core.props["hwdec"])
+        // ...where it loses too many frames.
+        h.opened(positionSecs = 0)
+        h.core.props["hwdec-current"] = "no"
+        h.core.props["frame-drop-count"] = 0
         h.core.props["container-fps"] = 25.0
         playFor(seconds = 30, dropsPerSecond = 5) { h.core.stops > 0 }
         assertEquals("mpv let go of the programme", 1, h.core.stops)
@@ -259,6 +467,53 @@ class MpvEngineTest {
         assertTrue("and of the surface, for ExoPlayer", h.core.surfaceDetached)
         assertNull(h.player.error.value)
         assertFalse("the core is kept — it was not stuck", h.core.destroyed)
+    }
+
+    @Test
+    fun aRefusedSurfaceRebuildsTheCoreAndReopensTheChannel() {
+        h.playLive(A)
+        val first = h.core
+        first.refuseSurface = true
+        val resets = h.player.surfaceResetToken.value
+        h.recreateSurface()
+        assertTrue("the core that refused is destroyed", first.disposed.await(2, java.util.concurrent.TimeUnit.SECONDS))
+        assertEquals(resets + 1, h.player.surfaceResetToken.value)
+        h.recreateSurface()
+        h.advance(OwnTVPlayer.CORE_RESET_SETTLE_MS + 100)
+        assertEquals(2, h.cores.size)
+        assertEquals("the fresh core opens the same channel", listOf(A), h.core.loads)
+    }
+
+    @Test
+    fun aSecondRefusalAfterTheRebuildDoesNotRebuildAgain() {
+        h.playLive(A)
+        h.core.refuseSurface = true
+        h.player.mpvFactory = { FakeMpvCore().also { it.refuseSurface = true; h.cores += it } }
+        h.recreateSurface()
+        h.recreateSurface()
+        h.advance(OwnTVPlayer.CORE_RESET_SETTLE_MS + 100)
+        val resets = h.player.surfaceResetToken.value
+        h.advance(OwnTVPlayer.CORE_RESET_SETTLE_MS + 100)
+        assertEquals("one rebuild only", 2, h.cores.size)
+        assertEquals(resets, h.player.surfaceResetToken.value)
+        assertFalse(h.core.destroyed)
+    }
+
+    @Test
+    fun aFilmRefusedAgainAfterTheRebuildGoesToExoPlayer() {
+        h.playFilm(F1)
+        h.core.refuseSurface = true
+        h.player.mpvFactory = { FakeMpvCore().also { it.refuseSurface = true; h.cores += it } }
+        h.recreateSurface() // refused: the core is rebuilt
+        val resets = h.player.surfaceResetToken.value
+        h.recreateSurface() // the fresh core refuses too
+        val second = h.core
+        h.advance(OwnTVPlayer.CORE_RESET_SETTLE_MS + 100)
+        assertEquals(2, h.cores.size)
+        assertTrue("the second core is retired for ExoPlayer", second.destroyed)
+        // The reset's recreate plus the one that arms the ExoPlayer start.
+        assertEquals(resets + 2, h.player.surfaceResetToken.value)
+        assertNull(h.player.error.value)
     }
 
     private companion object {

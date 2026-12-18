@@ -108,6 +108,7 @@ val databaseModule = module {
     single { get<OwnTVDatabase>().favoriteDao() }
     single { get<OwnTVDatabase>().historyDao() }
     single { get<OwnTVDatabase>().progressDao() }
+    single { tv.own.owntv.core.files.LocalFileProgressStore(get<OwnTVDatabase>().localFileProgressDao()) }
     single { get<OwnTVDatabase>().contentOrderDao() }
     single { get<OwnTVDatabase>().playbackPrefsDao() }
     single { get<OwnTVDatabase>().playbackQuirkDao() }

@@ -29,7 +29,7 @@
     <string name="setup_get_started">Los geht’s</string>
     <string name="setup_display_size_title">Angenehm lesbar machen</string>
     <string name="setup_before_you_start">Bevor du beginnst</string>
-    <string name="setup_disclaimer">OwnTV ist ausschließlich ein Medienplayer. Die App enthält keine Sender, Wiedergabelisten oder Inhalte. Du bist selbst dafür verantwortlich, deine eigenen legal zugänglichen Xtream-, M3U- oder Stalker-Quellen hinzuzufügen.</string>
+    <string name="setup_disclaimer">OwnTV ist ausschließlich ein Medienplayer. Die App enthält keine Sender, Wiedergabelisten oder Inhalte. Du bist selbst dafür verantwortlich, deine eigenen legal zugänglichen Xtream-, M3U-, Stalker- oder Jellyfin-Quellen hinzuzufügen.</string>
     <string name="setup_i_understand">Ich verstehe</string>
     <string name="setup_set_up_owntv">OwnTV einrichten</string>
     <string name="setup_setup_choice_description">Beginnen Sie neu oder stellen Sie Ihre Profile, Wiedergabelisten und Favoriten aus einer Sicherungsdatei oder von einem anderen Gerät wieder her.</string>
@@ -94,7 +94,7 @@
     <string name="setup_edit_source">Quelle bearbeiten</string>
     <string name="setup_edit_from_phone">Von einem anderen Gerät bearbeiten</string>
     <string name="setup_edit_source_description">Aktualisiere die Angaben dieser Quelle oder ändere die Einstellung für die automatische Aktualisierung.</string>
-    <string name="setup_byo_source_description">OwnTV ist ein Player — füge deine eigene Xtream-, M3U- oder Stalker-Quelle hinzu.</string>
+    <string name="setup_byo_source_description">OwnTV ist ein Player — füge deine eigene Xtream-, M3U-, Stalker- oder Jellyfin-Quelle hinzu.</string>
     <string name="setup_xtream">Xtream</string>
     <string name="setup_m3u">M3U / M3U8</string>
     <string name="setup_stalker_mac">Stalker (MAC)</string>
@@ -112,6 +112,7 @@
     <string name="setup_playlist_example">http://…/playlist.m3u</string>
     <string name="setup_playlist_file_unavailable">Die Datei der Wiedergabeliste konnte nicht geöffnet werden. Wähle sie erneut aus; möglicherweise wurde sie verschoben.</string>
     <string name="setup_playlist_path_unsupported">Dieser lokale Pfad zur Wiedergabeliste wird nicht unterstützt.</string>
+    <string name="setup_invalid_address">Diese Adresse ist ungültig. Sie muss mit http:// oder https:// beginnen.</string>
     <string name="setup_local_file_choose">Lokale .m3u-/.m3u8-Datei auswählen…</string>
     <string name="setup_local_file_prefix">Lokale Datei: <xliff:g id="name">%1$s</xliff:g></string>
     <string name="setup_portal_url">Portal-URL</string>
@@ -178,6 +179,7 @@
     <string name="companion_saved_page_title">OwnTV — Gesendet</string>
     <string name="companion_saved_heading">An deinen TV gesendet ✓</string>
     <string name="companion_saved_source_body"><xliff:g id="name">%1$s</xliff:g> befindet sich jetzt auf dem Bildschirm „Quelle hinzufügen“ Ihres Fernsehers. Prüfen Sie dort die Angaben und drücken Sie auf der Fernbedienung „Importieren starten“.</string>
+    <string name="companion_saved_server_body"><xliff:g id="name">%1$s</xliff:g> befindet sich jetzt auf dem Bildschirm „Quelle hinzufügen“ Ihres Fernsehers. Prüfen Sie dort die Angaben und drücken Sie auf der Fernbedienung „Speichern“.</string>
     <string name="companion_saved_send_another">Weitere Quelle senden</string>
     <string name="companion_edit_page_title">OwnTV — Quelle bearbeiten</string>
     <string name="companion_edit_heading"><xliff:g id="name">%1$s</xliff:g> bearbeiten</string>

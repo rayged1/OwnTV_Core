@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <!-- Translators: Name of the Jellyfin playlist type in the add-playlist choices. Jellyfin is a product name; keep it as is. -->
+    <string name="setup_jellyfin">Jellyfin</string>
+    <!-- Translators: Button and title for signing in to Jellyfin with a short code instead of a password. Quick Connect is Jellyfin’s own name for this feature. -->
+    <string name="jellyfin_quick_connect">Quick Connect</string>
+    <!-- Translators: Shown beside the Quick Connect code while the app waits for it to be approved on another device. -->
+    <string name="jellyfin_quick_connect_help">Enter this code in Quick Connect on a device already signed in to Jellyfin.</string>
+    <!-- Translators: Heading above the Jellyfin libraries (folders such as Movies or Shows) the user can choose to sync. -->
+    <string name="jellyfin_libraries">Libraries</string>
+    <!-- Translators: Shown when the signed-in Jellyfin account has no libraries to sync. -->
+    <string name="jellyfin_no_libraries">This account has no libraries.</string>
+    <!-- Translators: Shown when signing in to the Jellyfin server fails. -->
+    <string name="jellyfin_sign_in_failed">Couldn’t sign in. Check the server address and sign-in details, then try again.</string>
+    <!-- Translators: Shown when the Jellyfin server is older than version 10.10. -->
+    <string name="jellyfin_version_required">Jellyfin 10.10 or later is required.</string>
+    <!-- Translators: Shown when the Jellyfin server refuses Quick Connect because its admin has switched it off. -->
+    <string name="jellyfin_quick_connect_disabled">Quick Connect is turned off on this server. Sign in with a username and password instead.</string>
+    <!-- Translators: Shown when editing a Jellyfin playlist and the user signs in as a different account than the one the playlist was made with. -->
+    <string name="jellyfin_account_mismatch">Sign in with the account originally used for this playlist.</string>
+    <!-- Translators: Shown when the Jellyfin server cannot play a title from this library. -->
+    <string name="jellyfin_playback_unavailable">Playback is currently unavailable for this Jellyfin library.</string>
+    <!-- Translators: Name of the music browser for a Jellyfin server. -->
+    <string name="jellyfin_music">Jellyfin music</string>
+    <!-- Translators: Filter for browsing music by artist. -->
+    <string name="jellyfin_music_artists">Artists</string>
+    <!-- Translators: Filter for albums recently added to the server. -->
+    <string name="jellyfin_music_recent">Recently added</string>
+    <!-- Translators: Question when the download server is unreachable. -->
+    <string name="download_server_offline_prompt">Your download server is offline. Continue downloading to this device?</string>
+    <!-- Translators: Download the file to this device instead of the server. -->
+    <string name="download_server_continue_locally">Continue locally</string>
+    <!-- Translators: Decline local download when the server is offline. -->
+    <string name="download_server_stop">Stop</string>
+    <!-- Translators: Filter for songs recently played in the Jellyfin music library. -->
+    <string name="jellyfin_music_recently_played">Recently played</string>
+    <!-- Translators: Title of the panel that asks where a download should be saved. -->
+    <string name="download_to_title">Download to</string>
+    <!-- Translators: Option: save the download on this TV or phone. -->
+    <string name="download_to_device">This device</string>
+    <!-- Translators: Line under “This device”: the download folder set in Settings. -->
+    <string name="download_to_device_summary">Your download folder</string>
+    <!-- Translators: Title of the list of saved download servers (network folders downloads can be saved to). -->
+    <string name="download_servers">Download servers</string>
+    <!-- Translators: Button that adds a new download server. -->
+    <string name="download_server_add">Add server</string>
+    <!-- Translators: Field label: the address of the network folder (a WebDAV address, such as https://server/dav). -->
+    <string name="download_server_address">WebDAV address</string>
+    <!-- Translators: Field label: an optional name for the download server. -->
+    <string name="download_server_name">Name (optional)</string>
+    <!-- Translators: Help line at the top of the form for adding a download server. WebDAV, rclone, Nextcloud and Jellyfin are product or protocol names; keep them as they are. -->
+    <string name="download_server_help">Downloads are saved into a WebDAV folder your account can write to, such as rclone, Nextcloud or a NAS. A Jellyfin address can’t be used here: Jellyfin only plays.</string>
+    <!-- Translators: Warning under the address field when it starts with http:// and a username is set. -->
+    <string name="download_server_plain_http">This address starts with http://, so the password travels unencrypted. Use https:// if the server supports it.</string>
+    <!-- Translators: Shown when the server address cannot be used. -->
+    <string name="download_server_bad_address">Enter a full address, such as https://server/dav.</string>
+    <!-- Translators: Shown when the download server rejects the username or password. -->
+    <string name="download_server_auth_failed">The server didn’t accept this username or password.</string>
+    <!-- Translators: Shown when the account may not write to the chosen folder on the download server. -->
+    <string name="download_server_no_permission">This account can’t write to that folder on the server.</string>
+    <!-- Translators: Shown when the download server has no free space. -->
+    <string name="download_server_full">The server has no space left.</string>
+    <!-- Translators: Shown when the folder on the download server is missing or cannot be used. -->
+    <string name="download_server_no_folder">That folder isn’t available on the server.</string>
+    <!-- Translators: Shown in the list of download servers when none has been added. -->
+    <string name="download_server_none">No download servers yet.</string>
+    <!-- Translators: Confirmation before a download server is removed. %1$s is its name. -->
+    <string name="download_server_remove_confirm">Remove <xliff:g id="server">%1$s</xliff:g>? Downloads still going to it will stop.</string>
+    <!-- Translators: Name shown for the top folder of a download server while browsing its folders. -->
+    <string name="download_server_top_folder">Top folder</string>
+    <!-- Translators: Heading in the playlist switcher above Jellyfin servers, after the ordinary playlists. -->
+    <string name="content_media_servers">Media servers</string>
+    <!-- Translators: Action on a Jellyfin playlist whose sign-in was removed: sign in to the server again. -->
+    <string name="jellyfin_sign_in">Sign in</string>
+    <!-- Translators: Action on a Jellyfin playlist: sign out of the server (the playlist stays, without its sign-in). -->
+    <string name="jellyfin_sign_out">Sign out</string>
+    <!-- Translators: Hint under the Jellyfin username and password on the Companion web page (opened on a phone or computer to send a playlist to the TV). -->
+    <string name="companion_jellyfin_quick_connect_hint">Leave the username and password empty to sign in with Quick Connect on the TV instead.</string>
+    <!-- Translators: Second line of the “You’re offline” bar, shown when a Jellyfin playlist exists: a Jellyfin server on the home network is reached without the internet. -->
+    <string name="content_offline_banner_home_server">Your Jellyfin server on the home network, downloads and files on this device still play.</string>
+    <!-- Translators: Name of the WebDAV server type in Settings › Sources (a network folder used for downloads and Files). WebDAV is a protocol name; keep it as is. -->
+    <string name="setup_webdav">WebDAV</string>
+    <!-- Translators: Group heading in Settings › Sources above Xtream, M3U and Stalker playlists. -->
+    <string name="settings_sources_online">Online playlists</string>
+    <!-- Translators: Group heading in Settings › Sources above Jellyfin and WebDAV servers (servers the user runs, usually at home). -->
+    <string name="settings_sources_home">Home servers</string>
+    <!-- Translators: Button that adds a WebDAV server in Settings › Sources. WebDAV is a protocol name; keep it as is. -->
+    <string name="settings_sources_add_webdav">Add WebDAV server</string>
+    <!-- Translators: Line under a WebDAV server in Settings › Sources: what it is used for. -->
+    <string name="settings_sources_webdav_use">Downloads and Files</string>
+    <!-- Translators: Switch on a WebDAV or SMB server: it is only browsed and played, never written to. -->
+    <string name="server_read_only">Read only</string>
+    <!-- Translators: Error when an SMB server cannot sign or encrypt the connection as its address (smb:// or smb3://) requires. -->
+    <string name="server_protection_failed">SMB protection unavailable</string>
+    <!-- Translators: Note in the download folder picker: a recording to a server is first written on the device, then uploaded. -->
+    <string name="recording_staging">Recordings use device space before upload.</string>
+    <!-- Translators: Row in the server form that switches the address between WebDAV, SMB and encrypted SMB (the lock). Protocol names; keep them as is. -->
+    <string name="server_protocols">WebDAV · SMB · SMB3 🔒</string>
+    <!-- Translators: Example addresses under the protocol row. Keep them exactly as written. -->
+    <string name="server_protocol_examples">https://server/dav · smb://host/share · smb3://host/share</string>
+    <!-- Translators: Name of the SMB server type in Add source (Windows file sharing). SMB is a protocol name; keep it as is. -->
+    <string name="setup_smb">SMB</string>
+    <!-- Translators: Help under the address of an SMB server in Add source. Keep smb://host/share, smb://, smb3:// and DOMAIN\\user exactly as written. -->
+    <string name="setup_smb_help">Address: smb://host/share, optionally followed by a folder. smb:// signs the connection; smb3:// also encrypts it. For a domain account, type DOMAIN\\user.</string>
+    <!-- Translators: Help under the Read only switch of a WebDAV or SMB server in Add source. -->
+    <string name="server_read_only_help">Read-only servers are for browsing and playing. Switch it off for a server that should receive downloads and recordings.</string>
+</resources>

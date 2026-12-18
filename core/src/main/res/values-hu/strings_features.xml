@@ -11,6 +11,8 @@
     <string name="profiles_kids_description">Egyszerűsített, biztonságos böngészés</string>
     <string name="profiles_allow_downloads">Letöltések engedélyezése</string>
     <string name="profiles_allow_downloads_description">Kikapcsolva ennél a profilnál minden letöltés gomb rejtve marad</string>
+    <string name="profiles_save_history">Megtekintési előzmények mentése</string>
+    <string name="profiles_save_history_description">Kikapcsolva a profil által nézett tartalmak nem kerülnek az Előzmények és a Folytatás közé. A folytatási pontok továbbra is mentődnek</string>
     <string name="profiles_remove_pin">PIN-zár eltávolítása</string>
     <string name="profiles_no_pin">Ez a profil PIN-kód nélkül nyílik meg</string>
     <string name="profiles_change_pin">PIN módosítása (üresen hagyva marad a régi)</string>
@@ -219,6 +221,7 @@
     <string name="recording_scheduled_for">Rögzíti: <xliff:g id="time">%1$s</xliff:g></string>
     <string name="recording_badge">REC</string>
     <string name="recording_pill_line"><xliff:g id="title">%1$s</xliff:g> rögzítése</string>
+    <string name="recording_stopped_named">Felvétel leállítva: <xliff:g id="title">%1$s</xliff:g></string>
     <string name="recording_pill_line_locked">Rögzítés zárolt kategóriából</string>
     <string name="recording_clash_with">Ütközik ezzel: <xliff:g id="programme">%1$s</xliff:g></string>
     <string name="recording_settings_group">Felvétel</string>

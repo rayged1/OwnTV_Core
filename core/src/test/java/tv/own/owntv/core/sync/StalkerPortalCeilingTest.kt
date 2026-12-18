@@ -126,6 +126,13 @@ class StalkerPortalCeilingTest {
         assertEquals("never longer than a minute", 60_000, StalkerSyncer.backoffMs(1, 600_000, 0.5))
     }
 
+    /** A portal that sends `Retry-After: 0` with every 429 is not asked again at once. */
+    @Test
+    fun aShorterWaitThanOurOwnIsNotTaken() {
+        assertEquals(3_000, StalkerSyncer.backoffMs(1, 0, 0.5))
+        assertEquals(6_000, StalkerSyncer.backoffMs(2, 1_000, 0.5))
+    }
+
     // ---- a strict portal end to end ----
 
     /**

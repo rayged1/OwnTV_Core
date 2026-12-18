@@ -11,6 +11,8 @@
     <string name="profiles_kids_description">ലളിതവും സുരക്ഷിതവുമായ ബ്രൗസിംഗ്</string>
     <string name="profiles_allow_downloads">ഡൗൺലോഡുകൾ അനുവദിക്കുക</string>
     <string name="profiles_allow_downloads_description">ഓഫാക്കിയാൽ ഈ പ്രൊഫൈലിൽ എല്ലാ ഡൗൺലോഡ് ബട്ടണുകളും മറയ്ക്കും</string>
+    <string name="profiles_save_history">കണ്ടവയുടെ ചരിത്രം സംരക്ഷിക്കുക</string>
+    <string name="profiles_save_history_description">ഓഫാക്കിയാൽ ഈ പ്രൊഫൈൽ കാണുന്നവ കണ്ടവയുടെ ചരിത്രത്തിലും കാണുന്നത് തുടരുക എന്നതിലും വരില്ല. തുടരാനുള്ള സ്ഥാനങ്ങൾ ഇപ്പോഴും സംരക്ഷിക്കും</string>
     <string name="profiles_remove_pin">PIN ലോക്ക് നീക്കംചെയ്യുക</string>
     <string name="profiles_no_pin">ഈ പ്രൊഫൈൽ PIN ഇല്ലാതെ തുറക്കും</string>
     <string name="profiles_change_pin">PIN മാറ്റുക (ഒഴിഞ്ഞതായി വിട്ടാൽ നിലവിലുള്ളത് നിലനിർത്തും)</string>
@@ -219,6 +221,7 @@
     <string name="recording_scheduled_for"><xliff:g id="time">%1$s</xliff:g>-ന് റെക്കോർഡ് ചെയ്യും</string>
     <string name="recording_badge">REC</string>
     <string name="recording_pill_line"><xliff:g id="title">%1$s</xliff:g> റെക്കോർഡ് ചെയ്യുന്നു</string>
+    <string name="recording_stopped_named">റെക്കോർഡിംഗ് നിർത്തി: <xliff:g id="title">%1$s</xliff:g></string>
     <string name="recording_pill_line_locked">ലോക്ക് ചെയ്ത വിഭാഗത്തിൽ നിന്ന് റെക്കോർഡ് ചെയ്യുന്നു</string>
     <string name="recording_clash_with"><xliff:g id="programme">%1$s</xliff:g>-മായി ഏറ്റുമുട്ടുന്നു</string>
     <string name="recording_settings_group">റെക്കോർഡിംഗ്</string>

@@ -11,6 +11,8 @@
     <string name="profiles_kids_description">Navegação simplificada e segura</string>
     <string name="profiles_allow_downloads">Permitir downloads</string>
     <string name="profiles_allow_downloads_description">Desativado oculta todos os botões de download deste perfil</string>
+    <string name="profiles_save_history">Salvar histórico de exibição</string>
+    <string name="profiles_save_history_description">Desativado, o que este perfil assiste não aparece em Histórico nem em Continuar assistindo. Os pontos de retomada continuam salvos</string>
     <string name="profiles_remove_pin">Remover bloqueio por PIN</string>
     <string name="profiles_no_pin">Este perfil pode ser aberto sem PIN</string>
     <string name="profiles_change_pin">Alterar PIN (em branco = manter)</string>
@@ -229,6 +231,7 @@
     <string name="recording_scheduled_for">Vai gravar <xliff:g id="time">%1$s</xliff:g></string>
     <string name="recording_badge">REC</string>
     <string name="recording_pill_line">Gravando <xliff:g id="title">%1$s</xliff:g></string>
+    <string name="recording_stopped_named">Gravação parada: <xliff:g id="title">%1$s</xliff:g></string>
     <string name="recording_pill_line_locked">Gravando de uma categoria bloqueada</string>
     <string name="recording_clash_with">Conflita com <xliff:g id="programme">%1$s</xliff:g></string>
     <string name="recording_settings_group">Gravação</string>

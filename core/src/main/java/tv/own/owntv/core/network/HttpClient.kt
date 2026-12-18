@@ -143,7 +143,9 @@ class HttpClient(private val client: OkHttpClient) {
         /** Mask credentials for display (info overlay / logs): query params AND Xtream `/type/user/pass/`
          *  and `/user/pass/{id}` path segments, which is where live URLs embed them. Safe on free text
          *  (an error message with a URL in it), not just on a bare URL. */
+        private val relayAddress = Regex("""http://127[.]0[.]0[.]1:[0-9]+/[a-f0-9-]{36}""")
         fun redactUrl(url: String): String = url
+            .replace(relayAddress, "loopback")
             .replace(QUERY_CREDENTIALS, "$1=***")
             .replace(PATH_CREDENTIALS, "$1•••/•••/")
             // The short form an Xtream `get.php` playlist uses for live channels: `host/user/pass/{id}`,

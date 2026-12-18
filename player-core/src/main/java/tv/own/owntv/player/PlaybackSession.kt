@@ -65,6 +65,7 @@ class PlaybackSession(
     private val context: Context,
     private val focusPolicy: FocusPolicy = FocusPolicy.DUCK,
     private val pauseWhenOutputDisconnects: Boolean = false,
+    private val seekOnStandaloneSkip: Boolean = false,
 ) {
 
     /** What losing audio focus transiently should do to playback. See the class doc. */
@@ -139,6 +140,7 @@ class PlaybackSession(
         // A different engine (or none) starts a fresh session as far as controllers are concerned, so the
         // next publish must send the metadata even if the title happens to match.
         lastMetaKey = null
+        interruption = null
         this.engine = engine
         _active.value = engine != null
         if (engine == null) {
@@ -146,7 +148,6 @@ class PlaybackSession(
             abandonFocus()
             unregisterNoisy()
             unregisterModeWatch()
-            pausedByUs = false
             runCatching { session?.apply { isActive = false; release() } }
             session = null
             return
@@ -198,7 +199,8 @@ class PlaybackSession(
         // The one exception is a pause THIS class performed for a call or a navigation prompt: the
         // resume is driven by the AUDIOFOCUS_GAIN callback, and abandoning the request is what stops
         // that callback ever arriving. Dropping focus here would leave the film paused for good.
-        if (state.playing) requestFocus() else if (!pausedByUs) abandonFocus()
+        if (interruption?.stillOwed(state.meta.title, state.playing) == false) interruption = null
+        if (state.playing) requestFocus() else if (interruption == null) abandonFocus()
         val s = session ?: return
         runCatching {
             // Metadata only when it actually changed. This is driven by a combine() that also
@@ -272,11 +274,11 @@ class PlaybackSession(
             }
             // Either transport button is the user speaking for themselves, so any resume this class
             // still owed is cancelled: their choice is newer than the interruption's.
-            override fun onPlay() = withEngine { pausedByUs = false; if (!it.isPlaying.value) it.togglePlayPause() }
-            override fun onPause() = withEngine { pausedByUs = false; if (it.isPlaying.value) it.togglePlayPause() }
+            override fun onPlay() = withEngine { interruption = null; if (!it.isPlaying.value) it.togglePlayPause() }
+            override fun onPause() = pauseByChoice()
             // Nothing here may tear the player down — this session doesn't own the UI. "Stop" from a
             // system control therefore means "silence it", which is a pause the user can undo.
-            override fun onStop() = withEngine { if (it.isPlaying.value) it.togglePlayPause() }
+            override fun onStop() = pauseByChoice()
             override fun onSeekTo(pos: Long) = withEngine {
                 if (!it.isLiveContent) it.seekBy(pos - it.position.value)
             }
@@ -288,8 +290,18 @@ class PlaybackSession(
             override fun onRewind() = withEngine {
                 if (!it.isLiveContent) it.seekBy(-it.seekStepMs.value)
             }
-            override fun onSkipToNext() = withEngine { it.next() }
-            override fun onSkipToPrevious() = withEngine { if (it.isLiveContent) livePrevious?.invoke() else it.previous() }
+            override fun onSkipToNext() = skip(forward = true)
+            override fun onSkipToPrevious() = skip(forward = false)
+
+            private fun skip(forward: Boolean) = withEngine {
+                val seek = it.nav.value.skipSeekMs(seekOnStandaloneSkip, it.isLiveContent, forward, it.seekStepMs.value)
+                when {
+                    seek != null -> it.seekBy(seek)
+                    forward -> it.next()
+                    it.isLiveContent -> livePrevious?.invoke()
+                    else -> it.previous()
+                }
+            }
         })
     }
 
@@ -325,14 +337,33 @@ class PlaybackSession(
                 unduck()
                 // Permanent: another app has taken the speaker for good, so this is the user's own
                 // choice and playback must NOT come back by itself on the next gain.
-                pausedByUs = false
-                withEngine { if (it.isPlaying.value) it.togglePlayPause() }
+                pauseByChoice()
             }
         }
     }
 
-    /** Set while playback is paused *by this class* and is owed a resume — never while the user paused. */
-    private var pausedByUs = false
+    // A pause takes effect asynchronously. A playing tick before the first paused tick is
+    // still the old state. Playing again afterwards is a new decision by the user.
+    internal class Interruption(private val title: String?) {
+        private var sawPause = false
+        private var cancelled = false
+
+        fun stillOwed(currentTitle: String?, playing: Boolean): Boolean {
+            if (title != currentTitle || (playing && sawPause)) cancelled = true
+            if (!playing) sawPause = true
+            return !cancelled
+        }
+    }
+
+    private var interruption: Interruption? = null
+
+    private fun pauseByChoice() {
+        interruption = null
+        withEngine {
+            // An already paused engine emits no new state to trigger publish().
+            if (it.isPlaying.value) it.togglePlayPause() else abandonFocus()
+        }
+    }
 
     /** The transport key whose DOWN the session has seen and whose UP is still to come. */
     private var transportDown: Int? = null
@@ -340,16 +371,20 @@ class PlaybackSession(
     private fun pauseForInterruption() {
         withEngine {
             if (!it.isPlaying.value) return@withEngine // already paused: nothing owed, nothing to do
-            pausedByUs = true
+            interruption = Interruption(it.currentMeta.value.title)
             it.togglePlayPause()
         }
     }
 
     private fun resumeAfterInterruption() {
-        if (!pausedByUs) return
-        pausedByUs = false
-        // Playing already means the user restarted it during the interruption — their newer decision.
-        withEngine { if (!it.isPlaying.value) it.togglePlayPause() }
+        withEngine {
+            val pause = interruption ?: return@withEngine
+            interruption = null
+            if (!it.isPlaying.value) {
+                if (pause.stillOwed(it.currentMeta.value.title, playing = false)) it.togglePlayPause()
+                else abandonFocus()
+            }
+        }
     }
 
     // --- Headphones and Bluetooth -----------------------------------------------------------------
@@ -362,8 +397,7 @@ class PlaybackSession(
     private val noisyReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context?, intent: Intent?) {
             if (intent?.action != AudioManager.ACTION_AUDIO_BECOMING_NOISY) return
-            pausedByUs = false
-            withEngine { if (it.isPlaying.value) it.togglePlayPause() }
+            pauseByChoice()
         }
     }
 
@@ -494,4 +528,11 @@ class PlaybackSession(
             AudioManager.MODE_RINGTONE, AudioManager.MODE_IN_CALL, AudioManager.MODE_IN_COMMUNICATION,
         )
     }
+}
+
+// Some phones expose only Previous and Next in their media panel, even for one film.
+internal fun NavState.skipSeekMs(enabled: Boolean, live: Boolean, forward: Boolean, stepMs: Long): Long? = when {
+    !enabled || live || hasPrev || hasNext -> null
+    forward -> stepMs
+    else -> -stepMs
 }

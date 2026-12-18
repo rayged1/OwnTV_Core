@@ -44,10 +44,38 @@ internal class FakeMpvCore : MpvCore {
     val stops: Int get() = commands.count { it.firstOrNull() == "stop" }
 
     override fun init() {}
-    override fun destroy() { destroyed = true }
-    override fun attachSurface(surface: Surface) { surfaceDetached = false }
+    override fun requestShutdown() { holdStop?.countDown() }
+    override fun destroy() { destroyed = true; disposed.countDown() }
+    /** Set to make mpv refuse every surface it is given, as a core that cannot let go of its old one. */
+    @Volatile var refuseSurface = false
+    @Volatile var surfaceAttaches = 0
+    override fun attachSurface(surface: Surface): Boolean {
+        surfaceAttaches++
+        if (refuseSurface) return false
+        surfaceDetached = false
+        return true
+    }
     override fun detachSurface() { surfaceDetached = true }
-    override fun command(cmd: Array<String>) { commands += cmd.toList() }
+    /** Set to keep the next `stop` inside mpv (a core stuck in a network read) until it is counted down. */
+    val enteredStop = java.util.concurrent.CountDownLatch(1)
+    val disposed = java.util.concurrent.CountDownLatch(1)
+    @Volatile var holdStop: java.util.concurrent.CountDownLatch? = null
+    private val logObservers = CopyOnWriteArrayList<MPVLib.LogObserver>()
+
+    var entry = 0L
+    fun taggedLoaded(id: Long) = onEventThread {
+        observers.forEach { it.fileEvent(this, MPVLib.MpvEvent.MPV_EVENT_FILE_LOADED, id, 0, 0) }
+    }
+    fun taggedEnd(id: Long) = onEventThread {
+        observers.forEach { it.fileEvent(this, MPVLib.MpvEvent.MPV_EVENT_END_FILE, id, MPVLib.MpvEndFileReason.ERROR, -13) }
+    }
+    var rejectLoad = false
+    override fun command(cmd: Array<String>): Long {
+        if (rejectLoad && cmd.firstOrNull() == "loadfile") return -4
+        if (cmd.firstOrNull() == "stop") { enteredStop.countDown(); holdStop?.await() }
+        commands += cmd.toList()
+        return if (cmd.firstOrNull() == "loadfile") ++entry else 0L
+    }
     override fun setOptionString(name: String, value: String): Int { props[name] = value; return 0 }
     override fun getPropertyInt(property: String): Int? = (props[property] as? Number)?.toInt()
     override fun setPropertyInt(property: String, value: Int) { props[property] = value }
@@ -60,8 +88,8 @@ internal class FakeMpvCore : MpvCore {
     override fun observeProperty(property: String, format: Int) {}
     override fun addObserver(o: MPVLib.EventObserver) { observers += o }
     override fun removeObserver(o: MPVLib.EventObserver) { observers -= o }
-    override fun addLogObserver(o: MPVLib.LogObserver) {}
-    override fun removeLogObserver(o: MPVLib.LogObserver) {}
+    override fun addLogObserver(o: MPVLib.LogObserver) { logObservers += o }
+    override fun removeLogObserver(o: MPVLib.LogObserver) { logObservers -= o }
 
     // --- mpv's event thread ---------------------------------------------------------------------
 
@@ -71,23 +99,27 @@ internal class FakeMpvCore : MpvCore {
         t.join()
     }
 
-    fun fileLoaded() = onEventThread { observers.forEach { it.event(MPVLib.MpvEvent.MPV_EVENT_FILE_LOADED) } }
+    /** The latest `loadfile`'s file opened, as the library reports it: tagged with its playlist entry. */
+    fun fileLoaded() = taggedLoaded(entry)
 
+    /** The latest `loadfile`'s file ended, for [reason]. */
     fun endFile(reason: Int, error: Int = 0) = onEventThread {
-        observers.forEach { it.endFile(reason, error) }
-        observers.forEach { it.event(MPVLib.MpvEvent.MPV_EVENT_END_FILE) }
+        observers.forEach { it.fileEvent(this, MPVLib.MpvEvent.MPV_EVENT_END_FILE, entry, reason, error) }
     }
 
     fun property(name: String, value: Long) = onEventThread { observers.forEach { it.eventProperty(name, value) } }
 
     fun property(name: String, value: String) = onEventThread { observers.forEach { it.eventProperty(name, value) } }
+
+    /** A line of mpv's log, at "warn". */
+    fun log(text: String) = onEventThread { logObservers.forEach { it.logMessage("ffmpeg", 30, text) } }
 }
 
 /**
  * The real [OwnTVPlayer] on Robolectric, with [FakeMpvCore] cores. Time is Robolectric's paused main
  * looper: [advance] moves it, and with it every `delay` the player's main-thread coroutines wait on.
  */
-internal class MpvHarness {
+internal class MpvHarness(attachInitially: Boolean = true) {
     val app: Context = RuntimeEnvironment.getApplication()
     val cores = CopyOnWriteArrayList<FakeMpvCore>()
     val core: FakeMpvCore get() = cores.last()
@@ -106,6 +138,9 @@ internal class MpvHarness {
 
     init {
         online()
+        // What the player learns about a panel lasts the session, which in a JVM is every test after it:
+        // a software rescue in one test would start the next test's catch-up in software.
+        LiveStreamQuirks.clearForTest()
         // The diagnostics tail runs `logcat`, which a JVM has not got. Its restarts sleep through
         // SystemClock, and Robolectric's sleep moves the clock every watchdog reads — so let it give up
         // before the player starts.
@@ -114,7 +149,8 @@ internal class MpvHarness {
 
         val localeStore = LocaleStore.from(app)
         settings = SettingsRepository(app, localeStore)
-        val metadata = MetadataRepository(inert(), inert(), settings, MetadataOverrideStore(app), inert())
+        val metadata = MetadataRepository(inert(), inert(), settings, MetadataOverrideStore(app), inert(), inert(),
+            tv.own.owntv.core.jellyfin.JellyfinClient(app, okhttp3.OkHttpClient()))
         player = OwnTVPlayer(
             context = app,
             settings = settings,
@@ -129,7 +165,7 @@ internal class MpvHarness {
         )
         player.mpvFactory = { FakeMpvCore().also { cores += it } }
         idle()
-        player.attachSurface(surface)
+        if (attachInitially) player.attachSurface(surface)
         settle()
     }
 

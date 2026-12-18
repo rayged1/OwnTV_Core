@@ -168,6 +168,13 @@ class M3uHeaderParsingTest {
         assertEquals("Referer: http://r/", StreamHeaders.toMpvHeaderFields(headers))
     }
 
+    @Test
+    fun jellyfinAuthorizationIsOneMpvHeader() {
+        val headers = mapOf("Authorization" to "MediaBrowser Client=\"OwnTV\", Token=\"test\"", "Referer" to "https://example.test/")
+        assertEquals("Authorization: MediaBrowser Client=\"OwnTV\"\\, Token=\"test\",Referer: https://example.test/",
+            StreamHeaders.toMpvHeaderFields(headers))
+    }
+
     /** Headers the transport owns would break the request rather than fix it. */
     @Test
     fun reservedHeadersAreRejected() {

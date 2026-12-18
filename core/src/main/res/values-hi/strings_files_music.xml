@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="files_music_albums">एल्बम</string>
+    <string name="files_music_songs">गाने</string>
+    <plurals name="files_music_song_count">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> गाना</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> गाने</item>
+    </plurals>
+    <string name="files_music_empty_library">इस सर्वर पर अभी कोई संगीत नहीं है।</string>
+    <string name="files_music_empty_played">आप जो गाने चलाएँगे, वे यहाँ दिखेंगे।</string>
+    <string name="files_music_empty_folder">यहाँ अभी कुछ नहीं है।</string>
+    <string name="files_music_unreachable">Jellyfin सर्वर तक नहीं पहुँच सके।</string>
+    <string name="files_delete_message">फ़ाइल को उसके स्टोरेज से हमेशा के लिए हटा दिया जाएगा।</string>
+</resources>

@@ -40,10 +40,12 @@ fun ownTVRenderers(
     passthrough: Boolean = true,
     /** True: the video decoder only starts on the screen's own surface, see [OwnTVRenderersFactory]. */
     onSurfaceOnly: Boolean = false,
+    /** True: frames keep their own timing instead of the reported refresh rate's, see [OwnTVRenderersFactory]. */
+    freeFrameTiming: Boolean = false,
 ): DefaultRenderersFactory =
     OwnTVRenderersFactory(
         context, forceStereo = forceStereo, audioDelay = audioDelay, passthrough = passthrough,
-        onSurfaceOnly = onSurfaceOnly,
+        onSurfaceOnly = onSurfaceOnly, freeFrameTiming = freeFrameTiming,
     )
         // Media3 runs MediaCodec asynchronously by default on API 31+, and on every Fire TV device
         // (`com.amazon.hardware.tv_screen`) from API 28 up. That async path corrupts (macroblocks)

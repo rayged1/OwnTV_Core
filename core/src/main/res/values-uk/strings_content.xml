@@ -61,6 +61,8 @@
     <string name="content_media_press_back">Натисніть «Назад», щоб закрити</string>
     <string name="content_add_favourite">Додати в обране</string>
     <string name="content_remove_favourite">Прибрати з обраного</string>
+    <string name="content_favourite_added_named">Додано в обране: <xliff:g id="title">%1$s</xliff:g></string>
+    <string name="content_favourite_removed_named">Прибрано з обраного: <xliff:g id="title">%1$s</xliff:g></string>
     <string name="content_mark_watched">Позначити як переглянуте</string>
     <string name="content_mark_unwatched">Позначити як непереглянуте</string>
     <string name="content_move">Перемістити</string>
@@ -210,6 +212,7 @@
     <string name="content_downloads_file_missing">Файл відсутній: його більше немає на накопичувачі</string>
     <string name="content_downloads_delete_title">Видалити «<xliff:g id="name">%1$s</xliff:g>»?</string>
     <string name="content_downloads_delete_message">Видаляє файл із цього пристрою. Його можна завантажити знову пізніше.</string>
+    <string name="content_downloads_delete_message_server">Видаляє запис із завантажень. Файл залишиться на сервері.</string>
     <string name="content_downloads_reason_account_busy">Обліковий запис зайнятий: підключення використовує інший потік</string>
     <string name="content_downloads_reason_refused">Сервер відхилив посилання</string>
     <string name="content_downloads_reason_not_found">Сервер більше не має цього файлу</string>
@@ -410,4 +413,32 @@
     <string name="content_season_specials">Спеціальні</string>
     <string name="content_poster_size">Розмір постера</string>
     <string name="content_vod_more_in">Ще в <xliff:g id="category">%1$s</xliff:g></string>
+    <string name="content_check_theintrodb">Перевірити TheIntroDB</string>
+    <string name="theintrodb_check_found">У TheIntroDB є час для: <xliff:g id="parts">%1$s</xliff:g></string>
+    <string name="theintrodb_check_none">TheIntroDB знає цю назву, але часу для неї поки немає.</string>
+    <string name="theintrodb_check_unlisted">У TheIntroDB цієї назви поки немає.</string>
+    <string name="theintrodb_check_no_tmdb">Назву не зіставлено з TMDB, тому перевірити TheIntroDB не можна. Виправити це може «Задати назву TMDB».</string>
+    <string name="theintrodb_check_tmdb_id">ID TMDB <xliff:g id="id">%1$d</xliff:g></string>
+    <string name="files_title">Файли</string>
+    <string name="files_empty">У цій папці немає відео- чи аудіофайлів.</string>
+    <string name="files_folder_unavailable">Не вдалося відкрити цю папку.</string>
+    <string name="files_modified">Дата зміни</string>
+    <string name="files_sort_ascending">За зростанням</string>
+    <string name="files_sort_descending">За спаданням</string>
+    <string name="files_delete_failed">Не вдалося видалити цей файл.</string>
+    <string name="files_manage">Керувати папками</string>
+    <string name="files_places_none">Папки ще не додано. У розділі «Файли» видно сховище цього пристрою та верхній рівень кожного сервера.</string>
+    <string name="files_add_folder">Додати папку</string>
+    <string name="files_add_this_folder">Додати цю папку</string>
+    <string name="files_folder_added">Додано</string>
+    <string name="files_add_jellyfin">Додати сервер Jellyfin</string>
+    <string name="files_no_subfolders">Тут немає папок.</string>
+    <string name="files_select_all">Вибрати все</string>
+    <string name="files_select_none">Зняти вибір</string>
+    <plurals name="files_add_selected">
+        <item quantity="one">Додати <xliff:g id="count">%1$d</xliff:g> папку</item>
+        <item quantity="few">Додати <xliff:g id="count">%1$d</xliff:g> папки</item>
+        <item quantity="many">Додати <xliff:g id="count">%1$d</xliff:g> папок</item>
+        <item quantity="other">Додати <xliff:g id="count">%1$d</xliff:g> папок</item>
+    </plurals>
 </resources>

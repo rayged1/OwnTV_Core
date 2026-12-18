@@ -49,6 +49,8 @@
     <string name="content_media_press_back">അടയ്ക്കാൻ Back അമർത്തുക</string>
     <string name="content_add_favourite">പ്രിയപ്പെട്ടവയിലേക്ക് ചേർക്കുക</string>
     <string name="content_remove_favourite">പ്രിയപ്പെട്ടവയിൽ നിന്ന് നീക്കുക</string>
+    <string name="content_favourite_added_named">പ്രിയപ്പെട്ടവയിലേക്ക് ചേർത്തു: <xliff:g id="title">%1$s</xliff:g></string>
+    <string name="content_favourite_removed_named">പ്രിയപ്പെട്ടവയിൽ നിന്ന് നീക്കി: <xliff:g id="title">%1$s</xliff:g></string>
     <string name="content_mark_watched">കണ്ടതായി അടയാളപ്പെടുത്തുക</string>
     <string name="content_mark_unwatched">കാണാത്തതായി അടയാളപ്പെടുത്തുക</string>
     <string name="content_move">നീക്കുക</string>
@@ -191,6 +193,7 @@
     <string name="content_downloads_file_missing">ഫയൽ കാണുന്നില്ല: ഇത് ഇനി ഡ്രൈവിൽ ഇല്ല</string>
     <string name="content_downloads_delete_title">“<xliff:g id="name">%1$s</xliff:g>” ഇല്ലാതാക്കണോ?</string>
     <string name="content_downloads_delete_message">ഈ ഉപകരണത്തിൽ നിന്ന് ഫയൽ നീക്കംചെയ്യും. പിന്നീട് വീണ്ടും ഡൗൺലോഡ് ചെയ്യാം.</string>
+    <string name="content_downloads_delete_message_server">ഇത് നിങ്ങളുടെ ഡൗൺലോഡുകളിൽ നിന്ന് നീക്കംചെയ്യും. ഫയൽ സെർവറിൽ തന്നെ തുടരും.</string>
     <string name="content_downloads_reason_account_busy">അക്കൗണ്ട് തിരക്കിലാണ്: മറ്റൊരു സ്ട്രീം കണക്ഷൻ ഉപയോഗിക്കുന്നു</string>
     <string name="content_downloads_reason_refused">സെർവർ ലിങ്ക് നിരസിച്ചു</string>
     <string name="content_downloads_reason_not_found">ഈ ഫയൽ ഇനി സെർവറിൽ ഇല്ല</string>
@@ -378,4 +381,30 @@
     <string name="content_season_specials">പ്രത്യേക എപ്പിസോഡുകൾ</string>
     <string name="content_poster_size">പോസ്റ്റർ വലുപ്പം</string>
     <string name="content_vod_more_in"><xliff:g id="category">%1$s</xliff:g>-ൽ കൂടുതൽ</string>
+    <string name="content_check_theintrodb">TheIntroDB പരിശോധിക്കുക</string>
+    <string name="theintrodb_check_found">TheIntroDB-ൽ ഇവയുടെ സമയം ഉണ്ട്: <xliff:g id="parts">%1$s</xliff:g></string>
+    <string name="theintrodb_check_none">TheIntroDB-ക്ക് ഈ ശീർഷകം അറിയാം, പക്ഷേ ഇതുവരെ സമയമില്ല.</string>
+    <string name="theintrodb_check_unlisted">TheIntroDB-ൽ ഈ ശീർഷകം ഇതുവരെ ഇല്ല.</string>
+    <string name="theintrodb_check_no_tmdb">ഈ ശീർഷകം TMDB-യുമായി പൊരുത്തപ്പെടുത്തിയിട്ടില്ല, അതിനാൽ TheIntroDB പരിശോധിക്കാനാവില്ല. “TMDB പേര് സജ്ജീകരിക്കുക” ഇത് ശരിയാക്കാം.</string>
+    <string name="theintrodb_check_tmdb_id">TMDB ID <xliff:g id="id">%1$d</xliff:g></string>
+    <string name="files_title">ഫയലുകൾ</string>
+    <string name="files_empty">ഈ ഫോൾഡറിൽ വീഡിയോയോ ഓഡിയോ ഫയലുകളോ ഇല്ല.</string>
+    <string name="files_folder_unavailable">ഈ ഫോൾഡർ തുറക്കാനായില്ല.</string>
+    <string name="files_modified">മാറ്റിയ തീയതി</string>
+    <string name="files_sort_ascending">ആരോഹണക്രമം</string>
+    <string name="files_sort_descending">അവരോഹണക്രമം</string>
+    <string name="files_delete_failed">ഈ ഫയൽ ഇല്ലാതാക്കാൻ കഴിഞ്ഞില്ല.</string>
+    <string name="files_manage">ഫോൾഡറുകൾ നിയന്ത്രിക്കുക</string>
+    <string name="files_places_none">ഇതുവരെ ഫോൾഡറുകളൊന്നും ചേർത്തിട്ടില്ല. ഈ ഉപകരണത്തിന്റെ സ്റ്റോറേജും ഓരോ സെർവറിന്റെയും മുകൾതലവും ഫയലുകൾ കാണിക്കുന്നു.</string>
+    <string name="files_add_folder">ഫോൾഡർ ചേർക്കുക</string>
+    <string name="files_add_this_folder">ഈ ഫോൾഡർ ചേർക്കുക</string>
+    <string name="files_folder_added">ചേർത്തു</string>
+    <string name="files_add_jellyfin">Jellyfin സെർവർ ചേർക്കുക</string>
+    <string name="files_no_subfolders">ഇവിടെ ഫോൾഡറുകളൊന്നുമില്ല.</string>
+    <string name="files_select_all">എല്ലാം തിരഞ്ഞെടുക്കുക</string>
+    <string name="files_select_none">തിരഞ്ഞെടുപ്പ് മായ്ക്കുക</string>
+    <plurals name="files_add_selected">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> ഫോൾഡർ ചേർക്കുക</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> ഫോൾഡറുകൾ ചേർക്കുക</item>
+    </plurals>
 </resources>

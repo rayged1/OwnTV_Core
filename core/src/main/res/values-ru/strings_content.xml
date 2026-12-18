@@ -55,6 +55,8 @@
     <string name="content_media_press_back">Нажмите «Назад», чтобы закрыть</string>
     <string name="content_add_favourite">Добавить в избранное</string>
     <string name="content_remove_favourite">Удалить из избранного</string>
+    <string name="content_favourite_added_named">Добавлено в избранное: <xliff:g id="title">%1$s</xliff:g></string>
+    <string name="content_favourite_removed_named">Удалено из избранного: <xliff:g id="title">%1$s</xliff:g></string>
     <string name="content_mark_watched">Отметить как просмотренное</string>
     <string name="content_mark_unwatched">Отметить как непросмотренное</string>
     <string name="content_move">Переместить</string>
@@ -207,6 +209,7 @@
     <string name="content_downloads_file_missing">Файл отсутствует: его больше нет на накопителе</string>
     <string name="content_downloads_delete_title">Удалить «<xliff:g id="name">%1$s</xliff:g>»?</string>
     <string name="content_downloads_delete_message">Файл будет удалён с этого устройства. Его можно будет скачать снова позже.</string>
+    <string name="content_downloads_delete_message_server">Запись будет удалена из загрузок. Файл останется на сервере.</string>
     <string name="content_downloads_reason_account_busy">Аккаунт занят: соединение использует другой поток</string>
     <string name="content_downloads_reason_refused">Сервер отклонил ссылку</string>
     <string name="content_downloads_reason_not_found">На сервере больше нет этого файла</string>
@@ -410,4 +413,32 @@
     <string name="content_season_specials">Спецвыпуски</string>
     <string name="content_poster_size">Размер постеров</string>
     <string name="content_vod_more_in">Ещё в категории «<xliff:g id="category">%1$s</xliff:g>»</string>
+    <string name="content_check_theintrodb">Проверить TheIntroDB</string>
+    <string name="theintrodb_check_found">В TheIntroDB есть время для: <xliff:g id="parts">%1$s</xliff:g></string>
+    <string name="theintrodb_check_none">TheIntroDB знает этот тайтл, но времени для него пока нет.</string>
+    <string name="theintrodb_check_unlisted">В TheIntroDB этого тайтла пока нет.</string>
+    <string name="theintrodb_check_no_tmdb">Тайтл не сопоставлен с TMDB, поэтому проверить TheIntroDB нельзя. Исправить это может «Задать название TMDB».</string>
+    <string name="theintrodb_check_tmdb_id">ID TMDB <xliff:g id="id">%1$d</xliff:g></string>
+    <string name="files_title">Файлы</string>
+    <string name="files_empty">В этой папке нет видео и аудиофайлов.</string>
+    <string name="files_folder_unavailable">Не удалось открыть эту папку.</string>
+    <string name="files_modified">Дата изменения</string>
+    <string name="files_sort_ascending">По возрастанию</string>
+    <string name="files_sort_descending">По убыванию</string>
+    <string name="files_delete_failed">Не удалось удалить этот файл.</string>
+    <string name="files_manage">Управление папками</string>
+    <string name="files_places_none">Папки ещё не добавлены. В разделе «Файлы» видны хранилище этого устройства и верхний уровень каждого сервера.</string>
+    <string name="files_add_folder">Добавить папку</string>
+    <string name="files_add_this_folder">Добавить эту папку</string>
+    <string name="files_folder_added">Добавлено</string>
+    <string name="files_add_jellyfin">Добавить сервер Jellyfin</string>
+    <string name="files_no_subfolders">Здесь нет папок.</string>
+    <string name="files_select_all">Выбрать все</string>
+    <string name="files_select_none">Снять выделение</string>
+    <plurals name="files_add_selected">
+        <item quantity="one">Добавить <xliff:g id="count">%1$d</xliff:g> папку</item>
+        <item quantity="few">Добавить <xliff:g id="count">%1$d</xliff:g> папки</item>
+        <item quantity="many">Добавить <xliff:g id="count">%1$d</xliff:g> папок</item>
+        <item quantity="other">Добавить <xliff:g id="count">%1$d</xliff:g> папок</item>
+    </plurals>
 </resources>

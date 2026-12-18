@@ -81,36 +81,36 @@ interface PlaybackPrefsDao {
     // every film back at the default aspect has not asked to lose the levels they set on quiet ones.
     // Each clear nulls only its own column, then drops rows that no longer remember anything.
 
-    @Query("UPDATE playback_prefs SET zoomMode = NULL")
-    suspend fun clearZoomColumn()
+    @Query("UPDATE playback_prefs SET zoomMode = NULL WHERE profileId = :profileId")
+    suspend fun clearZoomColumn(profileId: Long)
 
-    @Query("UPDATE playback_prefs SET volumeBoost = NULL")
-    suspend fun clearVolumeColumn()
+    @Query("UPDATE playback_prefs SET volumeBoost = NULL WHERE profileId = :profileId")
+    suspend fun clearVolumeColumn(profileId: Long)
 
     @Query(
-        "DELETE FROM playback_prefs WHERE zoomMode IS NULL AND volumeBoost IS NULL " +
+        "DELETE FROM playback_prefs WHERE profileId = :profileId AND zoomMode IS NULL AND volumeBoost IS NULL " +
             "AND audioLang IS NULL AND subtitleLang IS NULL",
     )
-    suspend fun dropEmptyRows()
+    suspend fun dropEmptyRows(profileId: Long)
 
     /** Forget every per-item zoom, keeping the per-item volumes. */
     @Transaction
-    suspend fun clearZoom() {
-        clearZoomColumn()
-        dropEmptyRows()
+    suspend fun clearZoom(profileId: Long) {
+        clearZoomColumn(profileId)
+        dropEmptyRows(profileId)
     }
 
     /** Forget every per-item volume, keeping the per-item zoom modes. */
     @Transaction
-    suspend fun clearVolume() {
-        clearVolumeColumn()
-        dropEmptyRows()
+    suspend fun clearVolume(profileId: Long) {
+        clearVolumeColumn(profileId)
+        dropEmptyRows(profileId)
     }
 
     /** Live counts for the Settings rows' chips ("3 saved" / "None saved"). */
-    @Query("SELECT COUNT(*) FROM playback_prefs WHERE zoomMode IS NOT NULL")
-    fun observeZoomCount(): Flow<Int>
+    @Query("SELECT COUNT(*) FROM playback_prefs WHERE profileId = :profileId AND zoomMode IS NOT NULL")
+    fun observeZoomCount(profileId: Long): Flow<Int>
 
-    @Query("SELECT COUNT(*) FROM playback_prefs WHERE volumeBoost IS NOT NULL")
-    fun observeVolumeCount(): Flow<Int>
+    @Query("SELECT COUNT(*) FROM playback_prefs WHERE profileId = :profileId AND volumeBoost IS NOT NULL")
+    fun observeVolumeCount(profileId: Long): Flow<Int>
 }

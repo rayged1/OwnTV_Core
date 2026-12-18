@@ -113,6 +113,8 @@
     <string name="settings_remote_action_page_last">向后部项目翻页</string>
     <string name="settings_remote_action_jump_first">跳到第一项</string>
     <string name="settings_remote_action_jump_last">跳到最后一项</string>
+    <string name="settings_remote_action_toggle_favorite">添加或移除收藏</string>
+    <string name="settings_remote_action_record_or_download">录制或下载</string>
     <string name="settings_large_skips_warning">较大的跳过数量会越过短列表中的项目，并且在低端电视上可能显得卡顿突兀。</string>
     <string name="settings_weather">天气</string>
     <string name="settings_show_weather">显示天气</string>
@@ -138,6 +140,7 @@
     <string name="settings_allowance_minute">分钟</string>
     <string name="settings_allowance_hour">小时</string>
     <string name="settings_allowance_day">天</string>
+    <string name="settings_allowance_unlimited">无每日上限</string>
     <plurals name="settings_allowance_value">
         <item quantity="other">剩余 <xliff:g id="remaining">%1$d</xliff:g> / <xliff:g id="limit">%2$d</xliff:g></item>
     </plurals>
@@ -239,7 +242,7 @@
     <string name="settings_mini_player_root_description">已停靠迷你播放器的大小和位置</string>
     <string name="settings_pip_on_leave">离开应用时使用画中画</string>
     <string name="settings_pip_on_leave_description">按主页键时，视频会在小窗口中继续播放</string>
-    <string name="settings_prefer_sdr_description">当流同时提供 SDR 和 HDR 画面时，播放 SDR 画面：适合 HDR 显得发灰或过暗的电视。仅有 HDR 的流仍为 HDR。仅限 ExoPlayer。</string>
+    <string name="settings_prefer_sdr_description">当流同时提供 SDR 和 HDR 画面时，播放 SDR 画面：适合 HDR 显得发灰或过暗的电视。仅有 HDR 的流仍为 HDR。适用于 ExoPlayer 和 mpv。</string>
     <string name="settings_auto_frame_rate_films">电影和剧集自动匹配帧率</string>
     <string name="settings_auto_frame_rate_films_description">在全屏播放电影或剧集时，使电视刷新率与视频匹配（24/25/50/60 fps），并在退出时恢复。</string>
     <string name="settings_auto_frame_rate_live">直播电视自动匹配帧率</string>
@@ -248,6 +251,8 @@
     <string name="settings_afr_pause_description">仅限电影。电视需要重新同步到新的显示模式时，电影会等待这段时间，以免开头在黑屏中错过。无缝切换不会暂停。</string>
     <string name="settings_afr_resolution">匹配分辨率</string>
     <string name="settings_afr_resolution_description">仅限电影。为电影切换显示模式时，电视也会切换到电影的分辨率（在 4K 电视上播放高清电影时为 1080p），但不会高于开始时的分辨率。关闭时保持分辨率不变，由电视放大画面，通常画质更好。</string>
+    <string name="settings_free_frame_timing">自由帧时序</string>
+    <string name="settings_free_frame_timing_description">适用于在 ExoPlayer 中卡顿、在 mpv 中流畅的画面。ExoPlayer 通常会让每一帧对齐 Android 为屏幕报告的刷新率。有些电视以另一种刷新率显示视频（Android 报告 60 Hz，实际为 50 Hz），这时各帧在屏幕上停留的时间不均匀，动作就会卡顿。开启：ExoPlayer 改为按每一帧自己的时间显示。如果没有变化，请保持关闭。从下一个频道或电影起生效。</string>
     <string name="settings_surround_sound">环绕声</string>
     <string name="settings_surround_description_mobile">为连接到此设备的真正 5.1/7.1 接收器将 Dolby/DTS 解码为环绕声（5.1/7.1）。使用内置扬声器、耳机或立体声音箱时请保持关闭 — 多声道可能导致音频滞后于视频。如果出现不同步，请在播放器的“音频”菜单 →“音视频同步”中进行微调。</string>
     <string name="settings_audio_passthrough">Dolby/DTS 直通</string>
@@ -467,9 +472,9 @@
     <string name="settings_reset_saved_volume_confirm">要重置已保存的音量吗？</string>
     <string name="settings_reset_saved_volume_confirm_description">所有频道、电影和剧集将恢复为默认音量。已保存的缩放设置会保留。你随时可以在播放器中再次单独设置某一项。</string>
     <string name="settings_reset_saved_audio_delay">重置已保存的音视频同步</string>
-    <string name="settings_reset_saved_audio_delay_description">在播放器中选择“记住此延迟”会为该频道、电影或剧集保存音频同步。重置后所有内容将重新遵循上面的设置。</string>
+    <string name="settings_reset_saved_audio_delay_description">所有个人资料共用。在播放器中选择“记住此延迟”会为该频道、电影或剧集保存音频同步。重置后所有内容将重新遵循上面的设置。</string>
     <string name="settings_reset_saved_audio_delay_confirm">要重置已保存的音视频同步吗？</string>
-    <string name="settings_reset_saved_audio_delay_confirm_description">每个频道、电影和剧集都会回到上面的音频同步。已保存的缩放和音量会保留。你随时可以在播放器中重新单独设置。</string>
+    <string name="settings_reset_saved_audio_delay_confirm_description">所有个人资料共用。每个频道、电影和剧集都会回到上面的音频同步。已保存的缩放和音量会保留。你随时可以在播放器中重新单独设置。</string>
     <string name="settings_seek_step">快进步长</string>
     <string name="settings_seek_step_description">在电影或剧集中，快退和快进一次移动的时长。</string>
     <string name="settings_vod_buffer">电影缓冲</string>
@@ -981,7 +986,7 @@
     <string name="settings_move_category_keep">同时保留在“<xliff:g id="name">%1$s</xliff:g>”中</string>
     <string name="settings_move_category_action">移动</string>
     <string name="settings_dns_description">使用自定义 DNS 服务器进行域名查询</string>
-    <string name="settings_dns_toggle_description">通过自定义 DNS 服务器解析 OwnTV 的所有域名查询。</string>
+    <string name="settings_dns_toggle_description">OwnTV 和 ExoPlayer 使用自定义 DNS。mpv 使用系统 DNS。</string>
     <string name="settings_dns_use_custom">使用自定义 DNS</string>
     <string name="settings_dns_server_missing">自定义 DNS 已启用，但尚未配置服务器。请输入服务器地址并选择“保存”，或关闭此选项。</string>
     <string name="settings_dns_server">DNS 服务器</string>
@@ -1159,6 +1164,16 @@
     <string name="settings_data_saver">流量节省</string>
     <string name="settings_data_saver_description">不使用移动数据播放</string>
     <string name="settings_gesture_sensitivity">手势灵敏度</string>
+    <string name="settings_swipe_sideways_live">在直播电视中左右滑动</string>
+    <string name="settings_swipe_sideways_live_description">在回看中倒回，或切换到上一个或下一个频道</string>
+    <string name="settings_swipe_sideways_seek">快退和快进</string>
+    <string name="settings_swipe_sideways_channel">上一个或下一个频道</string>
+    <string name="settings_swipe_down">向下滑动</string>
+    <string name="settings_swipe_down_description">缩小播放器，或在直播电视中打开频道列表</string>
+    <string name="settings_swipe_down_mini_player">迷你播放器</string>
+    <string name="settings_swipe_down_channels">频道列表</string>
+    <string name="settings_swipe_levels">滑动调节亮度和音量</string>
+    <string name="settings_swipe_levels_description">在左边缘滑动调节亮度，在右边缘滑动调节音量</string>
     <string name="settings_downloads_wifi_only">仅在 Wi-Fi 下下载</string>
     <string name="settings_downloads_wifi_only_description">等待 Wi-Fi，而不使用移动数据</string>
     <string name="settings_mini_player_style_description">浏览列表时播放如何跟随你</string>
@@ -1468,6 +1483,7 @@
     <string name="settings_line_zoom">开始播放时的画面比例和缩放</string>
     <string name="settings_line_saved_zoom">你在播放器里改过的缩放</string>
     <string name="settings_line_films_only">仅电影</string>
+    <string name="settings_line_free_frame_timing">ExoPlayer 卡顿而 mpv 流畅时使用</string>
     <string name="settings_line_volume">超过 100%% 时放大音量小的流</string>
     <string name="settings_line_saved_volume">你在播放器里改过的音量</string>
     <string name="settings_line_surround">按电视收到的样子输出 5.1 和 7.1</string>
@@ -1476,7 +1492,7 @@
     <string name="settings_line_leveling">所有频道音量一致</string>
     <string name="settings_line_audio_sync">让音频提前或延后</string>
     <string name="settings_line_output_audio_delay">当前输出的额外延迟</string>
-    <string name="settings_line_saved_audio_sync">你在播放器里记住的延迟</string>
+    <string name="settings_line_saved_audio_sync">所有个人资料共用</string>
     <string name="settings_line_audio_lang">流里有这条音轨时就播放它</string>
     <string name="settings_line_sub_lang">开启此语言的字幕</string>
     <string name="settings_line_sub_style">大小、颜色、位置、背景</string>
@@ -1509,7 +1525,7 @@
     <string name="settings_line_measured_stats">实时帧率、码率和丢帧</string>
     <string name="settings_line_logging">供错误报告用的完整日志</string>
     <string name="settings_help_profiles">每位观众都有自己的收藏、观看记录、续播位置和主页行。儿童模式只显示你允许的分类；设置 PIN 后其他人无法打开该配置文件。</string>
-    <string name="settings_help_playlists">通过链接、Xtream 登录、Stalker 门户或文件添加播放列表，也可重新同步或删除。</string>
+    <string name="settings_help_playlists">通过链接、Xtream 登录、Stalker 门户、Jellyfin 服务器或文件添加播放列表，也可重新同步或删除。</string>
     <string name="settings_help_epg_sources">通过链接添加 XMLTV 节目指南源，或刷新、删除它。这些源会填充节目指南和直播电视中的节目信息。</string>
     <string name="settings_help_guide_days">节目指南预先保存多少天的节目。天数越少，指南刷新越快，数据库也越小。</string>
     <string name="settings_help_catchup_timezone">回看会播放提供商存档中的节目。自动模式使用提供商报告的时区，如未报告则按电视自身的时钟运行；如果回看开始时间仍然不对，请选择固定的 UTC 偏移。回看使用哪个播放器也在这里选择。</string>
@@ -1614,9 +1630,8 @@
     </plurals>
     <string name="settings_line_add_from_phone">在另一台设备的浏览器中填写表单</string>
     <string name="settings_add_type_here">在此输入</string>
-    <string name="settings_line_add_type_here">用遥控器输入 Xtream、M3U 或 Stalker</string>
+    <string name="settings_line_add_type_here">用遥控器输入 Xtream、M3U、Stalker 或 Jellyfin</string>
     <string name="settings_help_add_from_phone">在同一 Wi-Fi 下任意设备（手机、电脑或另一台电视）的浏览器中打开地址或扫码，在那里填写播放列表并发送到这里。比用遥控器输入网址快得多。</string>
-    <string name="settings_help_add_type_here">用遥控器输入 Xtream 登录信息、M3U 地址或 Stalker 门户，然后在面板中开始导入。</string>
     <string name="settings_remote_waiting">正在等待另一台设备</string>
     <string name="settings_remote_nothing_yet">尚未收到任何内容</string>
     <string name="settings_remote_new_pin">新 PIN</string>
@@ -1628,7 +1643,7 @@
     <string name="settings_help_edit_from_phone">在同一 Wi-Fi 下的手机、平板或电脑浏览器中打开此播放列表。密码、MAC 地址和 M3U 播放列表地址绝不会显示在那里：留空即可保留。你发送的内容会填入此界面，在你按“保存”之前不会有任何更改。</string>
     <string name="settings_key_stop_back">停止并返回</string>
     <string name="settings_source_type">类型</string>
-    <string name="settings_line_source_type">Xtream、M3U 或 Stalker 门户</string>
+    <string name="settings_line_source_type">Xtream、M3U、Stalker 门户、Jellyfin、WebDAV 或 SMB</string>
     <string name="settings_choose_local_file">选择本地文件…</string>
     <string name="settings_line_local_file">此电视上的 .m3u 或 .m3u8</string>
     <string name="settings_form_optional">可选</string>
@@ -1697,7 +1712,7 @@
     </plurals>
     <string name="settings_catchup_timezone_label">时区</string>
     <string name="settings_help_add_from_phone_mobile">在同一 Wi-Fi 下任意设备（电脑、平板或电视）的浏览器中打开地址或扫描二维码，在那里填写播放列表并发送到这里。比在手机上输入网址快得多。</string>
-    <string name="settings_line_add_type_here_mobile">Xtream、M3U 或 Stalker</string>
+    <string name="settings_line_add_type_here_mobile">Xtream、M3U、Stalker 或 Jellyfin</string>
     <string name="setup_local_file_hint_mobile">此手机上的 .m3u 或 .m3u8</string>
     <plurals name="settings_sources_count">
         <item quantity="other"><xliff:g id="count">%1$d</xliff:g> 个来源</item>
@@ -1709,7 +1724,7 @@
     </plurals>
     <string name="settings_customize_hold_note_mobile">长按一行：重命名 · 移动 · 隐藏 · 或开始一个范围以一次更改多项。</string>
     <string name="settings_line_quick_channel_numbers_mobile">输入号码切换频道</string>
-    <string name="settings_line_playlists_mobile">添加、重新同步或删除 M3U / Xtream / Stalker</string>
+    <string name="settings_line_playlists_mobile">添加、重新同步或删除 M3U / Xtream / Stalker / Jellyfin</string>
     <string name="settings_line_accent_mobile">为各处的按钮、高亮和栏着色</string>
     <string name="settings_line_glass_bg_mobile">磨砂栏与面板，背景图片</string>
     <string name="settings_line_popup_size_mobile">缩放面板和菜单而不改变文字</string>
@@ -1739,4 +1754,35 @@
     <plurals name="settings_epg_line_catchup">
         <item quantity="other"><xliff:g id="count">%1$s</xliff:g> 个频道可回看</item>
     </plurals>
+    <string name="settings_skip_group">跳过片头和片尾</string>
+    <string name="settings_skip_intro">片头</string>
+    <string name="settings_skip_recap">前情提要</string>
+    <string name="settings_skip_credits">片尾字幕</string>
+    <string name="settings_skip_preview">预告</string>
+    <string name="settings_line_skip_part">关闭、按钮或自动跳过</string>
+    <string name="settings_skip_part_description">播放此部分时的处理方式。时间来自观众共享的 TheIntroDB，适用于已通过影视详情匹配的电影和剧集。</string>
+    <string name="settings_skip_mode_button">显示按钮</string>
+    <string name="settings_skip_mode_auto">自动跳过</string>
+    <string name="settings_skip_button_show">跳过按钮</string>
+    <string name="settings_line_skip_button_show">按钮在屏幕上停留多久</string>
+    <string name="settings_skip_button_start">前 10 秒</string>
+    <string name="settings_skip_button_start_30">前 30 秒</string>
+    <string name="settings_skip_button_whole">整个部分</string>
+    <string name="settings_theintrodb_account">TheIntroDB 账户</string>
+    <string name="settings_line_theintrodb">可选密钥，可获得更多查询次数</string>
+    <string name="settings_theintrodb_api_key">TheIntroDB API 密钥</string>
+    <string name="settings_theintrodb_key_steps">无需密钥即可使用。如需使用自己的密钥，请登录 theintrodb.org，打开“Docs”并复制“Your API Key”。</string>
+    <string name="settings_theintrodb_check">检查密钥</string>
+    <string name="settings_theintrodb_connected">已连接 · 提交数：<xliff:g id="count">%1$d</xliff:g></string>
+    <string name="settings_theintrodb_no_key">无密钥 · 使用此网络的免费额度</string>
+    <string name="settings_theintrodb_invalid">密钥未被接受</string>
+    <string name="settings_theintrodb_unreachable">无法连接 TheIntroDB</string>
+    <string name="settings_theintrodb_key_received">已收到 TheIntroDB 密钥</string>
+    <string name="settings_theintrodb_attribution">跳过时间由 TheIntroDB 及其社区提供。本产品未获得 TheIntroDB 的认可。</string>
+    <string name="settings_heading_metadata">元数据</string>
+    <string name="settings_tmdb">TMDB</string>
+    <string name="settings_theintrodb">TheIntroDB</string>
+    <string name="settings_theintrodb_root_description">跳过片头、前情提要和片尾</string>
+    <string name="settings_theintrodb_contribute">TheIntroDB 并未收录所有电影和剧集：时间由观众添加。如有缺失，你也可以自己添加——登录 theintrodb.org 并提交时间，所有人都能用上跳过按钮。</string>
+    <string name="settings_verify_mpv_certificates">在 mpv 中验证证书</string>
 </resources>

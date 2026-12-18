@@ -11,6 +11,8 @@
     <string name="profiles_kids_description">Basitleştirilmiş, güvenli gezinme</string>
     <string name="profiles_allow_downloads">İndirmelere izin ver</string>
     <string name="profiles_allow_downloads_description">Kapalıyken bu profilde tüm İndir düğmeleri gizlenir</string>
+    <string name="profiles_save_history">İzleme geçmişini kaydet</string>
+    <string name="profiles_save_history_description">Kapalıyken bu profilin izledikleri İzleme Geçmişi\'nde ve İzlemeye devam et bölümünde görünmez. Devam etme noktaları yine de kaydedilir</string>
     <string name="profiles_remove_pin">PIN kilidini kaldır</string>
     <string name="profiles_no_pin">Bu profil PIN olmadan açılır</string>
     <string name="profiles_change_pin">PIN\'i değiştir (boş bırakırsanız korunur)</string>
@@ -219,6 +221,7 @@
     <string name="recording_scheduled_for"><xliff:g id="time">%1$s</xliff:g> kaydedecek</string>
     <string name="recording_badge">REC</string>
     <string name="recording_pill_line"><xliff:g id="title">%1$s</xliff:g> kaydediliyor</string>
+    <string name="recording_stopped_named">Kayıt durduruldu: <xliff:g id="title">%1$s</xliff:g></string>
     <string name="recording_pill_line_locked">Kilitli bir kategoriden kaydediliyor</string>
     <string name="recording_clash_with"><xliff:g id="programme">%1$s</xliff:g> ile çakışıyor</string>
     <string name="recording_settings_group">Kayıt</string>

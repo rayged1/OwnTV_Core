@@ -68,6 +68,7 @@
     <string name="player_image_track"><xliff:g id="label">%1$s</xliff:g> · चित्र-आधारित</string>
     <string name="player_av_sync">A/V सिंक</string>
     <string name="player_av_sync_remember">यह विलंब याद रखें</string>
+    <string name="player_av_sync_tunneled">टनलिंग चालू होने पर <xliff:g id="delay">%1$s</xliff:g> का ऑडियो विलंब लागू नहीं होता।</string>
     <string name="player_no_offset">कोई समय-अंतर नहीं</string>
     <string name="player_subtitles_later">सबटाइटल बाद में दिखाए जाएँगे</string>
     <string name="player_subtitles_earlier">सबटाइटल पहले दिखाए जाएँगे</string>
@@ -297,6 +298,8 @@
     <string name="player_sleep_timer_screen_off_unavailable">यह डिवाइस ऐप्स को स्क्रीन बंद करने की अनुमति नहीं देता।</string>
     <string name="player_pip_expand">बड़ा करें</string>
     <string name="player_error_cast_unsupported">आप जिस डिवाइस पर कास्ट कर रहे हैं वह यह स्ट्रीम नहीं चला सकता। कई लाइव चैनल ऐसा फ़ॉर्मैट इस्तेमाल करते हैं जो उस पर समर्थित नहीं है — इसे अपने फ़ोन पर ही चलाएँ।</string>
+    <string name="player_error_cast_connection_lost">आप जिस डिवाइस पर कास्ट कर रहे हैं उससे कनेक्शन टूट गया। देखें कि वह चालू है और उसी Wi-Fi पर है, फिर दोबारा कोशिश करें।</string>
+    <string name="player_error_file_gone">यह फ़ाइल अब सर्वर पर नहीं है। हो सकता है इसे कहीं और ले जाया गया हो या हटा दिया गया हो।</string>
     <string name="player_cast_playing_on"><xliff:g id="device">%1$s</xliff:g> पर चल रहा है</string>
     <string name="multiview_button">मल्टीव्यू</string>
     <string name="multiview_add_channel">चैनल जोड़ें</string>
@@ -328,4 +331,35 @@
     <string name="player_trailer_open_youtube">YouTube में खोलें</string>
     <string name="player_lock_screen">स्क्रीन लॉक करें</string>
     <string name="player_hold_to_unlock">अनलॉक करने के लिए दबाकर रखें</string>
+    <string name="player_skip_intro">इंट्रो छोड़ें</string>
+    <string name="player_skip_recap">रीकैप छोड़ें</string>
+    <string name="player_skip_credits">क्रेडिट छोड़ें</string>
+    <string name="player_skip_preview">प्रीव्यू छोड़ें</string>
+    <string name="player_skipped_intro">इंट्रो छोड़ा गया</string>
+    <string name="player_skipped_recap">रीकैप छोड़ा गया</string>
+    <string name="player_skipped_credits">क्रेडिट छोड़े गए</string>
+    <string name="player_skipped_preview">प्रीव्यू छोड़ा गया</string>
+    <string name="player_watch_credits">क्रेडिट देखें</string>
+    <string name="player_keep_credits">क्रेडिट देखने के लिए कोई भी बटन दबाएँ</string>
+    <string name="player_keep_credits_mobile">क्रेडिट देखने के लिए टैप करें</string>
+    <string name="player_rotate_screen">स्क्रीन घुमाएँ</string>
+    <string name="audio_lyrics">गीत के बोल</string>
+    <string name="audio_up_next">आगे</string>
+    <string name="audio_no_lyrics">गीत के बोल उपलब्ध नहीं हैं</string>
+    <string name="audio_online_lyrics">गीत के बोल ऑनलाइन खोजें</string>
+    <string name="audio_online_covers">एल्बम के कवर ऑनलाइन खोजें</string>
+    <string name="audio_back_keeps_playing">वापस जाने पर संगीत चलता रहे</string>
+    <string name="audio_back_keeps_playing_description">चालू: वापस दबाने पर म्यूज़िक प्लेयर ऊपर की पट्टी में छोटा हो जाता है और संगीत चलता रहता है। बंद: वापस दबाने पर संगीत रुक जाता है।</string>
+    <string name="audio_back_keeps_playing_description_mobile">चालू: वापस दबाने पर म्यूज़िक प्लेयर मिनी प्लेयर में छोटा हो जाता है और संगीत चलता रहता है। बंद: वापस दबाने पर संगीत रुक जाता है।</string>
+    <string name="audio_shuffle">बेतरतीब क्रम</string>
+    <string name="audio_repeat">दोहराएँ</string>
+    <string name="audio_repeat_all">सभी दोहराएँ</string>
+    <string name="audio_repeat_one">एक ट्रैक दोहराएँ</string>
+    <string name="audio_source_file">बोल: फ़ाइल</string>
+    <string name="audio_source_online">बोल: LRCLIB</string>
+    <string name="audio_minimize">छोटा करें</string>
+    <string name="audio_lyrics_synced">समयबद्ध बोल</string>
+    <string name="audio_album">एल्बम</string>
+    <string name="audio_track">ट्रैक</string>
+    <string name="audio_file">फ़ाइल</string>
 </resources>

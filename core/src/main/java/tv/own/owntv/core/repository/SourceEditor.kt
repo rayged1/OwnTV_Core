@@ -1,7 +1,11 @@
 package tv.own.owntv.core.repository
 
+import java.io.IOException
+import kotlinx.coroutines.withTimeoutOrNull
 import tv.own.owntv.core.database.dao.SourceDao
 import tv.own.owntv.core.database.entity.SourceEntity
+import tv.own.owntv.core.jellyfin.JellyfinClient
+import tv.own.owntv.core.jellyfin.jellyfinSession
 import tv.own.owntv.core.model.SourceType
 import tv.own.owntv.core.stalker.StalkerAuthManager
 import tv.own.owntv.core.sync.ImportFinalizer
@@ -17,7 +21,39 @@ class SourceEditor(
     private val stalkerAuth: StalkerAuthManager,
     private val catalogSync: CatalogSyncScheduler,
     private val importFinalizer: ImportFinalizer,
+    private val jellyfin: JellyfinClient,
 ) {
+    suspend fun editJellyfin(id: Long, name: String, connection: JellyfinClient.Connection? = null) {
+        val source = sourceDao.getById(id)?.takeIf { it.type == SourceType.JELLYFIN } ?: return
+        val edited = source.copy(name = name.trim().ifBlank { source.name })
+        if (connection == null) {
+            sourceDao.rename(id, edited.name)
+        } else {
+            if (connection.server.url != source.url || connection.session.userId != source.username) {
+                // Never leave the new token signed in on the server when it is not stored.
+                withTimeoutOrNull(5_000) {
+                    try { jellyfin.signOut(connection.server.url, connection.session) } catch (_: IOException) { }
+                }
+                throw IllegalArgumentException("Jellyfin sign-in is for another server or account")
+            }
+            save(source, edited.copy(password = connection.session.token, stalkerDeviceId = connection.session.deviceId,
+                lastSyncAt = null))
+        }
+    }
+
+    suspend fun signOutJellyfin(id: Long) {
+        val source = sourceDao.getById(id)?.takeIf { it.type == SourceType.JELLYFIN && !it.password.isNullOrBlank() } ?: return
+        catalogSync.cancelSync(id)
+        sourceDao.clearPassword(id)
+        withTimeoutOrNull(5_000) {
+            try {
+                jellyfin.signOut(source.url, source.jellyfinSession())
+            } catch (_: IOException) {
+                // The device is signed out even when the server could not revoke the token.
+            }
+        }
+    }
+
     /**
      * Stores [edited] over [existing]. A Stalker edit drops the cached portal session, so the next
      * call handshakes again instead of using a token issued for the old MAC or portal. A section

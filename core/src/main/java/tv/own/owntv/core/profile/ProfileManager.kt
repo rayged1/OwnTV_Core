@@ -76,6 +76,16 @@ class ProfileManager(
     }
 
     /**
+     * Settings › Watching & recording › Watch history: one switch per section ([type] is Live TV,
+     * Movies or Series). The TV launcher's rows are rebuilt at once, so switching one off clears its
+     * titles there now rather than at the next start.
+     */
+    suspend fun setHistoryEnabled(profileId: Long, type: tv.own.owntv.core.model.MediaType, enabled: Boolean) {
+        settings.setHistoryEnabled(profileId, type, enabled)
+        launcherIntegration.refreshProfile(profileId, allowBrowsableRequest = false)
+    }
+
+    /**
      * Give [profile] a picture of its own, taken from [source] — a file the user picked on this
      * device, or one a phone sent over the local network. Returns false when the file turned out not
      * to be a readable image, in which case nothing changes and the drawn tile stays.

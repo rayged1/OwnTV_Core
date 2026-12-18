@@ -29,7 +29,7 @@
     <string name="setup_get_started">始める</string>
     <string name="setup_display_size_title">読みやすい大きさに調整</string>
     <string name="setup_before_you_start">始める前に</string>
-    <string name="setup_disclaimer">OwnTVはメディアプレーヤーにすぎません。チャンネル、プレイリスト、コンテンツは一切含まれていません。合法的にアクセスできるご自身のXtream、M3U、またはStalkerソースを追加する責任はユーザーにあります。</string>
+    <string name="setup_disclaimer">OwnTVはメディアプレーヤーにすぎません。チャンネル、プレイリスト、コンテンツは一切含まれていません。合法的にアクセスできるご自身のXtream、M3U、Stalker、またはJellyfinソースを追加する責任はユーザーにあります。</string>
     <string name="setup_i_understand">理解しました</string>
     <string name="setup_set_up_owntv">OwnTVをセットアップ</string>
     <string name="setup_setup_choice_description">新しく始めるか、バックアップファイルまたは別の端末からプロフィール、プレイリスト、お気に入りを復元します。</string>
@@ -91,7 +91,7 @@
     <string name="setup_edit_source">ソースを編集</string>
     <string name="setup_edit_from_phone">別の端末から編集</string>
     <string name="setup_edit_source_description">このソースの詳細を更新するか、自動更新設定を変更します。</string>
-    <string name="setup_byo_source_description">OwnTVはプレーヤーです。ご自身のXtream、M3U、またはStalkerソースを追加してください。</string>
+    <string name="setup_byo_source_description">OwnTVはプレーヤーです。ご自身のXtream、M3U、Stalker、またはJellyfinソースを追加してください。</string>
     <string name="setup_xtream">Xtream</string>
     <string name="setup_m3u">M3U / M3U8</string>
     <string name="setup_stalker_mac">Stalker（MAC）</string>
@@ -109,6 +109,7 @@
     <string name="setup_playlist_example">http://…/プレイリスト.m3u</string>
     <string name="setup_playlist_file_unavailable">プレイリストファイルを開けませんでした。移動されている可能性があるため、もう一度選択してください。</string>
     <string name="setup_playlist_path_unsupported">このローカルプレイリストのパスはサポートされていません。</string>
+    <string name="setup_invalid_address">このアドレスは無効です。http:// または https:// で始まる必要があります。</string>
     <string name="setup_local_file_choose">ローカルの.m3u / .m3u8ファイルを選択…</string>
     <string name="setup_local_file_prefix">ローカルファイル：<xliff:g id="name">%1$s</xliff:g></string>
     <string name="setup_portal_url">ポータルURL</string>
@@ -175,6 +176,7 @@
     <string name="companion_saved_page_title">OwnTV — 送信完了</string>
     <string name="companion_saved_heading">TVに送信しました ✓</string>
     <string name="companion_saved_source_body"><xliff:g id="name">%1$s</xliff:g>がTVの［ソースを追加］画面に表示されています。そこで詳細を確認し、リモコンで［インポートを開始］を押してください。</string>
+    <string name="companion_saved_server_body"><xliff:g id="name">%1$s</xliff:g>がTVの［ソースを追加］画面に表示されています。そこで詳細を確認し、リモコンで［保存］を押してください。</string>
     <string name="companion_saved_send_another">別のソースを送信</string>
     <string name="companion_edit_page_title">OwnTV — ソースを編集</string>
     <string name="companion_edit_heading"><xliff:g id="name">%1$s</xliff:g> を編集</string>

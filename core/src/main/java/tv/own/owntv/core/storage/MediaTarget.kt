@@ -196,7 +196,7 @@ sealed interface MediaTarget {
          * before any byte does, and a caller that has nowhere to write yet must be able to tell.
          */
         fun of(context: Context, stored: String?): MediaTarget? {
-            val value = stored?.takeIf { it.isNotBlank() } ?: return null
+            val value = stored?.takeIf { it.isNotBlank() && !tv.own.owntv.core.download.isServerDownload(it) && !tv.own.owntv.core.download.RemoteFileRelay.isRemote(it) } ?: return null
             return if (isDocument(value)) Document(context, value.toUri()) else Path(File(value))
         }
 

@@ -19,6 +19,12 @@ interface SourceDao {
     @Update
     suspend fun update(source: SourceEntity)
 
+    @Query("UPDATE sources SET name = :name WHERE id = :id")
+    suspend fun rename(id: Long, name: String)
+
+    @Query("UPDATE sources SET password = NULL WHERE id = :id")
+    suspend fun clearPassword(id: Long)
+
     @Delete
     suspend fun delete(source: SourceEntity)
 

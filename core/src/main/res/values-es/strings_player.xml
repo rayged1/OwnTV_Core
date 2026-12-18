@@ -68,6 +68,7 @@
     <string name="player_image_track"><xliff:g id="label">%1$s</xliff:g> · imagen</string>
     <string name="player_av_sync">Sincronización A/V</string>
     <string name="player_av_sync_remember">Recordar este desfase</string>
+    <string name="player_av_sync_tunneled">El retardo de audio de <xliff:g id="delay">%1$s</xliff:g> no se aplica en modo túnel.</string>
     <string name="player_no_offset">Sin desfase</string>
     <string name="player_subtitles_later">Los subtítulos se muestran más tarde</string>
     <string name="player_subtitles_earlier">Los subtítulos se muestran antes</string>
@@ -304,6 +305,8 @@
     <string name="player_sleep_timer_screen_off_unavailable">Este dispositivo no permite que las apps apaguen la pantalla.</string>
     <string name="player_pip_expand">Ampliar</string>
     <string name="player_error_cast_unsupported">El dispositivo al que estás enviando no puede reproducir esta emisión. Muchos canales en directo usan un formato que no admite: reprodúcela en el teléfono.</string>
+    <string name="player_error_cast_connection_lost">Se ha perdido la conexión con el dispositivo al que estás enviando. Comprueba que esté encendido y en la misma red Wi-Fi e inténtalo de nuevo.</string>
+    <string name="player_error_file_gone">Este archivo ya no está en el servidor. Puede que se haya movido o eliminado.</string>
     <string name="player_cast_playing_on">Reproduciendo en <xliff:g id="device">%1$s</xliff:g></string>
     <string name="multiview_button">Multivista</string>
     <string name="multiview_add_channel">Añadir canal</string>
@@ -337,4 +340,35 @@
     <string name="player_trailer_open_youtube">Abrir en YouTube</string>
     <string name="player_lock_screen">Bloquear pantalla</string>
     <string name="player_hold_to_unlock">Mantén pulsado para desbloquear</string>
+    <string name="player_skip_intro">Saltar intro</string>
+    <string name="player_skip_recap">Saltar resumen</string>
+    <string name="player_skip_credits">Saltar créditos</string>
+    <string name="player_skip_preview">Saltar avance</string>
+    <string name="player_skipped_intro">Intro saltada</string>
+    <string name="player_skipped_recap">Resumen saltado</string>
+    <string name="player_skipped_credits">Créditos saltados</string>
+    <string name="player_skipped_preview">Avance saltado</string>
+    <string name="player_watch_credits">Ver créditos</string>
+    <string name="player_keep_credits">Pulsa cualquier tecla para ver los créditos</string>
+    <string name="player_keep_credits_mobile">Toca para ver los créditos</string>
+    <string name="player_rotate_screen">Girar pantalla</string>
+    <string name="audio_lyrics">Letra</string>
+    <string name="audio_up_next">A continuación</string>
+    <string name="audio_no_lyrics">No hay letra disponible</string>
+    <string name="audio_online_lyrics">Buscar letras en Internet</string>
+    <string name="audio_online_covers">Buscar portadas de álbumes en Internet</string>
+    <string name="audio_back_keeps_playing">Seguir con la música al volver</string>
+    <string name="audio_back_keeps_playing_description">Activado: Atrás reduce el reproductor de música a la barra superior y la música sigue sonando. Desactivado: Atrás detiene la música.</string>
+    <string name="audio_back_keeps_playing_description_mobile">Activado: Atrás reduce el reproductor de música al minirreproductor y la música sigue sonando. Desactivado: Atrás detiene la música.</string>
+    <string name="audio_shuffle">Orden aleatorio</string>
+    <string name="audio_repeat">Repetir</string>
+    <string name="audio_repeat_all">Repetir todo</string>
+    <string name="audio_repeat_one">Repetir una pista</string>
+    <string name="audio_source_file">Letra: archivo</string>
+    <string name="audio_source_online">Letra: LRCLIB</string>
+    <string name="audio_minimize">Minimizar</string>
+    <string name="audio_lyrics_synced">Letra sincronizada</string>
+    <string name="audio_album">Álbum</string>
+    <string name="audio_track">Pista</string>
+    <string name="audio_file">Archivo</string>
 </resources>

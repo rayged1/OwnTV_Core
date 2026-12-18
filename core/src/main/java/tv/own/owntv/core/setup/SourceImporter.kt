@@ -64,6 +64,7 @@ class SourceImporter(
     private val stalkerAuth: StalkerAuthManager,
     private val xtreamClient: XtreamClient,
     private val protection: tv.own.owntv.core.profile.ProfileProtection,
+    private val epgSources: tv.own.owntv.core.epg.EpgSourceStore,
     private val context: Context,
 ) {
 
@@ -89,6 +90,8 @@ class SourceImporter(
             val invalidLocale: Boolean = false,
             /** The source as it stands after the sync — the host uses it to offer a guide sync. */
             val source: SourceEntity? = null,
+            /** Offer "Add a TV guide": live channels arrived (or are still coming) and no guide feed exists yet. */
+            val offerGuide: Boolean = false,
         ) : ImportState
         data class Failed(val failure: SetupFailure) : ImportState
         /** Encrypted backup needs the backup password before restoring; [retry] after a wrong attempt.
@@ -135,6 +138,18 @@ class SourceImporter(
      */
     fun useProfile(id: Long) {
         createdProfileId = id
+    }
+
+    suspend fun jellyfin(
+        connection: tv.own.owntv.core.jellyfin.JellyfinClient.Connection,
+        name: String,
+    ) {
+        val scope = SyncContentTypes(live = false)
+        runImport(PlaylistRefresh.OFF, scope, enabledScope = scope, requiresNetwork = false) { profileId ->
+            sourceRepository.addJellyfinSource(
+                profileId, uniqueName(name.trim().ifBlank { connection.server.name }), connection.server, connection.session,
+            )
+        }
     }
 
     suspend fun xtream(
@@ -330,6 +345,7 @@ class SourceImporter(
                         warnings = result.warnings,
                         remainder = remainder,
                         source = syncedSource,
+                        offerGuide = needsGuide(counts.channels > 0 || remainder.live),
                     )
                     runCatching { launcherIntegrationRepository.refreshProfile(profileId) }
                 }
@@ -367,6 +383,9 @@ class SourceImporter(
      * Other profiles' playlists that aren't already on the new profile, leaving out every playlist a
      * protected profile uses (see [tv.own.owntv.core.profile.inheritableSourceIds]).
      */
+    /** A guide is only worth offering for live channels, and only while there is no guide feed at all. */
+    private suspend fun needsGuide(hasLive: Boolean): Boolean = hasLive && epgSources.getAll().isEmpty()
+
     suspend fun availableExistingSources(): List<SourceEntity> {
         val links = sourceDao.allLinks()
         val fromOthers = links.filter { it.profileId != createdProfileId }.map { it.sourceId }.toSet()
@@ -403,7 +422,7 @@ class SourceImporter(
             }
             runCatching { launcherIntegrationRepository.refreshProfile(pid) }
             _state.value = failure?.let { ImportState.Failed(SetupFailure.Sync(classifySyncFailure(it, connectivity.isOnlineNow()))) }
-                ?: ImportState.Success(counts = total, warnings = warnings)
+                ?: ImportState.Success(counts = total, warnings = warnings, offerGuide = needsGuide(total.channels > 0))
         } catch (c: CancellationException) {
             _state.value = ImportState.Idle
             _progress.value = null
@@ -477,6 +496,8 @@ class SourceImporter(
                     needPassword = needPassword,
                     skippedSources = summary.skippedSources,
                     invalidLocale = summary.invalidLocale,
+                    // A backup usually brings its guide feeds; the row stays for one that did not.
+                    offerGuide = needsGuide(hasLive = true),
                 )
                 true
             },
@@ -506,7 +527,7 @@ class SourceImporter(
         sourceDao.getAllOnce().forEach { source ->
             val counts = importFinalizer.contentCounts(source.id)
             if (counts.channels + counts.movies + counts.series > 0) return@forEach
-            val needsLogin = source.type == SourceType.XTREAM ||
+            val needsLogin = source.type in setOf(SourceType.XTREAM, SourceType.JELLYFIN) ||
                 (source.type == SourceType.STALKER && !source.username.isNullOrBlank())
             if (needsLogin && source.password.isNullOrBlank()) {
                 needPassword += source.name

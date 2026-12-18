@@ -68,6 +68,7 @@
     <string name="player_image_track"><xliff:g id="label">%1$s</xliff:g> · obrazové</string>
     <string name="player_av_sync">Synchronizace A/V</string>
     <string name="player_av_sync_remember">Zapamatovat toto zpoždění</string>
+    <string name="player_av_sync_tunneled">Při aktivním tunelování se zpoždění zvuku <xliff:g id="delay">%1$s</xliff:g> nepoužije.</string>
     <string name="player_no_offset">Bez posunu</string>
     <string name="player_subtitles_later">Titulky zobrazeny později</string>
     <string name="player_subtitles_earlier">Titulky zobrazeny dříve</string>
@@ -311,6 +312,8 @@
     <string name="player_sleep_timer_screen_off_unavailable">Toto zařízení aplikacím nedovoluje vypnout obrazovku.</string>
     <string name="player_pip_expand">Zvětšit</string>
     <string name="player_error_cast_unsupported">Zařízení, do kterého odesíláte, tento stream nepřehraje. Mnoho živých kanálů používá formát, který nepodporuje – přehrajte jej raději v telefonu.</string>
+    <string name="player_error_cast_connection_lost">Spojení se zařízením, do kterého odesíláte, bylo ztraceno. Zkontrolujte, že je zapnuté a ve stejné síti Wi-Fi, a zkuste to znovu.</string>
+    <string name="player_error_file_gone">Tento soubor už na serveru není. Mohl být přesunut nebo smazán.</string>
     <string name="player_cast_playing_on">Přehrává se na <xliff:g id="device">%1$s</xliff:g></string>
     <string name="multiview_button">Multiview</string>
     <string name="multiview_add_channel">Přidat kanál</string>
@@ -346,4 +349,35 @@
     <string name="player_trailer_open_youtube">Otevřít v YouTube</string>
     <string name="player_lock_screen">Zamknout obrazovku</string>
     <string name="player_hold_to_unlock">Podržením odemknete</string>
+    <string name="player_skip_intro">Přeskočit úvod</string>
+    <string name="player_skip_recap">Přeskočit shrnutí</string>
+    <string name="player_skip_credits">Přeskočit titulky</string>
+    <string name="player_skip_preview">Přeskočit upoutávku</string>
+    <string name="player_skipped_intro">Úvod přeskočen</string>
+    <string name="player_skipped_recap">Shrnutí přeskočeno</string>
+    <string name="player_skipped_credits">Titulky přeskočeny</string>
+    <string name="player_skipped_preview">Upoutávka přeskočena</string>
+    <string name="player_watch_credits">Sledovat titulky</string>
+    <string name="player_keep_credits">Stiskněte libovolné tlačítko pro sledování titulků</string>
+    <string name="player_keep_credits_mobile">Klepnutím zůstanete u titulků</string>
+    <string name="player_rotate_screen">Otočit obrazovku</string>
+    <string name="audio_lyrics">Text skladby</string>
+    <string name="audio_up_next">Následuje</string>
+    <string name="audio_no_lyrics">Text skladby není k dispozici</string>
+    <string name="audio_online_lyrics">Hledat texty skladeb online</string>
+    <string name="audio_online_covers">Hledat obaly alb online</string>
+    <string name="audio_back_keeps_playing">Hudba hraje i po stisknutí Zpět</string>
+    <string name="audio_back_keeps_playing_description">Zapnuto: Zpět zmenší přehrávač hudby na lištu nahoře a hudba hraje dál. Vypnuto: Zpět hudbu zastaví.</string>
+    <string name="audio_back_keeps_playing_description_mobile">Zapnuto: Zpět zmenší přehrávač hudby na mini přehrávač a hudba hraje dál. Vypnuto: Zpět hudbu zastaví.</string>
+    <string name="audio_shuffle">Náhodné přehrávání</string>
+    <string name="audio_repeat">Opakovat</string>
+    <string name="audio_repeat_all">Opakovat vše</string>
+    <string name="audio_repeat_one">Opakovat skladbu</string>
+    <string name="audio_source_file">Text skladby: soubor</string>
+    <string name="audio_source_online">Text skladby: LRCLIB</string>
+    <string name="audio_minimize">Minimalizovat</string>
+    <string name="audio_lyrics_synced">Synchronizovaný text</string>
+    <string name="audio_album">Album</string>
+    <string name="audio_track">Skladba</string>
+    <string name="audio_file">Soubor</string>
 </resources>

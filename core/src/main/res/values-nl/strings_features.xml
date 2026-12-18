@@ -11,6 +11,8 @@
     <string name="profiles_kids_description">Vereenvoudigd en veilig bladeren</string>
     <string name="profiles_allow_downloads">Downloads toestaan</string>
     <string name="profiles_allow_downloads_description">Uit verbergt alle downloadknoppen voor dit profiel</string>
+    <string name="profiles_save_history">Kijkgeschiedenis opslaan</string>
+    <string name="profiles_save_history_description">Uit houdt wat dit profiel kijkt uit Kijkgeschiedenis en Verder kijken. Hervatpunten worden nog steeds bewaard</string>
     <string name="profiles_remove_pin">PIN-vergrendeling verwijderen</string>
     <string name="profiles_no_pin">Dit profiel wordt zonder PIN geopend</string>
     <string name="profiles_change_pin">PIN wijzigen (leeg = behouden)</string>
@@ -219,6 +221,7 @@
     <string name="recording_scheduled_for">Neemt <xliff:g id="time">%1$s</xliff:g> op</string>
     <string name="recording_badge">REC</string>
     <string name="recording_pill_line"><xliff:g id="title">%1$s</xliff:g> wordt opgenomen</string>
+    <string name="recording_stopped_named">Opname gestopt: <xliff:g id="title">%1$s</xliff:g></string>
     <string name="recording_pill_line_locked">Opnemen uit een vergrendelde categorie</string>
     <string name="recording_clash_with">Overlapt met <xliff:g id="programme">%1$s</xliff:g></string>
     <string name="recording_settings_group">Opnemen</string>

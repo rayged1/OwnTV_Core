@@ -49,4 +49,10 @@ class SportsHomeRowTest {
         val abandoned = m("2", "soccer/ger.1", MatchState.PRE, now - 4 * hour)
         assertTrue(SportsHomeRow.items(board(abandoned), config, followed, now).isEmpty())
     }
+
+    @Test fun `a saved board brought back late shows no match as live until it is fetched again`() {
+        val live = m("1", "soccer/ger.1", MatchState.IN, now - hour)
+        val later = m("2", "soccer/ger.1", MatchState.PRE, now + 30 * 60_000L)
+        assertEquals(listOf("2"), board(live, later).withoutLive().today.getValue("x").map { it.id })
+    }
 }

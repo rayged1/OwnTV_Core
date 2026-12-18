@@ -113,6 +113,8 @@
     <string name="settings_remote_action_page_last">Pagina naar laatste items</string>
     <string name="settings_remote_action_jump_first">Naar eerste item</string>
     <string name="settings_remote_action_jump_last">Naar laatste item</string>
+    <string name="settings_remote_action_toggle_favorite">Favoriet toevoegen of verwijderen</string>
+    <string name="settings_remote_action_record_or_download">Opnemen of downloaden</string>
     <string name="settings_large_skips_warning">Bij grote sprongen schiet je voorbij het einde van korte lijsten en kan de navigatie op minder krachtige tv\'s schokkerig aanvoelen.</string>
     <string name="settings_weather">Weer</string>
     <string name="settings_show_weather">Weer tonen</string>
@@ -138,6 +140,7 @@
     <string name="settings_allowance_minute">Minuut</string>
     <string name="settings_allowance_hour">Uur</string>
     <string name="settings_allowance_day">Dag</string>
+    <string name="settings_allowance_unlimited">Geen daglimiet</string>
     <plurals name="settings_allowance_value">
         <item quantity="one"><xliff:g id="remaining">%1$d</xliff:g> / <xliff:g id="limit">%2$d</xliff:g> over</item>
         <item quantity="other"><xliff:g id="remaining">%1$d</xliff:g> / <xliff:g id="limit">%2$d</xliff:g> over</item>
@@ -240,7 +243,7 @@
     <string name="settings_mini_player_root_description">Grootte en positie van de vastgezette minispeler</string>
     <string name="settings_pip_on_leave">Beeld-in-beeld bij het verlaten van de app</string>
     <string name="settings_pip_on_leave_description">De video speelt verder in een klein venster als je op Home drukt</string>
-    <string name="settings_prefer_sdr_description">Als een stream zowel een SDR- als een HDR-beeld biedt, wordt het SDR-beeld afgespeeld: voor een tv waarop HDR flets of te donker oogt. Een stream met alleen HDR blijft HDR. Alleen ExoPlayer.</string>
+    <string name="settings_prefer_sdr_description">Als een stream zowel een SDR- als een HDR-beeld biedt, wordt het SDR-beeld afgespeeld: voor een tv waarop HDR flets of te donker oogt. Een stream met alleen HDR blijft HDR. Werkt met ExoPlayer en mpv.</string>
     <string name="settings_auto_frame_rate_films">Automatische beeldfrequentie voor films en series</string>
     <string name="settings_auto_frame_rate_films_description">Stem in volledig scherm de vernieuwingsfrequentie van de tv af op de film of aflevering (24/25/50/60 fps), en herstel deze bij afsluiten.</string>
     <string name="settings_auto_frame_rate_live">Automatische beeldfrequentie voor live-tv</string>
@@ -249,6 +252,8 @@
     <string name="settings_afr_pause_description">Alleen films. Als de tv opnieuw moet synchroniseren op een nieuwe beeldmodus, wacht de film zo lang, zodat het begin niet in het zwarte beeld verloren gaat. Een naadloze wissel pauzeert nooit.</string>
     <string name="settings_afr_resolution">Resolutie aanpassen</string>
     <string name="settings_afr_resolution_description">Alleen films. Als de beeldmodus voor een film wisselt, schakelt de tv ook naar de resolutie van de film — 1080p voor een HD-film op een 4K-tv —, nooit hoger dan de resolutie bij de start. Uit laat de resolutie ongemoeid en laat de tv opschalen, meestal het betere beeld.</string>
+    <string name="settings_free_frame_timing">Vrije beeldtiming</string>
+    <string name="settings_free_frame_timing_description">Voor beeld dat op ExoPlayer schokt maar op mpv vloeiend is. ExoPlayer stemt elk beeld normaal af op de verversingsfrequentie die Android voor het scherm meldt. Sommige tv\'s tonen video met een andere frequentie — 50 Hz terwijl Android 60 Hz meldt — en daar blijven beelden ongelijk lang staan, zodat beweging hapert. Aan: ExoPlayer toont elk beeld in plaats daarvan op zijn eigen moment. Verandert er niets, laat het dan uit. Geldt vanaf het volgende kanaal of de volgende film.</string>
     <string name="settings_surround_sound">Surroundsound</string>
     <string name="settings_surround_description_mobile">Decodeer Dolby/DTS naar surround (5.1/7.1) voor een echte 5.1/7.1-ontvanger die op dit apparaat is aangesloten. Laat dit UIT voor de ingebouwde luidspreker, een koptelefoon of een stereosoundbar — meerkanaalsaudio kan achterlopen op het beeld. Als het geluid wegdrijft, pas je dit licht aan via het menu Audio van de speler → A/V-synchronisatie.</string>
     <string name="settings_audio_passthrough">Dolby- en DTS-passthrough</string>
@@ -469,9 +474,9 @@
     <string name="settings_reset_saved_volume_confirm">Opgeslagen volume opnieuw instellen?</string>
     <string name="settings_reset_saved_volume_confirm_description">Elk kanaal, elke film en aflevering keert terug naar het standaardvolume. Opgeslagen zoominstellingen blijven behouden. Je kunt een afzonderlijke titel altijd opnieuw instellen vanuit de speler.</string>
     <string name="settings_reset_saved_audio_delay">Opgeslagen A/V-synchronisatie opnieuw instellen</string>
-    <string name="settings_reset_saved_audio_delay_description">Als je in de speler ‘Deze vertraging onthouden’ kiest, wordt de audiosynchronisatie voor dat kanaal, die film of die aflevering opgeslagen. Opnieuw instellen laat alles weer de instelling hierboven volgen.</string>
+    <string name="settings_reset_saved_audio_delay_description">Gedeeld door alle profielen. Als je in de speler ‘Deze vertraging onthouden’ kiest, wordt de audiosynchronisatie voor dat kanaal, die film of die aflevering opgeslagen. Opnieuw instellen laat alles weer de instelling hierboven volgen.</string>
     <string name="settings_reset_saved_audio_delay_confirm">Opgeslagen A/V-synchronisatie opnieuw instellen?</string>
-    <string name="settings_reset_saved_audio_delay_confirm_description">Elk kanaal, elke film en elke aflevering keert terug naar de audiosynchronisatie hierboven. Opgeslagen zoom en volume blijven behouden. Je kunt er altijd weer een afzonderlijk instellen vanuit de speler.</string>
+    <string name="settings_reset_saved_audio_delay_confirm_description">Gedeeld door alle profielen. Elk kanaal, elke film en elke aflevering keert terug naar de audiosynchronisatie hierboven. Opgeslagen zoom en volume blijven behouden. Je kunt er altijd weer een afzonderlijk instellen vanuit de speler.</string>
     <string name="settings_seek_step">Zoekstap</string>
     <string name="settings_seek_step_description">Hoe ver terug- en vooruitspoelen springen in een film of aflevering.</string>
     <string name="settings_vod_buffer">Filmbuffer</string>
@@ -999,7 +1004,7 @@
     <string name="settings_move_category_keep">Ook in “<xliff:g id="name">%1$s</xliff:g>” behouden</string>
     <string name="settings_move_category_action">Verplaatsen</string>
     <string name="settings_dns_description">Een aangepaste DNS-server gebruiken om domeinnamen op te zoeken</string>
-    <string name="settings_dns_toggle_description">Alle domeinnamen die OwnTV opzoekt via een aangepaste DNS-server laten omzetten.</string>
+    <string name="settings_dns_toggle_description">Gebruik aangepaste DNS voor OwnTV en ExoPlayer. mpv gebruikt de DNS van het systeem.</string>
     <string name="settings_dns_use_custom">Aangepaste DNS gebruiken</string>
     <string name="settings_dns_server_missing">Aangepaste DNS is ingeschakeld, maar er is geen server geconfigureerd. Voer een serveradres in en selecteer Opslaan, of schakel deze optie uit.</string>
     <string name="settings_dns_server">DNS-server</string>
@@ -1180,6 +1185,16 @@
     <string name="settings_data_saver">Databesparing</string>
     <string name="settings_data_saver_description">Niet streamen via mobiele data</string>
     <string name="settings_gesture_sensitivity">Gevoeligheid van gebaren</string>
+    <string name="settings_swipe_sideways_live">Naar links of rechts vegen in Live-tv</string>
+    <string name="settings_swipe_sideways_live_description">Terugspoelen in Terugkijken, of naar de vorige of volgende zender gaan</string>
+    <string name="settings_swipe_sideways_seek">Terug- en vooruitspoelen</string>
+    <string name="settings_swipe_sideways_channel">Vorige of volgende zender</string>
+    <string name="settings_swipe_down">Omlaag vegen</string>
+    <string name="settings_swipe_down_description">De speler verkleinen, of in Live-tv de zenderlijst openen</string>
+    <string name="settings_swipe_down_mini_player">Minispeler</string>
+    <string name="settings_swipe_down_channels">Zenderlijst</string>
+    <string name="settings_swipe_levels">Helderheid en volume met vegen</string>
+    <string name="settings_swipe_levels_description">Veeg langs de linkerrand voor helderheid en de rechterrand voor volume</string>
     <string name="settings_downloads_wifi_only">Alleen downloaden via wifi</string>
     <string name="settings_downloads_wifi_only_description">Wachten op wifi in plaats van mobiele data gebruiken</string>
     <string name="settings_mini_player_style_description">Hoe het spelen met je meegaat terwijl je rondkijkt</string>
@@ -1496,6 +1511,7 @@
     <string name="settings_line_zoom">Beeldverhouding en zoom bij het starten</string>
     <string name="settings_line_saved_zoom">Zoom die je in de speler hebt gewijzigd</string>
     <string name="settings_line_films_only">Alleen films</string>
+    <string name="settings_line_free_frame_timing">Als ExoPlayer hapert maar mpv niet</string>
     <string name="settings_line_volume">Boven 100%% worden zachte streams versterkt</string>
     <string name="settings_line_saved_volume">Volume die je in de speler hebt gewijzigd</string>
     <string name="settings_line_surround">5.1 en 7.1 zoals de tv ze krijgt</string>
@@ -1504,7 +1520,7 @@
     <string name="settings_line_leveling">Elke zender even luid</string>
     <string name="settings_line_audio_sync">Geluid eerder of later zetten</string>
     <string name="settings_line_output_audio_delay">Extra vertraging voor de huidige uitgang</string>
-    <string name="settings_line_saved_audio_sync">Vertragingen die je in de speler hebt onthouden</string>
+    <string name="settings_line_saved_audio_sync">Gedeeld door alle profielen</string>
     <string name="settings_line_audio_lang">Speelt dit spoor als de stream het heeft</string>
     <string name="settings_line_sub_lang">Ondertitels in deze taal aanzetten</string>
     <string name="settings_line_sub_style">Grootte, kleur, positie, achtergrond</string>
@@ -1537,7 +1553,7 @@
     <string name="settings_line_measured_stats">Live-fps, bitrate en verloren frames</string>
     <string name="settings_line_logging">Een volledig spoor voor foutmeldingen</string>
     <string name="settings_help_profiles">Elke kijker heeft eigen favorieten, kijkgeschiedenis, hervatpunten en rijen op Start. Kindermodus toont alleen de categorieën die je toestaat; een pincode voorkomt dat anderen het profiel openen.</string>
-    <string name="settings_help_playlists">Voeg een afspeellijst toe via een link, een Xtream-login, een Stalker-portaal of een bestand, synchroniseer hem opnieuw of verwijder hem.</string>
+    <string name="settings_help_playlists">Voeg een afspeellijst toe via een link, een Xtream-login, een Stalker-portaal, een Jellyfin-server of een bestand, synchroniseer hem opnieuw of verwijder hem.</string>
     <string name="settings_help_epg_sources">Voeg een XMLTV-gidsbron toe via de link, vernieuw hem of verwijder hem. Bronnen vullen de tv-gids en de programmaregels in Live tv.</string>
     <string name="settings_help_guide_days">Hoeveel dagen aan programma’s de gids vooruit bewaart. Minder dagen maken het vernieuwen sneller en de database kleiner.</string>
     <string name="settings_help_catchup_timezone">Terugkijken speelt programma’s af uit het archief van je aanbieder. Automatisch gebruikt de tijdzone die je aanbieder doorgeeft, of de klok van de tv als hij er geen doorgeeft; kies een vaste UTC-verschuiving als terugkijken nog steeds op het verkeerde moment begint. Hier kies je ook welke speler terugkijken gebruikt.</string>
@@ -1648,9 +1664,8 @@
     </plurals>
     <string name="settings_line_add_from_phone">Vul het formulier in een browser op een ander apparaat in</string>
     <string name="settings_add_type_here">Hier invoeren</string>
-    <string name="settings_line_add_type_here">Xtream, M3U of Stalker met de afstandsbediening</string>
+    <string name="settings_line_add_type_here">Xtream, M3U, Stalker of Jellyfin met de afstandsbediening</string>
     <string name="settings_help_add_from_phone">Open het adres of scan de code in een browser op een apparaat op hetzelfde wifi-netwerk — telefoon, computer of een andere tv — vul daar je playlist in en stuur hem hierheen. Veel sneller dan een URL typen met de afstandsbediening.</string>
-    <string name="settings_help_add_type_here">Voer een Xtream-login, een M3U-adres of een Stalker-portaal in met de afstandsbediening en start de import vanuit het paneel.</string>
     <string name="settings_remote_waiting">Wachten op het andere apparaat</string>
     <string name="settings_remote_nothing_yet">Nog niets ontvangen</string>
     <string name="settings_remote_new_pin">Nieuwe pincode</string>
@@ -1662,7 +1677,7 @@
     <string name="settings_help_edit_from_phone">Opent deze playlist in een browser op een telefoon, tablet of computer op hetzelfde wifi-netwerk. Wachtwoorden, MAC-adressen en adressen van M3U-playlists worden daar nooit getoond: laat ze leeg om ze te houden. Wat je verzendt vult dit scherm, en er verandert niets tot je op Opslaan drukt.</string>
     <string name="settings_key_stop_back">Stoppen en terug</string>
     <string name="settings_source_type">Type</string>
-    <string name="settings_line_source_type">Xtream, M3U of Stalker-portaal</string>
+    <string name="settings_line_source_type">Xtream, M3U, Stalker-portaal, Jellyfin, WebDAV of SMB</string>
     <string name="settings_choose_local_file">Lokaal bestand kiezen…</string>
     <string name="settings_line_local_file">.m3u of .m3u8 op deze tv</string>
     <string name="settings_form_optional">Optioneel</string>
@@ -1733,7 +1748,7 @@
     </plurals>
     <string name="settings_catchup_timezone_label">Tijdzone</string>
     <string name="settings_help_add_from_phone_mobile">Open het adres of scan de code in een browser op een willekeurig apparaat op hetzelfde wifi-netwerk — een computer, tablet of tv —, vul daar je playlist in en stuur hem hierheen. Veel sneller dan een URL typen op een telefoon.</string>
-    <string name="settings_line_add_type_here_mobile">Xtream, M3U of Stalker</string>
+    <string name="settings_line_add_type_here_mobile">Xtream, M3U, Stalker of Jellyfin</string>
     <string name="setup_local_file_hint_mobile">.m3u of .m3u8 op deze telefoon</string>
     <plurals name="settings_sources_count">
         <item quantity="one"><xliff:g id="count">%1$d</xliff:g> bron</item>
@@ -1747,7 +1762,7 @@
     </plurals>
     <string name="settings_customize_hold_note_mobile">Houd een rij ingedrukt: Naam wijzigen · Verplaatsen · Verbergen · of begin een reeks om er veel tegelijk te wijzigen.</string>
     <string name="settings_line_quick_channel_numbers_mobile">Typ een nummer om te zappen</string>
-    <string name="settings_line_playlists_mobile">M3U / Xtream / Stalker toevoegen, opnieuw synchroniseren of verwijderen</string>
+    <string name="settings_line_playlists_mobile">M3U / Xtream / Stalker / Jellyfin toevoegen, opnieuw synchroniseren of verwijderen</string>
     <string name="settings_line_accent_mobile">Kleurt knoppen, markeringen en balken overal</string>
     <string name="settings_line_glass_bg_mobile">Matglazen balken en panelen, achtergrondafbeelding</string>
     <string name="settings_line_popup_size_mobile">Panelen en menu’s schalen zonder hun tekst te veranderen</string>
@@ -1779,4 +1794,35 @@
         <item quantity="one">terugkijken op <xliff:g id="count">%1$s</xliff:g></item>
         <item quantity="other">terugkijken op <xliff:g id="count">%1$s</xliff:g></item>
     </plurals>
+    <string name="settings_skip_group">Intro en aftiteling overslaan</string>
+    <string name="settings_skip_intro">Intro</string>
+    <string name="settings_skip_recap">Terugblik</string>
+    <string name="settings_skip_credits">Aftiteling</string>
+    <string name="settings_skip_preview">Vooruitblik</string>
+    <string name="settings_line_skip_part">Uit, een knop of automatisch overslaan</string>
+    <string name="settings_skip_part_description">Wat er gebeurt als dit deel speelt. De tijden komen van TheIntroDB, gedeeld door kijkers, voor films en afleveringen die met film- en seriedetails zijn gekoppeld.</string>
+    <string name="settings_skip_mode_button">Knop tonen</string>
+    <string name="settings_skip_mode_auto">Automatisch overslaan</string>
+    <string name="settings_skip_button_show">Overslaanknop</string>
+    <string name="settings_line_skip_button_show">Hoe lang de knop zichtbaar blijft</string>
+    <string name="settings_skip_button_start">Eerste 10 seconden</string>
+    <string name="settings_skip_button_start_30">Eerste 30 seconden</string>
+    <string name="settings_skip_button_whole">Hele deel</string>
+    <string name="settings_theintrodb_account">TheIntroDB-account</string>
+    <string name="settings_line_theintrodb">Optionele sleutel voor meer opzoekingen</string>
+    <string name="settings_theintrodb_api_key">TheIntroDB-API-sleutel</string>
+    <string name="settings_theintrodb_key_steps">Niet nodig: de tijden werken zonder sleutel. Voor een eigen sleutel: log in op theintrodb.org, open ‘Docs’ en kopieer ‘Your API Key’.</string>
+    <string name="settings_theintrodb_check">Sleutel controleren</string>
+    <string name="settings_theintrodb_connected">Verbonden · inzendingen: <xliff:g id="count">%1$d</xliff:g></string>
+    <string name="settings_theintrodb_no_key">Geen sleutel · het gratis tegoed van dit netwerk</string>
+    <string name="settings_theintrodb_invalid">Sleutel niet geaccepteerd</string>
+    <string name="settings_theintrodb_unreachable">TheIntroDB is niet bereikbaar</string>
+    <string name="settings_theintrodb_key_received">TheIntroDB-sleutel ontvangen</string>
+    <string name="settings_theintrodb_attribution">De tijden om over te slaan komen van TheIntroDB en zijn community. Dit product wordt niet onderschreven door TheIntroDB.</string>
+    <string name="settings_heading_metadata">Metadata</string>
+    <string name="settings_tmdb">TMDB</string>
+    <string name="settings_theintrodb">TheIntroDB</string>
+    <string name="settings_theintrodb_root_description">Intro, terugblik en aftiteling overslaan</string>
+    <string name="settings_theintrodb_contribute">TheIntroDB heeft niet elke film en serie: de tijden worden door kijkers toegevoegd. Mist er een, dan kun je die zelf toevoegen: log in op theintrodb.org en stuur de tijden in, dan krijgt iedereen de overslaanknop.</string>
+    <string name="settings_verify_mpv_certificates">Certificaten controleren in mpv</string>
 </resources>

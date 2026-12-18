@@ -86,7 +86,8 @@ class LiveTuneControllerTimeshiftTest {
 
         override fun positionMs(onExo: Boolean): Long = if (onExo) exoPositionMs else 0L
 
-        override fun exoPlay(url: String, muted: Boolean, request: LiveRequest) { exoUrl = url; log += "exo:$url" }
+        var exoRequest: LiveRequest? = null
+        override fun exoPlay(url: String, muted: Boolean, request: LiveRequest) { exoUrl = url; exoRequest = request; log += "exo:$url" }
         override fun exoSetMuted(muted: Boolean) { log += if (muted) "exo-mute" else "exo-unmute" }
         override fun exoStop() { exoUrl = null }
         override fun exoReleaseUhdDecoder() {}
@@ -152,6 +153,8 @@ class LiveTuneControllerTimeshiftTest {
         val exo = engines.log.first { it.startsWith("exo:") }.removePrefix("exo:")
         assertTrue("ExoPlayer is given the copy, at the live edge: $exo", TimeshiftServer.isLocal(exo) && exo.contains("/live."))
         assertNotNull(c.localTimeshift.value)
+        // A zoom or volume chosen on the copy is the channel's, never its loopback address's.
+        assertEquals(channel(1).streamUrl, engines.exoRequest?.meta?.contentKey)
 
         // ExoPlayer fails: mpv is handed the same copy, never the provider.
         engines.exoWatch!!.complete("decoder error")
@@ -371,7 +374,7 @@ class LiveTuneControllerTimeshiftTest {
     }
 
     @Test
-    fun `the wait for a saved copy's first data is charged to the Give up after budget`() = runBlocking {
+    fun `a saved copy that never starts still leaves the channel a budget of its own to play directly`() = runBlocking {
         // A provider that accepts the connection and never answers: the copy waits, then is refused.
         val silent = ServerSocket(0)
         val held = java.util.concurrent.CopyOnWriteArrayList<java.net.Socket>()
@@ -384,12 +387,14 @@ class LiveTuneControllerTimeshiftTest {
             }
             val c = LiveTuneController(scope, engines, host)
             c.tune(ChannelEntity(id = 60, sourceId = 1, name = "ch60", streamUrl = "http://127.0.0.1:${silent.localPort}/live/60.ts"))
-            // The wait alone outlasts the 3 s budget, so the tune ends as soon as the copy is refused
-            // instead of 3 s after it.
+            // The wait alone outlasts the 3 s budget. The channel is still tried directly, with the whole
+            // budget again, and given up when that runs out — not at once, and not never.
             val abandoned = { log: List<String> -> log.any { it.endsWith("-abandon") } }
             awaitGiveUp(engines) { log -> log.any { it.startsWith("exo:") } || abandoned(log) }
-            repeat(30) { if (!abandoned(engines.log.toList())) delay(50) }
-            assertTrue("given up within the budget, not after another one: ${engines.log}", abandoned(engines.log.toList()))
+            assertTrue("played directly: ${engines.log}", engines.log.any { it.startsWith("exo:") })
+            assertFalse("not given up at once: ${engines.log}", abandoned(engines.log.toList()))
+            repeat(80) { if (!abandoned(engines.log.toList())) delay(50) }
+            assertTrue("given up when its own budget ran out: ${engines.log}", abandoned(engines.log.toList()))
         } finally {
             held.forEach { runCatching { it.close() } }
             silent.close()

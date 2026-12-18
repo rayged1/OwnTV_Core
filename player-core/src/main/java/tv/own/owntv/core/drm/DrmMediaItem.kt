@@ -40,11 +40,22 @@ fun DrmConfig.toMediaDrmConfiguration(multiSession: Boolean): androidx.media3.co
 
 /**
  * Set on every ExoPlayer media-source factory that can carry a protected item. A licence-server item
- * goes to Media3's own provider exactly as before; an inline-key item (see [toMediaDrmConfiguration])
- * gets a ClearKey session whose key request is answered from the item itself, with no network call.
+ * goes to Media3's own provider, whose licence requests go through [licenceRequests] (the app's
+ * OkHttp, so its DNS, proxy and certificate rules apply); an inline-key item (see
+ * [toMediaDrmConfiguration]) gets a ClearKey session whose key request is answered from the item
+ * itself, with no network call.
+ *
+ * **One per player, built with it.** Media3's provider keeps the manager it made for an equal licence
+ * configuration and hands it out again, and that manager stays bound to the playback thread of the
+ * first player that used it. A second player — any rebuild for a sound or decoder change, a Multiview
+ * tile, the next protected film — then fails Media3's thread check, and the channel ends on mpv, which
+ * cannot play it.
  */
-object InlineClearKeyDrmProvider : androidx.media3.exoplayer.drm.DrmSessionManagerProvider {
+class InlineClearKeyDrmProvider(
+    licenceRequests: androidx.media3.datasource.DataSource.Factory,
+) : androidx.media3.exoplayer.drm.DrmSessionManagerProvider {
     private val licenceServer = androidx.media3.exoplayer.drm.DefaultDrmSessionManagerProvider()
+        .apply { setDrmHttpDataSourceFactory(licenceRequests) }
 
     override fun get(mediaItem: androidx.media3.common.MediaItem): androidx.media3.exoplayer.drm.DrmSessionManager {
         val drm = mediaItem.localConfiguration?.drmConfiguration

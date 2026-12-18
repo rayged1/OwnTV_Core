@@ -19,6 +19,9 @@ object PixelMark {
     const val SIDE = 0xFFCBB795L
     const val POWER = 0xFFE24B36L
 
+    private fun edgeSign(px: Float, py: Float, qx: Float, qy: Float, rx: Float, ry: Float) =
+        (px - rx) * (qy - ry) - (qx - rx) * (py - ry)
+
     val dots: List<Dot> by lazy {
         fun inRoundRect(x: Float, y: Float): Boolean {
             if (x < 10 || x > 90 || y < 12 || y > 88) return false
@@ -27,10 +30,9 @@ object PixelMark {
             return (x - cx) * (x - cx) + (y - cy) * (y - cy) <= 18f * 18f
         }
         fun inTriangle(x: Float, y: Float): Boolean {
-            fun s(px: Float, py: Float, qx: Float, qy: Float, rx: Float, ry: Float) = (px - rx) * (qy - ry) - (qx - rx) * (py - ry)
-            val d1 = s(x, y, 38f, 30f, 38f, 70f)
-            val d2 = s(x, y, 38f, 70f, 72f, 50f)
-            val d3 = s(x, y, 72f, 50f, 38f, 30f)
+            val d1 = edgeSign(x, y, 38f, 30f, 38f, 70f)
+            val d2 = edgeSign(x, y, 38f, 70f, 72f, 50f)
+            val d3 = edgeSign(x, y, 72f, 50f, 38f, 30f)
             return !((d1 < 0 || d2 < 0 || d3 < 0) && (d1 > 0 || d2 > 0 || d3 > 0))
         }
         val out = mutableListOf<Dot>()

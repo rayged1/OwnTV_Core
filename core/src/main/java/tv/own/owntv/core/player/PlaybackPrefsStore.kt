@@ -1,6 +1,7 @@
 package tv.own.owntv.core.player
 
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flatMapLatest
 import tv.own.owntv.core.database.dao.PlaybackPrefsDao
 import tv.own.owntv.core.settings.SettingsRepository
 
@@ -77,20 +78,24 @@ class PlaybackPrefsStore(
         runCatching { dao.setSubtitleLang(settings.activeProfileId.first(), trackKey, lang) }
     }
 
-    /** Settings escape hatch: forget every item's zoom, on every profile. Volumes are kept. */
+    /** Settings escape hatch: forget every item's zoom, on this profile. Volumes are kept. */
     suspend fun clearZoom() {
-        runCatching { dao.clearZoom() }
+        runCatching { dao.clearZoom(settings.activeProfileId.first()) }
     }
 
-    /** Settings escape hatch: forget every item's volume, on every profile. Zoom modes are kept. */
+    /** Settings escape hatch: forget every item's volume, on this profile. Zoom modes are kept. */
     suspend fun clearVolume() {
-        runCatching { dao.clearVolume() }
+        runCatching { dao.clearVolume(settings.activeProfileId.first()) }
     }
 
     /** How many items currently remember a zoom / a volume — the two Settings rows' chips. */
-    fun observeZoomCount(): kotlinx.coroutines.flow.Flow<Int> = dao.observeZoomCount()
+    @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
+    fun observeZoomCount(): kotlinx.coroutines.flow.Flow<Int> =
+        settings.activeProfileId.flatMapLatest(dao::observeZoomCount)
 
-    fun observeVolumeCount(): kotlinx.coroutines.flow.Flow<Int> = dao.observeVolumeCount()
+    @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
+    fun observeVolumeCount(): kotlinx.coroutines.flow.Flow<Int> =
+        settings.activeProfileId.flatMapLatest(dao::observeVolumeCount)
 
     /** Settings escape hatch: forget every item's audio delay (shared by every profile). */
     suspend fun clearAudioDelay() {

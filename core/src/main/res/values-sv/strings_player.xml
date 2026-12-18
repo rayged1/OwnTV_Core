@@ -68,6 +68,7 @@
     <string name="player_image_track"><xliff:g id="label">%1$s</xliff:g> · bild</string>
     <string name="player_av_sync">A/V-synkronisering</string>
     <string name="player_av_sync_remember">Kom ihåg den här fördröjningen</string>
+    <string name="player_av_sync_tunneled">Ljudfördröjningen på <xliff:g id="delay">%1$s</xliff:g> används inte när tunnling är aktiv.</string>
     <string name="player_no_offset">Ingen förskjutning</string>
     <string name="player_subtitles_later">Undertexter visas senare</string>
     <string name="player_subtitles_earlier">Undertexter visas tidigare</string>
@@ -297,6 +298,8 @@
     <string name="player_sleep_timer_screen_off_unavailable">Den här enheten låter inte appar stänga av skärmen.</string>
     <string name="player_pip_expand">Förstora</string>
     <string name="player_error_cast_unsupported">Enheten du castar till kan inte spela upp den här strömmen. Många livekanaler använder ett format som den inte stöder – spela upp den på telefonen i stället.</string>
+    <string name="player_error_cast_connection_lost">Anslutningen till enheten du castar till bröts. Kontrollera att den är påslagen och på samma wifi och försök igen.</string>
+    <string name="player_error_file_gone">Den här filen finns inte längre på servern. Den kan ha flyttats eller raderats.</string>
     <string name="player_cast_playing_on">Spelas upp på <xliff:g id="device">%1$s</xliff:g></string>
     <string name="multiview_button">Multivy</string>
     <string name="multiview_add_channel">Lägg till kanal</string>
@@ -328,4 +331,35 @@
     <string name="player_trailer_open_youtube">Öppna i YouTube</string>
     <string name="player_lock_screen">Lås skärmen</string>
     <string name="player_hold_to_unlock">Håll ned för att låsa upp</string>
+    <string name="player_skip_intro">Hoppa över intro</string>
+    <string name="player_skip_recap">Hoppa över sammanfattning</string>
+    <string name="player_skip_credits">Hoppa över eftertexter</string>
+    <string name="player_skip_preview">Hoppa över förhandstitt</string>
+    <string name="player_skipped_intro">Intro överhoppat</string>
+    <string name="player_skipped_recap">Sammanfattning överhoppad</string>
+    <string name="player_skipped_credits">Eftertexter överhoppade</string>
+    <string name="player_skipped_preview">Förhandstitt överhoppad</string>
+    <string name="player_watch_credits">Se eftertexterna</string>
+    <string name="player_keep_credits">Tryck på valfri knapp för att se eftertexterna</string>
+    <string name="player_keep_credits_mobile">Tryck för att se eftertexterna</string>
+    <string name="player_rotate_screen">Rotera skärmen</string>
+    <string name="audio_lyrics">Sångtext</string>
+    <string name="audio_up_next">Härnäst</string>
+    <string name="audio_no_lyrics">Ingen sångtext tillgänglig</string>
+    <string name="audio_online_lyrics">Hitta sångtexter på nätet</string>
+    <string name="audio_online_covers">Hitta skivomslag på nätet</string>
+    <string name="audio_back_keeps_playing">Fortsätt musiken vid Tillbaka</string>
+    <string name="audio_back_keeps_playing_description">På: Tillbaka gör musikspelaren till fältet överst och musiken fortsätter. Av: Tillbaka stoppar musiken.</string>
+    <string name="audio_back_keeps_playing_description_mobile">På: Tillbaka gör musikspelaren till minispelaren och musiken fortsätter. Av: Tillbaka stoppar musiken.</string>
+    <string name="audio_shuffle">Blanda</string>
+    <string name="audio_repeat">Upprepa</string>
+    <string name="audio_repeat_all">Upprepa alla</string>
+    <string name="audio_repeat_one">Upprepa en</string>
+    <string name="audio_source_file">Sångtext: fil</string>
+    <string name="audio_source_online">Sångtext: LRCLIB</string>
+    <string name="audio_minimize">Minimera</string>
+    <string name="audio_lyrics_synced">Synkad sångtext</string>
+    <string name="audio_album">Album</string>
+    <string name="audio_track">Spår</string>
+    <string name="audio_file">Fil</string>
 </resources>

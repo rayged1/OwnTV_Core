@@ -63,12 +63,20 @@ class StreamUrlResolverTest {
         val client = RecordingClient(resolved = "http://realhost/ep/playlist.m3u8?token=fresh")
         val r = resolver(client = client)
         val stored = StalkerClient.vodEpisodeRef("45258", "31971", "998626")
-        // Callers pass the episode number for every Stalker episode; the file is already the episode,
-        // so it must not reach create_link as `series=`.
+        // Some portals pick the episode by `series=` alone and ignore the file in the cmd, so the
+        // episode number goes to create_link with the file, as a MAG box sends it.
         assertEquals("http://realhost/ep/playlist.m3u8?token=fresh", r.resolve(stalkerSource(stored), stored, vod = true, episode = 11))
         assertEquals(listOf("45258", "31971", "998626"), client.lastVodEpisodeQuery)
         assertEquals("/media/file_998882.mpg", client.lastCmd)
         assertEquals("vod", client.lastType)
+        assertEquals(11, client.lastEpisode)
+    }
+
+    @Test fun resolve_vodEpisodeWithoutANumberSendsNoSeriesParam() = runBlocking {
+        val client = RecordingClient()
+        val stored = StalkerClient.vodEpisodeRef("45258", "31971", "998626")
+        resolver(client = client).resolve(stalkerSource(stored), stored, vod = true)
+        assertEquals("/media/file_998882.mpg", client.lastCmd)
         assertNull(client.lastEpisode)
     }
 
@@ -79,6 +87,108 @@ class StreamUrlResolverTest {
         val failure = runCatching { runBlocking { r.resolve(stalkerSource(stored), stored, vod = true, episode = 1) } }.exceptionOrNull()
         assertTrue(failure is java.io.IOException)
         assertEquals("no file → nothing to link", 0, client.createLinkCalls)
+    }
+
+    // --- A portal that throttles: the request that starts playback is asked again ---
+
+    @Test fun resolve_vodEpisodeAsksAgainWhenThePortalThrottles() = runBlocking {
+        val client = RecordingClient(resolved = "http://realhost/ep/playlist.m3u8").apply { throttledAnswers = 2 }
+        val waits = mutableListOf<Long>()
+        val stored = StalkerClient.vodEpisodeRef("45258", "31971", "998626")
+        assertEquals("http://realhost/ep/playlist.m3u8", resolver(client, waits).resolve(stalkerSource(stored), stored, vod = true, episode = 1))
+        assertEquals("/media/file_998882.mpg", client.lastCmd)
+        assertEquals("two refusals, then the answer", 3, client.vodEpisodeFileCalls)
+        assertEquals(listOf(1_000L, 2_000L), waits)
+    }
+
+    @Test fun resolve_filmFileLookupAsksAgainInsteadOfFallingBackToTheCatalogueCmd() = runBlocking {
+        val client = RecordingClient().apply { throttledAnswers = 1 }
+        val waits = mutableListOf<Long>()
+        val stored = "/media/340945.mpg"
+        resolver(client, waits).resolve(stalkerSource(stored), stored, vod = true, movieId = "340945")
+        assertEquals("the file, not the catalogue cmd", "/media/file_998882.mpg", client.lastCmd)
+        assertEquals(listOf(1_000L), waits)
+    }
+
+    @Test fun resolve_throttledWaitFollowsRetryAfterUpToTheCap() = runBlocking {
+        val client = RecordingClient().apply { throttledAnswers = 1; throttledRetryAfterMs = 60_000L }
+        val waits = mutableListOf<Long>()
+        val stored = StalkerClient.vodEpisodeRef("1", "2", "3")
+        resolver(client, waits).resolve(stalkerSource(stored), stored, vod = true, episode = 1)
+        assertEquals(listOf(5_000L), waits)
+    }
+
+    @Test fun resolve_givesUpAfterFourThrottledAnswers() {
+        val client = RecordingClient().apply { throttledAnswers = 10 }
+        val waits = mutableListOf<Long>()
+        val stored = StalkerClient.vodEpisodeRef("1", "2", "3")
+        val failure = runCatching { runBlocking { resolver(client, waits).resolve(stalkerSource(stored), stored, vod = true, episode = 1) } }.exceptionOrNull()
+        assertEquals(429, (failure as StalkerClient.StalkerHttpException).code)
+        assertEquals(4, client.vodEpisodeFileCalls)
+        assertEquals(listOf(1_000L, 2_000L, 3_000L), waits)
+    }
+
+    // --- A film: its file first, as a MAG box does, then create_link of that file ---
+
+    @Test fun resolve_filmListsItsFileThenLinksIt() = runBlocking {
+        val client = RecordingClient(resolved = "http://realhost/film/index.m3u8?token=fresh")
+        val r = resolver(client = client)
+        val stored = "/media/340945.mpg"
+        assertEquals("http://realhost/film/index.m3u8?token=fresh", r.resolve(stalkerSource(stored), stored, vod = true, movieId = "340945"))
+        assertEquals(listOf("340945", "0", "0"), client.lastVodEpisodeQuery)
+        assertEquals("/media/file_998882.mpg", client.lastCmd)
+        assertEquals("vod", client.lastType)
+        assertNull(client.lastEpisode)
+    }
+
+    @Test fun resolve_filmWithNoListedFileLinksItsOwnCmd() = runBlocking {
+        val client = RecordingClient().apply { vodEpisodeFile = null }
+        val r = resolver(client = client)
+        val stored = "/media/340945.mpg"
+        r.resolve(stalkerSource(stored), stored, vod = true, movieId = "340945")
+        assertEquals(stored, client.lastCmd)
+        assertEquals(1, client.createLinkCalls)
+    }
+
+    /** An Xtream-backed portal answers the file lookup with other titles: link the film's own cmd,
+     *  and do not ask that source again. */
+    @Test fun resolve_filmLookupListingOtherTitlesLinksItsOwnCmdAndIsNotAskedAgain() = runBlocking {
+        val client = RecordingClient().apply { vodEpisodeFile = null; vodEpisodeListsOtherTitles = true }
+        val r = resolver(client = client)
+        val source = stalkerSource("x").copy(id = 10)
+        r.resolve(source, "/media/340945.mpg", vod = true, movieId = "340945")
+        assertEquals("/media/340945.mpg", client.lastCmd)
+        r.resolve(source, "/media/777.mpg", vod = true, movieId = "777")
+        assertEquals("/media/777.mpg", client.lastCmd)
+        assertEquals("one lookup for the source, not one per film", 1, client.vodEpisodeFileCalls)
+        r.resolve(source.copy(id = 11), "/media/888.mpg", vod = true, movieId = "888")
+        assertEquals("another source is still asked", 2, client.vodEpisodeFileCalls)
+    }
+
+    @Test fun resolve_filmWhoseFileLookupFailsLinksItsOwnCmd() = runBlocking {
+        val client = RecordingClient().apply { vodEpisodeFileFails = true }
+        val r = resolver(client = client)
+        val stored = "/media/340945.mpg"
+        r.resolve(stalkerSource(stored), stored, vod = true, movieId = "340945")
+        assertEquals(stored, client.lastCmd)
+    }
+
+    @Test fun resolve_filmWithoutIdKeepsTheDirectCreateLink() = runBlocking {
+        val client = RecordingClient()
+        val r = resolver(client = client)
+        val stored = "/media/340945.mpg"
+        r.resolve(stalkerSource(stored), stored, vod = true)
+        assertNull("no id, no lookup", client.lastVodEpisodeQuery)
+        assertEquals(stored, client.lastCmd)
+    }
+
+    @Test fun resolve_filmDirectPlayUrlIsNotLookedUp() = runBlocking {
+        val client = RecordingClient()
+        val r = resolver(client = client)
+        val cmd = "ffmpeg http://host/movie/u/p/77.mkv?play_token=x"
+        assertEquals("http://host/movie/u/p/77.mkv?play_token=x", r.resolve(stalkerSource(cmd), cmd, vod = true, movieId = "77"))
+        assertNull(client.lastVodEpisodeQuery)
+        assertEquals(0, client.createLinkCalls)
     }
 
     @Test fun vodEpisodeRef_roundTripsAndRejectsOtherUrls() {
@@ -318,6 +428,7 @@ class StreamUrlResolverTest {
     /** A minimal fake auth manager that runs the block with a synthetic session (no network). */
     private fun resolver(
         client: RecordingClient = RecordingClient(),
+        waits: MutableList<Long> = mutableListOf(),
     ): StreamUrlResolver {
         val auth = object : StalkerAuthManager(client) {
             // Bypass the real handshake/profile; just hand the block a session whose apiBase/token the
@@ -334,7 +445,7 @@ class StreamUrlResolverTest {
                 ),
             )
         }
-        return StreamUrlResolver(auth, client)
+        return StreamUrlResolver(auth, client, throttleWait = { waits.add(it) })
     }
 
     /**
@@ -355,6 +466,7 @@ class StreamUrlResolverTest {
             apiBase: String, mac: String, token: String, userAgent: String?, cmd: String, type: String, episode: Int?,
         ): String {
             createLinkCalls++
+            if (throttledAnswers > 0) { throttledAnswers--; throw StalkerHttpException(429, "HTTP 429", throttledRetryAfterMs) }
             lastCmd = cmd
             lastType = type
             lastEpisode = episode
@@ -365,12 +477,22 @@ class StreamUrlResolverTest {
         /** The file the fake portal lists for any tree episode; null lists none. */
         var vodEpisodeFile: String? = "/media/file_998882.mpg"
         var lastVodEpisodeQuery: List<String>? = null
+        var vodEpisodeFileFails = false
+        var vodEpisodeFileCalls = 0
+        var vodEpisodeListsOtherTitles = false
+
+        /** How many of the next portal calls answer HTTP 429, and the `Retry-After` they carry. */
+        var throttledAnswers = 0
+        var throttledRetryAfterMs: Long? = null
 
         override suspend fun getVodEpisodeFileCmd(
             apiBase: String, mac: String, token: String, userAgent: String?, movieId: String, seasonId: String, episodeId: String,
-        ): String? {
+        ): VodFileLookup {
             lastVodEpisodeQuery = listOf(movieId, seasonId, episodeId)
-            return vodEpisodeFile
+            vodEpisodeFileCalls++
+            if (throttledAnswers > 0) { throttledAnswers--; throw StalkerHttpException(429, "HTTP 429", throttledRetryAfterMs) }
+            if (vodEpisodeFileFails) throw java.net.SocketTimeoutException("timeout")
+            return VodFileLookup(vodEpisodeFile, vodEpisodeListsOtherTitles)
         }
 
         var shortEpgEntries: List<ShortEpgEntry> = emptyList()

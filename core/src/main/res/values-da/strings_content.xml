@@ -49,6 +49,8 @@
     <string name="content_media_press_back">Tryk på Tilbage for at lukke</string>
     <string name="content_add_favourite">Føj til favoritter</string>
     <string name="content_remove_favourite">Fjern fra favoritter</string>
+    <string name="content_favourite_added_named">Føjet til favoritter: <xliff:g id="title">%1$s</xliff:g></string>
+    <string name="content_favourite_removed_named">Fjernet fra favoritter: <xliff:g id="title">%1$s</xliff:g></string>
     <string name="content_mark_watched">Markér som set</string>
     <string name="content_mark_unwatched">Markér som ikke set</string>
     <string name="content_move">Flyt</string>
@@ -191,6 +193,7 @@
     <string name="content_downloads_file_missing">Filen mangler: den er ikke længere på drevet</string>
     <string name="content_downloads_delete_title">Slet “<xliff:g id="name">%1$s</xliff:g>”?</string>
     <string name="content_downloads_delete_message">Fjerner filen fra denne enhed. Den kan downloades igen senere.</string>
+    <string name="content_downloads_delete_message_server">Fjerner den fra dine downloads. Filen bliver på serveren.</string>
     <string name="content_downloads_reason_account_busy">Kontoen er optaget: en anden stream bruger forbindelsen</string>
     <string name="content_downloads_reason_refused">Serveren afviste linket</string>
     <string name="content_downloads_reason_not_found">Serveren har ikke længere denne fil</string>
@@ -378,4 +381,30 @@
     <string name="content_season_specials">Specialafsnit</string>
     <string name="content_poster_size">Plakatstørrelse</string>
     <string name="content_vod_more_in">Mere i <xliff:g id="category">%1$s</xliff:g></string>
+    <string name="content_check_theintrodb">Tjek TheIntroDB</string>
+    <string name="theintrodb_check_found">TheIntroDB har tider for: <xliff:g id="parts">%1$s</xliff:g></string>
+    <string name="theintrodb_check_none">TheIntroDB kender titlen, men har endnu ingen tider.</string>
+    <string name="theintrodb_check_unlisted">TheIntroDB har endnu ikke denne titel.</string>
+    <string name="theintrodb_check_no_tmdb">Titlen er ikke knyttet til TMDB, så TheIntroDB kan ikke tjekkes. »Angiv TMDB-navn« kan rette det.</string>
+    <string name="theintrodb_check_tmdb_id">TMDB-id <xliff:g id="id">%1$d</xliff:g></string>
+    <string name="files_title">Filer</string>
+    <string name="files_empty">Denne mappe indeholder ingen videoer eller lydfiler.</string>
+    <string name="files_folder_unavailable">Mappen kunne ikke åbnes.</string>
+    <string name="files_modified">Ændringsdato</string>
+    <string name="files_sort_ascending">Stigende</string>
+    <string name="files_sort_descending">Faldende</string>
+    <string name="files_delete_failed">Kunne ikke slette denne fil.</string>
+    <string name="files_manage">Administrer mapper</string>
+    <string name="files_places_none">Ingen mapper tilføjet endnu. Filer viser denne enheds lager og det øverste niveau på hver server.</string>
+    <string name="files_add_folder">Tilføj mappe</string>
+    <string name="files_add_this_folder">Tilføj denne mappe</string>
+    <string name="files_folder_added">Tilføjet</string>
+    <string name="files_add_jellyfin">Tilføj Jellyfin-server</string>
+    <string name="files_no_subfolders">Ingen mapper her.</string>
+    <string name="files_select_all">Vælg alle</string>
+    <string name="files_select_none">Ryd markering</string>
+    <plurals name="files_add_selected">
+        <item quantity="one">Tilføj <xliff:g id="count">%1$d</xliff:g> mappe</item>
+        <item quantity="other">Tilføj <xliff:g id="count">%1$d</xliff:g> mapper</item>
+    </plurals>
 </resources>

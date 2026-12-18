@@ -237,8 +237,10 @@ dependencies {
 
     // Networking
     implementation(libs.okhttp)
+    implementation(libs.smbj)
     implementation(libs.zxing.core) // QR generation for the Remote (companion) add-source flow
     implementation(libs.juniversalchardet) // local subtitle charset detection
+    implementation(libs.xz) // XZ-compressed XMLTV guides
 
     // Dependency injection
     implementation(platform(libs.koin.bom))
@@ -256,6 +258,8 @@ dependencies {
     // android.util.JsonReader is a stub too; the test-only stand-in under src/test/java/android/util
     // delegates to Gson's streaming reader so the Xtream and Stalker parsers can be tested.
     testImplementation(libs.gson)
+    // android.jar has only the XmlPullParser interface; kxml2 is the parser Android itself uses.
+    testImplementation(libs.kxml2)
     // Virtual time for the sports repository's refresh loop (same artifact :player-core tests with).
     testImplementation(libs.kotlinx.coroutines.test)
     androidTestImplementation(libs.androidx.junit)

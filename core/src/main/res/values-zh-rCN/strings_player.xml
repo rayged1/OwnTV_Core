@@ -68,6 +68,7 @@
     <string name="player_image_track"><xliff:g id="label">%1$s</xliff:g> · 图像</string>
     <string name="player_av_sync">音视频同步</string>
     <string name="player_av_sync_remember">记住此延迟</string>
+    <string name="player_av_sync_tunneled">启用隧道播放时，音频延迟 <xliff:g id="delay">%1$s</xliff:g> 不生效。</string>
     <string name="player_no_offset">无偏移</string>
     <string name="player_subtitles_later">字幕稍后显示</string>
     <string name="player_subtitles_earlier">字幕提前显示</string>
@@ -290,6 +291,8 @@
     <string name="player_sleep_timer_screen_off_unavailable">此设备不允许应用关闭屏幕。</string>
     <string name="player_pip_expand">放大</string>
     <string name="player_error_cast_unsupported">投放的设备无法播放此视频流。很多直播频道使用了它不支持的格式，请改在手机上播放。</string>
+    <string name="player_error_cast_connection_lost">与投放设备的连接已断开。请确认它已开机并连接到同一 Wi-Fi，然后重试。</string>
+    <string name="player_error_file_gone">此文件已不在服务器上，可能已被移动或删除。</string>
     <string name="player_cast_playing_on">正在<xliff:g id="device">%1$s</xliff:g>上播放</string>
     <string name="multiview_button">多画面</string>
     <string name="multiview_add_channel">添加频道</string>
@@ -319,4 +322,35 @@
     <string name="player_trailer_open_youtube">在 YouTube 中打开</string>
     <string name="player_lock_screen">锁定屏幕</string>
     <string name="player_hold_to_unlock">长按解锁</string>
+    <string name="player_skip_intro">跳过片头</string>
+    <string name="player_skip_recap">跳过前情提要</string>
+    <string name="player_skip_credits">跳过片尾</string>
+    <string name="player_skip_preview">跳过预告</string>
+    <string name="player_skipped_intro">已跳过片头</string>
+    <string name="player_skipped_recap">已跳过前情提要</string>
+    <string name="player_skipped_credits">已跳过片尾</string>
+    <string name="player_skipped_preview">已跳过预告</string>
+    <string name="player_watch_credits">观看片尾</string>
+    <string name="player_keep_credits">按任意键观看片尾</string>
+    <string name="player_keep_credits_mobile">点按观看片尾</string>
+    <string name="player_rotate_screen">旋转屏幕</string>
+    <string name="audio_lyrics">歌词</string>
+    <string name="audio_up_next">接下来播放</string>
+    <string name="audio_no_lyrics">暂无歌词</string>
+    <string name="audio_online_lyrics">在线查找歌词</string>
+    <string name="audio_online_covers">在线查找专辑封面</string>
+    <string name="audio_back_keeps_playing">按返回键时继续播放音乐</string>
+    <string name="audio_back_keeps_playing_description">开启：按返回键会将音乐播放器缩小到顶部栏，音乐继续播放。关闭：按返回键会停止音乐。</string>
+    <string name="audio_back_keeps_playing_description_mobile">开启：按返回键会将音乐播放器缩小为迷你播放器，音乐继续播放。关闭：按返回键会停止音乐。</string>
+    <string name="audio_shuffle">随机播放</string>
+    <string name="audio_repeat">循环播放</string>
+    <string name="audio_repeat_all">列表循环</string>
+    <string name="audio_repeat_one">单曲循环</string>
+    <string name="audio_source_file">歌词：文件</string>
+    <string name="audio_source_online">歌词：LRCLIB</string>
+    <string name="audio_minimize">最小化</string>
+    <string name="audio_lyrics_synced">同步歌词</string>
+    <string name="audio_album">专辑</string>
+    <string name="audio_track">曲目</string>
+    <string name="audio_file">文件</string>
 </resources>

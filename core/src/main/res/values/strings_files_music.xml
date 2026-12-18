@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <!-- Translators: Heading above the albums found by a search in the Jellyfin music browser. -->
+    <string name="files_music_albums">Albums</string>
+    <!-- Translators: Heading above the songs found by a search in the Jellyfin music browser. -->
+    <string name="files_music_songs">Songs</string>
+    <!-- Translators: How many songs an album has, shown under the album's artist. The album's total length follows it. -->
+    <plurals name="files_music_song_count">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> song</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> songs</item>
+    </plurals>
+    <!-- Translators: Shown in the Jellyfin music browser when the server has no artists or albums to list. -->
+    <string name="files_music_empty_library">No music on this server yet.</string>
+    <!-- Translators: Shown under "Recently played" in the Jellyfin music browser before any song has been played. -->
+    <string name="files_music_empty_played">Songs you play show up here.</string>
+    <!-- Translators: Shown when an artist or an album in the Jellyfin music browser has nothing in it. -->
+    <string name="files_music_empty_folder">Nothing here yet.</string>
+    <!-- Translators: Shown when the Jellyfin music browser cannot load from the server. A Retry button follows. -->
+    <string name="files_music_unreachable">Couldn’t reach the Jellyfin server.</string>
+    <!-- Translators: Text of the question before a video or audio file is deleted in Files. -->
+    <string name="files_delete_message">The file is removed from its storage for good.</string>
+</resources>

@@ -20,6 +20,8 @@ import tv.own.owntv.core.live.OpenStreamRegistry
 import tv.own.owntv.core.live.StreamGrant
 import tv.own.owntv.core.live.StreamPurpose
 import tv.own.owntv.core.live.connectionBudget
+import tv.own.owntv.core.download.DownloadServer
+import tv.own.owntv.core.model.DownloadReason
 import tv.own.owntv.core.model.RecordingFailure
 import tv.own.owntv.core.model.RecordingStatus
 import tv.own.owntv.core.network.ConnectivityObserver
@@ -64,6 +66,7 @@ class RecordingEngine(
     private val settings: SettingsRepository,
     private val connectivity: ConnectivityObserver,
     private val activityTracker: RecordingActivityTracker,
+    internal val server: tv.own.owntv.core.download.DownloadServer,
     private val clock: () -> Long = System::currentTimeMillis,
 ) {
     /** Recordings currently running, so one can be stopped precisely without touching the others. */
@@ -188,11 +191,22 @@ class RecordingEngine(
      * two-hour recording may legitimately reconnect a dozen times, and a channel that is briefly down
      * at 20:00 should still record the rest of the programme.
      */
+    internal fun stage(remote: tv.own.owntv.core.download.ServerDownloadTarget): MediaTarget.Path =
+        MediaTarget.Path(File(context.noBackupFilesDir, remote.id.toString() + ".ts"))
+
+    private fun localTarget(row: RecordingEntity): MediaTarget? =
+        server.target(row.filePath)?.let(::stage) ?: MediaTarget.of(context, row.filePath)
+
     private suspend fun runRecording(id: Long, onProgress: (RecordingProgress) -> Unit) {
         val row = recordingDao.getById(id) ?: return
-        val target = MediaTarget.of(context, row.filePath) ?: return
+        val target = localTarget(row) ?: return finish(row, 0, RecordingFailure.NETWORK, clock())
         val startedAt = clock()
-        if (!canRecordInto(target)) {
+        val remote = server.target(row.filePath)
+        if (remote != null && !server.canWrite(remote)) {
+            finish(row, 0, RecordingFailure.NETWORK, startedAt)
+            return
+        }
+        if (remote == null && !canRecordInto(target)) {
             android.util.Log.w(TAG, "recording target unavailable id=$id path=${row.filePath}")
             finish(row, bytes = 0, failure = RecordingFailure.NO_SPACE, startedAt = startedAt)
             return
@@ -202,23 +216,31 @@ class RecordingEngine(
             status = RecordingStatus.RECORDING,
             failure = RecordingFailure.NONE,
             bytes = target.length(),
-            filePath = target.stored,
+            filePath = row.filePath ?: target.stored,
             startedAt = startedAt,
             endedAt = null,
             timestamp = clock(),
         )
 
         var failure = RecordingFailure.NONE
+        var direct: Boolean? = null
         var attempt = 0
         try {
             while (currentCoroutineContext().isActive && !RecordingRules.shouldStop(clock(), row.stopMs)) {
                 attempt++
                 val reason = try {
-                    attemptRecord(row, target, onProgress)
+                    attemptRecord(row, target, onProgress) { output ->
+                        val streaming = output is tv.own.owntv.core.storage.SmbRecordingTarget
+                        // A retry must never publish only one half of a recording.
+                        if (direct != null && direct != streaming) throw java.io.IOException()
+                        direct = streaming
+                    }
                 } catch (e: kotlinx.coroutines.CancellationException) {
                     throw e
+                } catch (e: DownloadServer.Failure) {
+                    if (e.reason == DownloadReason.NO_SPACE) RecordingFailure.NO_SPACE else RecordingFailure.NETWORK
                 } catch (e: Exception) {
-                    android.util.Log.w(TAG, "recording attempt $attempt failed id=$id: ${e.message}")
+                    android.util.Log.w(TAG, "recording attempt $attempt failed id=$id: ${e.javaClass.simpleName}")
                     RecordingFailure.NETWORK
                 }
                 // Three reasons are terminal, because reconnecting cannot change any of the answers:
@@ -233,7 +255,11 @@ class RecordingEngine(
                 // NONE means the attempt ended of its own accord rather than by failing: the window
                 // closed, the playlist said `#EXT-X-ENDLIST`, or an archive stream served the whole
                 // programme. None of those is worth reconnecting for.
-                if (reason == RecordingFailure.NONE) break
+                if (reason == RecordingFailure.NONE) {
+                    failure = RecordingFailure.NONE
+                    break
+                }
+                android.util.Log.i(TAG, "recording attempt $attempt ended early id=$id: $reason")
                 failure = reason
                 if (RecordingRules.shouldStop(clock(), row.stopMs)) break
                 delay(RecordingRules.retryDelayMs(attempt))
@@ -243,8 +269,10 @@ class RecordingEngine(
             // loop's overrun backstop, still has its bytes written down and its file kept. A DASH
             // recording's two halves are put together here, before the size is read, so the row
             // records the finished file rather than an empty one.
-            val finished = finishDashSession(id, target) ?: target
-            finish(row, finished.length(), failure, startedAt, finished.stored)
+            withContext(kotlinx.coroutines.NonCancellable + Dispatchers.IO) {
+                val finished = finishDashSession(id, target) ?: target
+                finish(row, finished.length(), failure, startedAt, finished.stored, direct == true)
+            }
         }
     }
 
@@ -256,6 +284,7 @@ class RecordingEngine(
         row: RecordingEntity,
         target: MediaTarget,
         onProgress: (RecordingProgress) -> Unit,
+        selectOutput: (MediaTarget) -> Unit,
     ): RecordingFailure {
         // A channel whose playlist declares a licence can never be written down: the CDM
         // decrypts only into a secure decoder for immediate display, so there is no point at which
@@ -290,57 +319,83 @@ class RecordingEngine(
             if (HlsMediaPlaylist.looksLikePlaylist(contentType, peek)) {
                 // The playlist's *final* URL, so relative segment URIs resolve against wherever the
                 // redirects actually landed rather than where we asked.
-                return recordHls(row, target, response.request.url.toString(), agent, headers, onProgress)
+                return withStreamTarget(row, target) { output ->
+                    selectOutput(output)
+                    recordHls(row, output, response.request.url.toString(), agent, headers, onProgress)
+                }
             }
             // A DASH manifest is a document too, and a few kilobytes of it. Before this existed it
             // fell through to the byte pump below, which wrote the XML into the recording, read
             // end-of-body, reported NETWORK, reconnected and appended the same XML again for the
             // whole window — a file of concatenated manifests and a reconnect storm to produce it.
             if (DashManifest.looksLikeDashManifest(contentType, peek)) {
+                selectOutput(target)
                 return recordDash(row, target, response.request.url.toString(), agent, headers, onProgress)
             }
-            // Always append: a reconnect continues the same file from wherever the stream is now.
-            // There is no Range to resume with and nothing to rewind to.
-            response.body.byteStream().use { input ->
-                target.openOutput(append = true).use { out ->
-                    val buffer = ByteArray(BUFFER_BYTES)
-                    var lastTick = 0L
-                    while (true) {
-                        if (!currentCoroutineContext().isActive) return RecordingFailure.NONE
-                        if (RecordingRules.shouldStop(clock(), row.stopMs)) return RecordingFailure.NONE
-                        if (!RecordingRules.hasSpace(target.usableSpace())) {
-                            android.util.Log.w(TAG, "recording stopped, disk reserve reached id=${row.id}")
-                            return RecordingFailure.NO_SPACE
+            return withStreamTarget(row, target) { output ->
+                selectOutput(output)
+                recordTransport(row, output, response.body, onProgress)
+            }
+        }
+    }
+
+    private suspend fun withStreamTarget(
+        row: RecordingEntity, local: MediaTarget, write: suspend (MediaTarget) -> RecordingFailure,
+    ): RecordingFailure {
+        val remote = server.target(row.filePath) ?: return write(local)
+        val storage = server.directStorage(remote) ?: return write(local)
+        return storage.connected {
+            recording(remote, existing = false).use { file ->
+                val output = tv.own.owntv.core.storage.SmbRecordingTarget(file, ::capacity, requireNotNull(row.filePath), remote.fileName)
+                write(output)
+            }
+        }
+    }
+
+    private suspend fun recordTransport(
+        row: RecordingEntity, target: MediaTarget, body: okhttp3.ResponseBody, onProgress: (RecordingProgress) -> Unit,
+    ): RecordingFailure {
+        // Always append: a reconnect continues the same file from wherever the stream is now.
+        // There is no Range to resume with and nothing to rewind to.
+        body.byteStream().use { input ->
+            target.openOutput(append = true).use { out ->
+                val buffer = ByteArray(BUFFER_BYTES)
+                var lastTick = 0L
+                while (true) {
+                    if (!currentCoroutineContext().isActive) return RecordingFailure.NONE
+                    if (RecordingRules.shouldStop(clock(), row.stopMs)) return RecordingFailure.NONE
+                    if (!RecordingRules.hasSpace(target.usableSpace())) {
+                        android.util.Log.w(TAG, "recording stopped, disk reserve reached id=${row.id}")
+                        return RecordingFailure.NO_SPACE
+                    }
+                    val read = input.read(buffer)
+                    if (read < 0) {
+                        // End of body means opposite things for the two kinds of recording. An
+                        // archive stream ends because it has served the whole programme; a live
+                        // stream never ends of its own accord, so when it does the provider
+                        // dropped us and the right answer is to reconnect and append.
+                        return if (RecordingSchedule.isCatchUp(row)) {
+                            RecordingFailure.NONE
+                        } else {
+                            RecordingFailure.NETWORK
                         }
-                        val read = input.read(buffer)
-                        if (read < 0) {
-                            // End of body means opposite things for the two kinds of recording. An
-                            // archive stream ends because it has served the whole programme; a live
-                            // stream never ends of its own accord, so when it does the provider
-                            // dropped us and the right answer is to reconnect and append.
-                            return if (RecordingSchedule.isCatchUp(row)) {
-                                RecordingFailure.NONE
-                            } else {
-                                RecordingFailure.NETWORK
-                            }
-                        }
-                        out.write(buffer, 0, read)
-                        val now = clock()
-                        if (now - lastTick > PROGRESS_INTERVAL_MS) {
-                            lastTick = now
-                            val bytes = target.length()
-                            recordingDao.updateProgress(
-                                id = row.id,
-                                status = RecordingStatus.RECORDING,
-                                failure = RecordingFailure.NONE,
-                                bytes = bytes,
-                                filePath = target.stored,
-                                startedAt = row.startedAt ?: now,
-                                endedAt = null,
-                                timestamp = now,
-                            )
-                            onProgress(RecordingProgress(row.id, row.title, row.channelName, bytes, row.stopMs))
-                        }
+                    }
+                    out.write(buffer, 0, read)
+                    val now = clock()
+                    if (now - lastTick > PROGRESS_INTERVAL_MS) {
+                        lastTick = now
+                        val bytes = target.length()
+                        recordingDao.updateProgress(
+                            id = row.id,
+                            status = RecordingStatus.RECORDING,
+                            failure = RecordingFailure.NONE,
+                            bytes = bytes,
+                            filePath = row.filePath ?: target.stored,
+                            startedAt = row.startedAt ?: now,
+                            endedAt = null,
+                            timestamp = now,
+                        )
+                        onProgress(RecordingProgress(row.id, row.title, row.channelName, bytes, row.stopMs))
                     }
                 }
             }
@@ -720,21 +775,32 @@ class RecordingEngine(
      * **A recording whose window is still open is left alone** and simply restarts, losing what it
      * captured before the crash. Resuming into the same temp files would need certainty that this run
      * picks the same Representations as the last one, and nothing on disk records what those were.
+     *
+     * Any other recording the process died in the middle of is written down here too, exactly as one
+     * whose connection dropped: what it captured is kept, and published to its server when it has one.
      */
     private suspend fun recoverInterruptedDashRecordings() {
         for (row in recordingDao.running()) {
             if (active.containsKey(row.id) || row.id in suppressed) continue
             if (!RecordingRules.shouldStop(clock(), row.stopMs)) continue
-            val target = MediaTarget.of(context, row.filePath) ?: continue
+            val target = localTarget(row) ?: continue
             val temps = orphanedDashTemps(row.id, target)
-            if (temps.isEmpty()) continue
+            if (temps.isEmpty()) {
+                // Left alone, a device recording claimed to be recording for ever, and a server
+                // recording's capture stayed a hidden partial file nobody could open or play.
+                val remote = server.target(row.filePath)
+                val direct = remote != null && runCatching { server.directStorage(remote) != null }.getOrDefault(false)
+                finish(row, maxOf(row.bytes, target.length()), RecordingFailure.NETWORK, row.startedAt ?: clock(), target.stored, direct)
+                continue
+            }
             android.util.Log.i(TAG, "recovering interrupted dash recording id=${row.id} parts=${temps.size}")
             val result = withContext(Dispatchers.IO) { muxInto(row.id, target, temps) }
             // Cleared either way this time: a second failure on the same bytes will not become a
             // first success, and leaving gigabytes behind forever is its own fault.
-            temps.forEach { it.delete() }
+            if (result.succeeded || server.target(row.filePath) == null) temps.forEach { it.delete() }
             val finished = result.movedTo ?: target
-            finish(row, finished.length(), RecordingFailure.NONE, row.startedAt ?: clock(), finished.stored)
+            val reason = if (server.target(row.filePath) == null) RecordingFailure.NONE else RecordingFailure.NETWORK
+            finish(row, finished.length(), reason, row.startedAt ?: clock(), finished.stored)
         }
     }
 
@@ -779,7 +845,7 @@ class RecordingEngine(
             status = RecordingStatus.RECORDING,
             failure = RecordingFailure.NONE,
             bytes = bytes,
-            filePath = target.stored,
+            filePath = row.filePath ?: target.stored,
             startedAt = row.startedAt ?: now,
             endedAt = null,
             timestamp = now,
@@ -802,18 +868,61 @@ class RecordingEngine(
         startedAt: Long,
         /** Where the file actually is — a muxed DASH recording has moved from `.ts` to `.mp4`. */
         filePath: String? = null,
+        direct: Boolean = false,
     ) {
-        val (status, reason) = RecordingRules.outcomeOf(bytes, failure)
+        val remote = server.target(row.filePath)
+        var finalBytes = bytes
+        var destination = filePath ?: row.filePath
+        var (status, reason) = RecordingRules.outcomeOf(bytes, failure)
+        if (remote != null) {
+            destination = row.filePath
+            val file = (MediaTarget.of(context, filePath) as? MediaTarget.Path)?.file
+            // The same rule as a device recording: an attempt that dropped and reconnected earlier
+            // still leaves a recording worth keeping. Publishing refuses a file too small to play.
+            val keep = failure != RecordingFailure.NO_SPACE && failure != RecordingFailure.ENCRYPTED &&
+                failure != RecordingFailure.DRM_PROTECTED
+            if (keep && file != null) {
+                for (attempt in 0..2) {
+                    try {
+                        if (direct) {
+                            val result = server.publishDirect(remote)
+                            destination = result.first
+                            finalBytes = result.second
+                            status = RecordingStatus.COMPLETED
+                            reason = RecordingFailure.NONE
+                        } else if (status == RecordingStatus.COMPLETED) {
+                            destination = server.publishRecording(remote, file)
+                        }
+                        break
+                    } catch (e: java.io.IOException) {
+                        android.util.Log.w(TAG, "publish to server failed id=${row.id} attempt=$attempt: " +
+                            if (e is DownloadServer.Failure) "${e.reason} ${e.status}" else e.javaClass.simpleName)
+                        if (e is DownloadServer.Failure && e.reason == DownloadReason.NO_SPACE) {
+                            reason = RecordingFailure.NO_SPACE
+                            break
+                        }
+                        if (attempt < 2) delay(1000L shl attempt)
+                    }
+                }
+            }
+            if (destination == row.filePath) {
+                status = RecordingStatus.FAILED
+                if (reason != RecordingFailure.NO_SPACE) {
+                    reason = failure.takeUnless { it == RecordingFailure.NONE } ?: RecordingFailure.NETWORK
+                }
+            }
+        }
         recordingDao.updateProgress(
             id = row.id,
             status = status,
             failure = reason,
-            bytes = bytes,
-            filePath = filePath ?: row.filePath,
+            bytes = finalBytes,
+            filePath = destination,
             startedAt = row.startedAt ?: startedAt,
             endedAt = clock(),
             timestamp = clock(),
         )
+        if (remote != null && status == RecordingStatus.COMPLETED) MediaTarget.of(context, filePath)?.delete()
     }
 
     /** Nothing was written and nothing will be: the programme is gone and the row says why. */

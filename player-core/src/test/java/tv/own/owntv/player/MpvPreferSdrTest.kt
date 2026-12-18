@@ -62,6 +62,18 @@ class MpvPreferSdrTest {
         assertNull(h.core.props["vid"])
     }
 
+    @Test
+    fun aOneUseLinkIsNotReadAgainForPreferSdr() {
+        prefer(true)
+        h.player.reconnectUrlProvider = tv.own.owntv.core.stalker.ReconnectUrlProvider { null }
+        h.playLive(url)
+        openVariants()
+        h.advance(1_000)
+        waitFor { requests.get() > 0 }
+        assertEquals(0, requests.get())
+        assertNull(h.core.props["vid"])
+    }
+
     private fun prefer(on: Boolean) {
         runBlocking { h.settings.setPreferSdr(on) }
         h.settle()

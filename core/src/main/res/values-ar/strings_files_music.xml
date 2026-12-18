@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="files_music_albums">الألبومات</string>
+    <string name="files_music_songs">الأغاني</string>
+    <plurals name="files_music_song_count">
+        <item quantity="zero"><xliff:g id="count">%1$d</xliff:g> أغنية</item>
+        <item quantity="one">أغنية واحدة (<xliff:g id="count">%1$d</xliff:g>)</item>
+        <item quantity="two">أغنيتان (<xliff:g id="count">%1$d</xliff:g>)</item>
+        <item quantity="few"><xliff:g id="count">%1$d</xliff:g> أغانٍ</item>
+        <item quantity="many"><xliff:g id="count">%1$d</xliff:g> أغنية</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> أغنية</item>
+    </plurals>
+    <string name="files_music_empty_library">لا توجد موسيقى على هذا الخادم بعد.</string>
+    <string name="files_music_empty_played">ستظهر هنا الأغاني التي تشغّلها.</string>
+    <string name="files_music_empty_folder">لا شيء هنا بعد.</string>
+    <string name="files_music_unreachable">تعذّر الوصول إلى خادم Jellyfin.</string>
+    <string name="files_delete_message">سيُحذف الملف من وحدة التخزين نهائيًا.</string>
+</resources>

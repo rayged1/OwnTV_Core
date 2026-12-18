@@ -137,6 +137,8 @@ interface PlaybackEngine {
     /** True when this engine can shift audio against video — mpv (`audio-delay`) and the ExoPlayer
      *  engines ([AudioDelayClock]), live and VOD; the HUD hides the nudge elsewhere (e.g. cast). */
     fun audioDelayAvailable(): Boolean = false
+    /** The hardware audio clock is currently in charge of sync. */
+    val audioDelayTunneled: StateFlow<Boolean> get() = FALSE_FLOW
     /** Whether the current item has its own remembered A/V-sync offset. */
     val audioDelayRemembered: StateFlow<Boolean> get() = FALSE_FLOW
     /** Remember the current A/V-sync offset for this item, or forget it again. */

@@ -113,6 +113,8 @@
     <string name="settings_remote_action_page_last">শেষ আইটেমগুলোর দিকে পেজ</string>
     <string name="settings_remote_action_jump_first">প্রথম আইটেমে যান</string>
     <string name="settings_remote_action_jump_last">শেষ আইটেমে যান</string>
+    <string name="settings_remote_action_toggle_favorite">পছন্দেরগুলোতে যোগ করুন বা সরান</string>
+    <string name="settings_remote_action_record_or_download">রেকর্ড বা ডাউনলোড</string>
     <string name="settings_large_skips_warning">বেশি সংখ্যক আইটেম এড়িয়ে গেলে ছোট তালিকার শেষ পেরিয়ে যেতে পারে এবং কম ক্ষমতার TV-তে নেভিগেশন ঝাঁকুনিপূর্ণ মনে হতে পারে।</string>
     <string name="settings_weather">আবহাওয়া</string>
     <string name="settings_show_weather">আবহাওয়া দেখান</string>
@@ -138,6 +140,7 @@
     <string name="settings_allowance_minute">মিনিট</string>
     <string name="settings_allowance_hour">ঘণ্টা</string>
     <string name="settings_allowance_day">দিন</string>
+    <string name="settings_allowance_unlimited">দৈনিক কোনো সীমা নেই</string>
     <plurals name="settings_allowance_value">
         <item quantity="one"><xliff:g id="remaining">%1$d</xliff:g> / <xliff:g id="limit">%2$d</xliff:g> বাকি</item>
         <item quantity="other"><xliff:g id="remaining">%1$d</xliff:g> / <xliff:g id="limit">%2$d</xliff:g> বাকি</item>
@@ -240,7 +243,7 @@
     <string name="settings_mini_player_root_description">ডক করা মিনি-প্লেয়ারের আকার ও অবস্থান</string>
     <string name="settings_pip_on_leave">অ্যাপ ছাড়লে পিকচার-ইন-পিকচার</string>
     <string name="settings_pip_on_leave_description">হোম চাপলে ভিডিওটি একটি ছোট উইন্ডোতে চলতে থাকে</string>
-    <string name="settings_prefer_sdr_description">কোনো স্ট্রিমে SDR ও HDR দুই ধরনের ছবি থাকলে SDR ছবিটি চালানো হয়: যে টিভিতে HDR ফ্যাকাশে বা খুব অন্ধকার দেখায় তার জন্য। শুধু HDR থাকা স্ট্রিম HDR-ই থাকে। শুধু ExoPlayer-এ।</string>
+    <string name="settings_prefer_sdr_description">কোনো স্ট্রিমে SDR ও HDR দুই ধরনের ছবি থাকলে SDR ছবিটি চালানো হয়: যে টিভিতে HDR ফ্যাকাশে বা খুব অন্ধকার দেখায় তার জন্য। শুধু HDR থাকা স্ট্রিম HDR-ই থাকে। ExoPlayer ও mpv উভয়েই কাজ করে।</string>
     <string name="settings_auto_frame_rate_films">সিনেমা ও সিরিজের জন্য স্বয়ংক্রিয় ফ্রেম রেট</string>
     <string name="settings_auto_frame_rate_films_description">পূর্ণ পর্দায় সিনেমা বা পর্বের সঙ্গে TV-এর রিফ্রেশ রেট (24/25/50/60 fps) মিলিয়ে নিন এবং বের হলে আগের অবস্থায় ফিরিয়ে দিন।</string>
     <string name="settings_auto_frame_rate_live">লাইভ টিভির জন্য স্বয়ংক্রিয় ফ্রেম রেট</string>
@@ -249,6 +252,8 @@
     <string name="settings_afr_pause_description">শুধু সিনেমা। টিভিকে নতুন ডিসপ্লে মোডে আবার সিঙ্ক করতে হলে, সিনেমা এতক্ষণ অপেক্ষা করে যাতে শুরুটা কালো পর্দায় হারিয়ে না যায়। মসৃণ বদলে কখনও বিরতি হয় না।</string>
     <string name="settings_afr_resolution">রেজোলিউশন মেলান</string>
     <string name="settings_afr_resolution_description">শুধু সিনেমা। কোনো সিনেমার জন্য ডিসপ্লে মোড বদলালে, টিভি সেটির রেজোলিউশনেও চলে যায় — 4K টিভিতে HD সিনেমার জন্য 1080p — তবে শুরুর রেজোলিউশনের উপরে কখনও নয়। বন্ধ থাকলে রেজোলিউশন একই থাকে এবং টিভি ছবি বড় করে, যা সাধারণত ভালো দেখায়।</string>
+    <string name="settings_free_frame_timing">ফ্রেমের স্বাধীন টাইমিং</string>
+    <string name="settings_free_frame_timing_description">যে ছবি ExoPlayer-এ ঝাঁকুনি দিয়ে চলে কিন্তু mpv-তে মসৃণ, তার জন্য। ExoPlayer সাধারণত প্রতিটি ফ্রেমকে সেই রিফ্রেশ রেটের সাথে মেলায়, যা Android স্ক্রিনের জন্য জানায়। কিছু টিভি অন্য রেটে ভিডিও দেখায় — Android 60 Hz জানালেও 50 Hz — এবং সেখানে ফ্রেমগুলো স্ক্রিনে অসমান সময় থাকে, ফলে নড়াচড়া আটকে যায়। চালু: ExoPlayer এর বদলে প্রতিটি ফ্রেম তার নিজের সময়ে দেখায়। কিছু না বদলালে বন্ধ রাখুন। পরের চ্যানেল বা সিনেমা থেকে কার্যকর হয়।</string>
     <string name="settings_surround_sound">সারাউন্ড সাউন্ড</string>
     <string name="settings_surround_description_mobile">এই ডিভাইসে সংযুক্ত প্রকৃত 5.1/7.1 রিসিভারের জন্য Dolby/DTS অডিও সারাউন্ডে (5.1/7.1) ডিকোড করুন। বিল্ট-ইন স্পিকার, হেডফোন বা স্টেরিও সাউন্ডবারের জন্য বন্ধ রাখুন — মাল্টিচ্যানেল অডিও ভিডিওর চেয়ে পিছিয়ে যেতে পারে। তাল হারালে প্লেয়ারের অডিও মেনু → A/V সিঙ্ক সামান্য সমন্বয় করুন।</string>
     <string name="settings_audio_passthrough">Dolby ও DTS পাসথ্রু</string>
@@ -469,9 +474,9 @@
     <string name="settings_reset_saved_volume_confirm">সংরক্ষিত ভলিউম রিসেট করবেন?</string>
     <string name="settings_reset_saved_volume_confirm_description">প্রতিটি চ্যানেল, সিনেমা ও পর্ব আবার ডিফল্ট ভলিউমে ফিরে যাবে। সংরক্ষিত জুম সেটিংগুলি অপরিবর্তিত থাকবে। প্লেয়ার থেকে যেকোনো সময় আলাদা একটি আইটেম আবার সেট করতে পারবেন।</string>
     <string name="settings_reset_saved_audio_delay">সংরক্ষিত A/V সিঙ্ক রিসেট করুন</string>
-    <string name="settings_reset_saved_audio_delay_description">প্লেয়ারে ‘এই বিলম্ব মনে রাখুন’ বেছে নিলে সেই চ্যানেল, সিনেমা বা পর্বের জন্য অডিও সিঙ্ক সংরক্ষিত হয়। রিসেট করলে সবকিছু আবার উপরের সেটিং অনুসরণ করবে।</string>
+    <string name="settings_reset_saved_audio_delay_description">সব প্রোফাইলের জন্য প্রযোজ্য। প্লেয়ারে ‘এই বিলম্ব মনে রাখুন’ বেছে নিলে সেই চ্যানেল, সিনেমা বা পর্বের জন্য অডিও সিঙ্ক সংরক্ষিত হয়। রিসেট করলে সবকিছু আবার উপরের সেটিং অনুসরণ করবে।</string>
     <string name="settings_reset_saved_audio_delay_confirm">সংরক্ষিত A/V সিঙ্ক রিসেট করবেন?</string>
-    <string name="settings_reset_saved_audio_delay_confirm_description">প্রতিটি চ্যানেল, সিনেমা ও পর্ব উপরের অডিও সিঙ্কে ফিরে যাবে। সংরক্ষিত জুম ও ভলিউম সেটিং থাকবে। প্লেয়ার থেকে আবার আলাদা করে সেট করা যাবে।</string>
+    <string name="settings_reset_saved_audio_delay_confirm_description">সব প্রোফাইলের জন্য প্রযোজ্য। প্রতিটি চ্যানেল, সিনেমা ও পর্ব উপরের অডিও সিঙ্কে ফিরে যাবে। সংরক্ষিত জুম ও ভলিউম সেটিং থাকবে। প্লেয়ার থেকে আবার আলাদা করে সেট করা যাবে।</string>
     <string name="settings_seek_step">সিক ধাপ</string>
     <string name="settings_seek_step_description">সিনেমা বা পর্বে রিওয়াইন্ড ও ফরওয়ার্ড কতটা লাফ দেবে।</string>
     <string name="settings_vod_buffer">সিনেমার বাফার</string>
@@ -999,7 +1004,7 @@
     <string name="settings_move_category_keep">“<xliff:g id="name">%1$s</xliff:g>”-এও রাখুন</string>
     <string name="settings_move_category_action">সরান</string>
     <string name="settings_dns_description">ডোমেইন লুকআপের জন্য একটি কাস্টম DNS সার্ভার ব্যবহার করুন</string>
-    <string name="settings_dns_toggle_description">OwnTV-এর সব ডোমেইন লুকআপ একটি কাস্টম DNS সার্ভারের মাধ্যমে রিজলভ করুন।</string>
+    <string name="settings_dns_toggle_description">OwnTV ও ExoPlayer-এর জন্য কাস্টম DNS ব্যবহার করুন। mpv সিস্টেমের DNS ব্যবহার করে।</string>
     <string name="settings_dns_use_custom">কাস্টম DNS ব্যবহার করুন</string>
     <string name="settings_dns_server_missing">কাস্টম DNS চালু আছে, কিন্তু কোনো সার্ভার কনফিগার করা নেই। একটি সার্ভারের ঠিকানা লিখে সংরক্ষণ করুন নির্বাচন করুন, অথবা এটি বন্ধ করুন।</string>
     <string name="settings_dns_server">DNS সার্ভার</string>
@@ -1180,6 +1185,16 @@
     <string name="settings_data_saver">ডেটা সাশ্রয়</string>
     <string name="settings_data_saver_description">মোবাইল ডেটায় স্ট্রিম করবেন না</string>
     <string name="settings_gesture_sensitivity">অঙ্গভঙ্গির সংবেদনশীলতা</string>
+    <string name="settings_swipe_sideways_live">লাইভ টিভিতে বাঁয়ে বা ডানে সোয়াইপ</string>
+    <string name="settings_swipe_sideways_live_description">ক্যাচ-আপে পিছিয়ে যান, অথবা আগের বা পরের চ্যানেলে যান</string>
+    <string name="settings_swipe_sideways_seek">রিওয়াইন্ড ও ফাস্ট-ফরোয়ার্ড</string>
+    <string name="settings_swipe_sideways_channel">আগের বা পরের চ্যানেল</string>
+    <string name="settings_swipe_down">নিচে সোয়াইপ</string>
+    <string name="settings_swipe_down_description">প্লেয়ার ছোট করুন, অথবা লাইভ টিভিতে চ্যানেল তালিকা খুলুন</string>
+    <string name="settings_swipe_down_mini_player">মিনি-প্লেয়ার</string>
+    <string name="settings_swipe_down_channels">চ্যানেল তালিকা</string>
+    <string name="settings_swipe_levels">উজ্জ্বলতা ও ভলিউম সোয়াইপ</string>
+    <string name="settings_swipe_levels_description">উজ্জ্বলতার জন্য বাঁ কিনারায় এবং ভলিউমের জন্য ডান কিনারায় সোয়াইপ করুন</string>
     <string name="settings_downloads_wifi_only">শুধু Wi-Fi-তে ডাউনলোড</string>
     <string name="settings_downloads_wifi_only_description">মোবাইল ডেটার বদলে Wi-Fi-র জন্য অপেক্ষা করুন</string>
     <string name="settings_mini_player_style_description">ব্রাউজ করার সময় প্লেব্যাক কীভাবে আপনার সঙ্গে থাকবে</string>
@@ -1496,6 +1511,7 @@
     <string name="settings_line_zoom">প্লেব্যাক শুরুতে অনুপাত ও জুম</string>
     <string name="settings_line_saved_zoom">প্লেয়ারে আপনি যে জুম বদলেছেন</string>
     <string name="settings_line_films_only">শুধু মুভি</string>
+    <string name="settings_line_free_frame_timing">ExoPlayer আটকালে কিন্তু mpv মসৃণ হলে</string>
     <string name="settings_line_volume">১০০%%-এর বেশি হলে মৃদু স্ট্রিম জোরালো হয়</string>
     <string name="settings_line_saved_volume">প্লেয়ারে আপনি যে ভলিউম বদলেছেন</string>
     <string name="settings_line_surround">টিভি যেভাবে পায় সেভাবে 5.1 ও 7.1</string>
@@ -1504,7 +1520,7 @@
     <string name="settings_line_leveling">প্রতিটি চ্যানেল একই জোরে</string>
     <string name="settings_line_audio_sync">অডিও আগে বা পরে সরান</string>
     <string name="settings_line_output_audio_delay">বর্তমান আউটপুটের জন্য অতিরিক্ত বিলম্ব</string>
-    <string name="settings_line_saved_audio_sync">প্লেয়ারে মনে রাখা বিলম্বগুলো</string>
+    <string name="settings_line_saved_audio_sync">সব প্রোফাইলের জন্য প্রযোজ্য</string>
     <string name="settings_line_audio_lang">স্ট্রিমে থাকলে এই ট্র্যাকটি চালায়</string>
     <string name="settings_line_sub_lang">এই ভাষার সাবটাইটেল চালু করুন</string>
     <string name="settings_line_sub_style">আকার, রং, অবস্থান, পটভূমি</string>
@@ -1537,7 +1553,7 @@
     <string name="settings_line_measured_stats">লাইভ fps, বিটরেট ও বাদ পড়া ফ্রেম</string>
     <string name="settings_line_logging">বাগ রিপোর্টের জন্য পূর্ণ ট্রেস</string>
     <string name="settings_help_profiles">প্রত্যেক দর্শকের নিজস্ব প্রিয়, দেখার ইতিহাস, আবার শুরুর জায়গা ও হোম সারি থাকে। কিডস মোড শুধু আপনার অনুমতি দেওয়া বিভাগ দেখায়; PIN অন্য কাউকে প্রোফাইল খুলতে দেয় না।</string>
-    <string name="settings_help_playlists">লিংক, Xtream লগইন, Stalker পোর্টাল বা ফাইল থেকে প্লেলিস্ট যোগ করুন, আবার সিঙ্ক করুন বা সরান।</string>
+    <string name="settings_help_playlists">লিংক, Xtream লগইন, Stalker পোর্টাল, Jellyfin সার্ভার বা ফাইল থেকে প্লেলিস্ট যোগ করুন, আবার সিঙ্ক করুন বা সরান।</string>
     <string name="settings_help_epg_sources">লিংক দিয়ে XMLTV গাইড ফিড যোগ করুন, রিফ্রেশ করুন বা সরান। ফিড দিয়ে টিভি গাইড ও লাইভ টিভির অনুষ্ঠান-সারি ভরে।</string>
     <string name="settings_help_guide_days">গাইড কত দিনের অনুষ্ঠান আগে থেকে রাখবে। কম দিন হলে গাইড দ্রুত রিফ্রেশ হয় আর ডেটাবেস ছোট থাকে।</string>
     <string name="settings_help_catchup_timezone">ক্যাচ-আপ আপনার প্রোভাইডারের আর্কাইভ থেকে অনুষ্ঠান চালায়। স্বয়ংক্রিয় বিকল্পটি প্রোভাইডারের জানানো সময় অঞ্চল ব্যবহার করে, কিছু না জানালে টিভির নিজের ঘড়ি; তবুও ক্যাচ-আপ ভুল সময়ে শুরু হলে একটি নির্দিষ্ট UTC অফসেট বেছে নিন। ক্যাচ-আপ কোন প্লেয়ারে চলবে, তাও এখানে বাছবেন।</string>
@@ -1648,9 +1664,8 @@
     </plurals>
     <string name="settings_line_add_from_phone">অন্য ডিভাইসের ব্রাউজারে ফর্ম পূরণ করুন</string>
     <string name="settings_add_type_here">এখানে লিখুন</string>
-    <string name="settings_line_add_type_here">রিমোট দিয়ে Xtream, M3U বা Stalker</string>
+    <string name="settings_line_add_type_here">রিমোট দিয়ে Xtream, M3U, Stalker বা Jellyfin</string>
     <string name="settings_help_add_from_phone">একই ওয়াই-ফাইয়ের যেকোনো ডিভাইসের — ফোন, কম্পিউটার বা অন্য টিভি — ব্রাউজারে ঠিকানা খুলুন বা কোড স্ক্যান করুন, সেখানে প্লেলিস্ট পূরণ করে এখানে পাঠান। রিমোট দিয়ে URL লেখার চেয়ে অনেক দ্রুত।</string>
-    <string name="settings_help_add_type_here">রিমোট দিয়ে Xtream লগইন, M3U ঠিকানা বা Stalker পোর্টাল লিখুন, তারপর প্যানেল থেকে ইমপোর্ট শুরু করুন।</string>
     <string name="settings_remote_waiting">অন্য ডিভাইসের অপেক্ষায়</string>
     <string name="settings_remote_nothing_yet">এখনও কিছু আসেনি</string>
     <string name="settings_remote_new_pin">নতুন PIN</string>
@@ -1662,7 +1677,7 @@
     <string name="settings_help_edit_from_phone">একই Wi-Fi-তে থাকা কোনো ফোন, ট্যাবলেট বা কম্পিউটারের ব্রাউজারে এই প্লেলিস্ট খোলে। পাসওয়ার্ড, MAC ঠিকানা ও M3U প্লেলিস্টের ঠিকানা সেখানে কখনো দেখানো হয় না: রাখতে চাইলে খালি রাখুন। আপনি যা পাঠান তা এই স্ক্রিন ভরে দেয়, আর সংরক্ষণ করুন চাপার আগে কিছুই বদলায় না।</string>
     <string name="settings_key_stop_back">থামান ও ফিরে যান</string>
     <string name="settings_source_type">ধরন</string>
-    <string name="settings_line_source_type">Xtream, M3U বা Stalker পোর্টাল</string>
+    <string name="settings_line_source_type">Xtream, M3U, Stalker পোর্টাল, Jellyfin, WebDAV বা SMB</string>
     <string name="settings_choose_local_file">লোকাল ফাইল বাছুন…</string>
     <string name="settings_line_local_file">এই টিভিতে .m3u বা .m3u8</string>
     <string name="settings_form_optional">ঐচ্ছিক</string>
@@ -1733,7 +1748,7 @@
     </plurals>
     <string name="settings_catchup_timezone_label">সময় অঞ্চল</string>
     <string name="settings_help_add_from_phone_mobile">একই ওয়াই-ফাইয়ের যেকোনো ডিভাইসের — কম্পিউটার, ট্যাবলেট বা টিভি — ব্রাউজারে ঠিকানা খুলুন বা কোড স্ক্যান করুন, সেখানে প্লেলিস্ট পূরণ করে এখানে পাঠান। ফোনে URL লেখার চেয়ে অনেক দ্রুত।</string>
-    <string name="settings_line_add_type_here_mobile">Xtream, M3U বা Stalker</string>
+    <string name="settings_line_add_type_here_mobile">Xtream, M3U, Stalker বা Jellyfin</string>
     <string name="setup_local_file_hint_mobile">এই ফোনে .m3u বা .m3u8</string>
     <plurals name="settings_sources_count">
         <item quantity="one"><xliff:g id="count">%1$d</xliff:g>টি উৎস</item>
@@ -1747,7 +1762,7 @@
     </plurals>
     <string name="settings_customize_hold_note_mobile">একটি সারি চেপে ধরুন: নাম পরিবর্তন · সরান · লুকান · অথবা একসঙ্গে অনেকগুলো বদলাতে একটি পরিসর শুরু করুন।</string>
     <string name="settings_line_quick_channel_numbers_mobile">চ্যানেল বদলাতে একটি নম্বর লিখুন</string>
-    <string name="settings_line_playlists_mobile">M3U / Xtream / Stalker যোগ, পুনরায় সিঙ্ক বা সরান</string>
+    <string name="settings_line_playlists_mobile">M3U / Xtream / Stalker / Jellyfin যোগ, পুনরায় সিঙ্ক বা সরান</string>
     <string name="settings_line_accent_mobile">সব জায়গায় বোতাম, হাইলাইট ও বার রাঙায়</string>
     <string name="settings_line_glass_bg_mobile">ঝাপসা বার ও শিট, ব্যাকগ্রাউন্ড ছবি</string>
     <string name="settings_line_popup_size_mobile">লেখা না বদলে শিট ও মেনুর আকার বদলান</string>
@@ -1779,4 +1794,35 @@
         <item quantity="one"><xliff:g id="count">%1$s</xliff:g>টিতে ক্যাচ-আপ</item>
         <item quantity="other"><xliff:g id="count">%1$s</xliff:g>টিতে ক্যাচ-আপ</item>
     </plurals>
+    <string name="settings_skip_group">ইন্ট্রো ও ক্রেডিট বাদ দিন</string>
+    <string name="settings_skip_intro">ইন্ট্রো</string>
+    <string name="settings_skip_recap">রিক্যাপ</string>
+    <string name="settings_skip_credits">শেষের ক্রেডিট</string>
+    <string name="settings_skip_preview">প্রিভিউ</string>
+    <string name="settings_line_skip_part">বন্ধ, একটি বোতাম, বা স্বয়ংক্রিয়ভাবে বাদ</string>
+    <string name="settings_skip_part_description">এই অংশ চললে কী হবে। সময়গুলো TheIntroDB থেকে আসে, দর্শকেরা শেয়ার করেন, সেই সিনেমা ও পর্বের জন্য যা সিনেমা ও সিরিজের বিবরণের সঙ্গে মেলানো হয়েছে।</string>
+    <string name="settings_skip_mode_button">একটি বোতাম দেখান</string>
+    <string name="settings_skip_mode_auto">স্বয়ংক্রিয়ভাবে বাদ দিন</string>
+    <string name="settings_skip_button_show">বাদ দেওয়ার বোতাম</string>
+    <string name="settings_line_skip_button_show">বোতাম কতক্ষণ স্ক্রিনে থাকবে</string>
+    <string name="settings_skip_button_start">প্রথম ১০ সেকেন্ড</string>
+    <string name="settings_skip_button_start_30">প্রথম ৩০ সেকেন্ড</string>
+    <string name="settings_skip_button_whole">পুরো অংশ</string>
+    <string name="settings_theintrodb_account">TheIntroDB অ্যাকাউন্ট</string>
+    <string name="settings_line_theintrodb">আরও অনুসন্ধানের জন্য ঐচ্ছিক কী</string>
+    <string name="settings_theintrodb_api_key">TheIntroDB API কী</string>
+    <string name="settings_theintrodb_key_steps">প্রয়োজন নেই: কী ছাড়াই সময় কাজ করে। নিজের কী ব্যবহার করতে theintrodb.org-এ সাইন ইন করুন, “Docs” খুলুন এবং “Your API Key” কপি করুন।</string>
+    <string name="settings_theintrodb_check">কী যাচাই করুন</string>
+    <string name="settings_theintrodb_connected">সংযুক্ত · জমা: <xliff:g id="count">%1$d</xliff:g></string>
+    <string name="settings_theintrodb_no_key">কোনো কী নেই · এই নেটওয়ার্কের বিনামূল্যের কোটা</string>
+    <string name="settings_theintrodb_invalid">কী গৃহীত হয়নি</string>
+    <string name="settings_theintrodb_unreachable">TheIntroDB-এ পৌঁছানো যায়নি</string>
+    <string name="settings_theintrodb_key_received">TheIntroDB কী পাওয়া গেছে</string>
+    <string name="settings_theintrodb_attribution">বাদ দেওয়ার সময় TheIntroDB এবং এর কমিউনিটি সরবরাহ করে। এই পণ্যটি TheIntroDB দ্বারা অনুমোদিত নয়।</string>
+    <string name="settings_heading_metadata">মেটাডেটা</string>
+    <string name="settings_tmdb">TMDB</string>
+    <string name="settings_theintrodb">TheIntroDB</string>
+    <string name="settings_theintrodb_root_description">ইন্ট্রো, রিক্যাপ ও ক্রেডিট বাদ দিন</string>
+    <string name="settings_theintrodb_contribute">TheIntroDB-তে সব সিনেমা ও সিরিজ নেই: সময়গুলো দর্শকেরা যোগ করেন। কোনোটি না থাকলে আপনি নিজেই যোগ করতে পারেন — theintrodb.org-এ সাইন ইন করে সময় জমা দিন, তাহলে সবাই বাদ দেওয়ার বোতাম পাবে।</string>
+    <string name="settings_verify_mpv_certificates">mpv-তে সার্টিফিকেট যাচাই করুন</string>
 </resources>

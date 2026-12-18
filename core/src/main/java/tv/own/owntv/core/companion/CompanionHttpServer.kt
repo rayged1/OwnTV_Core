@@ -386,7 +386,8 @@ class CompanionHttpServer(
                         else R.string.companion_service_config_empty
                     ))
                 }
-                if (key.isNotBlank() && !Regex("^[A-Za-z0-9._-]{8,256}$").matches(key)) return sendText(socket, 400, localized(R.string.companion_service_config_invalid_key))
+                // ':' because a TheIntroDB key is "theintrodb:user_…:…".
+                if (key.isNotBlank() && !Regex("^[A-Za-z0-9._:-]{8,256}$").matches(key)) return sendText(socket, 400, localized(R.string.companion_service_config_invalid_key))
                 if (url.isNotBlank() && runCatching { java.net.URI(url).let { it.scheme == "https" && !it.host.isNullOrBlank() } }.getOrDefault(false).not()) return sendText(socket, 400, localized(R.string.companion_service_config_invalid_url))
                 // Length-bounded only. A password may legitimately contain anything, and OpenSubtitles
                 // does not publish a username charset — rejecting on a guessed pattern would lock real
@@ -399,21 +400,27 @@ class CompanionHttpServer(
             }
 
             // Source submissions — PIN required (query or header), else 401.
-            if (method == "POST" && (path == "/xtream" || path == "/m3u" || path == "/stalker")) {
+            if (method == "POST" && path in SOURCE_PATHS) {
                 val headerPin = headers["x-companion-pin"].orEmpty()
                 if (!requirePin(queryPin.ifBlank { headerPin })) return sendText(socket, 401, localized(R.string.companion_error_unauthorized))
                 val fallback = when (path) {
                     "/stalker" -> SourceType.STALKER
+                    "/jellyfin" -> SourceType.JELLYFIN
                     "/m3u" -> SourceType.M3U
                     else -> SourceType.XTREAM
+                }
+                val fallbackStorage = when (path) {
+                    "/webdav" -> CompanionPayload.Storage.WEBDAV
+                    "/smb" -> CompanionPayload.Storage.SMB
+                    else -> null
                 }
                 val body = CompanionHttpProtocol.readBody(input, headers, CompanionHttpProtocol.maxBodyBytes(path))
                     ?: return sendText(socket, 413, localized(R.string.companion_error_body_too_large))
                 // Editing: any field may be empty (it keeps the current value), and only the edited
-                // playlist's own type is accepted — a playlist cannot change its type.
+                // playlist's own type is accepted — a playlist cannot change its type or become a server.
                 val edit = editPrefill.takeIf { mode == CompanionMode.EDIT_SOURCE }
-                val payload = CompanionHttpProtocol.parsePayload(headers["content-type"], body, fallback, requireFields = edit == null)
-                    ?.takeIf { edit == null || it.type == edit.type }
+                val payload = CompanionHttpProtocol.parsePayload(headers["content-type"], body, fallback, requireFields = edit == null, fallbackStorage = fallbackStorage)
+                    ?.takeIf { edit == null || (it.storage == null && it.type == edit.type) }
                     ?: return sendText(socket, 400, localized(R.string.companion_error_missing_fields))
                 onPayload(payload)
                 return sendHtml(socket, 200, if (edit != null) CompanionHtml.editSavedPage(pageContext, edit, pin) else CompanionHtml.savedPage(pageContext, payload, pin))
@@ -491,8 +498,8 @@ class CompanionHttpServer(
         CompanionMode.BACKUP_RESTORE -> CompanionHtml.backupUploadPage(context, pin)
         CompanionMode.BACKUP_DOWNLOAD -> CompanionHtml.backupDownloadPage(context, pin)
         CompanionMode.IMAGE_UPLOAD -> CompanionHtml.imageUploadPage(context, pin)
-        CompanionMode.TMDB_CONFIG -> CompanionHtml.serviceConfigPage(context, pin, openSubtitles = false)
-        CompanionMode.OPEN_SUBTITLES_CONFIG -> CompanionHtml.serviceConfigPage(context, pin, openSubtitles = true)
+        CompanionMode.TMDB_CONFIG, CompanionMode.OPEN_SUBTITLES_CONFIG, CompanionMode.THEINTRODB_CONFIG ->
+            CompanionHtml.serviceConfigPage(context, pin, mode)
         // Local sync has no browser side. Someone who opens the address in a browser and types the
         // PIN gets told so rather than a blank page.
         CompanionMode.LOCAL_SYNC -> CompanionHtml.localSyncPage(context)
@@ -596,6 +603,9 @@ class CompanionHttpServer(
 
     companion object {
         private const val TAG = "CompanionServer"
+
+        /** Where the add-source page posts: the four playlist kinds and the two home servers. */
+        private val SOURCE_PATHS = setOf("/xtream", "/m3u", "/stalker", "/jellyfin", "/webdav", "/smb")
 
         /** Kept as compatibility aliases; protocol-only tests use [CompanionHttpProtocol] directly. */
         internal const val UPLOAD_BODY_LIMIT = CompanionHttpProtocol.UPLOAD_BODY_LIMIT

@@ -40,6 +40,14 @@ private const val NEXT_PROGRAMME_GAP_CAP_MS = 3L * 60 * 60 * 1000
  */
 private const val CACHE_TTL_MS = 5 * 60_000L
 
+/**
+ * Whether a now/next cached at [cachedAt] may still be shown at [now]: younger than [CACHE_TTL_MS],
+ * and its "now" programme has not ended. Without the second check a list or preview card kept open
+ * across a programme change showed the finished programme for up to five more minutes.
+ */
+internal fun cachedNowNextUsable(cachedAt: Long, data: EpgNowNext, now: Long): Boolean =
+    now - cachedAt < CACHE_TTL_MS && data.now.let { it == null || it.stopMs > now }
+
 /** How many entries the provider's short-EPG endpoint is asked for. Its own practical maximum. */
 private const val SHORT_EPG_LIMIT = 8
 
@@ -93,7 +101,7 @@ class LiveEpgReader(
     suspend fun nowNext(ch: ChannelEntity, cust: SectionCustomizations, globalShiftMinutes: Int): EpgNowNext? =
         withContext(Dispatchers.IO) {
             val now = System.currentTimeMillis()
-            cache[ch.id]?.takeIf { now - it.at < CACHE_TTL_MS }?.let { return@withContext it.data }
+            cache[ch.id]?.takeIf { cachedNowNextUsable(it.at, it.data, now) }?.let { return@withContext it.data }
 
             // 1) Bulk guide via the effective EPG id (manual match overrides the channel's own id).
             val epgKey = (cust.epgMatchResolver.epgIdFor(ch) ?: ch.epgChannelId)?.trim()?.lowercase()?.takeIf { it.isNotEmpty() }
@@ -323,7 +331,7 @@ class LiveEpgReader(
      * Deliberately never fetches. See the note in [nowPlayingFor] for what happened when it did.
      */
     private fun cachedNow(channelId: Long, now: Long): XtEpgEntry? {
-        cache[channelId]?.takeIf { now - it.at < CACHE_TTL_MS }?.data?.now
+        cache[channelId]?.takeIf { cachedNowNextUsable(it.at, it.data, now) }?.data?.now
             ?.takeIf { it.title.isNotBlank() }?.let { return it.copy(description = null) }
         return providerRows[channelId]
             ?.takeIf { now - it.at < CACHE_TTL_MS }

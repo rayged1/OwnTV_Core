@@ -3,6 +3,7 @@ package tv.own.owntv.core.live
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import java.util.concurrent.atomic.AtomicLong
 
 /**
@@ -39,11 +40,11 @@ class OpenStreamRegistry {
     /** Take a connection. The caller keeps the returned claim and hands it back to [release]. */
     fun claim(sourceId: Long, purpose: StreamPurpose): Claim {
         val claim = Claim(ids.incrementAndGet(), sourceId, purpose)
-        _claims.value = _claims.value + claim
+        _claims.update { it + claim }
         return claim
     }
 
     fun release(claim: Claim) {
-        _claims.value = _claims.value.filterNot { it.id == claim.id }
+        _claims.update { list -> list.filterNot { it.id == claim.id } }
     }
 }

@@ -91,4 +91,25 @@ class ConnectivityObserver(private val context: Context) {
         val pollJob = launch { while (isActive) { delay(20_000); trySend(isOnlineNow()) } }
         awaitClose { pollJob.cancel(); runCatching { manager?.unregisterNetworkCallback(callback) } }
     }.distinctUntilChanged()
+
+    companion object {
+        /**
+         * A work constraint met by any connected network, also one the system has not validated
+         * against the internet: a home network whose internet is down still reaches a Jellyfin server
+         * on it. WorkManager's `CONNECTED` alone waits for a validated network, so a sync or a
+         * watched report for that server would never run. Not tied to a VPN-free network either,
+         * so a VPN as the default network does not hold it back. [unmetered] limits it to Wi-Fi or
+         * Ethernet, and a running job stops when that network goes.
+         */
+        fun anyNetwork(unmetered: Boolean = false): androidx.work.Constraints = androidx.work.Constraints.Builder()
+            .setRequiredNetworkRequest(
+                NetworkRequest.Builder()
+                    .addCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+                    .removeCapability(NetworkCapabilities.NET_CAPABILITY_NOT_VPN)
+                    .apply { if (unmetered) addCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED) }
+                    .build(),
+                if (unmetered) androidx.work.NetworkType.UNMETERED else androidx.work.NetworkType.CONNECTED,
+            )
+            .build()
+    }
 }

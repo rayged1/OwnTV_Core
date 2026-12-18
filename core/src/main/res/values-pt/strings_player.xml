@@ -68,6 +68,7 @@
     <string name="player_image_track"><xliff:g id="label">%1$s</xliff:g> · imagem</string>
     <string name="player_av_sync">Sincronização A/V</string>
     <string name="player_av_sync_remember">Lembrar este atraso</string>
+    <string name="player_av_sync_tunneled">O atraso de áudio de <xliff:g id="delay">%1$s</xliff:g> não é aplicado com o tunelamento ativo.</string>
     <string name="player_no_offset">Sem deslocamento</string>
     <string name="player_subtitles_later">Subtitles exibidos mais tarde</string>
     <string name="player_subtitles_earlier">Subtitles exibidos mais cedo</string>
@@ -304,6 +305,8 @@
     <string name="player_sleep_timer_screen_off_unavailable">Este dispositivo não permite que apps desliguem a tela.</string>
     <string name="player_pip_expand">Ampliar</string>
     <string name="player_error_cast_unsupported">O dispositivo para o qual você está transmitindo não consegue reproduzir esta transmissão. Muitos canais ao vivo usam um formato que ele não suporta — reproduza no celular.</string>
+    <string name="player_error_cast_connection_lost">A conexão com o dispositivo para o qual você está transmitindo caiu. Verifique se ele está ligado e na mesma rede Wi-Fi e tente de novo.</string>
+    <string name="player_error_file_gone">Este arquivo não está mais no servidor. Ele pode ter sido movido ou excluído.</string>
     <string name="player_cast_playing_on">Reproduzindo em <xliff:g id="device">%1$s</xliff:g></string>
     <string name="multiview_button">Multivisão</string>
     <string name="multiview_add_channel">Adicionar canal</string>
@@ -337,4 +340,35 @@
     <string name="player_trailer_open_youtube">Abrir no YouTube</string>
     <string name="player_lock_screen">Bloquear tela</string>
     <string name="player_hold_to_unlock">Toque e segure para desbloquear</string>
+    <string name="player_skip_intro">Pular abertura</string>
+    <string name="player_skip_recap">Pular resumo</string>
+    <string name="player_skip_credits">Pular créditos</string>
+    <string name="player_skip_preview">Pular prévia</string>
+    <string name="player_skipped_intro">Abertura pulada</string>
+    <string name="player_skipped_recap">Resumo pulado</string>
+    <string name="player_skipped_credits">Créditos pulados</string>
+    <string name="player_skipped_preview">Prévia pulada</string>
+    <string name="player_watch_credits">Ver créditos</string>
+    <string name="player_keep_credits">Pressione qualquer tecla para ver os créditos</string>
+    <string name="player_keep_credits_mobile">Toque para ver os créditos</string>
+    <string name="player_rotate_screen">Girar tela</string>
+    <string name="audio_lyrics">Letra</string>
+    <string name="audio_up_next">A seguir</string>
+    <string name="audio_no_lyrics">Letra indisponível</string>
+    <string name="audio_online_lyrics">Buscar letras on-line</string>
+    <string name="audio_online_covers">Buscar capas de álbuns on-line</string>
+    <string name="audio_back_keeps_playing">Continuar a música ao voltar</string>
+    <string name="audio_back_keeps_playing_description">Ativado: Voltar minimiza o player de música na barra superior e a música continua. Desativado: Voltar para a música.</string>
+    <string name="audio_back_keeps_playing_description_mobile">Ativado: Voltar minimiza o player de música no miniplayer e a música continua. Desativado: Voltar para a música.</string>
+    <string name="audio_shuffle">Ordem aleatória</string>
+    <string name="audio_repeat">Repetir</string>
+    <string name="audio_repeat_all">Repetir tudo</string>
+    <string name="audio_repeat_one">Repetir faixa</string>
+    <string name="audio_source_file">Letra: arquivo</string>
+    <string name="audio_source_online">Letra: LRCLIB</string>
+    <string name="audio_minimize">Minimizar</string>
+    <string name="audio_lyrics_synced">Letra sincronizada</string>
+    <string name="audio_album">Álbum</string>
+    <string name="audio_track">Faixa</string>
+    <string name="audio_file">Arquivo</string>
 </resources>

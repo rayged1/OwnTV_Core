@@ -69,11 +69,16 @@ class SyncManager(
     private val catalogSyncScheduler: tv.own.owntv.core.sync.work.CatalogSyncScheduler,
     /** Which category the user is looking at, so the drain serves it first. */
     private val catalogPriority: CatalogPriority,
+    jellyfin: tv.own.owntv.core.jellyfin.JellyfinClient,
+    jellyfinEpisodes: tv.own.owntv.core.jellyfin.JellyfinEpisodes,
+    private val jellyfinProgress: tv.own.owntv.core.jellyfin.JellyfinProgress,
+    metadataDao: tv.own.owntv.core.database.dao.MetadataDao,
 ) {
     private val support = SyncSupport(categoryDao, channelDao, movieDao, seriesDao, sourceDao, customize, settings)
     private val xtreamSyncer = XtreamSyncer(xtream, bulkInsertHelper, support)
     private val m3uSyncer = M3uSyncer(context, sourceDao, categoryDao, channelDao, movieDao, seriesDao, m3u, http, bulkInsertHelper, support)
     private val stalkerSyncer = StalkerSyncer(stalkerClient, stalkerAuth, bulkInsertHelper, support, sourceDao, catalogBackfillDao, catalogPriority, PortalCeilingStore(context))
+    private val jellyfinSyncer = JellyfinSyncer(jellyfin, jellyfinEpisodes, support, seriesDao, metadataDao)
 
     private val lastSyncStats = java.util.concurrent.ConcurrentHashMap<Long, SyncRunStats>()
 
@@ -91,6 +96,7 @@ class SyncManager(
     ): Pair<SyncResult, SyncRunStats> =
         withContext(Dispatchers.IO) {
             val syncStartedAt = SystemClock.elapsedRealtime()
+            val catalogStartedAt = System.currentTimeMillis()
             val stats = SyncStatsCollector(source.id).apply { this.forcePrune = forcePrune }
             // Single derivation: request ∩ enabledScope, then type-constrained (replaces the old
             // trackedContentTypes source-type switch). A stale enqueue can't revive an Off section.
@@ -137,6 +143,10 @@ class SyncManager(
                         SourceType.M3U -> m3uSyncer.sync(source, progress, stats)
                         SourceType.LOCAL_BACKUP -> Unit
                         SourceType.STALKER -> stalkerSyncer.sync(source, progress, stats, effective)
+                        SourceType.JELLYFIN -> {
+                            jellyfinSyncer.sync(source, progress, stats, effective)
+                            jellyfinProgress.pull(source, effective.movies, effective.series)
+                        }
                     }
                     // Stamp lastSyncAt only when this pass covered every enabled+constrained section.
                     // A staged partial pass leaves it null; the background remainder worker stamps via
@@ -144,7 +154,9 @@ class SyncManager(
                     // live-only passes from never marking synced.
                     if (effective.isCompleteFor(target)) {
                         val markStartedAt = SystemClock.elapsedRealtime()
-                        sourceDao.markSynced(source.id, System.currentTimeMillis())
+                        sourceDao.markSynced(
+                            source.id, if (source.type == SourceType.JELLYFIN) catalogStartedAt else System.currentTimeMillis(),
+                        )
                         Log.d(TAG, "markSynced sourceId=${source.id} ms=${SystemClock.elapsedRealtime() - markStartedAt}")
                     }
                     // A Stalker pass that stopped after the page-1 sweep left a page plan behind.

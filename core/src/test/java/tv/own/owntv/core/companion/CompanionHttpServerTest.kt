@@ -59,6 +59,41 @@ class CompanionHttpServerTest {
         assertTrue(p.isDefault)
     }
 
+    // ---- Home servers ----
+
+    @Test
+    fun `smb form becomes a server submission with its own access choice`() {
+        val body = "type=smb&name=NAS&server=smb3://10.0.0.2/Media/Films&user=HOME%5Cme&pass=+p+&readOnly=false&readOnly=true"
+        val p = protocol.parsePayload(form, body, SourceType.XTREAM)!!
+        assertEquals(CompanionPayload.Storage.SMB, p.storage)
+        assertEquals("NAS", p.name)
+        assertEquals("smb3://10.0.0.2/Media/Films", p.server)
+        assertEquals("HOME\\me", p.user)
+        // A server password is sent as typed, like Jellyfin's.
+        assertEquals(" p ", p.pass)
+        assertTrue(p.readOnly)
+    }
+
+    @Test
+    fun `webdav form may switch read only off and needs an address`() {
+        val p = protocol.parsePayload(form, "type=webdav&server=https://h/dav&readOnly=false", SourceType.XTREAM)!!
+        assertEquals(CompanionPayload.Storage.WEBDAV, p.storage)
+        assertFalse(p.readOnly)
+        assertNull(protocol.parsePayload(form, "type=webdav&user=u", SourceType.XTREAM))
+    }
+
+    @Test
+    fun `the posted path decides the kind when the form names none`() {
+        val p = protocol.parsePayload(form, "server=smb://h/share", SourceType.XTREAM, fallbackStorage = CompanionPayload.Storage.SMB)!!
+        assertEquals(CompanionPayload.Storage.SMB, p.storage)
+        assertTrue(p.readOnly)
+    }
+
+    @Test
+    fun `a playlist submission carries no server kind`() {
+        assertNull(protocol.parsePayload(form, "type=m3u&url=http://x/p.m3u", SourceType.M3U)!!.storage)
+    }
+
     @Test
     fun `xtream missing credentials is rejected`() {
         assertNull(protocol.parsePayload(form, "type=xtream&server=http://h", SourceType.XTREAM))

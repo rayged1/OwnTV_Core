@@ -11,10 +11,13 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
+import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.Response
@@ -33,6 +36,7 @@ import tv.own.owntv.core.settings.SettingsRepository
 import tv.own.owntv.core.stalker.StalkerClient
 import tv.own.owntv.core.stalker.StreamUrlResolver
 import tv.own.owntv.core.storage.MediaTarget
+import java.io.IOException
 import java.io.InputStream
 import java.util.Collections
 import java.util.concurrent.ConcurrentHashMap
@@ -66,7 +70,13 @@ class DownloadEngine(
     private val watchSession: WatchSession,
     private val openStreams: OpenStreamRegistry,
     private val settings: SettingsRepository,
+    private val jellyfin: tv.own.owntv.core.jellyfin.JellyfinClient,
+    private val downloadServer: DownloadServer,
+    private val connectivity: tv.own.owntv.core.network.ConnectivityObserver,
 ) {
+    private val jellyfinDownloadClient = client.newBuilder().followRedirects(false).followSslRedirects(false).build()
+    private val _serverUnavailable = kotlinx.coroutines.flow.MutableSharedFlow<DownloadEntity>(extraBufferCapacity = 8)
+    internal val serverUnavailable = _serverUnavailable.asSharedFlow()
     /** Jobs of transfers currently running, so pause/delete/retry can stop one precisely. */
     private val active = ConcurrentHashMap<Long, Job>()
 
@@ -104,8 +114,16 @@ class DownloadEngine(
         val seen = mutableSetOf<Long>()
         while (currentCoroutineContext().isActive) {
             queueDirty = false
-            val next = downloadDao.pending().firstOrNull { it.id !in suppressed && it.id !in seen }
+            val waiting = downloadDao.pending().filter { it.id !in suppressed && it.id !in seen }
+            // Without the internet only a Jellyfin server at home can still be reached: its downloads
+            // go first, the rest wait here (looking again now and then for a newly queued one).
+            val online = connectivity.isOnlineNow()
+            val next = if (online) waiting.firstOrNull() else waiting.firstOrNull { fromJellyfin(it) }
             if (next == null) {
+                if (!online && waiting.isNotEmpty()) {
+                    withTimeoutOrNull(OFFLINE_RECHECK_MS) { connectivity.isOnline.first { it } }
+                    continue
+                }
                 // Something was queued between the read above and now: look again rather than exit,
                 // otherwise the kick that follows it would be dropped by ExistingWorkPolicy.KEEP.
                 if (queueDirty) continue else return@coroutineScope
@@ -151,6 +169,9 @@ class DownloadEngine(
         else -> movieDao.getById(d.itemId)?.sourceId
     }
 
+    private suspend fun fromJellyfin(d: DownloadEntity): Boolean =
+        sourceIdOf(d)?.let { sourceDao.getById(it) }?.type == tv.own.owntv.core.model.SourceType.JELLYFIN
+
     private suspend fun waitsForWatching(d: DownloadEntity): Boolean {
         val sourceId = sourceIdOf(d) ?: return false
         if (!watchSession.isWatching(sourceId)) return false
@@ -160,12 +181,13 @@ class DownloadEngine(
 
     private suspend fun runDownload(id: Long, onProgress: (DownloadProgress) -> Unit) {
         val d = downloadDao.getById(id) ?: return
+        if (isServerDownload(d.filePath)) return runServerDownload(id, d, onProgress)
         val target = MediaTarget.of(context, d.filePath)
         // A download folder on removable storage can simply be gone (card pulled, USB unplugged),
         // and a folder the user picked through the system picker can have its grant revoked.
         // Fail loudly rather than silently re-homing gigabytes onto internal storage.
         if (target == null || !target.ensureWritable()) {
-            android.util.Log.w(TAG, "download target unavailable id=$id path=${d.filePath}")
+            android.util.Log.w(TAG, "download target unavailable id=$id")
             markFailed(id, 0, d.totalBytes, DownloadFailure(DownloadReason.FOLDER_UNAVAILABLE))
             return
         }
@@ -219,6 +241,102 @@ class DownloadEngine(
     /** The file holds a clean prefix of the download (it is always written in order). */
     private fun bytesSoFar(target: MediaTarget): Long = target.length()
 
+    private suspend fun completeDownload(download: DownloadEntity, bytes: Long) {
+        downloadDao.upsert(download.copy(status = DownloadStatus.COMPLETED, downloadedBytes = bytes, totalBytes = bytes,
+            updatedAt = System.currentTimeMillis(), reason = null, httpCode = null))
+    }
+
+    /**
+     * A download to a server: the source is read once and its bytes go straight on to the share, so
+     * the device needs no room for the film. Neither end has to support resuming, so a broken
+     * transfer starts again from the beginning; the partial file on the share is replaced each time.
+     * The source failing is retried like any download; the server failing ends the job at once, and
+     * an unreachable server asks the user whether to save on this device instead.
+     */
+    private suspend fun runServerDownload(id: Long, d: DownloadEntity, onProgress: (DownloadProgress) -> Unit) {
+        val target = downloadServer.target(d.filePath) ?: return markFailed(id, 0, d.totalBytes, DownloadFailure(DownloadReason.FOLDER_UNAVAILABLE))
+        var attempt = 0
+        while (currentCoroutineContext().isActive) {
+            attempt++
+            val failure = try {
+                uploadOnce(id, d, target, onProgress)
+                return
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: DownloadServer.Failure) {
+                android.util.Log.w(TAG, "server download failed id=$id reason=${e.reason} status=${e.status}")
+                markFailed(id, 0, d.totalBytes, DownloadFailure(e.reason, e.status))
+                if (e.reason == DownloadReason.CONNECTION_LOST) downloadDao.getById(id)?.let { _serverUnavailable.tryEmit(it) }
+                return
+            } catch (e: DownloadFailure) {
+                e
+            } catch (e: Exception) {
+                DownloadFailure(DownloadReasons.ofError(e))
+            }
+            android.util.Log.w(TAG, "server download attempt $attempt/$MAX_ATTEMPTS failed id=$id: ${failure.message}")
+            if (attempt >= MAX_ATTEMPTS) return markFailed(id, 0, d.totalBytes, failure)
+            val wait = if (failure.reason == DownloadReason.ACCOUNT_BUSY) BUSY_RETRY_DELAY_MS else RETRY_DELAY_MS
+            delay(wait * attempt)
+            if (waitsForWatching(d)) {
+                downloadDao.updateProgress(id, DownloadStatus.QUEUED, 0, d.totalBytes, System.currentTimeMillis(), DownloadReason.WAITING_FOR_WATCHING, null)
+                return
+            }
+        }
+    }
+
+    private suspend fun uploadOnce(id: Long, d: DownloadEntity, target: ServerDownloadTarget, onProgress: (DownloadProgress) -> Unit) {
+        downloadServer.available(target)
+        val resolved = resolveTarget(d)
+        val busyKey = resolved.sourceId?.takeIf { resolved.maxConnections == 1 }
+        busyKey?.let { _singleStreamBusy.value = _singleStreamBusy.value + it }
+        try {
+            transferClient(resolved).newCall(request(resolved, 0, null)).execute().use { response ->
+                if (!response.isSuccessful) throw DownloadFailure(DownloadReasons.ofHttp(response.code), response.code)
+                val total = response.body.contentLength().takeIf { it >= 0 }
+                val sent = java.util.concurrent.atomic.AtomicLong()
+                var sourceFailure: IOException? = null
+                val body = object : okhttp3.RequestBody() {
+                    override fun contentType() = "application/octet-stream".toMediaType()
+                    override fun contentLength() = total ?: -1L
+                    override fun isOneShot() = true
+                    override fun writeTo(sink: okio.BufferedSink) {
+                        val source = response.body.source()
+                        while (true) {
+                            val n = try { source.read(sink.buffer, BUFFER_BYTES.toLong()) }
+                                catch (e: IOException) { sourceFailure = e; throw e }
+                            if (n < 0) break
+                            sink.emitCompleteSegments()
+                            sent.addAndGet(n)
+                        }
+                    }
+                }
+                downloadDao.updateProgress(id, DownloadStatus.RUNNING, 0, total ?: d.totalBytes, System.currentTimeMillis(), null, null)
+                coroutineScope {
+                    val ticker = launch {
+                        while (isActive) {
+                            delay(500)
+                            downloadDao.updateProgress(id, DownloadStatus.RUNNING, sent.get(), total ?: d.totalBytes, System.currentTimeMillis(), null, null)
+                            onProgress(DownloadProgress(id, d.title, sent.get(), total ?: d.totalBytes))
+                        }
+                    }
+                    try {
+                        downloadServer.upload(target, total, body)
+                    } catch (e: DownloadServer.Failure) {
+                        // The upload broke because the source stopped sending, not because of the server.
+                        sourceFailure?.let { throw DownloadFailure(DownloadReason.CONNECTION_LOST) }
+                        throw e
+                    } finally {
+                        ticker.cancel()
+                    }
+                }
+                if (total != null && sent.get() != total) throw DownloadFailure(DownloadReason.CONNECTION_LOST)
+                completeDownload(d, sent.get().takeIf { it > 0 } ?: total ?: 0L)
+            }
+        } finally {
+            busyKey?.let { _singleStreamBusy.value = _singleStreamBusy.value - it }
+        }
+    }
+
     /** One download attempt. Returns true when the file completed; false/throws = retryable failure. */
     private suspend fun attemptDownload(
         id: Long,
@@ -236,13 +354,13 @@ class DownloadEngine(
             val existing = DownloadResume.resumeOffset(target)
             // Asking for `bytes=0-` even for a fresh file is what tells us whether the server can
             // serve pieces: a 206 with the full size says yes.
-            val first = client.newCall(request(resolved, existing, null)).execute()
+            val first = transferClient(resolved).newCall(request(resolved, existing, null)).execute()
             try {
                 // 416 on a resume = our Range starts at/after the end of the resource — the file already
                 // holds every byte the server has (a completed download whose COMPLETED write was lost to
                 // a crash/disconnect). Without this, the retry loop would mark a finished file FAILED.
                 if (first.code == 416 && existing > 0) {
-                    downloadDao.upsert(d.copy(status = DownloadStatus.COMPLETED, downloadedBytes = existing, totalBytes = existing, updatedAt = System.currentTimeMillis(), reason = null, httpCode = null))
+                    completeDownload(d, existing)
                     return true
                 }
                 if (!first.isSuccessful) throw DownloadFailure(DownloadReasons.ofHttp(first.code), first.code)
@@ -296,7 +414,7 @@ class DownloadEngine(
             }
         }
         val size = target.length()
-        downloadDao.upsert(d.copy(status = DownloadStatus.COMPLETED, downloadedBytes = size, totalBytes = size, updatedAt = System.currentTimeMillis(), reason = null, httpCode = null))
+        completeDownload(d, size)
         return true
     }
 
@@ -409,13 +527,13 @@ class DownloadEngine(
         }
         val size = target.length()
         if (size != total) throw DownloadFailure(DownloadReason.CONNECTION_LOST)
-        downloadDao.upsert(d.copy(status = DownloadStatus.COMPLETED, downloadedBytes = size, totalBytes = size, updatedAt = System.currentTimeMillis(), reason = null, httpCode = null))
+        completeDownload(d, size)
         true
     }
 
     /** One block `[start, end)` into memory; anything but exactly those bytes is a failure. */
     private fun fetchBlock(resolved: Resolved, start: Long, end: Long): ByteArray {
-        client.newCall(request(resolved, start, end - 1)).execute().use { resp ->
+        transferClient(resolved).newCall(request(resolved, start, end - 1)).execute().use { resp ->
             if (!resp.isSuccessful) throw DownloadFailure(DownloadReasons.ofHttp(resp.code), resp.code)
             // A 200, or a range starting elsewhere, would put the wrong bytes in this block.
             val from = resp.header("Content-Range")?.substringAfter("bytes", "")?.trim()?.substringBefore('-')?.toLongOrNull()
@@ -453,9 +571,13 @@ class DownloadEngine(
     private fun request(resolved: Resolved, from: Long, to: Long?): Request =
         Request.Builder().url(resolved.url).header("User-Agent", resolved.userAgent)
             .header("Range", "bytes=$from-${to ?: ""}")
+            .apply { resolved.headers.forEach { (name, value) -> header(name, value) } }
             .build()
 
-    private class Resolved(val url: String, val userAgent: String, val sourceId: Long?, val maxConnections: Int)
+    private fun transferClient(resolved: Resolved): OkHttpClient = if (resolved.headers.isEmpty()) client else jellyfinDownloadClient
+
+    private class Resolved(val url: String, val userAgent: String, val sourceId: Long?, val maxConnections: Int,
+                           val headers: Map<String, String> = emptyMap())
 
     /**
      * The URL + User-Agent this download should fetch. Non-Stalker rows return their stored
@@ -466,21 +588,28 @@ class DownloadEngine(
      * cmd will then fail → FAILED, which is the honest outcome).
      */
     private suspend fun resolveTarget(d: DownloadEntity): Resolved {
+        // A film's portal id, so a Stalker film links its file as playback does.
+        var movieId: String? = null
         val (sourceId, episode) = when (d.mediaType) {
             MediaType.EPISODE -> {
                 val ep = seriesDao.getEpisodeById(d.itemId)
                 val show = ep?.let { seriesDao.getSeriesById(it.seriesId) }
                 show?.sourceId to ep?.episodeNumber
             }
-            else -> movieDao.getById(d.itemId)?.sourceId to null
+            else -> movieDao.getById(d.itemId)?.also { movieId = it.remoteId }?.sourceId to null
         }
         val source = sourceId?.let { sourceDao.getById(it) }
         val max = source?.maxConnections ?: 0
+        if (source?.type == tv.own.owntv.core.model.SourceType.JELLYFIN) {
+            val headers = tv.own.owntv.core.network.StreamHeaders.decode(jellyfin.playbackHeaders(source))
+            if (headers.isEmpty()) throw DownloadFailure(DownloadReason.HTTP_ERROR, 401)
+            return Resolved(jellyfin.downloadUrl(source, d.streamUrl), HttpClient.DEFAULT_USER_AGENT, sourceId, 0, headers)
+        }
         if (source == null || !streamUrlResolver.needsResolve(source)) {
             return Resolved(d.streamUrl, HttpClient.DEFAULT_USER_AGENT, sourceId, max)
         }
         val ua = source.userAgent?.takeIf { it.isNotBlank() } ?: StalkerClient.DEFAULT_MAG_USER_AGENT
-        val url = withContext(Dispatchers.IO) { streamUrlResolver.resolve(source, d.streamUrl, vod = true, episode = episode) }
+        val url = withContext(Dispatchers.IO) { streamUrlResolver.resolve(source, d.streamUrl, vod = true, episode = episode, movieId = movieId) }
         return Resolved(url, ua, sourceId, max)
     }
 
@@ -496,12 +625,15 @@ class DownloadEngine(
     private companion object {
         const val TAG = "DownloadManager"
 
-        /** Attempts per download — attempt 2/3 re-resolve the URL and resume via Range (D-3). */
+        /** Attempts per download — attempt 2/3 re-resolve the URL and resume via Range. */
         const val MAX_ATTEMPTS = 3
         const val RETRY_DELAY_MS = 2_000L
 
         /** Per attempt, after "account busy": 10 s, then 20 s. */
         const val BUSY_RETRY_DELAY_MS = 10_000L
+
+        /** How often a queue held back by a missing internet looks for a newly queued Jellyfin download. */
+        const val OFFLINE_RECHECK_MS = 30_000L
 
         const val BUFFER_BYTES = 128 * 1024
 

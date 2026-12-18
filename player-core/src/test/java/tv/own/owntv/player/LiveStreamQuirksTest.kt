@@ -191,6 +191,8 @@ class LiveStreamQuirksTest {
         assertFalse(LiveStreamQuirks.eofCheckWanted(live = false, opening = true, loopingTsOpen = true, alreadyChecked = false))
         // Once per channel.
         assertFalse(LiveStreamQuirks.eofCheckWanted(live = true, opening = true, loopingTsOpen = true, alreadyChecked = true))
+        // A one-use link (Stalker): asking again would spend it.
+        assertFalse(LiveStreamQuirks.eofCheckWanted(live = true, opening = true, loopingTsOpen = true, alreadyChecked = false, oneUseLink = true))
     }
 
     @Test
@@ -354,18 +356,28 @@ class LiveStreamQuirksTest {
     // --- "this panel's catch-up archive needs a software decoder" ----------------------------------
 
     @Test
-    fun `an archive that renders no video teaches the whole panel, not just that programme`() {
-        // Catch-up used to be pinned to software unconditionally, which cost every provider hardware
-        // decoding. It is learned instead: mid-GOP archives are a property of the panel's timeshift
-        // server, so one blank programme covers the rest of that panel's archive for this session…
+    fun `an archive that renders no video teaches that channel, not the whole panel`() {
+        // A channel the hardware decoder cannot play (1080i H.264 on the copy path) once sent every
+        // catch-up of the panel to software for the session, healthy channels included.
         val archive = "http://panel.example:80/timeshift/u/p/60/2026-08-03:10-00/12.ts"
-        val otherProgramme = "http://panel.example:80/timeshift/u/p/60/2026-08-03:22-00/9.ts"
+        val sameChannelLater = "http://panel.example:80/timeshift/u/p/120/2026-08-03:22-00/12.ts"
+        val otherChannel = "http://panel.example:80/timeshift/u/p/60/2026-08-03:10-00/9.ts"
         val otherPanel = "http://second.example:8080/timeshift/u/p/60/2026-08-03:10-00/12.ts"
         assertFalse(LiveStreamQuirks.archiveNeedsSoftware(archive))
         LiveStreamQuirks.rememberArchiveNeedsSoftware(archive)
-        assertTrue(LiveStreamQuirks.archiveNeedsSoftware(otherProgramme))
-        // …and nothing beyond it: a healthy provider keeps hardware decoding.
+        assertTrue(LiveStreamQuirks.archiveNeedsSoftware(sameChannelLater))
+        assertFalse(LiveStreamQuirks.archiveNeedsSoftware(otherChannel))
         assertFalse(LiveStreamQuirks.archiveNeedsSoftware(otherPanel))
+    }
+
+    @Test
+    fun `a query-style archive is keyed by its stream, not its start time`() {
+        val archive = "http://portal.example/stalker_portal/server/timeshift.php?stream=31&start=2026-08-03:10-00&duration=60"
+        LiveStreamQuirks.rememberArchiveNeedsSoftware(archive)
+        assertTrue(LiveStreamQuirks.archiveNeedsSoftware(
+            "http://portal.example/stalker_portal/server/timeshift.php?stream=31&start=2026-08-03:22-00&duration=30"))
+        assertFalse(LiveStreamQuirks.archiveNeedsSoftware(
+            "http://portal.example/stalker_portal/server/timeshift.php?stream=32&start=2026-08-03:10-00&duration=60"))
     }
 
     @Test

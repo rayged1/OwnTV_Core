@@ -34,6 +34,8 @@ internal object MpvLoadOptions {
         val brokenTimestamps: Boolean,
         /** Frames go straight to the decoder's surface (`mediacodec_embed`), not through `vo=gpu`. */
         val directRender: Boolean,
+        /** This load decodes on MediaCodec (direct or copy), not in software. */
+        val hardwareDecode: Boolean,
         val archive: Boolean,
         val forceFullProbe: Boolean,
         val tolerant: Boolean,
@@ -143,8 +145,9 @@ internal object MpvLoadOptions {
         set("framedrop", if (brokenPts) "no" else "decoder+vo")
         // A catch-up archive starts wherever the panel cut it, mid-GOP: the hardware decoder drops the slices
         // before the first keyframe (engine option) instead of stalling on their missing references, which
-        // costs a 3 s stall and a fall to software. Set on every load so it never outlives the archive.
-        set("vd-lavc-o", if (i.archive) "wait_keyframe=1" else "")
+        // costs a 3 s stall and a fall to software. Set on every load so it never outlives the archive, and
+        // only for a hardware decoder: the software decoder has no such option and logs an error for it.
+        set("vd-lavc-o", if (i.archive && i.hardwareDecode) "wait_keyframe=1" else "")
         // Never for a catch-up archive: it starts wherever the panel cut it, and a 1 MB / 1 s probe can end
         // before the first SPS ("Could not find codec parameters … unspecified size"). The hardware decoder
         // cannot open without it, and mpv then drops to software decode on its own, without a word to us —

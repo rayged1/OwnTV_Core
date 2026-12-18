@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="files_music_albums">Альбоми</string>
+    <string name="files_music_songs">Треки</string>
+    <plurals name="files_music_song_count">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> трек</item>
+        <item quantity="few"><xliff:g id="count">%1$d</xliff:g> треки</item>
+        <item quantity="many"><xliff:g id="count">%1$d</xliff:g> треків</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> треків</item>
+    </plurals>
+    <string name="files_music_empty_library">На цьому сервері ще немає музики.</string>
+    <string name="files_music_empty_played">Тут з’являться треки, які ви слухаєте.</string>
+    <string name="files_music_empty_folder">Тут поки нічого немає.</string>
+    <string name="files_music_unreachable">Не вдалося зв’язатися із сервером Jellyfin.</string>
+    <string name="files_delete_message">Файл буде остаточно видалено зі сховища.</string>
+</resources>

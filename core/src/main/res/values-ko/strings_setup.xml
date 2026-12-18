@@ -29,7 +29,7 @@
     <string name="setup_get_started">시작하기</string>
     <string name="setup_display_size_title">읽기 편한 크기로 맞추기</string>
     <string name="setup_before_you_start">시작하기 전에</string>
-    <string name="setup_disclaimer">OwnTV는 미디어 플레이어일 뿐이며 채널, 플레이리스트 또는 콘텐츠가 포함되어 있지 않습니다. 합법적으로 이용할 수 있는 Xtream, M3U 또는 Stalker 소스를 직접 추가할 책임은 사용자에게 있습니다.</string>
+    <string name="setup_disclaimer">OwnTV는 미디어 플레이어일 뿐이며 채널, 플레이리스트 또는 콘텐츠가 포함되어 있지 않습니다. 합법적으로 이용할 수 있는 Xtream, M3U, Stalker 또는 Jellyfin 소스를 직접 추가할 책임은 사용자에게 있습니다.</string>
     <string name="setup_i_understand">이해했습니다</string>
     <string name="setup_set_up_owntv">OwnTV 설정</string>
     <string name="setup_setup_choice_description">새로 시작하거나 백업 파일 또는 다른 기기에서 프로필, 플레이리스트 및 즐겨찾기를 복원하세요.</string>
@@ -91,7 +91,7 @@
     <string name="setup_edit_source">소스 편집</string>
     <string name="setup_edit_from_phone">다른 기기에서 편집</string>
     <string name="setup_edit_source_description">이 소스의 세부 정보를 업데이트하거나 자동 새로 고침 설정을 변경하세요.</string>
-    <string name="setup_byo_source_description">OwnTV는 플레이어입니다. 사용할 Xtream, M3U 또는 Stalker 소스를 직접 추가하세요.</string>
+    <string name="setup_byo_source_description">OwnTV는 플레이어입니다. 사용할 Xtream, M3U, Stalker 또는 Jellyfin 소스를 직접 추가하세요.</string>
     <string name="setup_xtream">Xtream</string>
     <string name="setup_m3u">M3U / M3U8</string>
     <string name="setup_stalker_mac">Stalker (MAC)</string>
@@ -109,6 +109,7 @@
     <string name="setup_playlist_example">http://…/플레이리스트.m3u</string>
     <string name="setup_playlist_file_unavailable">플레이리스트 파일을 열 수 없습니다. 파일이 이동되었을 수 있으니 다시 선택하세요.</string>
     <string name="setup_playlist_path_unsupported">이 로컬 플레이리스트 경로는 지원되지 않습니다.</string>
+    <string name="setup_invalid_address">유효하지 않은 주소입니다. http:// 또는 https://로 시작해야 합니다.</string>
     <string name="setup_local_file_choose">로컬 .m3u / .m3u8 파일 선택…</string>
     <string name="setup_local_file_prefix">로컬 파일: <xliff:g id="name">%1$s</xliff:g></string>
     <string name="setup_portal_url">포털 URL</string>
@@ -175,6 +176,7 @@
     <string name="companion_saved_page_title">OwnTV — 전송 완료</string>
     <string name="companion_saved_heading">TV로 전송했습니다 ✓</string>
     <string name="companion_saved_source_body"><xliff:g id="name">%1$s</xliff:g>이(가) 이제 TV의 소스 추가 화면에 표시됩니다. 해당 화면에서 세부 정보를 확인하고 리모컨으로 가져오기 시작을 누르세요.</string>
+    <string name="companion_saved_server_body"><xliff:g id="name">%1$s</xliff:g>이(가) 이제 TV의 소스 추가 화면에 표시됩니다. 해당 화면에서 세부 정보를 확인하고 리모컨으로 저장을 누르세요.</string>
     <string name="companion_saved_send_another">다른 소스 보내기</string>
     <string name="companion_edit_page_title">OwnTV — 소스 편집</string>
     <string name="companion_edit_heading"><xliff:g id="name">%1$s</xliff:g> 편집</string>

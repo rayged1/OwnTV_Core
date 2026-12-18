@@ -43,11 +43,9 @@ class CatalogSyncScheduler(private val context: Context) {
                 CatalogSyncWorker.KEY_COMPLETES_INITIAL_SYNC to completesInitialSync,
                 CatalogSyncWorker.KEY_FORCE_PRUNE to forcePrune,
             ))
-            .setConstraints(
-                Constraints.Builder()
-                    .setRequiredNetworkType(NetworkType.CONNECTED)
-                    .build()
-            )
+            // Any network: a Jellyfin server at home syncs while the internet is down. Every other
+            // playlist still waits for the internet inside the worker.
+            .setConstraints(tv.own.owntv.core.network.ConnectivityObserver.anyNetwork())
             .addTag(TAG_CATALOG_SYNC)
             .addTag("source-$sourceId")
             .build()

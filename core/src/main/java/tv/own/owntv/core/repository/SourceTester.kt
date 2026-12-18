@@ -64,6 +64,7 @@ class SourceTester(
     private val http: HttpClient,
     private val xtreamClient: XtreamClient,
     private val stalkerAuth: StalkerAuthManager,
+    private val jellyfin: tv.own.owntv.core.jellyfin.JellyfinClient,
 ) {
 
     suspend fun test(source: SourceEntity): SourceTestResult = withContext(Dispatchers.IO) {
@@ -71,11 +72,25 @@ class SourceTester(
             SourceType.XTREAM -> testXtream(source)
             SourceType.M3U -> testM3u(source)
             SourceType.STALKER -> testStalker(source)
+            SourceType.JELLYFIN -> testJellyfin(source)
             // A restored backup has no host to reach — nothing to test, and nothing is wrong.
             SourceType.LOCAL_BACKUP -> SourceTestResult.Ok()
         }
         Log.i(TAG, "test sourceId=${source.id} type=${source.type} -> ${result::class.simpleName}")
         result
+    }
+
+    private suspend fun testJellyfin(source: SourceEntity): SourceTestResult {
+        val user = source.username ?: return SourceTestResult.AuthFailed
+        val token = source.password ?: return SourceTestResult.AuthFailed
+        return try {
+            jellyfin.libraries(source.url, tv.own.owntv.core.jellyfin.JellyfinClient.Session(user, token))
+            SourceTestResult.Ok()
+        } catch (e: tv.own.owntv.core.jellyfin.JellyfinClient.Failure) {
+            if (e.status == 401 || e.status == 403) SourceTestResult.AuthFailed else classify(e)
+        } catch (e: Exception) {
+            classify(e)
+        }
     }
 
     private suspend fun testXtream(source: SourceEntity): SourceTestResult = try {

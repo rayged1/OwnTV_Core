@@ -68,6 +68,7 @@
     <string name="player_image_track"><xliff:g id="label">%1$s</xliff:g> · ചിത്രം</string>
     <string name="player_av_sync">A/V സമന്വയിപ്പിക്കൽ</string>
     <string name="player_av_sync_remember">ഈ കാലതാമസം ഓർത്തുവയ്ക്കുക</string>
+    <string name="player_av_sync_tunneled">ടണലിങ് സജീവമായിരിക്കുമ്പോൾ <xliff:g id="delay">%1$s</xliff:g> ഓഡിയോ കാലതാമസം ബാധകമല്ല.</string>
     <string name="player_no_offset">സമയ വ്യത്യാസമില്ല</string>
     <string name="player_subtitles_later">സബ്‌ടൈറ്റിലുകൾ വൈകി കാണിക്കുന്നു</string>
     <string name="player_subtitles_earlier">സബ്‌ടൈറ്റിലുകൾ നേരത്തേ കാണിക്കുന്നു</string>
@@ -297,6 +298,8 @@
     <string name="player_sleep_timer_screen_off_unavailable">ഈ ഉപകരണം ആപ്പുകളെ സ്ക്രീൻ ഓഫാക്കാൻ അനുവദിക്കുന്നില്ല.</string>
     <string name="player_pip_expand">വലുതാക്കുക</string>
     <string name="player_error_cast_unsupported">നിങ്ങൾ കാസ്റ്റ് ചെയ്യുന്ന ഉപകരണത്തിന് ഈ സ്ട്രീം പ്ലേ ചെയ്യാനാകില്ല. പല ലൈവ് ചാനലുകളും അത് പിന്തുണയ്ക്കാത്ത ഒരു ഫോർമാറ്റാണ് ഉപയോഗിക്കുന്നത് — പകരം ഫോൺ ഉപയോഗിച്ച് കാണുക.</string>
+    <string name="player_error_cast_connection_lost">നിങ്ങൾ കാസ്റ്റ് ചെയ്യുന്ന ഉപകരണവുമായുള്ള കണക്ഷൻ നഷ്ടപ്പെട്ടു. അത് ഓണാണെന്നും ഒരേ Wi-Fi-യിലാണെന്നും ഉറപ്പാക്കി വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="player_error_file_gone">ഈ ഫയൽ ഇനി സെർവറിൽ ഇല്ല. ഇത് നീക്കുകയോ ഇല്ലാതാക്കുകയോ ചെയ്തിരിക്കാം.</string>
     <string name="player_cast_playing_on"><xliff:g id="device">%1$s</xliff:g>-ൽ പ്ലേ ചെയ്യുന്നു</string>
     <string name="multiview_button">മൾട്ടിവ്യൂ</string>
     <string name="multiview_add_channel">ചാനൽ ചേർക്കുക</string>
@@ -328,4 +331,35 @@
     <string name="player_trailer_open_youtube">YouTube-ൽ തുറക്കുക</string>
     <string name="player_lock_screen">സ്ക്രീൻ ലോക്ക് ചെയ്യുക</string>
     <string name="player_hold_to_unlock">അൺലോക്ക് ചെയ്യാൻ അമർത്തിപ്പിടിക്കുക</string>
+    <string name="player_skip_intro">ഇൻട്രോ ഒഴിവാക്കുക</string>
+    <string name="player_skip_recap">റീക്യാപ്പ് ഒഴിവാക്കുക</string>
+    <string name="player_skip_credits">ക്രെഡിറ്റുകൾ ഒഴിവാക്കുക</string>
+    <string name="player_skip_preview">പ്രിവ്യൂ ഒഴിവാക്കുക</string>
+    <string name="player_skipped_intro">ഇൻട്രോ ഒഴിവാക്കി</string>
+    <string name="player_skipped_recap">റീക്യാപ്പ് ഒഴിവാക്കി</string>
+    <string name="player_skipped_credits">ക്രെഡിറ്റുകൾ ഒഴിവാക്കി</string>
+    <string name="player_skipped_preview">പ്രിവ്യൂ ഒഴിവാക്കി</string>
+    <string name="player_watch_credits">ക്രെഡിറ്റുകൾ കാണുക</string>
+    <string name="player_keep_credits">ക്രെഡിറ്റുകൾ കാണാൻ ഏതെങ്കിലും ബട്ടൺ അമർത്തുക</string>
+    <string name="player_keep_credits_mobile">ക്രെഡിറ്റുകൾ കാണാൻ ടാപ്പ് ചെയ്യുക</string>
+    <string name="player_rotate_screen">സ്ക്രീൻ തിരിക്കുക</string>
+    <string name="audio_lyrics">ഗാനവരികൾ</string>
+    <string name="audio_up_next">അടുത്തത്</string>
+    <string name="audio_no_lyrics">ഗാനവരികൾ ലഭ്യമല്ല</string>
+    <string name="audio_online_lyrics">ഗാനവരികൾ ഓൺലൈനിൽ കണ്ടെത്തുക</string>
+    <string name="audio_online_covers">ആൽബം കവറുകൾ ഓൺലൈനിൽ കണ്ടെത്തുക</string>
+    <string name="audio_back_keeps_playing">തിരികെ അമർത്തിയാലും സംഗീതം തുടരുക</string>
+    <string name="audio_back_keeps_playing_description">ഓൺ: തിരികെ അമർത്തുമ്പോൾ മ്യൂസിക് പ്ലെയർ മുകളിലെ ബാറിലേക്ക് ചെറുതാകുകയും സംഗീതം തുടരുകയും ചെയ്യും. ഓഫ്: തിരികെ അമർത്തുമ്പോൾ സംഗീതം നിർത്തും.</string>
+    <string name="audio_back_keeps_playing_description_mobile">ഓൺ: തിരികെ അമർത്തുമ്പോൾ മ്യൂസിക് പ്ലെയർ മിനി പ്ലെയറിലേക്ക് ചെറുതാകുകയും സംഗീതം തുടരുകയും ചെയ്യും. ഓഫ്: തിരികെ അമർത്തുമ്പോൾ സംഗീതം നിർത്തും.</string>
+    <string name="audio_shuffle">ക്രമം മാറ്റുക</string>
+    <string name="audio_repeat">ആവർത്തിക്കുക</string>
+    <string name="audio_repeat_all">എല്ലാം ആവർത്തിക്കുക</string>
+    <string name="audio_repeat_one">ഒരെണ്ണം ആവർത്തിക്കുക</string>
+    <string name="audio_source_file">വരികൾ: ഫയൽ</string>
+    <string name="audio_source_online">വരികൾ: LRCLIB</string>
+    <string name="audio_minimize">ചെറുതാക്കുക</string>
+    <string name="audio_lyrics_synced">സമയക്രമമുള്ള ഗാനവരികൾ</string>
+    <string name="audio_album">ആൽബം</string>
+    <string name="audio_track">ട്രാക്ക്</string>
+    <string name="audio_file">ഫയൽ</string>
 </resources>

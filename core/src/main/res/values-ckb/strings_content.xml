@@ -49,6 +49,8 @@
     <string name="content_media_press_back">Back دابگرە بۆ داخستن</string>
     <string name="content_add_favourite">زیادکردن بۆ دڵخوازەکان</string>
     <string name="content_remove_favourite">لابردن لە دڵخوازەکان</string>
+    <string name="content_favourite_added_named">زیادکرا بۆ دڵخوازەکان: <xliff:g id="title">%1$s</xliff:g></string>
+    <string name="content_favourite_removed_named">لابرا لە دڵخوازەکان: <xliff:g id="title">%1$s</xliff:g></string>
     <string name="content_mark_watched">نیشانەکردن وەک سەیرکراو</string>
     <string name="content_mark_unwatched">نیشانەکردن وەک سەیرنەکراو</string>
     <string name="content_move">گواستنەوە</string>
@@ -191,6 +193,7 @@
     <string name="content_downloads_file_missing">فایلەکە نەماوە: چیتر لەسەر درایڤەکە نییە</string>
     <string name="content_downloads_delete_title">سڕینەوەی “<xliff:g id="name">%1$s</xliff:g>”؟</string>
     <string name="content_downloads_delete_message">فایلەکە لەسەر ئەم ئامێرە لادەبات. دواتر دەکرێت دووبارە دابگیردرێت.</string>
+    <string name="content_downloads_delete_message_server">لە داگیراوەکانت لایدەبات. فایلەکە لەسەر ڕاژەکار دەمێنێتەوە.</string>
     <string name="content_downloads_reason_account_busy">هەژمار مژوڵە: پەخشێکی تر پەیوەندییەکە بەکاردەهێنێت</string>
     <string name="content_downloads_reason_refused">سێرڤەر بەستەرەکەی ڕەتکردەوە</string>
     <string name="content_downloads_reason_not_found">سێرڤەر چیتر ئەم فایلەی نییە</string>
@@ -378,4 +381,30 @@
     <string name="content_programme_details">وردەکارییەکانی بەرنامە</string>
     <string name="content_programmes_earlier">پێشتر</string>
     <string name="content_programmes_later">دواتر</string>
+    <string name="content_check_theintrodb">پشکنینی TheIntroDB</string>
+    <string name="theintrodb_check_found">TheIntroDB کاتی هەیە بۆ: <xliff:g id="parts">%1$s</xliff:g></string>
+    <string name="theintrodb_check_none">TheIntroDB ئەم ناونیشانە دەناسێت بەڵام هێشتا کاتی بۆ نییە.</string>
+    <string name="theintrodb_check_unlisted">TheIntroDB هێشتا ئەم ناونیشانەی تێدا نییە.</string>
+    <string name="theintrodb_check_no_tmdb">ئەم ناونیشانە لەگەڵ TMDB نەگونجێنراوە، بۆیە ناتوانرێت TheIntroDB بپشکنرێت. «دانانی ناوی TMDB» دەتوانێت چاکی بکات.</string>
+    <string name="theintrodb_check_tmdb_id">ناسنامەی TMDB <xliff:g id="id">%1$d</xliff:g></string>
+    <string name="files_title">فایلەکان</string>
+    <string name="files_empty">هیچ فایلی ڤیدیۆ یان دەنگ لەم بوخچەیەدا نییە.</string>
+    <string name="files_folder_unavailable">نەتوانرا ئەم بوخچەیە بکرێتەوە.</string>
+    <string name="files_modified">بەرواری دەستکاری</string>
+    <string name="files_sort_ascending">بەرەو سەرەوە</string>
+    <string name="files_sort_descending">بەرەو خوارەوە</string>
+    <string name="files_delete_failed">نەتوانرا ئەم فایلە بسڕدرێتەوە.</string>
+    <string name="files_manage">بەڕێوەبردنی بوخچەکان</string>
+    <string name="files_places_none">هێشتا هیچ بوخچەیەک زیاد نەکراوە. فایلەکان کۆگای ئەم ئامێرە و ئاستی سەرەوەی هەر ڕاژەیەک پیشان دەدات.</string>
+    <string name="files_add_folder">زیادکردنی بوخچە</string>
+    <string name="files_add_this_folder">زیادکردنی ئەم بوخچەیە</string>
+    <string name="files_folder_added">زیادکرا</string>
+    <string name="files_add_jellyfin">زیادکردنی ڕاژەی Jellyfin</string>
+    <string name="files_no_subfolders">هیچ بوخچەیەک لێرە نییە.</string>
+    <string name="files_select_all">هەموو هەڵبژێرە</string>
+    <string name="files_select_none">هەڵبژاردن پاک بکەرەوە</string>
+    <plurals name="files_add_selected">
+        <item quantity="one">زیادکردنی <xliff:g id="count">%1$d</xliff:g> بوخچە</item>
+        <item quantity="other">زیادکردنی <xliff:g id="count">%1$d</xliff:g> بوخچە</item>
+    </plurals>
 </resources>

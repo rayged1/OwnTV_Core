@@ -1314,14 +1314,16 @@ internal class StalkerSyncer(
 
         /**
          * How long to wait before retry [attempt] (1-based). Retries used to come back in 0.75 and
-         * 1.5 s, which a portal refusing a burst counts as the same burst. The portal's `Retry-After`
-         * wins when it sent one; otherwise 3 / 6 / 12 s, spread ±20 % by [jitter] (0..1) so the pages
-         * refused together do not all return in the same instant.
+         * 1.5 s, which a portal refusing a burst counts as the same burst. So: 3 / 6 / 12 s, spread
+         * ±20 % by [jitter] (0..1) so the pages refused together do not all return in the same instant,
+         * or the portal's `Retry-After` when it asks for longer. A shorter one is not taken: some
+         * portals send `Retry-After: 0` with every 429, and obeying it asked again at once, into the
+         * same refusal, until the attempts ran out.
          */
         internal fun backoffMs(attempt: Int, retryAfterMs: Long?, jitter: Double): Long {
-            retryAfterMs?.let { return it.coerceAtMost(MAX_RETRY_AFTER_MS) }
             val base = PAGE_RETRY_DELAY_MS shl (attempt - 1).coerceIn(0, 4)
-            return (base * (0.8 + 0.4 * jitter)).toLong()
+            val own = (base * (0.8 + 0.4 * jitter)).toLong()
+            return maxOf(own, retryAfterMs?.coerceAtMost(MAX_RETRY_AFTER_MS) ?: 0L)
         }
 
         /** Guard against a self-referential `cause` chain while classifying a network failure. */

@@ -49,6 +49,8 @@
     <string name="content_media_press_back">A bezáráshoz nyomd meg a Vissza gombot</string>
     <string name="content_add_favourite">Hozzáadás a kedvencekhez</string>
     <string name="content_remove_favourite">Eltávolítás a kedvencekből</string>
+    <string name="content_favourite_added_named">Hozzáadva a kedvencekhez: <xliff:g id="title">%1$s</xliff:g></string>
+    <string name="content_favourite_removed_named">Eltávolítva a kedvencekből: <xliff:g id="title">%1$s</xliff:g></string>
     <string name="content_mark_watched">Megjelölés megtekintettként</string>
     <string name="content_mark_unwatched">Megjelölés meg nem tekintettként</string>
     <string name="content_move">Áthelyezés</string>
@@ -191,6 +193,7 @@
     <string name="content_downloads_file_missing">Hiányzó fájl: már nincs a meghajtón</string>
     <string name="content_downloads_delete_title">Törlöd ezt: „<xliff:g id="name">%1$s</xliff:g>”?</string>
     <string name="content_downloads_delete_message">Eltávolítja a fájlt erről az eszközről. Később újra letölthető.</string>
+    <string name="content_downloads_delete_message_server">Eltávolítja a letöltések közül. A fájl a szerveren marad.</string>
     <string name="content_downloads_reason_account_busy">A fiók foglalt: egy másik adatfolyam használja a kapcsolatot</string>
     <string name="content_downloads_reason_refused">A szerver elutasította a hivatkozást</string>
     <string name="content_downloads_reason_not_found">A szerveren már nincs meg ez a fájl</string>
@@ -378,4 +381,30 @@
     <string name="content_season_specials">Különkiadások</string>
     <string name="content_poster_size">Poszterméret</string>
     <string name="content_vod_more_in">Továbbiak itt: <xliff:g id="category">%1$s</xliff:g></string>
+    <string name="content_check_theintrodb">TheIntroDB ellenőrzése</string>
+    <string name="theintrodb_check_found">A TheIntroDB-ben vannak időpontok ehhez: <xliff:g id="parts">%1$s</xliff:g></string>
+    <string name="theintrodb_check_none">A TheIntroDB ismeri ezt a címet, de még nincsenek hozzá időpontok.</string>
+    <string name="theintrodb_check_unlisted">A TheIntroDB még nem tartalmazza ezt a címet.</string>
+    <string name="theintrodb_check_no_tmdb">Ez a cím nincs a TMDB-vel párosítva, ezért a TheIntroDB nem ellenőrizhető. A „TMDB-név beállítása” javíthatja.</string>
+    <string name="theintrodb_check_tmdb_id">TMDB-azonosító: <xliff:g id="id">%1$d</xliff:g></string>
+    <string name="files_title">Fájlok</string>
+    <string name="files_empty">Ebben a mappában nincsenek videó- vagy hangfájlok.</string>
+    <string name="files_folder_unavailable">A mappa nem nyitható meg.</string>
+    <string name="files_modified">Módosítás dátuma</string>
+    <string name="files_sort_ascending">Növekvő</string>
+    <string name="files_sort_descending">Csökkenő</string>
+    <string name="files_delete_failed">Nem sikerült törölni ezt a fájlt.</string>
+    <string name="files_manage">Mappák kezelése</string>
+    <string name="files_places_none">Még nincs hozzáadott mappa. A Fájlok az eszköz tárhelyét és minden szerver legfelső szintjét mutatja.</string>
+    <string name="files_add_folder">Mappa hozzáadása</string>
+    <string name="files_add_this_folder">E mappa hozzáadása</string>
+    <string name="files_folder_added">Hozzáadva</string>
+    <string name="files_add_jellyfin">Jellyfin-szerver hozzáadása</string>
+    <string name="files_no_subfolders">Itt nincsenek mappák.</string>
+    <string name="files_select_all">Összes kijelölése</string>
+    <string name="files_select_none">Kijelölés törlése</string>
+    <plurals name="files_add_selected">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> mappa hozzáadása</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> mappa hozzáadása</item>
+    </plurals>
 </resources>

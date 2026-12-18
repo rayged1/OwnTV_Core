@@ -62,6 +62,20 @@ class SourceRepository(
         ),
     )
 
+    suspend fun addJellyfinSource(
+        profileId: Long,
+        name: String,
+        server: tv.own.owntv.core.jellyfin.JellyfinClient.Server,
+        session: tv.own.owntv.core.jellyfin.JellyfinClient.Session,
+    ): SourceEntity = addAndLink(
+        profileId,
+        SourceEntity(
+            name = name, type = SourceType.JELLYFIN, url = server.url,
+            username = session.userId, password = session.token, stalkerDeviceId = session.deviceId,
+            syncLive = false, importPortalEpg = false,
+        ),
+    )
+
     suspend fun addStalkerSource(
         profileId: Long, name: String, portalUrl: String, mac: String,
         serialNumber: String? = null, deviceId: String? = null, deviceId2: String? = null,

@@ -76,6 +76,9 @@ have numbers that can disagree.
 ## ✨ What's inside
 
 ### 🎬 Playback (`:player-core`)
+- Saved zoom and volume belong to the active profile. All profiles share each stream’s audio
+  correction. Output-specific delays stay on the device.
+- Both engines support Prefer SDR. ExoPlayer uses the app’s DNS settings and mpv uses system DNS.
 - **Dual engine** — libmpv (FFmpeg) for maximum codec compatibility, ExoPlayer (Media3) for
   near-instant Live TV, with an automatic fallback ladder between them
 - **Every sound format on both engines** — ExoPlayer falls back to the FFmpeg that ships with the mpv
@@ -90,8 +93,14 @@ have numbers that can disagree.
 - Zero-copy **4K HDR** direct rendering, frame-rate matching, throughput tracking, resolution and
   codec reporting, volume boost, subtitle shift and language selection
 - Live timeline geometry for catch-up/rewind, hero and preview engines for browse screens
+- **Skip intro, recap, end credits and preview** — times from [TheIntroDB](https://theintrodb.org/),
+  asked from the device with the user's optional key, kept in memory only; the end credits drive the
+  next-episode card
 
 ### 🗄️ Data & sync (`:core`)
+
+- **Jellyfin 10.10+** sign-in with Quick Connect or a password, movie and series playback with two-way resume, and live music browsing. Movies and episodes can download to the device or a writable WebDAV or SMB folder.
+- **Network storage** supports read-only browsing, signed SMB sessions, optional mandatory SMB3 encryption and a shared download and recording location. Password-protected backups include saved server credentials. Playback can use the platform trust store plus the bundled certificate roots for mpv HTTPS checks.
 - **Room** database with the full migration chain, plus paging
 - Source parsing and sync for **M3U**, **Xtream Codes** and **Stalker/Ministra (MAC portal)** —
   incremental upserts, category fallbacks, and relinking of favourites, history and progress
@@ -102,6 +111,7 @@ have numbers that can disagree.
   tombstones that make a deletion survive it, and a payload the two devices seal between
   themselves without ever asking the user for a passphrase
 - Profiles, downloads, settings storage, TMDB metadata and trending, weather, update checks
+- Local video and audio browsing, folder queues, and matching subtitle files
 
 ### 🌍 Strings & translations (`:core`)
 - Six Android resource components, **26 packaged locales**, and the toolkit that guards them:
@@ -273,6 +283,14 @@ Movie & series metadata and trailers are provided by [TMDB](https://www.themovie
 <img src="extras/partner-logos/opensubtitles_logo.svg" alt="OpenSubtitles" width="200">
 
 Subtitle search and downloads are powered by [OpenSubtitles](https://www.opensubtitles.com/).
+
+<img src="extras/partner-logos/theintrodb_logo.svg" alt="TheIntroDB" height="120">
+
+**Lyrics and album art** are provided by [LRCLIB](https://lrclib.net/), [MusicBrainz](https://musicbrainz.org/) and the [Cover Art Archive](https://coverartarchive.org/).
+
+Skip times for intros, recaps, end credits and previews come from [TheIntroDB](https://theintrodb.org/),
+a free database built by its community — anyone can add the times a title is still missing there. The
+TheIntroDB logo is the project's own artwork, used unchanged under CC BY-SA 4.0.
 
 ### ▶️ Playback engines
 

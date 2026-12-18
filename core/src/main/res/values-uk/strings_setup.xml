@@ -29,7 +29,7 @@
     <string name="setup_get_started">Почати роботу</string>
     <string name="setup_display_size_title">Зробіть читання зручним</string>
     <string name="setup_before_you_start">Перш ніж почати</string>
-    <string name="setup_disclaimer">OwnTV — це лише медіаплеєр. Він не містить каналів, плейлистів чи контенту. Ви несете відповідальність за додавання власних легально доступних джерел Xtream, M3U або Stalker.</string>
+    <string name="setup_disclaimer">OwnTV — це лише медіаплеєр. Він не містить каналів, плейлистів чи контенту. Ви несете відповідальність за додавання власних легально доступних джерел Xtream, M3U, Stalker або Jellyfin.</string>
     <string name="setup_i_understand">Я розумію</string>
     <string name="setup_set_up_owntv">Налаштувати OwnTV</string>
     <string name="setup_setup_choice_description">Почніть з чистого аркуша або відновіть свої профілі, плейлисти й обране з файлу резервної копії чи іншого пристрою.</string>
@@ -101,7 +101,7 @@
     <string name="setup_edit_source">Редагувати джерело</string>
     <string name="setup_edit_from_phone">Редагувати з іншого пристрою</string>
     <string name="setup_edit_source_description">Оновіть дані цього джерела або змініть налаштування автооновлення.</string>
-    <string name="setup_byo_source_description">OwnTV — це плеєр. Додайте власне джерело Xtream, M3U або Stalker.</string>
+    <string name="setup_byo_source_description">OwnTV — це плеєр. Додайте власне джерело Xtream, M3U, Stalker або Jellyfin.</string>
     <string name="setup_xtream">Xtream</string>
     <string name="setup_m3u">M3U / M3U8</string>
     <string name="setup_stalker_mac">Stalker (MAC)</string>
@@ -119,6 +119,7 @@
     <string name="setup_playlist_example">http://…/playlist.m3u</string>
     <string name="setup_playlist_file_unavailable">Не вдалося відкрити файл плейлиста. Виберіть його ще раз: можливо, його переміщено.</string>
     <string name="setup_playlist_path_unsupported">Цей локальний шлях до плейлиста не підтримується.</string>
+    <string name="setup_invalid_address">Ця адреса недійсна. Вона має починатися з http:// або https://.</string>
     <string name="setup_local_file_choose">Вибрати локальний файл .m3u / .m3u8…</string>
     <string name="setup_local_file_prefix">Локальний файл: <xliff:g id="name">%1$s</xliff:g></string>
     <string name="setup_portal_url">URL порталу</string>
@@ -185,6 +186,7 @@
     <string name="companion_saved_heading">Надіслано на ваш телевізор ✓</string>
     <string name="companion_send_to_tv">Надіслати на ТВ</string>
     <string name="companion_saved_source_body"><xliff:g id="name">%1$s</xliff:g> тепер на екрані «Додати джерело» на телевізорі. Перевірте там дані й натисніть «Почати імпорт» на пульті дистанційного керування.</string>
+    <string name="companion_saved_server_body"><xliff:g id="name">%1$s</xliff:g> тепер на екрані «Додати джерело» на телевізорі. Перевірте там дані й натисніть «Зберегти» на пульті дистанційного керування.</string>
     <string name="companion_add_description">Заповніть одне джерело й натисніть «Надіслати на ТВ». Воно зʼявиться на телевізорі, тож візьміть пульт і натисніть там «Почати імпорт», коли будете готові.</string>
     <string name="companion_default_playlist">Плейлист за замовчуванням</string>
     <string name="companion_sync_xtream_hint">Що синхронізувати: «Одразу» імпортується першим, «У фоні» синхронізується у фоновому режимі, «Ніколи» не завантажується.</string>

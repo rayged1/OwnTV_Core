@@ -144,6 +144,21 @@ class TsCutterTest {
         assertEquals(listOf(6_000L, 6_000L), sink.durations)
     }
 
+    @Test
+    fun `a stream that stops flagging keyframes is still cut, after a long limit`() {
+        val sink = Pieces()
+        val out = ByteArrayOutputStream()
+        out.write(pat); out.write(pmt)
+        // Keyframes for the first 2 s, then 60 s with none (a picture every 500 ms).
+        for (i in 0 until 124) {
+            out.write(packet(pid = VIDEO_PID, pusi = true, rai = i == 0 || i == 4, pcrMs = i * 500L))
+        }
+        val bytes = out.toByteArray()
+        TsCutter(2_000L) { 0L }.feed(bytes, 0, bytes.size, sink)
+        // The keyframe at 2 s cuts as usual; then ten targets (20 s) at a time, not one piece for ever.
+        assertEquals(listOf(2_000L, 20_000L, 20_000L), sink.durations)
+    }
+
     companion object {
         const val PMT_PID = 0x100
         const val VIDEO_PID = 0x101

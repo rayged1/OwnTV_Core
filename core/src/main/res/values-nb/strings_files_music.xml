@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="files_music_albums">Album</string>
+    <string name="files_music_songs">Sanger</string>
+    <plurals name="files_music_song_count">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> sang</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> sanger</item>
+    </plurals>
+    <string name="files_music_empty_library">Ingen musikk på denne serveren ennå.</string>
+    <string name="files_music_empty_played">Sanger du spiller, vises her.</string>
+    <string name="files_music_empty_folder">Ingenting her ennå.</string>
+    <string name="files_music_unreachable">Kunne ikke nå Jellyfin-serveren.</string>
+    <string name="files_delete_message">Filen fjernes permanent fra lagringen.</string>
+</resources>

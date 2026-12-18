@@ -71,6 +71,7 @@
     <string name="player_image_track"><xliff:g id="label">%1$s</xliff:g> · وێنە</string>
     <string name="player_av_sync">هاوکاتکردنی A/V</string>
     <string name="player_av_sync_remember">ئەم دواخستنە لەبیر بهێڵە</string>
+    <string name="player_av_sync_tunneled">کاتێک تونێلکردن چالاکە، دواکەوتنی دەنگی <xliff:g id="delay">%1$s</xliff:g> جێبەجێ ناکرێت.</string>
     <string name="player_no_offset">بێ جیاوازیی کات</string>
     <string name="player_subtitles_later">ژێرنووس دواتر پیشان دەدرێت</string>
     <string name="player_subtitles_earlier">ژێرنووس زووتر پیشان دەدرێت</string>
@@ -297,6 +298,8 @@
     <string name="player_sleep_timer_screen_off_unavailable">ئەم ئامێرە ڕێگە بە ئەپەکان نادات شاشەکە بکوژێننەوە.</string>
     <string name="player_pip_expand">گەورە بکە</string>
     <string name="player_error_cast_unsupported">ئەو ئامێرەی\' پەخشەکەی بۆ دەنێریت ناتوانێت\' ئەم ستریمە پەخش بکات. زۆر کەناڵی ڕاستەوخۆ فۆرماتێک بەکاردەهێنن کە پشتگیری\' ناکات — لەبری ئەوە لە مۆبایلەکەت پەخشی بکە.</string>
+    <string name="player_error_cast_connection_lost">پەیوەندی بەو ئامێرەوە پچڕا کە پەخشەکەی بۆ دەنێریت. دڵنیابە کە هەڵکراوە و لەسەر هەمان Wi-Fi ـە، پاشان دووبارە هەوڵ بدەوە.</string>
+    <string name="player_error_file_gone">ئەم فایلە ئیتر لەسەر ڕاژەکار نییە. لەوانەیە گوازرابێتەوە یان سڕابێتەوە.</string>
     <string name="player_cast_playing_on">پەخش دەکرێت لەسەر <xliff:g id="device">%1$s</xliff:g></string>
     <string name="multiview_button">فرەبینین</string>
     <string name="multiview_add_channel">کەناڵ زیاد بکە</string>
@@ -328,4 +331,35 @@
     <string name="player_trailer_open_youtube">لە YouTube بیکەرەوە</string>
     <string name="player_lock_screen">قفڵکردنی شاشە</string>
     <string name="player_hold_to_unlock">بۆ کردنەوەی قفڵ دایبگرە</string>
+    <string name="player_skip_intro">تێپەڕاندنی پێشەکی</string>
+    <string name="player_skip_recap">تێپەڕاندنی کورتە</string>
+    <string name="player_skip_credits">تێپەڕاندنی ناوی بەشداران</string>
+    <string name="player_skip_preview">تێپەڕاندنی پێشبینین</string>
+    <string name="player_skipped_intro">پێشەکی تێپەڕێنرا</string>
+    <string name="player_skipped_recap">کورتە تێپەڕێنرا</string>
+    <string name="player_skipped_credits">ناوی بەشداران تێپەڕێنرا</string>
+    <string name="player_skipped_preview">پێشبینین تێپەڕێنرا</string>
+    <string name="player_watch_credits">سەیرکردنی ناوی بەشداران</string>
+    <string name="player_keep_credits">هەر دوگمەیەک دابگرە بۆ سەیرکردنی ناوی بەشداران</string>
+    <string name="player_keep_credits_mobile">دەست لێبدە بۆ سەیرکردنی ناوی بەشداران</string>
+    <string name="player_rotate_screen">سووڕاندنی شاشە</string>
+    <string name="audio_lyrics">دەقی گۆرانی</string>
+    <string name="audio_up_next">دواتر</string>
+    <string name="audio_no_lyrics">دەقی گۆرانی بەردەست نییە</string>
+    <string name="audio_online_lyrics">دەقی گۆرانی لە ئینتەرنێت بدۆزەوە</string>
+    <string name="audio_online_covers">بەرگی ئەلبوم لە ئینتەرنێت بدۆزەوە</string>
+    <string name="audio_back_keeps_playing">لە کاتی گەڕانەوەدا مۆسیقا بەردەوام بێت</string>
+    <string name="audio_back_keeps_playing_description">کراوە: گەڕانەوە لێدەری مۆسیقا بچووک دەکاتەوە بۆ شریتی سەرەوە و مۆسیقا بەردەوام دەبێت. داخراو: گەڕانەوە مۆسیقا ڕادەگرێت.</string>
+    <string name="audio_back_keeps_playing_description_mobile">کراوە: گەڕانەوە لێدەری مۆسیقا بچووک دەکاتەوە بۆ لێدەری بچووک و مۆسیقا بەردەوام دەبێت. داخراو: گەڕانەوە مۆسیقا ڕادەگرێت.</string>
+    <string name="audio_shuffle">تێکەڵکردن</string>
+    <string name="audio_repeat">دووبارەکردنەوە</string>
+    <string name="audio_repeat_all">دووبارەکردنەوەی هەموو</string>
+    <string name="audio_repeat_one">دووبارەکردنەوەی یەک دانە</string>
+    <string name="audio_source_file">دەقی گۆرانی: فایل</string>
+    <string name="audio_source_online">دەقی گۆرانی: LRCLIB</string>
+    <string name="audio_minimize">بچووککردنەوە</string>
+    <string name="audio_lyrics_synced">دەقی هاوکات</string>
+    <string name="audio_album">ئەلبوم</string>
+    <string name="audio_track">تراک</string>
+    <string name="audio_file">فایل</string>
 </resources>

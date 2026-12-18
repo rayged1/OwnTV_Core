@@ -373,6 +373,10 @@ interface ChannelDao {
     )
     fun countAllExcluding(sourceIds: List<Long>, excludedCategoryIds: List<Long>): Flow<Int>
 
+    /** Whether [sourceIds] hold a channel filed under no category — only All channels lists those. */
+    @Query("SELECT EXISTS(SELECT 1 FROM channels WHERE categoryId IS NULL AND sourceId IN (:sourceIds))")
+    fun observeHasUncategorised(sourceIds: List<Long>): Flow<Boolean>
+
     @Query("SELECT COUNT(*) FROM channels WHERE sourceId = :sourceId")
     suspend fun countForSourceOnce(sourceId: Long): Int
 

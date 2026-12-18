@@ -2,10 +2,12 @@ package tv.own.owntv.core.timeshift
 
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
-import kotlinx.coroutines.job
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import okhttp3.Call
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
@@ -14,7 +16,9 @@ import okhttp3.Request
 import okhttp3.Response
 import tv.own.owntv.core.recording.DashManifest
 import tv.own.owntv.core.recording.DashRecordingPlan
+import tv.own.owntv.core.recording.HlsAes
 import tv.own.owntv.core.recording.HlsMediaPlaylist
+import java.io.ByteArrayInputStream
 import java.io.InputStream
 
 /**
@@ -28,7 +32,10 @@ import java.io.InputStream
  *  - **HLS with fragmented MP4** (`#EXT-X-MAP`): one piece per segment, the init segment kept once.
  *  - **DASH** with one Representation carrying picture and sound: one piece per segment.
  *
- * What it cannot turn into one stream — encrypted HLS, separate audio (HLS renditions, two-track DASH),
+ * HLS `METHOD=AES-128` is decrypted as it arrives, as the recorder does: the key is a plain URL every
+ * player fetches, and a saved copy of ciphertext is a channel no engine can open.
+ *
+ * What it cannot turn into one stream — other encrypted HLS, separate audio (HLS renditions, two-track DASH),
  * protected DASH, anything that is not TS or fragmented MP4 — is [Result.Unsupported], and the channel
  * plays the ordinary way instead. A refusal on the first connection is [Result.Refused] for the same
  * reason: timeshift must never make a channel less playable than it was without it.
@@ -74,18 +81,30 @@ class TimeshiftDownloader(
     private class NotSupported(val why: String) : Exception(why)
 
     /** Runs until cancelled (the normal end) or until it has to give up. */
-    suspend fun run(): Result = withContext(Dispatchers.IO) {
+    suspend fun run(): Result = coroutineScope {
         // A blocking read ignores coroutine cancellation; cancelling the call is what frees the provider
-        // connection the moment the buffer is parked.
-        val handle = coroutineContext.job.invokeOnCompletion { current?.cancel() }
+        // connection the moment the buffer is parked. Done by a watcher that wakes when the cancel is
+        // asked for, not when the download has finished — that is after the blocking read returns, which a
+        // panel holding its reply drags out to the read timeout (15–20 s of the provider's only session).
+        val watcher = launch(Dispatchers.Unconfined) {
+            try {
+                awaitCancellation()
+            } finally {
+                cancelled = true
+                current?.cancel()
+            }
+        }
         try {
-            loop()
+            withContext(Dispatchers.IO) { loop() }
         } finally {
-            handle.dispose()
+            watcher.cancel()
         }
     }
 
     @Volatile private var current: Call? = null
+
+    /** Set the moment the download is cancelled: a call started after that is cancelled at once. */
+    @Volatile private var cancelled = false
 
     private suspend fun loop(): Result {
         var failures = 0
@@ -178,8 +197,8 @@ class TimeshiftDownloader(
             val type = response.header("Content-Type")
             val finalUrl = response.request.url.toString()
             when {
-                HlsMediaPlaylist.looksLikePlaylist(type, peek) -> hls(finalUrl, response.body.string())
-                DashManifest.looksLikeDashManifest(type, peek) -> dash(finalUrl, response.body.string())
+                HlsMediaPlaylist.looksLikePlaylist(type, peek) -> hls(finalUrl, text(response))
+                DashManifest.looksLikeDashManifest(type, peek) -> dash(finalUrl, text(response))
                 else -> transportStream(response.body.byteStream())
             }
         }
@@ -211,6 +230,8 @@ class TimeshiftDownloader(
             while (true) {
                 currentCoroutineContext().ensureActive()
                 val n = it.read(buffer)
+                // A read that returns after the park is the old channel's: it must not land in the copy.
+                currentCoroutineContext().ensureActive()
                 if (n < 0) throw Failure("end of stream")
                 cutter.feed(buffer, 0, n, sink)
                 if (!cutter.synced && cutter.discardedBytes > NOT_TS_BYTES) throw NotSupported("not an MPEG-TS stream")
@@ -242,6 +263,7 @@ class TimeshiftDownloader(
         val sink = PieceSink()
         var lastSequence = -1L
         var mapKey: String? = null
+        val keys = HashMap<String, ByteArray>()
         while (true) {
             currentCoroutineContext().ensureActive()
             val playlist = HlsMediaPlaylist.parse(text)
@@ -272,10 +294,16 @@ class TimeshiftDownloader(
                     log("timeshift: segment ${segment.sequence} has an unreadable address — skipped")
                     continue
                 }
+                val aes = segment.key?.let { k ->
+                    // Under a key the init segment is encrypted too; that shape is left to the players.
+                    if (map != null) throw NotSupported("AES-128 fragmented MP4 HLS")
+                    val keyUrl = absolute(playlistUrl, k.uri) ?: throw NotSupported("unreadable HLS key address")
+                    Aes(keys.getOrPut(keyUrl) { fetchKey(keyUrl) }, HlsAes.ivFor(segment))
+                }
                 val ok = if (map != null) {
                     fmp4Piece(segmentUrl, (segment.durationSecs * 1000).toLong())
                 } else {
-                    tsSegment(segmentUrl, cutter, sink)
+                    tsSegment(segmentUrl, cutter, sink, aes)
                 }
                 // One refused segment is a hole, not a failure — the recorder's judgement.
                 if (!ok) log("timeshift: segment ${segment.sequence} refused")
@@ -287,14 +315,18 @@ class TimeshiftDownloader(
         }
     }
 
-    private suspend fun tsSegment(url: String, cutter: TsCutter, sink: PieceSink): Boolean =
+    /** The key and IV of one AES-128 segment. */
+    private class Aes(val key: ByteArray, val iv: ByteArray)
+
+    private suspend fun tsSegment(url: String, cutter: TsCutter, sink: PieceSink, aes: Aes?): Boolean =
         call(url).use { response ->
             if (!response.isSuccessful) return false
             val buffer = ByteArray(READ_BYTES)
-            response.body.byteStream().use { input ->
+            body(response, aes).use { input ->
                 while (true) {
                     currentCoroutineContext().ensureActive()
                     val n = input.read(buffer)
+                    currentCoroutineContext().ensureActive() // see [transportStream]
                     if (n < 0) break
                     cutter.feed(buffer, 0, n, sink)
                     if (sink.open) {
@@ -318,6 +350,7 @@ class TimeshiftDownloader(
                 while (true) {
                     currentCoroutineContext().ensureActive()
                     val n = input.read(buffer)
+                    currentCoroutineContext().ensureActive() // see [transportStream]
                     if (n < 0) break
                     session.write(buffer, 0, n)
                     session.flush()
@@ -377,17 +410,55 @@ class TimeshiftDownloader(
     private fun call(url: String): Response {
         val builder = Request.Builder().url(url).header("User-Agent", request.userAgent)
         request.headers.forEach { (name, value) -> if (!name.equals("User-Agent", true)) builder.header(name, value) }
-        return client.newCall(builder.build()).also { current = it }.execute()
+        val call = client.newCall(builder.build())
+        current = call
+        if (cancelled) call.cancel() // parked between the watcher's cancel and this call
+        return call.execute()
     }
 
     private fun fetchText(url: String): String = call(url).use { response ->
-        if (!response.isSuccessful) throw Failure("HTTP ${response.code}", response.code)
-        response.body.string()
+        if (!response.isSuccessful) throw Failure("HTTP ${response.code}")
+        text(response)
     }
 
+    /** A playlist or manifest body, at most [MAX_MANIFEST_BYTES]. */
+    private fun text(response: Response): String = capped(response, MAX_MANIFEST_BYTES, "playlist").toString(Charsets.UTF_8)
+
+    /**
+     * The whole body when it is at most [max] bytes; a [Failure] otherwise. These reads land in memory,
+     * and a panel answering an address with a stream instead of the small file it names would fill it.
+     */
+    private fun capped(response: Response, max: Long, what: String): ByteArray {
+        val declared = response.body.contentLength()
+        if (declared > max) throw Failure("$what too large ($declared bytes)")
+        val source = response.body.source()
+        source.request(max + 1)
+        if (source.buffer.size > max) throw Failure("$what too large")
+        return source.buffer.readByteArray()
+    }
+
+    /** A segment's bytes: as they arrive, or — under AES-128 — whole and decrypted (CBC needs the end). */
+    private fun body(response: Response, aes: Aes?): InputStream {
+        if (aes == null) return response.body.byteStream()
+        // A wrong key fails the padding check rather than saving noise.
+        val clear = runCatching { HlsAes.decrypt(response.body.bytes(), aes.key, aes.iv) }
+            .getOrElse { throw Failure("AES-128 segment would not decrypt") }
+        return ByteArrayInputStream(clear)
+    }
+
+    private fun fetchKey(url: String): ByteArray = call(url).use { response ->
+        if (!response.isSuccessful) throw Failure("AES-128 key: HTTP ${response.code}")
+        // Judged before reading: a declared length that is not a key's is not a key.
+        val declared = response.body.contentLength()
+        if (declared >= 0 && declared != HlsAes.KEY_BYTES.toLong()) throw Failure("AES-128 key is not a key")
+        capped(response, HlsAes.KEY_BYTES.toLong(), "AES-128 key")
+            .takeIf { it.size == HlsAes.KEY_BYTES } ?: throw Failure("AES-128 key is not a key")
+    }
+
+    /** An init segment: a few kilobytes, never more than [MAX_INIT_BYTES]. */
     private fun fetchBytes(url: String): ByteArray = call(url).use { response ->
-        if (!response.isSuccessful) throw Failure("HTTP ${response.code}", response.code)
-        response.body.bytes()
+        if (!response.isSuccessful) throw Failure("HTTP ${response.code}")
+        capped(response, MAX_INIT_BYTES, "init segment")
     }
 
     private fun absolute(base: String, uri: String): String? = resolveSegmentUrl(base, uri)
@@ -399,6 +470,10 @@ class TimeshiftDownloader(
         const val NOT_TS_BYTES = 512L * 1024
         /** How far behind the HLS live edge the buffer starts, in segments — where a player would. */
         const val START_SEGMENTS = 3
+        /** A live playlist or DASH manifest is kilobytes; a long DVR window, a few megabytes at most. */
+        const val MAX_MANIFEST_BYTES = 8L * 1024 * 1024
+        /** An fMP4 init segment (`ftyp` + `moov`) is a few kilobytes. */
+        const val MAX_INIT_BYTES = 2L * 1024 * 1024
     }
 }
 

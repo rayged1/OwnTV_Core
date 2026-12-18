@@ -113,6 +113,8 @@
     <string name="settings_remote_action_page_last">Son öğelere doğru sayfala</string>
     <string name="settings_remote_action_jump_first">İlk öğeye git</string>
     <string name="settings_remote_action_jump_last">Son öğeye git</string>
+    <string name="settings_remote_action_toggle_favorite">Favorilere ekle veya kaldır</string>
+    <string name="settings_remote_action_record_or_download">Kaydet veya indir</string>
     <string name="settings_large_skips_warning">Büyük atlama değerleri kısa listelerin sonunu aşar ve düşük donanımlı TV\'lerde geçişlerin fazla sıçramalı hissedilmesine neden olabilir.</string>
     <string name="settings_weather">Hava durumu</string>
     <string name="settings_show_weather">Hava durumunu göster</string>
@@ -138,6 +140,7 @@
     <string name="settings_allowance_minute">Dakika</string>
     <string name="settings_allowance_hour">Saat</string>
     <string name="settings_allowance_day">Gün</string>
+    <string name="settings_allowance_unlimited">Günlük sınır yok</string>
     <plurals name="settings_allowance_value">
         <item quantity="one"><xliff:g id="remaining">%1$d</xliff:g> / <xliff:g id="limit">%2$d</xliff:g> kaldı</item>
         <item quantity="other"><xliff:g id="remaining">%1$d</xliff:g> / <xliff:g id="limit">%2$d</xliff:g> kaldı</item>
@@ -240,7 +243,7 @@
     <string name="settings_mini_player_root_description">Sabitlenmiş mini oynatıcının boyutu ve konumu</string>
     <string name="settings_pip_on_leave">Uygulamadan çıkınca pencere içinde pencere</string>
     <string name="settings_pip_on_leave_description">Ana Ekran’a bastığınızda video küçük bir pencerede oynamaya devam eder</string>
-    <string name="settings_prefer_sdr_description">Bir yayın hem SDR hem HDR görüntü sunuyorsa SDR oynatılır: HDR görüntünün soluk veya çok karanlık göründüğü TV’ler için. Yalnızca HDR olan yayın HDR kalır. Yalnızca ExoPlayer.</string>
+    <string name="settings_prefer_sdr_description">Bir yayın hem SDR hem HDR görüntü sunuyorsa SDR oynatılır: HDR görüntünün soluk veya çok karanlık göründüğü TV’ler için. Yalnızca HDR olan yayın HDR kalır. ExoPlayer ve mpv ile çalışır.</string>
     <string name="settings_auto_frame_rate_films">Filmler ve diziler için otomatik kare hızı</string>
     <string name="settings_auto_frame_rate_films_description">Tam ekrandayken TV\'nin yenileme hızını filme veya bölüme (24/25/50/60 fps) eşleştirin ve çıkışta eski hâline getirin.</string>
     <string name="settings_auto_frame_rate_live">Canlı TV için otomatik kare hızı</string>
@@ -249,6 +252,8 @@
     <string name="settings_afr_pause_description">Yalnızca filmler. Televizyonun yeni bir ekran moduna yeniden eşitlenmesi gerektiğinde, film bu süre kadar bekler; böylece başlangıcı siyah ekranda kaybolmaz. Kesintisiz bir geçiş hiç duraklatmaz.</string>
     <string name="settings_afr_resolution">Çözünürlüğü eşleştir</string>
     <string name="settings_afr_resolution_description">Yalnızca filmler. Bir film için ekran modu değiştiğinde televizyon filmin çözünürlüğüne de geçer — 4K televizyonda HD bir film için 1080p —, ama başlangıçtaki çözünürlüğün üstüne asla çıkmaz. Kapalıyken çözünürlük değişmez ve görüntüyü televizyon büyütür; bu genellikle daha iyi görüntü verir.</string>
+    <string name="settings_free_frame_timing">Serbest kare zamanlaması</string>
+    <string name="settings_free_frame_timing_description">ExoPlayer ile takılan ama mpv ile akıcı oynayan görüntüler için. ExoPlayer normalde her kareyi Android\'in ekran için bildirdiği yenileme hızına göre hizalar. Bazı televizyonlar videoyu başka bir hızda gösterir — Android 60 Hz bildirirken 50 Hz — ve orada kareler ekranda eşit olmayan sürelerde kalır, bu yüzden hareket takılır. Açık: ExoPlayer bunun yerine her kareyi kendi zamanında gösterir. Hiçbir şey değişmezse kapalı bırakın. Bir sonraki kanaldan veya filmden itibaren geçerlidir.</string>
     <string name="settings_surround_sound">Çevresel ses</string>
     <string name="settings_surround_description_mobile">Bu cihaza bağlı gerçek bir 5.1/7.1 alıcı için Dolby/DTS sesini çevresel sese (5.1/7.1) dönüştürün. Dahili hoparlör, kulaklık veya stereo soundbar kullanıyorsanız KAPALI bırakın — çok kanallı ses, sesin görüntünün gerisinde kalmasına yol açabilir. Eşitleme kayarsa oynatıcının Ses menüsü → A/V eşitleme ayarını hafifçe değiştirin.</string>
     <string name="settings_audio_passthrough">Dolby ve DTS doğrudan aktarım</string>
@@ -469,9 +474,9 @@
     <string name="settings_reset_saved_volume_confirm">Kaydedilen ses düzeyi sıfırlansın mı?</string>
     <string name="settings_reset_saved_volume_confirm_description">Her kanal, film ve bölüm varsayılan ses düzeyine döner. Kaydedilen yakınlaştırma ayarları korunur. Tek bir öğeyi istediğiniz zaman oynatıcıdan yeniden ayarlayabilirsiniz.</string>
     <string name="settings_reset_saved_audio_delay">Kaydedilen ses/görüntü eşitlemesini sıfırla</string>
-    <string name="settings_reset_saved_audio_delay_description">Oynatıcıda “Bu gecikmeyi hatırla” seçildiğinde ses eşitlemesi o kanal, film veya bölüm için kaydedilir. Sıfırlama her şeyin yeniden üstteki ayarı izlemesini sağlar.</string>
+    <string name="settings_reset_saved_audio_delay_description">Tüm profiller için ortak. Oynatıcıda “Bu gecikmeyi hatırla” seçildiğinde ses eşitlemesi o kanal, film veya bölüm için kaydedilir. Sıfırlama her şeyin yeniden üstteki ayarı izlemesini sağlar.</string>
     <string name="settings_reset_saved_audio_delay_confirm">Kaydedilen ses/görüntü eşitlemesi sıfırlansın mı?</string>
-    <string name="settings_reset_saved_audio_delay_confirm_description">Her kanal, film ve bölüm üstteki ses eşitlemesine döner. Kaydedilen yakınlaştırma ve ses düzeyi korunur. Tek tek olanı istediğiniz zaman oynatıcıdan yeniden ayarlayabilirsiniz.</string>
+    <string name="settings_reset_saved_audio_delay_confirm_description">Tüm profiller için ortak. Her kanal, film ve bölüm üstteki ses eşitlemesine döner. Kaydedilen yakınlaştırma ve ses düzeyi korunur. Tek tek olanı istediğiniz zaman oynatıcıdan yeniden ayarlayabilirsiniz.</string>
     <string name="settings_seek_step">Atlama adımı</string>
     <string name="settings_seek_step_description">Bir filmde veya bölümde geri ve ileri sarmanın ne kadar atladığı.</string>
     <string name="settings_vod_buffer">Film arabelleği</string>
@@ -999,7 +1004,7 @@
     <string name="settings_move_category_keep">“<xliff:g id="name">%1$s</xliff:g>” kategorisinde de tut</string>
     <string name="settings_move_category_action">Taşı</string>
     <string name="settings_dns_description">Alan adı sorguları için özel bir DNS sunucusu kullanın</string>
-    <string name="settings_dns_toggle_description">Tüm OwnTV alan adı sorguları özel bir DNS sunucusu üzerinden çözümlenir.</string>
+    <string name="settings_dns_toggle_description">OwnTV ve ExoPlayer için özel DNS kullan. mpv sistem DNS sunucusunu kullanır.</string>
     <string name="settings_dns_use_custom">Özel DNS kullan</string>
     <string name="settings_dns_server_missing">Özel DNS etkin ancak hiçbir sunucu yapılandırılmadı. Bir sunucu adresi girip Kaydet’i seçin veya bu seçeneği kapatın.</string>
     <string name="settings_dns_server">DNS sunucusu</string>
@@ -1180,6 +1185,16 @@
     <string name="settings_data_saver">Veri tasarrufu</string>
     <string name="settings_data_saver_description">Mobil veriyle yayın açma</string>
     <string name="settings_gesture_sensitivity">Hareket hassasiyeti</string>
+    <string name="settings_swipe_sideways_live">Canlı TV\'de sola veya sağa kaydırma</string>
+    <string name="settings_swipe_sideways_live_description">Geri izlemede geri sar veya önceki ya da sonraki kanala geç</string>
+    <string name="settings_swipe_sideways_seek">Geri ve ileri sarma</string>
+    <string name="settings_swipe_sideways_channel">Önceki veya sonraki kanal</string>
+    <string name="settings_swipe_down">Aşağı kaydırma</string>
+    <string name="settings_swipe_down_description">Oynatıcıyı küçült veya Canlı TV\'de kanal listesini aç</string>
+    <string name="settings_swipe_down_mini_player">Mini oynatıcı</string>
+    <string name="settings_swipe_down_channels">Kanal listesi</string>
+    <string name="settings_swipe_levels">Kaydırarak parlaklık ve ses düzeyi</string>
+    <string name="settings_swipe_levels_description">Parlaklık için sol kenarda, ses düzeyi için sağ kenarda kaydırın</string>
     <string name="settings_downloads_wifi_only">Yalnızca Wi-Fi ile indir</string>
     <string name="settings_downloads_wifi_only_description">Mobil veri kullanmak yerine Wi-Fi bekle</string>
     <string name="settings_mini_player_style_description">Gezinirken oynatmanın sizi nasıl izlediği</string>
@@ -1496,6 +1511,7 @@
     <string name="settings_line_zoom">Oynatma başladığında en-boy oranı ve yakınlaştırma</string>
     <string name="settings_line_saved_zoom">Oynatıcıda değiştirdiğiniz yakınlaştırma</string>
     <string name="settings_line_films_only">Yalnızca filmler</string>
+    <string name="settings_line_free_frame_timing">ExoPlayer takılıyor ama mpv akıcıysa</string>
     <string name="settings_line_volume">%%100’ün üzerinde sessiz yayınlar yükseltilir</string>
     <string name="settings_line_saved_volume">Oynatıcıda değiştirdiğiniz ses düzeyi</string>
     <string name="settings_line_surround">TV’ye geldiği gibi 5.1 ve 7.1</string>
@@ -1504,7 +1520,7 @@
     <string name="settings_line_leveling">Her kanal aynı ses yüksekliğinde</string>
     <string name="settings_line_audio_sync">Sesi öne veya geriye kaydırın</string>
     <string name="settings_line_output_audio_delay">Geçerli çıkış için ek gecikme</string>
-    <string name="settings_line_saved_audio_sync">Oynatıcıda hatırlattığınız gecikmeler</string>
+    <string name="settings_line_saved_audio_sync">Tüm profiller için ortak</string>
     <string name="settings_line_audio_lang">Yayında varsa bu parçayı oynatır</string>
     <string name="settings_line_sub_lang">Bu dilde altyazıyı açın</string>
     <string name="settings_line_sub_style">Boyut, renk, konum, arka plan</string>
@@ -1537,7 +1553,7 @@
     <string name="settings_line_measured_stats">Canlı fps, bit hızı ve düşen kareler</string>
     <string name="settings_line_logging">Hata raporları için tam iz</string>
     <string name="settings_help_profiles">Her izleyicinin kendi favorileri, izleme geçmişi, devam noktaları ve Ana sayfa satırları olur. Çocuk modu yalnızca izin verdiğiniz kategorileri gösterir; PIN başkalarının profili açmasını engeller.</string>
-    <string name="settings_help_playlists">Bir bağlantıdan, Xtream girişinden, Stalker portalından veya dosyadan oynatma listesi ekleyin, yeniden eşitleyin ya da kaldırın.</string>
+    <string name="settings_help_playlists">Bir bağlantıdan, Xtream girişinden, Stalker portalından, Jellyfin sunucusundan veya dosyadan oynatma listesi ekleyin, yeniden eşitleyin ya da kaldırın.</string>
     <string name="settings_help_epg_sources">Bir XMLTV rehber kaynağını bağlantısıyla ekleyin, yenileyin veya kaldırın. Kaynaklar TV Rehberi’ni ve Canlı TV’deki program satırlarını doldurur.</string>
     <string name="settings_help_guide_days">Rehberin ileriye dönük kaç günlük programı sakladığı. Daha az gün, daha hızlı yenileme ve daha küçük veritabanı demektir.</string>
     <string name="settings_help_catchup_timezone">Geriye dönük izleme, programları sağlayıcınızın arşivinden oynatır. Otomatik, sağlayıcınızın bildirdiği saat dilimini, bildirmiyorsa TV’nin kendi saatini kullanır; yine de yanlış saatte başlıyorsa sabit bir UTC farkı seçin. Hangi oynatıcının kullanılacağını da burada seçersiniz.</string>
@@ -1648,9 +1664,8 @@
     </plurals>
     <string name="settings_line_add_from_phone">Formu başka bir cihazın tarayıcısında doldurun</string>
     <string name="settings_add_type_here">Buraya yazın</string>
-    <string name="settings_line_add_type_here">Kumandayla Xtream, M3U veya Stalker</string>
+    <string name="settings_line_add_type_here">Kumandayla Xtream, M3U, Stalker veya Jellyfin</string>
     <string name="settings_help_add_from_phone">Aynı Wi-Fi’daki herhangi bir cihazın tarayıcısında — telefon, bilgisayar veya başka bir TV — adresi açın ya da kodu tarayın, listenizi orada doldurup buraya gönderin. Kumandayla URL yazmaktan çok daha hızlı.</string>
-    <string name="settings_help_add_type_here">Kumandayla bir Xtream girişi, M3U adresi veya Stalker portalı yazın, ardından içe aktarmayı panelden başlatın.</string>
     <string name="settings_remote_waiting">Diğer cihaz bekleniyor</string>
     <string name="settings_remote_nothing_yet">Henüz bir şey alınmadı</string>
     <string name="settings_remote_new_pin">Yeni PIN</string>
@@ -1662,7 +1677,7 @@
     <string name="settings_help_edit_from_phone">Bu oynatma listesini aynı Wi-Fi ağındaki bir telefon, tablet veya bilgisayarın tarayıcısında açar. Parolalar, MAC adresleri ve M3U liste adresleri orada asla gösterilmez: korumak için boş bırakın. Gönderdikleriniz bu ekranı doldurur ve siz Kaydet’e basana kadar hiçbir şey değişmez.</string>
     <string name="settings_key_stop_back">Durdur ve geri dön</string>
     <string name="settings_source_type">Tür</string>
-    <string name="settings_line_source_type">Xtream, M3U veya Stalker portalı</string>
+    <string name="settings_line_source_type">Xtream, M3U, Stalker portalı, Jellyfin, WebDAV veya SMB</string>
     <string name="settings_choose_local_file">Yerel dosya seç…</string>
     <string name="settings_line_local_file">Bu TV’deki .m3u veya .m3u8</string>
     <string name="settings_form_optional">İsteğe bağlı</string>
@@ -1733,7 +1748,7 @@
     </plurals>
     <string name="settings_catchup_timezone_label">Saat dilimi</string>
     <string name="settings_help_add_from_phone_mobile">Aynı Wi-Fi’daki herhangi bir cihazın — bilgisayar, tablet veya TV — tarayıcısında adresi açın ya da kodu tarayın, oynatma listenizi orada doldurup buraya gönderin. Telefonda URL yazmaktan çok daha hızlı.</string>
-    <string name="settings_line_add_type_here_mobile">Xtream, M3U veya Stalker</string>
+    <string name="settings_line_add_type_here_mobile">Xtream, M3U, Stalker veya Jellyfin</string>
     <string name="setup_local_file_hint_mobile">Bu telefondaki .m3u veya .m3u8</string>
     <plurals name="settings_sources_count">
         <item quantity="one"><xliff:g id="count">%1$d</xliff:g> kaynak</item>
@@ -1747,7 +1762,7 @@
     </plurals>
     <string name="settings_customize_hold_note_mobile">Bir satırı basılı tutun: Yeniden adlandır · Taşı · Gizle · ya da birçoğunu birden değiştirmek için bir aralık başlatın.</string>
     <string name="settings_line_quick_channel_numbers_mobile">Kanal değiştirmek için bir numara yazın</string>
-    <string name="settings_line_playlists_mobile">M3U / Xtream / Stalker ekle, yeniden eşitle veya kaldır</string>
+    <string name="settings_line_playlists_mobile">M3U / Xtream / Stalker / Jellyfin ekle, yeniden eşitle veya kaldır</string>
     <string name="settings_line_accent_mobile">Düğmeleri, vurguları ve çubukları her yerde renklendirir</string>
     <string name="settings_line_glass_bg_mobile">Buzlu çubuklar ve paneller, arka plan resmi</string>
     <string name="settings_line_popup_size_mobile">Panelleri ve menüleri metni değiştirmeden ölçekler</string>
@@ -1779,4 +1794,35 @@
         <item quantity="one"><xliff:g id="count">%1$s</xliff:g> kanalda geçmiş yayın</item>
         <item quantity="other"><xliff:g id="count">%1$s</xliff:g> kanalda geçmiş yayın</item>
     </plurals>
+    <string name="settings_skip_group">Giriş ve jeneriği atla</string>
+    <string name="settings_skip_intro">Giriş</string>
+    <string name="settings_skip_recap">Özet</string>
+    <string name="settings_skip_credits">Kapanış jeneriği</string>
+    <string name="settings_skip_preview">Fragman</string>
+    <string name="settings_line_skip_part">Kapalı, bir düğme veya otomatik atla</string>
+    <string name="settings_skip_part_description">Bu bölüm oynarken ne olacağı. Süreler, izleyicilerin paylaştığı TheIntroDB’den gelir; film ve dizi ayrıntılarıyla eşleşen filmler ve bölümler için.</string>
+    <string name="settings_skip_mode_button">Düğme göster</string>
+    <string name="settings_skip_mode_auto">Otomatik atla</string>
+    <string name="settings_skip_button_show">Atla düğmesi</string>
+    <string name="settings_line_skip_button_show">Düğmenin ekranda ne kadar kalacağı</string>
+    <string name="settings_skip_button_start">İlk 10 saniye</string>
+    <string name="settings_skip_button_start_30">İlk 30 saniye</string>
+    <string name="settings_skip_button_whole">Tüm bölüm</string>
+    <string name="settings_theintrodb_account">TheIntroDB hesabı</string>
+    <string name="settings_line_theintrodb">Daha fazla sorgu için isteğe bağlı anahtar</string>
+    <string name="settings_theintrodb_api_key">TheIntroDB API anahtarı</string>
+    <string name="settings_theintrodb_key_steps">Gerekmez: süreler anahtarsız çalışır. Kendi anahtarınızı kullanmak için theintrodb.org’da oturum açın, “Docs” sayfasını açın ve “Your API Key” değerini kopyalayın.</string>
+    <string name="settings_theintrodb_check">Anahtarı denetle</string>
+    <string name="settings_theintrodb_connected">Bağlı · gönderimler: <xliff:g id="count">%1$d</xliff:g></string>
+    <string name="settings_theintrodb_no_key">Anahtar yok · bu ağın ücretsiz kotası</string>
+    <string name="settings_theintrodb_invalid">Anahtar kabul edilmedi</string>
+    <string name="settings_theintrodb_unreachable">TheIntroDB’ye ulaşılamadı</string>
+    <string name="settings_theintrodb_key_received">TheIntroDB anahtarı alındı</string>
+    <string name="settings_theintrodb_attribution">Atlama süreleri TheIntroDB ve topluluğu tarafından sağlanır. Bu ürün TheIntroDB tarafından onaylanmamıştır.</string>
+    <string name="settings_heading_metadata">Meta veriler</string>
+    <string name="settings_tmdb">TMDB</string>
+    <string name="settings_theintrodb">TheIntroDB</string>
+    <string name="settings_theintrodb_root_description">Giriş, özet ve jeneriği atla</string>
+    <string name="settings_theintrodb_contribute">TheIntroDB’de her film ve dizi yok: süreleri izleyiciler ekliyor. Eksik biri varsa kendin ekleyebilirsin; theintrodb.org’da oturum açıp süreleri gönder, herkes atla düğmesini alsın.</string>
+    <string name="settings_verify_mpv_certificates">mpv sertifikalarını doğrula</string>
 </resources>

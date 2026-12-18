@@ -49,6 +49,8 @@
     <string name="content_media_press_back">Kapatmak için Geri\'ye basın</string>
     <string name="content_add_favourite">Favorilere ekle</string>
     <string name="content_remove_favourite">Favorilerden kaldır</string>
+    <string name="content_favourite_added_named">Favorilere eklendi: <xliff:g id="title">%1$s</xliff:g></string>
+    <string name="content_favourite_removed_named">Favorilerden kaldırıldı: <xliff:g id="title">%1$s</xliff:g></string>
     <string name="content_mark_watched">İzlendi olarak işaretle</string>
     <string name="content_mark_unwatched">İzlenmedi olarak işaretle</string>
     <string name="content_move">Taşı</string>
@@ -191,6 +193,7 @@
     <string name="content_downloads_file_missing">Dosya yok: artık sürücüde değil</string>
     <string name="content_downloads_delete_title">“<xliff:g id="name">%1$s</xliff:g>” silinsin mi?</string>
     <string name="content_downloads_delete_message">Dosyayı bu cihazdan kaldırır. Daha sonra yeniden indirilebilir.</string>
+    <string name="content_downloads_delete_message_server">İndirilenlerden kaldırır. Dosya sunucuda kalır.</string>
     <string name="content_downloads_reason_account_busy">Hesap meşgul: bağlantıyı başka bir akış kullanıyor</string>
     <string name="content_downloads_reason_refused">Sunucu bağlantıyı reddetti</string>
     <string name="content_downloads_reason_not_found">Sunucuda artık bu dosya yok</string>
@@ -378,4 +381,30 @@
     <string name="content_season_specials">Özel bölümler</string>
     <string name="content_poster_size">Afiş boyutu</string>
     <string name="content_vod_more_in"><xliff:g id="category">%1$s</xliff:g> kategorisinde daha fazlası</string>
+    <string name="content_check_theintrodb">TheIntroDB’yi denetle</string>
+    <string name="theintrodb_check_found">TheIntroDB’de şunların süreleri var: <xliff:g id="parts">%1$s</xliff:g></string>
+    <string name="theintrodb_check_none">TheIntroDB bu başlığı tanıyor ama henüz süresi yok.</string>
+    <string name="theintrodb_check_unlisted">TheIntroDB bu başlığı henüz listelemiyor.</string>
+    <string name="theintrodb_check_no_tmdb">Bu başlık TMDB ile eşleşmedi, bu yüzden TheIntroDB denetlenemez. “TMDB adını ayarla” bunu düzeltebilir.</string>
+    <string name="theintrodb_check_tmdb_id">TMDB kimliği <xliff:g id="id">%1$d</xliff:g></string>
+    <string name="files_title">Dosyalar</string>
+    <string name="files_empty">Bu klasörde video veya ses dosyası yok.</string>
+    <string name="files_folder_unavailable">Bu klasör açılamadı.</string>
+    <string name="files_modified">Değiştirilme tarihi</string>
+    <string name="files_sort_ascending">Artan</string>
+    <string name="files_sort_descending">Azalan</string>
+    <string name="files_delete_failed">Bu dosya silinemedi.</string>
+    <string name="files_manage">Klasörleri yönet</string>
+    <string name="files_places_none">Henüz klasör eklenmedi. Dosyalar bu cihazın depolama alanını ve her sunucunun en üst düzeyini gösterir.</string>
+    <string name="files_add_folder">Klasör ekle</string>
+    <string name="files_add_this_folder">Bu klasörü ekle</string>
+    <string name="files_folder_added">Eklendi</string>
+    <string name="files_add_jellyfin">Jellyfin sunucusu ekle</string>
+    <string name="files_no_subfolders">Burada klasör yok.</string>
+    <string name="files_select_all">Tümünü seç</string>
+    <string name="files_select_none">Seçimi temizle</string>
+    <plurals name="files_add_selected">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> klasör ekle</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> klasör ekle</item>
+    </plurals>
 </resources>

@@ -1,6 +1,7 @@
 package tv.own.owntv.player
 
 import android.content.Context
+import android.content.ContextWrapper
 import android.os.Handler
 import androidx.media3.common.Format
 import androidx.media3.common.MimeTypes
@@ -113,6 +114,8 @@ class OwnTVRenderersFactory(
      * (6/BAD_INDEX)` on a Raspberry Pi 4 (`c2.v4l2.avc.decoder`). The Realtek TV decoders already wait.
      */
     private val onSurfaceOnly: Boolean = false,
+    /** Frames keep their own timing instead of being lined up with the reported refresh rate — see [DisplayHidingContext]. */
+    private val freeFrameTiming: Boolean = false,
 ) : DefaultRenderersFactory(context) {
 
     override fun buildVideoRenderers(
@@ -129,12 +132,14 @@ class OwnTVRenderersFactory(
             context, extensionRendererMode, mediaCodecSelector, enableDecoderFallback,
             eventHandler, eventListener, allowedVideoJoiningTimeMs, out,
         )
-        if (!onSurfaceOnly) return
+        if (!onSurfaceOnly && !freeFrameTiming) return
         val i = out.indexOfFirst { it is MediaCodecVideoRenderer }
         if (i < 0) return
+        val timing = if (freeFrameTiming) DisplayHidingContext(context.applicationContext) else null
         // Built as DefaultRenderersFactory builds its own; the options it adds are ones this factory never sets.
-        out[i] = OnSurfaceVideoRenderer(
-            MediaCodecVideoRenderer.Builder(context)
+        out[i] = OwnTVVideoRenderer(
+            onSurfaceOnly, timing,
+            MediaCodecVideoRenderer.Builder(timing ?: context)
                 .setCodecAdapterFactory(codecAdapterFactory)
                 .setMediaCodecSelector(mediaCodecSelector)
                 .setAllowedJoiningTimeMs(allowedVideoJoiningTimeMs)
@@ -145,15 +150,53 @@ class OwnTVRenderersFactory(
         )
     }
 
-    private class OnSurfaceVideoRenderer(builder: MediaCodecVideoRenderer.Builder) : MediaCodecVideoRenderer(builder) {
+    private class OwnTVVideoRenderer(
+        private val onSurfaceOnly: Boolean,
+        private val timing: DisplayHidingContext?,
+        builder: MediaCodecVideoRenderer.Builder,
+    ) : MediaCodecVideoRenderer(builder) {
         // Only a codec still to be started is refused the stand-in: a running one keeps being moved, because
         // releasing it instead costs a black screen until the next keyframe (up to 2 s measured on the TCL).
         override fun shouldUsePlaceholderSurface(codecInfo: MediaCodecInfo): Boolean =
-            codec != null && super.shouldUsePlaceholderSurface(codecInfo)
+            (!onSurfaceOnly || codec != null) && super.shouldUsePlaceholderSurface(codecInfo)
 
         // Android 15's surface-less mode is the same start, moved later.
         override fun shouldUseDetachedSurface(codecInfo: MediaCodecInfo): Boolean =
-            codec != null && super.shouldUseDetachedSurface(codecInfo)
+            (!onSurfaceOnly || codec != null) && super.shouldUseDetachedSurface(codecInfo)
+
+        // Media3 builds its vsync sampler here, on the first start, and only here.
+        override fun onStarted() {
+            if (timing == null) return super.onStarted()
+            timing.hideDisplay = true
+            try {
+                super.onStarted()
+            } finally {
+                timing.hideDisplay = false
+            }
+        }
+    }
+
+    /**
+     * Media3 moves each frame's release onto the vsync of the refresh rate Android reports, sampled from
+     * the display. Some televisions show video on a plane of their own at another rate: a TCL television
+     * reports 60 Hz while its video plane runs at 50 Hz, so a 25 fps film's frames were each due at 33 or
+     * 50 ms instead of 40, and landed on the 50 Hz plane unevenly, with 80 ms holds; mpv, which does not
+     * line up, played the same file evenly. With no display service Media3 builds no sampler and releases
+     * each frame at its own time, smoothed to the frame rate.
+     *
+     * The display is hidden only while the renderer starts — the one call that builds the sampler — so
+     * every other display question (Dolby Vision support, among them) is answered as usual. If a later
+     * Media3 builds the sampler elsewhere, frames are simply lined up again, as with the setting off.
+     */
+    internal class DisplayHidingContext(base: Context) : ContextWrapper(base) {
+        /** Only ever set on the playback thread, around the renderer's start. */
+        @Volatile var hideDisplay = false
+
+        // The renderer keeps the application context of what it is given.
+        override fun getApplicationContext(): Context = this
+
+        override fun getSystemService(name: String): Any? =
+            if (hideDisplay && name == DISPLAY_SERVICE) null else super.getSystemService(name)
     }
 
     override fun buildAudioSink(

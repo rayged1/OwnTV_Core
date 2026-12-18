@@ -49,6 +49,8 @@
     <string name="content_media_press_back">Druk op Terug om te sluiten</string>
     <string name="content_add_favourite">Toevoegen aan favorieten</string>
     <string name="content_remove_favourite">Uit favorieten verwijderen</string>
+    <string name="content_favourite_added_named">Toegevoegd aan favorieten: <xliff:g id="title">%1$s</xliff:g></string>
+    <string name="content_favourite_removed_named">Uit favorieten verwijderd: <xliff:g id="title">%1$s</xliff:g></string>
     <string name="content_mark_watched">Markeren als bekeken</string>
     <string name="content_mark_unwatched">Markeren als niet bekeken</string>
     <string name="content_move">Verplaatsen</string>
@@ -191,6 +193,7 @@
     <string name="content_downloads_file_missing">Bestand ontbreekt: het staat niet meer op de schijf</string>
     <string name="content_downloads_delete_title">“<xliff:g id="name">%1$s</xliff:g>” verwijderen?</string>
     <string name="content_downloads_delete_message">Verwijdert het bestand van dit apparaat. U kunt het later opnieuw downloaden.</string>
+    <string name="content_downloads_delete_message_server">Verwijdert het uit uw downloads. Het bestand blijft op de server staan.</string>
     <string name="content_downloads_reason_account_busy">Account bezet: een andere stream gebruikt de verbinding</string>
     <string name="content_downloads_reason_refused">De server heeft de link geweigerd</string>
     <string name="content_downloads_reason_not_found">De server heeft dit bestand niet meer</string>
@@ -378,4 +381,30 @@
     <string name="content_season_specials">Specials</string>
     <string name="content_poster_size">Postergrootte</string>
     <string name="content_vod_more_in">Meer in <xliff:g id="category">%1$s</xliff:g></string>
+    <string name="content_check_theintrodb">TheIntroDB controleren</string>
+    <string name="theintrodb_check_found">TheIntroDB heeft tijden voor: <xliff:g id="parts">%1$s</xliff:g></string>
+    <string name="theintrodb_check_none">TheIntroDB kent deze titel, maar heeft er nog geen tijden voor.</string>
+    <string name="theintrodb_check_unlisted">TheIntroDB vermeldt deze titel nog niet.</string>
+    <string name="theintrodb_check_no_tmdb">Deze titel is niet aan TMDB gekoppeld, dus TheIntroDB kan niet worden gecontroleerd. ‘TMDB-naam instellen’ kan dat herstellen.</string>
+    <string name="theintrodb_check_tmdb_id">TMDB-ID <xliff:g id="id">%1$d</xliff:g></string>
+    <string name="files_title">Bestanden</string>
+    <string name="files_empty">Deze map bevat geen video- of audiobestanden.</string>
+    <string name="files_folder_unavailable">Deze map kon niet worden geopend.</string>
+    <string name="files_modified">Wijzigingsdatum</string>
+    <string name="files_sort_ascending">Oplopend</string>
+    <string name="files_sort_descending">Aflopend</string>
+    <string name="files_delete_failed">Dit bestand kon niet worden verwijderd.</string>
+    <string name="files_manage">Mappen beheren</string>
+    <string name="files_places_none">Nog geen mappen toegevoegd. Bestanden toont de opslag van dit apparaat en het hoogste niveau van elke server.</string>
+    <string name="files_add_folder">Map toevoegen</string>
+    <string name="files_add_this_folder">Deze map toevoegen</string>
+    <string name="files_folder_added">Toegevoegd</string>
+    <string name="files_add_jellyfin">Jellyfin-server toevoegen</string>
+    <string name="files_no_subfolders">Geen mappen hier.</string>
+    <string name="files_select_all">Alles selecteren</string>
+    <string name="files_select_none">Selectie wissen</string>
+    <plurals name="files_add_selected">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> map toevoegen</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> mappen toevoegen</item>
+    </plurals>
 </resources>

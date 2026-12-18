@@ -21,6 +21,10 @@ fun Scope.ownTVPlayer(): OwnTVPlayer = OwnTVPlayer(
     localeStore = get(),
     playbackPrefs = get(),
     originalLanguage = get(),
+    localProgress = get(),
+    jellyfin = get(),
+    jellyfinSources = get(),
+    jellyfinProgress = get(),
 )
 
 /** One ExoPlayer live engine: the preview pane / live engine, or a Multiview tile from the pool. */

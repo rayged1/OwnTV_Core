@@ -68,6 +68,7 @@
     <string name="player_image_track"><xliff:g id="label">%1$s</xliff:g> · immagine</string>
     <string name="player_av_sync">Sincronizzazione A/V</string>
     <string name="player_av_sync_remember">Ricorda questo ritardo</string>
+    <string name="player_av_sync_tunneled">Il ritardo audio di <xliff:g id="delay">%1$s</xliff:g> non viene applicato con il tunneling attivo.</string>
     <string name="player_no_offset">Nessuno scostamento</string>
     <string name="player_subtitles_later">Sottotitoli visualizzati più tardi</string>
     <string name="player_subtitles_earlier">Sottotitoli visualizzati prima</string>
@@ -304,6 +305,8 @@
     <string name="player_sleep_timer_screen_off_unavailable">Questo dispositivo non consente alle app di spegnere lo schermo.</string>
     <string name="player_pip_expand">Ingrandisci</string>
     <string name="player_error_cast_unsupported">Il dispositivo su cui stai trasmettendo non può riprodurre questo flusso. Molti canali live usano un formato che non supporta: riproducilo sul telefono.</string>
+    <string name="player_error_cast_connection_lost">Connessione persa con il dispositivo su cui stai trasmettendo. Verifica che sia acceso e sulla stessa rete Wi-Fi, poi riprova.</string>
+    <string name="player_error_file_gone">Questo file non è più sul server. Potrebbe essere stato spostato o eliminato.</string>
     <string name="player_cast_playing_on">In riproduzione su <xliff:g id="device">%1$s</xliff:g></string>
     <string name="multiview_button">Multivista</string>
     <string name="multiview_add_channel">Aggiungi canale</string>
@@ -337,4 +340,35 @@
     <string name="player_trailer_open_youtube">Apri in YouTube</string>
     <string name="player_lock_screen">Blocca schermo</string>
     <string name="player_hold_to_unlock">Tieni premuto per sbloccare</string>
+    <string name="player_skip_intro">Salta intro</string>
+    <string name="player_skip_recap">Salta riassunto</string>
+    <string name="player_skip_credits">Salta titoli</string>
+    <string name="player_skip_preview">Salta anteprima</string>
+    <string name="player_skipped_intro">Intro saltata</string>
+    <string name="player_skipped_recap">Riassunto saltato</string>
+    <string name="player_skipped_credits">Titoli saltati</string>
+    <string name="player_skipped_preview">Anteprima saltata</string>
+    <string name="player_watch_credits">Guarda i titoli</string>
+    <string name="player_keep_credits">Premi un tasto qualsiasi per guardare i titoli</string>
+    <string name="player_keep_credits_mobile">Tocca per guardare i titoli</string>
+    <string name="player_rotate_screen">Ruota lo schermo</string>
+    <string name="audio_lyrics">Testo</string>
+    <string name="audio_up_next">In coda</string>
+    <string name="audio_no_lyrics">Testo non disponibile</string>
+    <string name="audio_online_lyrics">Cerca testi online</string>
+    <string name="audio_online_covers">Cerca copertine degli album online</string>
+    <string name="audio_back_keeps_playing">Continua la musica con Indietro</string>
+    <string name="audio_back_keeps_playing_description">Attivo: Indietro riduce il lettore musicale alla barra in alto e la musica continua. Disattivo: Indietro ferma la musica.</string>
+    <string name="audio_back_keeps_playing_description_mobile">Attivo: Indietro riduce il lettore musicale al mini lettore e la musica continua. Disattivo: Indietro ferma la musica.</string>
+    <string name="audio_shuffle">Riproduzione casuale</string>
+    <string name="audio_repeat">Ripeti</string>
+    <string name="audio_repeat_all">Ripeti tutto</string>
+    <string name="audio_repeat_one">Ripeti brano</string>
+    <string name="audio_source_file">Testo: file</string>
+    <string name="audio_source_online">Testo: LRCLIB</string>
+    <string name="audio_minimize">Riduci</string>
+    <string name="audio_lyrics_synced">Testo sincronizzato</string>
+    <string name="audio_album">Album</string>
+    <string name="audio_track">Brano</string>
+    <string name="audio_file">File</string>
 </resources>

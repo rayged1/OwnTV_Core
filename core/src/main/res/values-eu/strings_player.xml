@@ -68,6 +68,7 @@
     <string name="player_image_track"><xliff:g id="label">%1$s</xliff:g> · irudia</string>
     <string name="player_av_sync">A/B sinkronizazioa</string>
     <string name="player_av_sync_remember">Gogoratu atzerapen hau</string>
+    <string name="player_av_sync_tunneled">Tunela aktibo dagoenean ez da <xliff:g id="delay">%1$s</xliff:g> audio-atzerapena aplikatzen.</string>
     <string name="player_no_offset">Desplazamendurik ez</string>
     <string name="player_subtitles_later">Azpitituluak geroago erakusten dira</string>
     <string name="player_subtitles_earlier">Azpitituluak lehenago erakusten dira</string>
@@ -294,6 +295,8 @@
     <string name="player_sleep_timer_screen_off_unavailable">Gailu honek ez die aplikazioei pantaila itzaltzen uzten.</string>
     <string name="player_pip_expand">Zabaldu</string>
     <string name="player_error_cast_unsupported">Igortzen ari zaren gailuak ezin du jario hau erreproduzitu. Zuzeneko kanal askok ez duen formatu bat erabiltzen dute — erreproduzitu zure telefonoan.</string>
+    <string name="player_error_cast_connection_lost">Igortzen ari zaren gailuarekiko konexioa galdu da. Egiaztatu piztuta eta Wi-Fi sare berean dagoela, eta saiatu berriro.</string>
+    <string name="player_error_file_gone">Fitxategi hau ez dago jada zerbitzarian. Baliteke lekuz aldatu edo ezabatu izana.</string>
     <string name="player_cast_playing_on"><xliff:g id="device">%1$s</xliff:g> gailuan erreproduzitzen</string>
     <string name="multiview_button">Multiview</string>
     <string name="multiview_add_channel">Gehitu kanala</string>
@@ -328,4 +331,35 @@
     <string name="player_trailer_open_youtube">Ireki YouTuben</string>
     <string name="player_lock_screen">Blokeatu pantaila</string>
     <string name="player_hold_to_unlock">Eutsi sakatuta desblokeatzeko</string>
+    <string name="player_skip_intro">Saltatu sarrera</string>
+    <string name="player_skip_recap">Saltatu laburpena</string>
+    <string name="player_skip_credits">Saltatu kredituak</string>
+    <string name="player_skip_preview">Saltatu aurrerapena</string>
+    <string name="player_skipped_intro">Sarrera saltatu da</string>
+    <string name="player_skipped_recap">Laburpena saltatu da</string>
+    <string name="player_skipped_credits">Kredituak saltatu dira</string>
+    <string name="player_skipped_preview">Aurrerapena saltatu da</string>
+    <string name="player_watch_credits">Ikusi kredituak</string>
+    <string name="player_keep_credits">Sakatu edozein tekla kredituak ikusteko</string>
+    <string name="player_keep_credits_mobile">Sakatu kredituak ikusteko</string>
+    <string name="player_rotate_screen">Biratu pantaila</string>
+    <string name="audio_lyrics">Abestiaren hitzak</string>
+    <string name="audio_up_next">Hurrengoa</string>
+    <string name="audio_no_lyrics">Ez dago abestiaren hitzik</string>
+    <string name="audio_online_lyrics">Bilatu abestien hitzak sarean</string>
+    <string name="audio_online_covers">Bilatu albumen azalak sarean</string>
+    <string name="audio_back_keeps_playing">Jarraitu musika Atzera sakatzean</string>
+    <string name="audio_back_keeps_playing_description">Aktibatuta: Atzera sakatzean musika-erreproduzitzailea goiko barrara txikitzen da eta musikak jarraitzen du. Desaktibatuta: Atzera sakatzean musika gelditzen da.</string>
+    <string name="audio_back_keeps_playing_description_mobile">Aktibatuta: Atzera sakatzean musika-erreproduzitzailea mini-erreproduzitzailera txikitzen da eta musikak jarraitzen du. Desaktibatuta: Atzera sakatzean musika gelditzen da.</string>
+    <string name="audio_shuffle">Ausazko ordena</string>
+    <string name="audio_repeat">Errepikatu</string>
+    <string name="audio_repeat_all">Errepikatu guztiak</string>
+    <string name="audio_repeat_one">Errepikatu bat</string>
+    <string name="audio_source_file">Hitzak: fitxategia</string>
+    <string name="audio_source_online">Hitzak: LRCLIB</string>
+    <string name="audio_minimize">Minimizatu</string>
+    <string name="audio_lyrics_synced">Hitz sinkronizatuak</string>
+    <string name="audio_album">Albuma</string>
+    <string name="audio_track">Pista</string>
+    <string name="audio_file">Fitxategia</string>
 </resources>

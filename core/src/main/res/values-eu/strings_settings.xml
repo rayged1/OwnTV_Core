@@ -113,6 +113,8 @@
     <string name="settings_remote_action_page_last">Orrikatu azken elementuetarantz</string>
     <string name="settings_remote_action_jump_first">Saltatu lehen elementura</string>
     <string name="settings_remote_action_jump_last">Saltatu azken elementura</string>
+    <string name="settings_remote_action_toggle_favorite">Gehitu gogokoetara edo kendu</string>
+    <string name="settings_remote_action_record_or_download">Grabatu edo deskargatu</string>
     <string name="settings_large_skips_warning">Salto handiek zerrenda laburrak gainditzen dituzte eta eten-etenka senti daitezke gama baxuko telebistetan.</string>
     <string name="settings_weather">Eguraldia</string>
     <string name="settings_show_weather">Erakutsi eguraldia</string>
@@ -138,6 +140,7 @@
     <string name="settings_allowance_minute">Minutua</string>
     <string name="settings_allowance_hour">Ordua</string>
     <string name="settings_allowance_day">Eguna</string>
+    <string name="settings_allowance_unlimited">Eguneko mugarik ez</string>
     <plurals name="settings_allowance_value">
         <item quantity="one"><xliff:g id="remaining">%1$d</xliff:g> / <xliff:g id="limit">%2$d</xliff:g> geratzen da</item>
         <item quantity="other"><xliff:g id="remaining">%1$d</xliff:g> / <xliff:g id="limit">%2$d</xliff:g> geratzen dira</item>
@@ -210,6 +213,7 @@
     <string name="settings_line_zoom">Formatua eta zooma erreprodukzioa hasten denean</string>
     <string name="settings_line_saved_zoom">Erreproduzigailuan aldatu duzun zooma</string>
     <string name="settings_line_films_only">Filmetarako soilik</string>
+    <string name="settings_line_free_frame_timing">ExoPlayer-ek eten egiten badu baina mpv-k ez</string>
     <string name="settings_line_volume">100%% gainetik jario isilak anplifikatzen dira</string>
     <string name="settings_line_saved_volume">Erreproduzigailuan aldatu duzun bolumena</string>
     <string name="settings_line_surround">5.1 eta 7.1 telebistak jasotzen dituen bezala</string>
@@ -308,7 +312,7 @@
     <string name="settings_mini_player_root_description">Ainguratutako mini erreproduzigailuaren tamaina eta kokalekua</string>
     <string name="settings_pip_on_leave">Irudi-barruko irudia aplikaziotik irtetean</string>
     <string name="settings_pip_on_leave_description">Bideoak leiho txiki batean jarraitzen du Hasiera sakatzean</string>
-    <string name="settings_prefer_sdr_description">Jario batek SDR eta HDR irudiak eskaintzen dituenean, SDR irudia erreproduzitzen da: HDRa margul edo ilunegi ikusten den telebistetarako. HDR soilik duen jarioa HDR geratzen da. ExoPlayer soilik.</string>
+    <string name="settings_prefer_sdr_description">Jario batek SDR eta HDR irudiak eskaintzen dituenean, SDR irudia erreproduzitzen da: HDRa margul edo ilunegi ikusten den telebistetarako. HDR soilik duen jarioa HDR geratzen da. ExoPlayer eta mpv erreproduzitzaileekin dabil.</string>
     <string name="settings_auto_frame_rate_films">Fotograma-maiztasun automatikoa filmetarako eta telesailetarako</string>
     <string name="settings_auto_frame_rate_films_description">Egokitu telebistaren freskatze-maiztasuna filmari edo atalari (24/25/50/60 fps) pantaila osoan, eta lehengoratu irtetean.</string>
     <string name="settings_auto_frame_rate_live">Fotograma-maiztasun automatikoa Zuzeneko telebistarako</string>
@@ -317,6 +321,8 @@
     <string name="settings_afr_pause_description">Filmetarako soilik. Telebistak pantaila-modu berri batera berriro sinkronizatu behar duenean, filmak hainbeste itxaroten du hasiera pantaila beltzean galdu ez dadin. Aldaketa leunak ez du inoiz pausatzen.</string>
     <string name="settings_afr_resolution">Parekatu bereizmena</string>
     <string name="settings_afr_resolution_description">Filmetarako soilik. Pantaila-modua filmerako aldatzen denean, telebistak bere bereizmenera ere aldatzen du — 1080p HD film baterako 4K telebistan — inoiz hasierako bereizmena baino altuagora. Desaktibatuta, bereizmena ukitu gabe uzten da eta telebistak eskalatzen du, normalean irudi hobea ematen duena.</string>
+    <string name="settings_free_frame_timing">Fotograma-denbora librea</string>
+    <string name="settings_free_frame_timing_description">ExoPlayer-en etenka baina mpv-n arin ikusten diren irudietarako. ExoPlayer-ek normalean fotograma bakoitza Android-ek pantailarako adierazten duen freskatze-maiztasunarekin lerrokatzen du. Telebista batzuek beste maiztasun batean erakusten dute bideoa — 50 Hz, Android-ek 60 Hz adierazten duen bitartean — eta han fotogramak denbora desberdinetan geratzen dira pantailan, mugimendua etenka joan dadin. Aktibatuta: ExoPlayer-ek fotograma bakoitza bere unean erakusten du. Ezer aldatzen ez bada, utzi desaktibatuta. Hurrengo kate edo filmetik aurrera aplikatzen da.</string>
     <string name="settings_auto_frame_rate_warning_suffix">Ez da gomendagarria telebista honetan: Android 12 baino lehenagoko bertsioetan maiztasuna ezin da leun aldatu.</string>
     <string name="settings_auto_frame_rate_warning_title">Ez da gomendagarria telebista honetan</string>
     <string name="settings_auto_frame_rate_warning_title_mobile">Ez da gomendagarria gailu honetan</string>
@@ -544,9 +550,9 @@
     <string name="settings_reset_saved_volume_confirm">Berrezarri gordetako bolumena?</string>
     <string name="settings_reset_saved_volume_confirm_description">Kanal, film eta atal guztiak bolumen lehenetsira itzultzen dira. Gordetako zoom-ezarpenak mantentzen dira. Banakako bat berriro ezar dezakezu edonoiz erreproduzigailutik.</string>
     <string name="settings_reset_saved_audio_delay">Berrezarri gordetako audio-sinkronizazioa</string>
-    <string name="settings_reset_saved_audio_delay_description">Erreproduzigailuan \'Gogoratu atzerapen hau\' aukeratzeak audio-sinkronizazioa gordetzen du kanal, film edo atal horretarako. Berrezartzeak dena goiko ezarpena berriro jarraitzera behartzen du.</string>
+    <string name="settings_reset_saved_audio_delay_description">Profil guztiek partekatua. Erreproduzigailuan \'Gogoratu atzerapen hau\' aukeratzeak audio-sinkronizazioa gordetzen du kanal, film edo atal horretarako. Berrezartzeak dena goiko ezarpena berriro jarraitzera behartzen du.</string>
     <string name="settings_reset_saved_audio_delay_confirm">Berrezarri gordetako audio-sinkronizazioa?</string>
-    <string name="settings_reset_saved_audio_delay_confirm_description">Kanal, film eta atal guztiak goiko audio-sinkronizaziora itzultzen dira. Gordetako zoom- eta bolumen-ezarpenak mantentzen dira. Banakako bat berriro ezar dezakezu edonoiz erreproduzigailutik.</string>
+    <string name="settings_reset_saved_audio_delay_confirm_description">Profil guztiek partekatua. Kanal, film eta atal guztiak goiko audio-sinkronizaziora itzultzen dira. Gordetako zoom- eta bolumen-ezarpenak mantentzen dira. Banakako bat berriro ezar dezakezu edonoiz erreproduzigailutik.</string>
     <string name="settings_seek_step">Bilaketa-urratsa</string>
     <string name="settings_seek_step_description">Film edo atal batean atzeratzeak eta aurreratzeak zenbat egiten duen salto.</string>
     <string name="settings_vod_buffer">Filmen bufferra</string>
@@ -579,7 +585,7 @@
     <string name="settings_audio_output_speaker">Bozgorailu integratuak</string>
     <string name="settings_audio_output_other">Entzungailuak edo USB</string>
     <string name="settings_line_output_audio_delay">Uneko irteerarako atzerapen gehigarria</string>
-    <string name="settings_line_saved_audio_sync">Erreproduzigailuan gogoratu dituzun atzerapenak</string>
+    <string name="settings_line_saved_audio_sync">Profil guztiek partekatua</string>
     <string name="settings_line_audio_lang">Pista hau erreproduzitzen du jarioak daukanean</string>
     <string name="settings_line_sub_lang">Aktibatu azpitituluak hizkuntza honetan</string>
     <string name="settings_line_sub_style">Tamaina, kolorea, kokalekua, atzealdea</string>
@@ -612,7 +618,7 @@
     <string name="settings_line_measured_stats">Zuzeneko fps, bitrate eta galdutako fotogramak</string>
     <string name="settings_line_logging">Trazu osoa akats-txostenetarako</string>
     <string name="settings_help_profiles">Ikusle bakoitzak bere gogokoak, ikusitakoen historia, jarraitzeko puntuak eta Hasierako errenkadak mantentzen ditu. Haurren moduak baimentzen dituzun kategoriak soilik erakusten ditu; PIN batek besteek profila ireki ez dezaten eragozten du.</string>
-    <string name="settings_help_playlists">Gehitu erreprodukzio-zerrenda bat esteka, Xtream saio-hasiera, Stalker ataria edo fitxategi batetik, birsinkronizatu bat, edo kendu.</string>
+    <string name="settings_help_playlists">Gehitu erreprodukzio-zerrenda bat esteka, Xtream saio-hasiera, Stalker ataria, Jellyfin zerbitzaria edo fitxategi batetik, birsinkronizatu bat, edo kendu.</string>
     <string name="settings_help_epg_sources">Gehitu XMLTV gida-jario bat bere estekaren bidez, freskatu, edo kendu. Jarioek Telebista-gida eta Zuzeneko telebistako programa-lerroak betetzen dituzte.</string>
     <string name="settings_help_guide_days">Gidak zenbat egunetako programak gordetzen dituen aurrera. Egun gutxiagok gida-freskatzeak azkarragoak eta datu-basea txikiagoa egiten ditu.</string>
     <string name="settings_live_tv">Zuzeneko telebista</string>
@@ -1098,7 +1104,7 @@
     <string name="settings_move_category_keep">Mantendu “<xliff:g id="name">%1$s</xliff:g>” kategorian ere</string>
     <string name="settings_move_category_action">Mugitu</string>
     <string name="settings_dns_description">Erabili DNS zerbitzari pertsonalizatu bat domeinu-bilaketetarako</string>
-    <string name="settings_dns_toggle_description">Ebatzi OwnTVren domeinu-bilaketa guztiak DNS zerbitzari pertsonalizatu baten bidez.</string>
+    <string name="settings_dns_toggle_description">Erabili DNS pertsonalizatua OwnTV eta ExoPlayer aplikazioetan. mpv-k sistemaren DNSa erabiltzen du.</string>
     <string name="settings_dns_use_custom">Erabili DNS pertsonalizatua</string>
     <string name="settings_dns_server_missing">DNS pertsonalizatua gaituta dago baina ez da zerbitzaririk konfiguratu. Idatzi zerbitzari-helbide bat eta hautatu Gorde, edo desaktibatu hau.</string>
     <string name="settings_dns_server">DNS zerbitzaria</string>
@@ -1240,6 +1246,16 @@
     <string name="settings_data_saver">Datu-aurrezlea</string>
     <string name="settings_data_saver_description">Ez egin streaming datu mugikorrekin</string>
     <string name="settings_gesture_sensitivity">Keinuen sentikortasuna</string>
+    <string name="settings_swipe_sideways_live">Irristatu ezkerrera edo eskuinera zuzeneko telebistan</string>
+    <string name="settings_swipe_sideways_live_description">Atzera egin Berrikusi atalean, edo aldatu aurreko edo hurrengo kanalera</string>
+    <string name="settings_swipe_sideways_seek">Atzeratu eta aurreratu</string>
+    <string name="settings_swipe_sideways_channel">Aurreko edo hurrengo kanala</string>
+    <string name="settings_swipe_down">Irristatu behera</string>
+    <string name="settings_swipe_down_description">Txikitu erreproduzigailua, edo ireki kanal-zerrenda zuzeneko telebistan</string>
+    <string name="settings_swipe_down_mini_player">Mini erreproduzigailua</string>
+    <string name="settings_swipe_down_channels">Kanal-zerrenda</string>
+    <string name="settings_swipe_levels">Distira eta bolumena irristatuz</string>
+    <string name="settings_swipe_levels_description">Irristatu ezkerreko ertzean distirarako eta eskuinekoan bolumenerako</string>
     <string name="settings_downloads_wifi_only">Deskargatu Wi-Fi bidez soilik</string>
     <string name="settings_downloads_wifi_only_description">Itxaron Wi-Fi sarera datu mugikorrak erabili beharrean</string>
     <string name="settings_mini_player_style_description">Erreprodukzioak arakatzen zaren bitartean nola jarraitzen zaituen</string>
@@ -1564,7 +1580,7 @@
     </plurals>
     <string name="settings_catchup_timezone_label">Ordu-zona</string>
     <string name="settings_help_add_from_phone_mobile">Ireki helbidea edo eskaneatu kodea Wi-Fi bereko edozein gailuren arakatzailean —ordenagailua, tableta edo telebista—, bete han zure erreprodukzio-zerrenda eta bidali hona. Telefonoan URL bat idaztea baino askoz azkarragoa.</string>
-    <string name="settings_line_add_type_here_mobile">Xtream, M3U edo Stalker</string>
+    <string name="settings_line_add_type_here_mobile">Xtream, M3U, Stalker edo Jellyfin</string>
     <string name="setup_local_file_hint_mobile">.m3u edo .m3u8 telefono honetan</string>
     <plurals name="settings_sources_count">
         <item quantity="one">Iturburu <xliff:g id="count">%1$d</xliff:g></item>
@@ -1578,7 +1594,7 @@
     </plurals>
     <string name="settings_customize_hold_note_mobile">Eutsi sakatuta errenkada bat: Aldatu izena · Mugitu · Ezkutatu · edo hasi tarte bat asko batera aldatzeko.</string>
     <string name="settings_line_quick_channel_numbers_mobile">Idatzi zenbaki bat katea aldatzeko</string>
-    <string name="settings_line_playlists_mobile">Gehitu, berriro sinkronizatu edo kendu M3U / Xtream / Stalker</string>
+    <string name="settings_line_playlists_mobile">Gehitu, berriro sinkronizatu edo kendu M3U / Xtream / Stalker / Jellyfin</string>
     <string name="settings_line_accent_mobile">Botoiak, nabarmentzeak eta barrak koloreztatzen ditu nonahi</string>
     <string name="settings_line_glass_bg_mobile">Barra eta panel izoztuak, atzeko irudia</string>
     <string name="settings_line_popup_size_mobile">Eskalatu panelak eta menuak testua aldatu gabe</string>
@@ -1746,9 +1762,8 @@
     </plurals>
     <string name="settings_line_add_from_phone">Bete formularioa beste gailu bateko nabigatzailean</string>
     <string name="settings_add_type_here">Idatzi hemen</string>
-    <string name="settings_line_add_type_here">Xtream, M3U edo Stalker urrutiko aginteaz</string>
+    <string name="settings_line_add_type_here">Xtream, M3U, Stalker edo Jellyfin urrutiko aginteaz</string>
     <string name="settings_help_add_from_phone">Ireki helbidea edo eskaneatu kodea Wi-Fi sare berean dagoen edozein gailutako nabigatzailean — telefono bat, ordenagailu bat edo beste telebista bat — bete zure erreprodukzio-zerrenda han eta bidali hona. Askoz azkarragoa da URL bat urrutiko agintearekin idaztea baino.</string>
-    <string name="settings_help_add_type_here">Idatzi Xtream saio-hasiera bat, M3U helbide bat edo Stalker ataria urrutiko agintearekin, eta gero hasi inportazioa panelean.</string>
     <string name="settings_remote_waiting">Beste gailuaren zain</string>
     <string name="settings_remote_nothing_yet">Oraindik ez da ezer jaso</string>
     <string name="settings_remote_new_pin">PIN berria</string>
@@ -1760,7 +1775,7 @@
     <string name="settings_help_edit_from_phone">Erreprodukzio-zerrenda hau Wi-Fi sare bereko telefono, tableta edo ordenagailu bateko arakatzailean irekitzen du. Pasahitzak, MAC helbideak eta M3U zerrenden helbideak ez dira inoiz han erakusten: utzi hutsik gordetzeko. Bidaltzen duzunak pantaila hau betetzen du, eta ez da ezer aldatzen Gorde sakatu arte.</string>
     <string name="settings_key_stop_back">Gelditu eta itzuli</string>
     <string name="settings_source_type">Mota</string>
-    <string name="settings_line_source_type">Xtream, M3U edo Stalker ataria</string>
+    <string name="settings_line_source_type">Xtream, M3U, Stalker ataria, Jellyfin, WebDAV edo SMB</string>
     <string name="settings_choose_local_file">Aukeratu tokiko fitxategi bat…</string>
     <string name="settings_line_local_file">.m3u edo .m3u8 telebista honetan</string>
     <string name="settings_form_optional">Aukerakoa</string>
@@ -1779,4 +1794,35 @@
     <string name="settings_bg_picture">Irudia</string>
     <string name="settings_bg_plain">Arrunta</string>
     <string name="settings_line_bg_picture_none">Aukeratu irudi bat telebista honetatik edo Urrutikoaz</string>
+    <string name="settings_skip_group">Saltatu sarrera eta kredituak</string>
+    <string name="settings_skip_intro">Sarrera</string>
+    <string name="settings_skip_recap">Laburpena</string>
+    <string name="settings_skip_credits">Amaierako kredituak</string>
+    <string name="settings_skip_preview">Aurrerapena</string>
+    <string name="settings_line_skip_part">Desaktibatuta, botoi bat edo automatikoki saltatu</string>
+    <string name="settings_skip_part_description">Zati hau erreproduzitzean zer gertatzen den. Denborak TheIntroDBtik datoz, ikusleek partekatuak, film eta serieen xehetasunekin lotutako film eta ataletarako.</string>
+    <string name="settings_skip_mode_button">Erakutsi botoi bat</string>
+    <string name="settings_skip_mode_auto">Saltatu automatikoki</string>
+    <string name="settings_skip_button_show">Saltatzeko botoia</string>
+    <string name="settings_line_skip_button_show">Zenbat denbora geratzen den botoia pantailan</string>
+    <string name="settings_skip_button_start">Lehen 10 segundoak</string>
+    <string name="settings_skip_button_start_30">Lehen 30 segundoak</string>
+    <string name="settings_skip_button_whole">Zati osoa</string>
+    <string name="settings_theintrodb_account">TheIntroDB kontua</string>
+    <string name="settings_line_theintrodb">Kontsulta gehiagorako aukerako gakoa</string>
+    <string name="settings_theintrodb_api_key">TheIntroDB API gakoa</string>
+    <string name="settings_theintrodb_key_steps">Ez da beharrezkoa: denborek gakorik gabe funtzionatzen dute. Zurea erabiltzeko, hasi saioa theintrodb.org gunean, ireki «Docs» eta kopiatu «Your API Key».</string>
+    <string name="settings_theintrodb_check">Egiaztatu gakoa</string>
+    <string name="settings_theintrodb_connected">Konektatuta · bidalketak: <xliff:g id="count">%1$d</xliff:g></string>
+    <string name="settings_theintrodb_no_key">Gakorik ez · sare honen doako kuota</string>
+    <string name="settings_theintrodb_invalid">Gakoa ez da onartu</string>
+    <string name="settings_theintrodb_unreachable">Ezin izan da TheIntroDBra iritsi</string>
+    <string name="settings_theintrodb_key_received">TheIntroDB gakoa jaso da</string>
+    <string name="settings_theintrodb_attribution">Saltatzeko denborak TheIntroDBk eta bere komunitateak ematen dituzte. Produktu hau ez du TheIntroDBk babesten.</string>
+    <string name="settings_heading_metadata">Metadatuak</string>
+    <string name="settings_tmdb">TMDB</string>
+    <string name="settings_theintrodb">TheIntroDB</string>
+    <string name="settings_theintrodb_root_description">Saltatu sarrera, laburpena eta kredituak</string>
+    <string name="settings_theintrodb_contribute">TheIntroDBk ez ditu film eta serie guztiak: ikusleek gehitzen dituzte denborak. Bat falta bada, zuk zeuk gehi dezakezu: hasi saioa theintrodb.org gunean eta bidali denborak, eta denek izango dute saltatzeko botoia.</string>
+    <string name="settings_verify_mpv_certificates">Egiaztatu ziurtagiriak mpv-n</string>
 </resources>

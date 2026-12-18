@@ -49,6 +49,8 @@ class SeriesRepository(
     private val userData: tv.own.owntv.core.backup.UserDataResolver,
     private val stalkerClient: StalkerClient,
     private val stalkerAuth: StalkerAuthManager,
+    private val jellyfinEpisodes: tv.own.owntv.core.jellyfin.JellyfinEpisodes,
+    private val jellyfinProgress: tv.own.owntv.core.jellyfin.JellyfinProgress,
 ) {
     /**
      * Returns true if episodes are available (cached or freshly fetched). Xtream + Stalker.
@@ -64,6 +66,20 @@ class SeriesRepository(
         val hasCache = cachedCount > 0
         val stored = if (hasCache) EpisodeLoad.Ready else EpisodeLoad.Empty
         val source = sourceDao.getById(series.sourceId) ?: return@withContext stored
+        if (source.type == SourceType.JELLYFIN) {
+            // Opening a show brings its resume points from the server, even when its episodes are fresh.
+            jellyfinProgress.refreshTitle(tv.own.owntv.core.model.MediaType.SERIES, series.id)
+            val syncedAt = seriesDao.getSeriesById(series.id)?.episodesSyncedAt ?: series.episodesSyncedAt
+            if (!shouldRefreshEpisodes(cachedCount, syncedAt, System.currentTimeMillis())) return@withContext stored
+            return@withContext try {
+                jellyfinEpisodes.refresh(source, series)
+                if (seriesDao.episodeCount(series.id) > 0) EpisodeLoad.Ready else EpisodeLoad.Empty
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                if (hasCache) EpisodeLoad.Ready else EpisodeLoad.Failed(episodeLoadFailure(e))
+            }
+        }
 
         // M3U is not affected and deliberately doesn't take this path: its episodes come from
         // the playlist during the sync itself, and `M3uSyncer.flushSeries` folds the episode list
@@ -95,6 +111,19 @@ class SeriesRepository(
         if (fetched.isNullOrEmpty()) return@withContext stored
         applyEpisodes(series.id, fetched)
         EpisodeLoad.Ready
+    }
+
+    /**
+     * Loads the episodes of the shows that synced history or resume records are waiting on (see
+     * [tv.own.owntv.core.backup.UserDataResolver.showsWithPendingEpisodes]); each load resolves the
+     * records as it lands. One show at a time and a handful at most: this runs after a sync from
+     * another device, and a provider is not asked for a whole library on its behalf.
+     */
+    suspend fun loadEpisodesForPendingRecords() {
+        for (id in userData.showsWithPendingEpisodes(MAX_PENDING_SHOWS)) {
+            val show = seriesDao.getSeriesById(id) ?: continue
+            loadEpisodes(show)
+        }
     }
 
     /**
@@ -294,6 +323,9 @@ class SeriesRepository(
 
     private companion object {
         const val TAG = "SeriesRepository"
+
+        /** Shows loaded after one sync for the records waiting on them. */
+        const val MAX_PENDING_SHOWS = 8
 
         /** Safety cap on season paging (a show never has hundreds of season pages). */
         const val MAX_SEASON_PAGES = 20

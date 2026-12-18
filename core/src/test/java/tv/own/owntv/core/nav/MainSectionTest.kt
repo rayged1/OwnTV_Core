@@ -20,7 +20,15 @@ class MainSectionTest {
         for (live in listOf(false, true)) for (movies in listOf(false, true)) for (series in listOf(false, true)) {
             assertTrue(MainSection.SPORTS in MainSection.dynamicVisible(live, movies, series))
         }
-        assertEquals(setOf(MainSection.HOME, MainSection.SPORTS), MainSection.dynamicVisible(false, false, false))
+        assertEquals(setOf(MainSection.HOME, MainSection.SPORTS, MainSection.FILES), MainSection.dynamicVisible(false, false, false))
+    }
+
+    @Test
+    fun `files follows downloads and is independent of playlist contents`() {
+        val order = MainSection.browseOrder
+        assertEquals(order.indexOf(MainSection.DOWNLOADS) + 1, order.indexOf(MainSection.FILES))
+        assertTrue(MainSection.FILES in MainSection.dynamicVisible(false, false, false))
+        assertFalse(MainSection.FILES in MainSection.staticVisible(setOf("FILES")))
     }
 
     @Test

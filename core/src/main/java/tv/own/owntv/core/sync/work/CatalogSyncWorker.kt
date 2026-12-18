@@ -58,6 +58,12 @@ class CatalogSyncWorker(
             Log.w(TAG, "Source $sourceId not found — skipping ($reason)")
             return Result.failure()
         }
+        // A playlist on the internet waits for it; a Jellyfin server may be on the home network and
+        // syncs on any network (WorkManager restarts this later if the wait outlives the job's limit).
+        if (source.type != tv.own.owntv.core.model.SourceType.JELLYFIN && !connectivity.isOnlineNow()) {
+            Log.i(TAG, "sync waiting for the internet sourceId=$sourceId")
+            connectivity.isOnline.first { it }
+        }
         // An automatic refresh never runs under a film or channel: it waits until playback stops
         // (WorkManager restarts it later if the wait outlives the job's time limit).
         if (reason == tv.own.owntv.core.sync.AutoRefresh.REASON && watchSession.watching.value.isNotEmpty()) {

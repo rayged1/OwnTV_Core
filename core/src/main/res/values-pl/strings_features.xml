@@ -11,6 +11,8 @@
     <string name="profiles_kids_description">Uproszczone, bezpieczne przeglądanie</string>
     <string name="profiles_allow_downloads">Zezwalaj na pobieranie</string>
     <string name="profiles_allow_downloads_description">Wyłączenie ukrywa wszystkie przyciski pobierania w tym profilu</string>
+    <string name="profiles_save_history">Zapisuj historię oglądania</string>
+    <string name="profiles_save_history_description">Wyłączenie sprawia, że to, co ogląda ten profil, nie trafia do Historii ani do Oglądaj dalej. Miejsca wznowienia są nadal zapisywane</string>
     <string name="profiles_remove_pin">Usuń blokadę PIN</string>
     <string name="profiles_no_pin">Ten profil otwiera się bez PIN-u</string>
     <string name="profiles_change_pin">Zmień PIN (puste pole = bez zmian)</string>
@@ -239,6 +241,7 @@
     <string name="recording_scheduled_for">Nagra <xliff:g id="time">%1$s</xliff:g></string>
     <string name="recording_badge">REC</string>
     <string name="recording_pill_line">Nagrywanie: <xliff:g id="title">%1$s</xliff:g></string>
+    <string name="recording_stopped_named">Zatrzymano nagrywanie: <xliff:g id="title">%1$s</xliff:g></string>
     <string name="recording_pill_line_locked">Nagrywanie z zablokowanej kategorii</string>
     <string name="recording_clash_with">Koliduje z <xliff:g id="programme">%1$s</xliff:g></string>
     <string name="recording_settings_group">Nagrywanie</string>

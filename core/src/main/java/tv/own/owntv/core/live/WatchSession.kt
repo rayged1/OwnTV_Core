@@ -5,6 +5,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.update
 
 /**
  * Which playlist the user is watching right now, so background work can step out of its way.
@@ -41,13 +42,13 @@ class WatchSession {
     /** The user started watching something from [sourceId]. Safe to call twice. */
     fun open(sourceId: Long) {
         if (sourceId < 0) return
-        _watching.value = _watching.value + sourceId
+        _watching.update { it + sourceId }
         Log.i(TAG, "watch open sourceId=$sourceId watching=${_watching.value}")
     }
 
     /** Playback of [sourceId] stopped. Safe to call for a session that was never opened. */
     fun close(sourceId: Long) {
-        _watching.value = _watching.value - sourceId
+        _watching.update { it - sourceId }
         Log.i(TAG, "watch close sourceId=$sourceId watching=${_watching.value}")
     }
 

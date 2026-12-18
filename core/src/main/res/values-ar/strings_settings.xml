@@ -113,6 +113,8 @@
     <string name="settings_remote_action_page_last">التنقل نحو العناصر الأخيرة</string>
     <string name="settings_remote_action_jump_first">الانتقال إلى أول عنصر</string>
     <string name="settings_remote_action_jump_last">الانتقال إلى آخر عنصر</string>
+    <string name="settings_remote_action_toggle_favorite">إضافة إلى المفضّلة أو إزالتها</string>
+    <string name="settings_remote_action_record_or_download">تسجيل أو تنزيل</string>
     <string name="settings_large_skips_warning">قد تتجاوز قيم التخطي الكبيرة القوائم القصيرة وقد تبدو الحركة متقطعة على أجهزة التلفزيون منخفضة الإمكانات.</string>
     <string name="settings_weather">الطقس</string>
     <string name="settings_show_weather">عرض الطقس</string>
@@ -138,6 +140,7 @@
     <string name="settings_allowance_minute">الدقيقة</string>
     <string name="settings_allowance_hour">الساعة</string>
     <string name="settings_allowance_day">اليوم</string>
+    <string name="settings_allowance_unlimited">بلا حد يومي</string>
     <plurals name="settings_allowance_value">
         <item quantity="zero"><xliff:g id="remaining">%1$d</xliff:g> / <xliff:g id="limit">%2$d</xliff:g> متبقٍ</item>
         <item quantity="one"><xliff:g id="remaining">%1$d</xliff:g> / <xliff:g id="limit">%2$d</xliff:g> متبقٍ</item>
@@ -244,7 +247,7 @@
     <string name="settings_mini_player_root_description">حجم المشغّل المصغّر المُرسى وموضعه</string>
     <string name="settings_pip_on_leave">صورة داخل صورة عند مغادرة التطبيق</string>
     <string name="settings_pip_on_leave_description">يستمر تشغيل الفيديو في نافذة صغيرة عند الضغط على الرئيسية</string>
-    <string name="settings_prefer_sdr_description">عندما يوفّر البث صورة SDR وصورة HDR معًا، تُشغَّل صورة SDR: للتلفاز الذي تبدو فيه صورة HDR باهتة أو داكنة جدًا. البث الذي يوفّر HDR فقط يبقى HDR. مع ExoPlayer فقط.</string>
+    <string name="settings_prefer_sdr_description">عندما يوفّر البث صورة SDR وصورة HDR معًا، تُشغَّل صورة SDR: للتلفاز الذي تبدو فيه صورة HDR باهتة أو داكنة جدًا. البث الذي يوفّر HDR فقط يبقى HDR. يعمل مع ExoPlayer وmpv.</string>
     <string name="settings_auto_frame_rate_films">معدل الإطارات التلقائي للأفلام والمسلسلات</string>
     <string name="settings_auto_frame_rate_films_description">مطابقة معدل تحديث التلفزيون مع الفيلم أو الحلقة (24/25/50/60 إطارًا في الثانية) في وضع ملء الشاشة، واستعادته عند الخروج.</string>
     <string name="settings_auto_frame_rate_live">معدل الإطارات التلقائي للبث التلفزيوني المباشر</string>
@@ -253,6 +256,8 @@
     <string name="settings_afr_pause_description">للأفلام فقط. عندما يحتاج التلفاز إلى إعادة المزامنة مع وضع شاشة جديد، ينتظر الفيلم هذه المدة حتى لا تضيع بدايته في الشاشة السوداء. التبديل السلس لا يوقف التشغيل أبدًا.</string>
     <string name="settings_afr_resolution">مطابقة الدقة</string>
     <string name="settings_afr_resolution_description">للأفلام فقط. عندما يتغير وضع الشاشة لفيلم، ينتقل التلفاز أيضًا إلى دقة الفيلم — 1080p لفيلم HD على تلفاز 4K — دون أن يتجاوز الدقة التي بدأ بها. عند الإيقاف تبقى الدقة كما هي ويتولى التلفاز تكبير الصورة، وهو غالبًا الأفضل.</string>
+    <string name="settings_free_frame_timing">توقيت حر للإطارات</string>
+    <string name="settings_free_frame_timing_description">للصورة التي تبدو متقطعة في ExoPlayer وسلسة في mpv. يضبط ExoPlayer عادةً كل إطار على معدل التحديث الذي يعلنه Android للشاشة. بعض أجهزة التلفاز تعرض الفيديو بمعدل مختلف — 50 هرتز بينما يعلن Android عن 60 هرتز — وفيها تبقى الإطارات على الشاشة لمدد غير متساوية فتتقطع الحركة. عند التشغيل: يعرض ExoPlayer كل إطار في وقته الخاص بدلًا من ذلك. إذا لم يتغير شيء فاتركه متوقفًا. يسري من القناة أو الفيلم التالي.</string>
     <string name="settings_surround_sound">الصوت المحيطي</string>
     <string name="settings_surround_description_mobile">فك ترميز Dolby/DTS إلى صوت محيطي (5.1/7.1) لجهاز استقبال حقيقي يدعم 5.1/7.1 متصل بهذا الجهاز. اتركه متوقفًا للسماعة المدمجة أو سماعات الرأس أو مكبّر صوت استريو — قد يتأخر الصوت متعدد القنوات عن الفيديو. إذا انحرفت المزامنة، فاضبط قليلًا قائمة الصوت في المشغّل ← مزامنة A/V.</string>
     <string name="settings_audio_passthrough">تمرير Dolby وDTS</string>
@@ -477,9 +482,9 @@
     <string name="settings_reset_saved_volume_confirm">إعادة ضبط مستوى الصوت المحفوظ؟</string>
     <string name="settings_reset_saved_volume_confirm_description">تعود كل قناة وكل فيلم وكل حلقة إلى مستوى الصوت الافتراضي. أما إعدادات التكبير المحفوظة فتبقى كما هي. يمكنك دائمًا ضبط عنصر واحد مرة أخرى من المشغّل.</string>
     <string name="settings_reset_saved_audio_delay">إعادة ضبط مزامنة الصوت المحفوظة</string>
-    <string name="settings_reset_saved_audio_delay_description">اختيار «تذكّر هذا التأخير» في المشغّل يحفظ مزامنة الصوت لتلك القناة أو الفيلم أو الحلقة. تعيد إعادة الضبط كل شيء إلى الإعداد أعلاه.</string>
+    <string name="settings_reset_saved_audio_delay_description">مشترك بين جميع الملفات الشخصية. اختيار «تذكّر هذا التأخير» في المشغّل يحفظ مزامنة الصوت لتلك القناة أو الفيلم أو الحلقة. تعيد إعادة الضبط كل شيء إلى الإعداد أعلاه.</string>
     <string name="settings_reset_saved_audio_delay_confirm">إعادة ضبط مزامنة الصوت المحفوظة؟</string>
-    <string name="settings_reset_saved_audio_delay_confirm_description">تعود كل قناة وفيلم وحلقة إلى مزامنة الصوت أعلاه. يتم الاحتفاظ بإعدادات التكبير ومستوى الصوت المحفوظة. يمكنك دائمًا ضبط واحدة منفردة مجددًا من المشغّل.</string>
+    <string name="settings_reset_saved_audio_delay_confirm_description">مشترك بين جميع الملفات الشخصية. تعود كل قناة وفيلم وحلقة إلى مزامنة الصوت أعلاه. يتم الاحتفاظ بإعدادات التكبير ومستوى الصوت المحفوظة. يمكنك دائمًا ضبط واحدة منفردة مجددًا من المشغّل.</string>
     <string name="settings_seek_step">خطوة التقديم</string>
     <string name="settings_seek_step_description">المسافة التي يقفزها التقديم والإرجاع داخل فيلم أو حلقة.</string>
     <string name="settings_vod_buffer">ذاكرة التخزين المؤقت للأفلام</string>
@@ -1071,7 +1076,7 @@
     <string name="settings_move_category_keep">أبقِه أيضًا ضمن «<xliff:g id="name">%1$s</xliff:g>»</string>
     <string name="settings_move_category_action">نقل</string>
     <string name="settings_dns_description">استخدام خادم DNS مخصص لاستعلامات النطاقات</string>
-    <string name="settings_dns_toggle_description">حلّ جميع أسماء النطاقات التي يستعلم عنها OwnTV عبر خادم DNS مخصص.</string>
+    <string name="settings_dns_toggle_description">استخدم DNS مخصصًا لـ OwnTV وExoPlayer. يستخدم mpv خادم DNS الخاص بالنظام.</string>
     <string name="settings_dns_use_custom">استخدام DNS مخصص</string>
     <string name="settings_dns_server_missing">تم تمكين DNS المخصص، ولكن لم تتم تهيئة أي خادم. أدخل عنوان خادم وحدد حفظ، أو أوقف هذا الخيار.</string>
     <string name="settings_dns_server">خادم DNS</string>
@@ -1264,6 +1269,16 @@
     <string name="settings_data_saver">توفير البيانات</string>
     <string name="settings_data_saver_description">عدم البث عبر بيانات الهاتف</string>
     <string name="settings_gesture_sensitivity">حساسية الإيماءات</string>
+    <string name="settings_swipe_sideways_live">التمرير يمينًا أو يسارًا في البث التلفزيوني المباشر</string>
+    <string name="settings_swipe_sideways_live_description">الترجيع عبر مشاهدة البث الفائت، أو الانتقال إلى القناة السابقة أو التالية</string>
+    <string name="settings_swipe_sideways_seek">ترجيع وتقديم سريع</string>
+    <string name="settings_swipe_sideways_channel">القناة السابقة أو التالية</string>
+    <string name="settings_swipe_down">التمرير لأسفل</string>
+    <string name="settings_swipe_down_description">تصغير المشغّل، أو فتح قائمة القنوات في البث التلفزيوني المباشر</string>
+    <string name="settings_swipe_down_mini_player">المشغّل المصغّر</string>
+    <string name="settings_swipe_down_channels">قائمة القنوات</string>
+    <string name="settings_swipe_levels">التمرير للسطوع ومستوى الصوت</string>
+    <string name="settings_swipe_levels_description">مرّر على الحافة اليسرى للسطوع وعلى الحافة اليمنى لمستوى الصوت</string>
     <string name="settings_downloads_wifi_only">التنزيل عبر Wi-Fi فقط</string>
     <string name="settings_downloads_wifi_only_description">انتظار Wi-Fi بدلاً من استخدام بيانات الهاتف</string>
     <string name="settings_mini_player_style_description">كيف يتابعك التشغيل أثناء التنقل</string>
@@ -1608,6 +1623,7 @@
     <string name="settings_line_zoom">الأبعاد والتكبير عند بدء التشغيل</string>
     <string name="settings_line_saved_zoom">التكبير الذي غيّرته في المشغّل</string>
     <string name="settings_line_films_only">للأفلام فقط</string>
+    <string name="settings_line_free_frame_timing">إذا تقطّع ExoPlayer وكان mpv سلسًا</string>
     <string name="settings_line_volume">فوق ‎100%%‎ تُضخَّم البثوث الهادئة</string>
     <string name="settings_line_saved_volume">مستوى الصوت الذي غيّرته في المشغّل</string>
     <string name="settings_line_surround">‏5.1 و7.1 كما يستقبلها التلفاز</string>
@@ -1616,7 +1632,7 @@
     <string name="settings_line_leveling">كل القنوات بنفس الارتفاع</string>
     <string name="settings_line_audio_sync">تقديم الصوت أو تأخيره</string>
     <string name="settings_line_output_audio_delay">تأخير إضافي للمخرج الحالي</string>
-    <string name="settings_line_saved_audio_sync">التأخيرات التي حفظتها في المشغّل</string>
+    <string name="settings_line_saved_audio_sync">مشترك بين جميع الملفات الشخصية</string>
     <string name="settings_line_audio_lang">يشغّل هذا المسار إذا توفر في البث</string>
     <string name="settings_line_sub_lang">تشغيل الترجمة بهذه اللغة</string>
     <string name="settings_line_sub_style">الحجم واللون والموضع والخلفية</string>
@@ -1649,7 +1665,7 @@
     <string name="settings_line_measured_stats">معدل الإطارات ومعدل البت والإطارات المفقودة مباشرة</string>
     <string name="settings_line_logging">سجل كامل لتقارير الأخطاء</string>
     <string name="settings_help_profiles">لكل مشاهد مفضلاته وسجل مشاهدته ونقاط الاستئناف وصفوف الصفحة الرئيسية الخاصة به. يعرض وضع الأطفال الفئات التي تسمح بها فقط، ويمنع رمز PIN أي شخص آخر من فتح الملف الشخصي.</string>
-    <string name="settings_help_playlists">أضف قائمة تشغيل من رابط أو تسجيل دخول Xtream أو بوابة Stalker أو ملف، أو أعد مزامنة إحداها، أو احذفها.</string>
+    <string name="settings_help_playlists">أضف قائمة تشغيل من رابط أو تسجيل دخول Xtream أو بوابة Stalker أو خادم Jellyfin أو ملف، أو أعد مزامنة إحداها، أو احذفها.</string>
     <string name="settings_help_epg_sources">أضف مصدر دليل XMLTV عبر رابطه، أو حدّثه، أو احذفه. تملأ المصادر دليل التلفاز وسطور البرامج في البث المباشر.</string>
     <string name="settings_help_guide_days">عدد أيام البرامج التي يخزنها الدليل مسبقًا. أيام أقل تعني تحديثًا أسرع للدليل وقاعدة بيانات أصغر.</string>
     <string name="settings_help_catchup_timezone">تشغّل المشاهدة الاستدراكية البرامج من أرشيف مزوّدك. يستخدم الوضع التلقائي المنطقة الزمنية التي يعلنها مزوّدك، أو ساعة التلفاز نفسها إن لم يعلن عنها؛ اختر إزاحة UTC ثابتة إذا ظلت المشاهدة تبدأ في وقت خاطئ. ومن هنا أيضًا تختار المشغّل الذي تستخدمه.</string>
@@ -1784,9 +1800,8 @@
     </plurals>
     <string name="settings_line_add_from_phone">املأ النموذج في متصفح جهاز آخر</string>
     <string name="settings_add_type_here">اكتب هنا</string>
-    <string name="settings_line_add_type_here">Xtream أو M3U أو Stalker بجهاز التحكم</string>
+    <string name="settings_line_add_type_here">Xtream أو M3U أو Stalker أو Jellyfin بجهاز التحكم</string>
     <string name="settings_help_add_from_phone">افتح العنوان أو امسح الرمز في متصفح أي جهاز على شبكة Wi-Fi نفسها — هاتف أو حاسوب أو تلفاز آخر — واملأ قائمة التشغيل هناك ثم أرسلها إلى هنا. أسرع بكثير من كتابة عنوان URL بجهاز التحكم.</string>
-    <string name="settings_help_add_type_here">اكتب بيانات دخول Xtream أو عنوان M3U أو بوابة Stalker بجهاز التحكم، ثم ابدأ الاستيراد من اللوحة.</string>
     <string name="settings_remote_waiting">في انتظار الجهاز الآخر</string>
     <string name="settings_remote_nothing_yet">لم يصل شيء بعد</string>
     <string name="settings_remote_new_pin">رمز PIN جديد</string>
@@ -1798,7 +1813,7 @@
     <string name="settings_help_edit_from_phone">يفتح قائمة التشغيل هذه في متصفح على هاتف أو جهاز لوحي أو كمبيوتر على شبكة Wi-Fi نفسها. لا تُعرض هناك أبدًا كلمات المرور وعناوين MAC وعناوين قوائم M3U: اتركها فارغة للاحتفاظ بها. ما ترسله يملأ هذه الشاشة، ولا يتغير شيء حتى تضغط حفظ.</string>
     <string name="settings_key_stop_back">إيقاف والرجوع</string>
     <string name="settings_source_type">النوع</string>
-    <string name="settings_line_source_type">Xtream أو M3U أو بوابة Stalker</string>
+    <string name="settings_line_source_type">Xtream أو M3U أو بوابة Stalker أو Jellyfin أو WebDAV أو SMB</string>
     <string name="settings_choose_local_file">اختيار ملف محلي…</string>
     <string name="settings_line_local_file">‏.m3u أو .m3u8 على هذا التلفاز</string>
     <string name="settings_form_optional">اختياري</string>
@@ -1877,7 +1892,7 @@
     </plurals>
     <string name="settings_catchup_timezone_label">المنطقة الزمنية</string>
     <string name="settings_help_add_from_phone_mobile">افتح العنوان أو امسح الرمز في متصفح أي جهاز على شبكة Wi-Fi نفسها — حاسوب أو جهاز لوحي أو تلفاز — واملأ قائمة التشغيل هناك ثم أرسلها إلى هنا. أسرع بكثير من كتابة عنوان URL على الهاتف.</string>
-    <string name="settings_line_add_type_here_mobile">Xtream أو M3U أو Stalker</string>
+    <string name="settings_line_add_type_here_mobile">Xtream أو M3U أو Stalker أو Jellyfin</string>
     <string name="setup_local_file_hint_mobile">‏.m3u أو .m3u8 على هذا الهاتف</string>
     <plurals name="settings_sources_count">
         <item quantity="zero"><xliff:g id="count">%1$d</xliff:g> مصدر</item>
@@ -1899,7 +1914,7 @@
     </plurals>
     <string name="settings_customize_hold_note_mobile">اضغط مطولاً على صف: إعادة التسمية · النقل · الإخفاء · أو ابدأ نطاقًا لتغيير الكثير دفعة واحدة.</string>
     <string name="settings_line_quick_channel_numbers_mobile">اكتب رقمًا للتبديل إلى القناة</string>
-    <string name="settings_line_playlists_mobile">إضافة M3U / Xtream / Stalker أو إعادة مزامنتها أو إزالتها</string>
+    <string name="settings_line_playlists_mobile">إضافة M3U / Xtream / Stalker / Jellyfin أو إعادة مزامنتها أو إزالتها</string>
     <string name="settings_line_accent_mobile">يلوّن الأزرار والتمييزات والأشرطة في كل مكان</string>
     <string name="settings_line_glass_bg_mobile">أشرطة ولوحات زجاجية مصقولة، صورة الخلفية</string>
     <string name="settings_line_popup_size_mobile">تغيير حجم اللوحات والقوائم دون تغيير نصها</string>
@@ -1939,4 +1954,35 @@
         <item quantity="many">إعادة البث على <xliff:g id="count">%1$s</xliff:g></item>
         <item quantity="other">إعادة البث على <xliff:g id="count">%1$s</xliff:g></item>
     </plurals>
+    <string name="settings_skip_group">تخطي المقدمة والشارة</string>
+    <string name="settings_skip_intro">المقدمة</string>
+    <string name="settings_skip_recap">الملخص</string>
+    <string name="settings_skip_credits">شارة النهاية</string>
+    <string name="settings_skip_preview">العرض التشويقي</string>
+    <string name="settings_line_skip_part">إيقاف، أو زر، أو تخطٍ تلقائي</string>
+    <string name="settings_skip_part_description">ما يحدث عند تشغيل هذا الجزء. تأتي الأوقات من TheIntroDB، ويشاركها المشاهدون، للأفلام والحلقات المطابقة مع تفاصيل الأفلام والمسلسلات.</string>
+    <string name="settings_skip_mode_button">إظهار زر</string>
+    <string name="settings_skip_mode_auto">التخطي تلقائيًا</string>
+    <string name="settings_skip_button_show">زر التخطي</string>
+    <string name="settings_line_skip_button_show">مدة بقاء الزر على الشاشة</string>
+    <string name="settings_skip_button_start">أول 10 ثوانٍ</string>
+    <string name="settings_skip_button_start_30">أول 30 ثانية</string>
+    <string name="settings_skip_button_whole">الجزء كاملًا</string>
+    <string name="settings_theintrodb_account">حساب TheIntroDB</string>
+    <string name="settings_line_theintrodb">مفتاح اختياري لمزيد من عمليات البحث</string>
+    <string name="settings_theintrodb_api_key">مفتاح API لـ TheIntroDB</string>
+    <string name="settings_theintrodb_key_steps">غير مطلوب: تعمل الأوقات دون مفتاح. لاستخدام مفتاحك، سجّل الدخول إلى theintrodb.org وافتح «Docs» وانسخ «Your API Key».</string>
+    <string name="settings_theintrodb_check">التحقق من المفتاح</string>
+    <string name="settings_theintrodb_connected">متصل · المساهمات: <xliff:g id="count">%1$d</xliff:g></string>
+    <string name="settings_theintrodb_no_key">بدون مفتاح · الحصة المجانية لهذه الشبكة</string>
+    <string name="settings_theintrodb_invalid">لم يُقبل المفتاح</string>
+    <string name="settings_theintrodb_unreachable">تعذّر الوصول إلى TheIntroDB</string>
+    <string name="settings_theintrodb_key_received">تم استلام مفتاح TheIntroDB</string>
+    <string name="settings_theintrodb_attribution">توفّر TheIntroDB ومجتمعها أوقات التخطي. هذا المنتج غير معتمد من TheIntroDB.</string>
+    <string name="settings_heading_metadata">البيانات الوصفية</string>
+    <string name="settings_tmdb">TMDB</string>
+    <string name="settings_theintrodb">TheIntroDB</string>
+    <string name="settings_theintrodb_root_description">تخطي المقدمة والملخص والشارة</string>
+    <string name="settings_theintrodb_contribute">لا يضم TheIntroDB كل الأفلام والمسلسلات: يضيف المشاهدون الأوقات. إن كان أحدها ناقصًا فيمكنك إضافته بنفسك — سجّل الدخول إلى theintrodb.org وأرسل الأوقات، ليحصل الجميع على زر التخطي.</string>
+    <string name="settings_verify_mpv_certificates">التحقق من الشهادات في mpv</string>
 </resources>

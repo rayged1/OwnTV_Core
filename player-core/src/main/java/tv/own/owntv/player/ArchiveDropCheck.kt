@@ -9,7 +9,7 @@ package tv.own.owntv.player
  */
 internal object ArchiveDropCheck {
     /** What to do about a programme that drops too many frames, by the decode path it is on. */
-    enum class Action { NONE, DIRECT, EXOPLAYER }
+    enum class Action { NONE, EXOPLAYER }
 
     fun tooMany(dropped: Long, fps: Double, windowMs: Long): Boolean {
         val rate = if (fps.isFinite() && fps in 10.0..120.0) fps else DEFAULT_FPS
@@ -18,12 +18,11 @@ internal object ArchiveDropCheck {
     }
 
     /**
-     * The copy path (frames drawn through the GPU) goes to the direct hardware path, once. Software goes
-     * to ExoPlayer, which decodes in hardware. The direct path has nowhere better to go.
+     * The copy path (reached only after the direct path failed) and software go to ExoPlayer, which
+     * decodes in hardware. The direct path has nowhere better to go.
      */
-    fun action(hwdecCurrent: String?, triedDirect: Boolean): Action = when (hwdecCurrent) {
-        "mediacodec-copy" -> if (triedDirect) Action.NONE else Action.DIRECT
-        "no", "" -> Action.EXOPLAYER
+    fun action(hwdecCurrent: String?): Action = when (hwdecCurrent) {
+        "mediacodec-copy", "no", "" -> Action.EXOPLAYER
         else -> Action.NONE
     }
 

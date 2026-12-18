@@ -29,7 +29,7 @@
     <string name="setup_get_started">Kezdés</string>
     <string name="setup_display_size_title">Állítsd kényelmes olvasásra</string>
     <string name="setup_before_you_start">Mielőtt elkezdenéd</string>
-    <string name="setup_disclaimer">Az OwnTV kizárólag médialejátszó. Nem tartalmaz csatornákat, lejátszási listákat vagy tartalmat. A saját, legálisan elérhető Xtream-, M3U- vagy Stalker-forrásaid hozzáadása a te felelősséged.</string>
+    <string name="setup_disclaimer">Az OwnTV kizárólag médialejátszó. Nem tartalmaz csatornákat, lejátszási listákat vagy tartalmat. A saját, legálisan elérhető Xtream-, M3U-, Stalker- vagy Jellyfin-forrásaid hozzáadása a te felelősséged.</string>
     <string name="setup_i_understand">Megértettem</string>
     <string name="setup_set_up_owntv">Az OwnTV beállítása</string>
     <string name="setup_setup_choice_description">Kezdj tiszta lappal, vagy állítsd vissza a profiljaidat, lejátszási listáidat és kedvenceidet egy biztonsági mentésből vagy egy másik eszközről.</string>
@@ -94,7 +94,7 @@
     <string name="setup_edit_source">Forrás szerkesztése</string>
     <string name="setup_edit_from_phone">Szerkesztés másik eszközről</string>
     <string name="setup_edit_source_description">Frissítsd ennek a forrásnak az adatait, vagy módosítsd az automatikus frissítés beállítását.</string>
-    <string name="setup_byo_source_description">Az OwnTV egy lejátszó — hozd a saját Xtream-, M3U- vagy Stalker-forrásodat.</string>
+    <string name="setup_byo_source_description">Az OwnTV egy lejátszó — hozd a saját Xtream-, M3U-, Stalker- vagy Jellyfin-forrásodat.</string>
     <string name="setup_xtream">Xtream</string>
     <string name="setup_m3u">M3U / M3U8</string>
     <string name="setup_stalker_mac">Stalker (MAC)</string>
@@ -112,6 +112,7 @@
     <string name="setup_playlist_example">http://…/playlist.m3u</string>
     <string name="setup_playlist_file_unavailable">A lejátszásilista-fájlt nem sikerült megnyitni. Válaszd ki újra; lehet, hogy áthelyezték.</string>
     <string name="setup_playlist_path_unsupported">Ez a helyi lejátszásilista-útvonal nem támogatott.</string>
+    <string name="setup_invalid_address">Ez a cím érvénytelen. http:// vagy https:// előtaggal kell kezdődnie.</string>
     <string name="setup_local_file_choose">Válassz helyi .m3u / .m3u8 fájlt…</string>
     <string name="setup_local_file_prefix">Helyi fájl: <xliff:g id="name">%1$s</xliff:g></string>
     <string name="setup_portal_url">Portál URL-je</string>
@@ -183,6 +184,7 @@
     <string name="companion_saved_page_title">OwnTV — Elküldve</string>
     <string name="companion_saved_heading">Elküldve a TV-dre ✓</string>
     <string name="companion_saved_source_body">A(z) <xliff:g id="name">%1$s</xliff:g> már a TV Forrás hozzáadása képernyőjén van. Ellenőrizd ott az adatokat, és nyomd meg a távirányítón az Importálás indítása gombot.</string>
+    <string name="companion_saved_server_body">A(z) <xliff:g id="name">%1$s</xliff:g> már a TV Forrás hozzáadása képernyőjén van. Ellenőrizd ott az adatokat, és nyomd meg a távirányítón az Mentés gombot.</string>
     <string name="companion_saved_send_another">Másik forrás küldése</string>
     <string name="companion_edit_page_title">OwnTV — Forrás szerkesztése</string>
     <string name="companion_edit_heading"><xliff:g id="name">%1$s</xliff:g> szerkesztése</string>

@@ -68,6 +68,7 @@
     <string name="player_image_track"><xliff:g id="label">%1$s</xliff:g> · графические</string>
     <string name="player_av_sync">Синхронизация аудио и видео</string>
     <string name="player_av_sync_remember">Запомнить эту задержку</string>
+    <string name="player_av_sync_tunneled">В туннельном режиме задержка звука <xliff:g id="delay">%1$s</xliff:g> не применяется.</string>
     <string name="player_no_offset">Без задержки</string>
     <string name="player_subtitles_later">Субтитры показываются позже</string>
     <string name="player_subtitles_earlier">Субтитры показываются раньше</string>
@@ -311,6 +312,8 @@
     <string name="player_sleep_timer_screen_off_unavailable">Это устройство не позволяет приложениям выключать экран.</string>
     <string name="player_pip_expand">Развернуть</string>
     <string name="player_error_cast_unsupported">Устройство, на которое вы транслируете, не может воспроизвести этот поток. Многие каналы используют формат, который оно не поддерживает, — включите его на телефоне.</string>
+    <string name="player_error_cast_connection_lost">Соединение с устройством, на которое вы транслируете, потеряно. Убедитесь, что оно включено и подключено к той же сети Wi-Fi, и повторите попытку.</string>
+    <string name="player_error_file_gone">Этого файла больше нет на сервере. Возможно, он был перемещён или удалён.</string>
     <string name="player_cast_playing_on">Воспроизводится на <xliff:g id="device">%1$s</xliff:g></string>
     <string name="multiview_button">Мультиэкран</string>
     <string name="multiview_add_channel">Добавить канал</string>
@@ -346,4 +349,35 @@
     <string name="player_trailer_open_youtube">Открыть в YouTube</string>
     <string name="player_lock_screen">Заблокировать экран</string>
     <string name="player_hold_to_unlock">Удерживайте, чтобы разблокировать</string>
+    <string name="player_skip_intro">Пропустить заставку</string>
+    <string name="player_skip_recap">Пропустить пересказ</string>
+    <string name="player_skip_credits">Пропустить титры</string>
+    <string name="player_skip_preview">Пропустить анонс</string>
+    <string name="player_skipped_intro">Заставка пропущена</string>
+    <string name="player_skipped_recap">Пересказ пропущен</string>
+    <string name="player_skipped_credits">Титры пропущены</string>
+    <string name="player_skipped_preview">Анонс пропущен</string>
+    <string name="player_watch_credits">Смотреть титры</string>
+    <string name="player_keep_credits">Нажмите любую кнопку, чтобы смотреть титры</string>
+    <string name="player_keep_credits_mobile">Коснитесь, чтобы смотреть титры</string>
+    <string name="player_rotate_screen">Повернуть экран</string>
+    <string name="audio_lyrics">Текст песни</string>
+    <string name="audio_up_next">Далее</string>
+    <string name="audio_no_lyrics">Текст песни недоступен</string>
+    <string name="audio_online_lyrics">Искать тексты песен в интернете</string>
+    <string name="audio_online_covers">Искать обложки альбомов в интернете</string>
+    <string name="audio_back_keeps_playing">Не останавливать музыку кнопкой Назад</string>
+    <string name="audio_back_keeps_playing_description">Вкл.: кнопка Назад сворачивает музыкальный плеер в панель вверху, и музыка продолжает играть. Выкл.: кнопка Назад останавливает музыку.</string>
+    <string name="audio_back_keeps_playing_description_mobile">Вкл.: кнопка Назад сворачивает музыкальный плеер в мини-плеер, и музыка продолжает играть. Выкл.: кнопка Назад останавливает музыку.</string>
+    <string name="audio_shuffle">Случайный порядок</string>
+    <string name="audio_repeat">Повтор</string>
+    <string name="audio_repeat_all">Повторять всё</string>
+    <string name="audio_repeat_one">Повторять трек</string>
+    <string name="audio_source_file">Текст: файл</string>
+    <string name="audio_source_online">Текст: LRCLIB</string>
+    <string name="audio_minimize">Свернуть</string>
+    <string name="audio_lyrics_synced">Синхронизированный текст</string>
+    <string name="audio_album">Альбом</string>
+    <string name="audio_track">Трек</string>
+    <string name="audio_file">Файл</string>
 </resources>

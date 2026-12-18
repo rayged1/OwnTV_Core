@@ -227,6 +227,10 @@
     <string name="settings_remote_action_jump_first">Jump to first item</string>
     <!-- Translators: Shortcut action that jumps to the final item in a focused browsing list. -->
     <string name="settings_remote_action_jump_last">Jump to last item</string>
+    <!-- Translators: Remote shortcut action: adds the channel, film or show on screen or under the cursor to Favorites, or removes it. -->
+    <string name="settings_remote_action_toggle_favorite">Add or remove favorite</string>
+    <!-- Translators: Remote shortcut action: starts or stops recording a live channel, or downloads a film, an episode or a whole show. -->
+    <string name="settings_remote_action_record_or_download">Record or download</string>
     <!-- Translators: Warning about large skip values on low-end TVs. -->
     <string name="settings_large_skips_warning">Large skips overshoot short lists and may feel jumpy on low-end TVs.</string>
     <!-- Translators: Section header for weather settings. -->
@@ -270,6 +274,8 @@
     <string name="settings_allowance_minute">Minute</string>
     <string name="settings_allowance_hour">Hour</string>
     <string name="settings_allowance_day">Day</string>
+    <!-- Translators: Settings › Metadata, own TMDB key or own server: the value beside "Day", saying the app sets no daily allowance. -->
+    <string name="settings_allowance_unlimited">No daily limit</string>
     <plurals name="settings_allowance_value">
         <item quantity="one"><xliff:g id="remaining">%1$d</xliff:g> / <xliff:g id="limit">%2$d</xliff:g> left</item>
         <item quantity="other"><xliff:g id="remaining">%1$d</xliff:g> / <xliff:g id="limit">%2$d</xliff:g> left</item>
@@ -533,7 +539,7 @@
     <!-- Translators: Description of the Mini-player settings group. -->
     <string name="settings_mini_player_root_description">Size and position of the docked mini-player</string>
     <!-- Translators: Description of the Prefer SDR setting. 'ExoPlayer' is an engine brand name. -->
-    <string name="settings_prefer_sdr_description">When a stream offers both an SDR and an HDR picture, play the SDR one: for a TV whose HDR looks washed out or too dark. A stream with HDR only stays HDR. ExoPlayer only.</string>
+    <string name="settings_prefer_sdr_description">When a stream offers both an SDR and an HDR picture, play the SDR one: for a TV whose HDR looks washed out or too dark. A stream with HDR only stays HDR. Works with ExoPlayer and mpv.</string>
     <!-- Translators: Name of the Video player setting that keeps a playing video in a small floating window (Android picture-in-picture) when the user leaves the app with Home. -->
     <string name="settings_pip_on_leave">Picture-in-picture when leaving the app</string>
     <!-- Translators: Description of the picture-in-picture setting. -->
@@ -554,6 +560,10 @@
     <string name="settings_afr_resolution">Match resolution</string>
     <!-- Translators: Description of settings_afr_resolution. "Upscale" = the TV enlarging a lower-resolution picture itself. -->
     <string name="settings_afr_resolution_description">Films only. When the display mode changes for a film, the TV also switches to its resolution — 1080p for an HD film on a 4K TV — never above the resolution it started on. Off leaves the resolution alone and lets the TV upscale, usually the better picture.</string>
+    <!-- Translators: Settings › Frame rate. Toggle that stops ExoPlayer (one of the two players) lining frames up with the screen refresh rate Android reports. -->
+    <string name="settings_free_frame_timing">Free frame timing</string>
+    <!-- Translators: Description of settings_free_frame_timing. mpv is the other player; Hz = refresh rate. -->
+    <string name="settings_free_frame_timing_description">For pictures that look jerky on ExoPlayer but smooth on mpv. ExoPlayer normally lines each frame up with the refresh rate Android reports for the screen. Some TVs show video at another rate — 50 Hz while Android reports 60 Hz — and there frames stay on screen for uneven times, so motion stutters. On: ExoPlayer shows each frame at its own time instead. If nothing changes, leave it off. Applies from the next channel or film.</string>
     <!-- Translators: Extra warning appended to Auto frame rate on devices older than Android 12. -->
     <string name="settings_auto_frame_rate_warning_suffix">Not recommended on this TV: below Android 12 the rate can\'t be changed smoothly.</string>
     <!-- Translators: Title warning that Auto frame rate may blank the display on this older TV. -->
@@ -1006,11 +1016,11 @@
     <!-- Translators: Settings row that forgets every per-item audio-sync offset. -->
     <string name="settings_reset_saved_audio_delay">Reset saved audio sync</string>
     <!-- Translators: Description of the reset-saved-audio-sync row. -->
-    <string name="settings_reset_saved_audio_delay_description">Choosing \'Remember this delay\' in the player saves the audio sync for that channel, movie or episode. Reset makes everything follow the setting above again.</string>
+    <string name="settings_reset_saved_audio_delay_description">Shared by all profiles. Choosing \'Remember this delay\' in the player saves the audio sync for that channel, movie or episode. Reset makes everything follow the setting above again.</string>
     <!-- Translators: Title of the confirmation dialog for resetting saved audio sync. -->
     <string name="settings_reset_saved_audio_delay_confirm">Reset saved audio sync?</string>
     <!-- Translators: Body of the confirmation dialog for resetting saved audio sync. -->
-    <string name="settings_reset_saved_audio_delay_confirm_description">Every channel, movie and episode goes back to the audio sync above. Saved zoom and volume settings are kept. You can always set an individual one again from the player.</string>
+    <string name="settings_reset_saved_audio_delay_confirm_description">Shared by all profiles. Every channel, movie and episode goes back to the audio sync above. Saved zoom and volume settings are kept. You can always set an individual one again from the player.</string>
     <!-- Translators: Setting label for how far rewind/forward jumps in a movie or episode. -->
     <string name="settings_seek_step">Seek step</string>
     <!-- Translators: Description of the seek step setting. -->
@@ -2006,7 +2016,7 @@
     <!-- Translators: Settings row description for custom DNS. -->
     <string name="settings_dns_description">Use a custom DNS server for domain lookups</string>
     <!-- Translators: Description of the custom DNS toggle. OwnTV is a brand name. -->
-    <string name="settings_dns_toggle_description">Resolve all OwnTV domain lookups through a custom DNS server.</string>
+    <string name="settings_dns_toggle_description">Use custom DNS for OwnTV and ExoPlayer. mpv uses system DNS.</string>
     <!-- Translators: Toggle label for custom DNS. -->
     <string name="settings_dns_use_custom">Use custom DNS</string>
     <!-- Translators: Warning shown when custom DNS is enabled without a server address. -->
@@ -2247,6 +2257,26 @@
     <string name="settings_data_saver_description">Do not stream over mobile data</string>
     <!-- Translators: Settings row. How far a swipe must travel to change volume, brightness or position. -->
     <string name="settings_gesture_sensitivity">Gesture sensitivity</string>
+    <!-- Translators: Phone settings row. What swiping left or right on the player does while watching Live TV. -->
+    <string name="settings_swipe_sideways_live">Swipe left or right in Live TV</string>
+    <!-- Translators: Description under the row above. -->
+    <string name="settings_swipe_sideways_live_description">Rewind through catch-up, or switch to the previous or next channel</string>
+    <!-- Translators: Option for the row above. Moves backwards and forwards in the channel's catch-up. -->
+    <string name="settings_swipe_sideways_seek">Rewind and fast-forward</string>
+    <!-- Translators: Option for the row above. Swipe left for the next channel, right for the previous one. -->
+    <string name="settings_swipe_sideways_channel">Previous or next channel</string>
+    <!-- Translators: Phone settings row. What swiping down on the player does. -->
+    <string name="settings_swipe_down">Swipe down</string>
+    <!-- Translators: Description under the row above. -->
+    <string name="settings_swipe_down_description">Shrink the player, or open the channel list in Live TV</string>
+    <!-- Translators: Option for the row above. The player shrinks into the mini player. -->
+    <string name="settings_swipe_down_mini_player">Mini player</string>
+    <!-- Translators: Option for the row above. Opens the list of channels over the picture (Live TV only). -->
+    <string name="settings_swipe_down_channels">Channel list</string>
+    <!-- Translators: Phone settings switch. Swiping up and down on the left and right edges of the player changes brightness and volume. -->
+    <string name="settings_swipe_levels">Brightness and volume swipes</string>
+    <!-- Translators: Description under the switch above. -->
+    <string name="settings_swipe_levels_description">Swipe on the left edge for brightness and the right edge for volume</string>
     <!-- Translators: Settings row. Hold downloads until the phone is on Wi-Fi. -->
     <string name="settings_downloads_wifi_only">Download over Wi-Fi only</string>
     <string name="settings_downloads_wifi_only_description">Wait for Wi-Fi instead of using mobile data</string>
@@ -2856,6 +2886,8 @@
     <string name="settings_line_saved_zoom">Zoom you changed in the player</string>
     <!-- Translators: One-line description under a setting's name on a Settings page; keep it short, it is cut to one line. -->
     <string name="settings_line_films_only">Films only</string>
+    <!-- Translators: One-line description under settings_free_frame_timing on a Settings page; keep it short, it is cut to one line. -->
+    <string name="settings_line_free_frame_timing">If ExoPlayer stutters but mpv is smooth</string>
     <!-- Translators: One-line description under a setting's name on a Settings page; keep it short, it is cut to one line. -->
     <string name="settings_line_volume">Above 100%% quiet streams are amplified</string>
     <!-- Translators: One-line description under a setting's name on a Settings page; keep it short, it is cut to one line. -->
@@ -2873,7 +2905,7 @@
     <!-- Translators: One-line description under a setting's name on a Settings page; keep it short, it is cut to one line. -->
     <string name="settings_line_output_audio_delay">Extra delay for the output playing now</string>
     <!-- Translators: One-line description under a setting's name on a Settings page; keep it short, it is cut to one line. -->
-    <string name="settings_line_saved_audio_sync">Delays you remembered in the player</string>
+    <string name="settings_line_saved_audio_sync">Shared by all profiles</string>
     <!-- Translators: One-line description under a setting's name on a Settings page; keep it short, it is cut to one line. -->
     <string name="settings_line_audio_lang">Plays this track when the stream has it</string>
     <!-- Translators: One-line description under a setting's name on a Settings page; keep it short, it is cut to one line. -->
@@ -2939,7 +2971,7 @@
     <!-- Translators: Explanation of the Profile settings group, shown in the panel beside the profiles. -->
     <string name="settings_help_profiles">Each viewer keeps their own favorites, watch history, resume points and Home rows. Kids mode shows only the categories you allow; a PIN stops anyone else from opening the profile.</string>
     <!-- Translators: Explanation shown in the panel beside the Settings rows while this setting has focus. -->
-    <string name="settings_help_playlists">Add a playlist from a link, an Xtream login, a Stalker portal or a file, re-sync one, or remove it.</string>
+    <string name="settings_help_playlists">Add a playlist from a link, an Xtream login, a Stalker portal, a Jellyfin server or a file, re-sync one, or remove it.</string>
     <!-- Translators: Explanation shown in the panel beside the Settings rows while this setting has focus. -->
     <string name="settings_help_epg_sources">Add an XMLTV guide feed by its link, refresh it, or remove it. Feeds fill the TV Guide and the program lines in Live TV.</string>
     <!-- Translators: Explanation shown in the panel beside the Settings rows while this setting has focus. -->
@@ -3143,11 +3175,9 @@
     <!-- Translators: Add a source: type the details on the TV with the remote. -->
     <string name="settings_add_type_here">Type it here</string>
     <!-- Translators: Short line under Type it here. -->
-    <string name="settings_line_add_type_here">Xtream, M3U or Stalker with the remote</string>
+    <string name="settings_line_add_type_here">Xtream, M3U, Stalker or Jellyfin with the remote</string>
     <!-- Translators: Panel text for From your phone. -->
     <string name="settings_help_add_from_phone">Open the address or scan the code in a browser on any device on the same Wi-Fi — a phone, a computer or another TV — fill in your playlist there and send it here. Much faster than typing a URL with the remote.</string>
-    <!-- Translators: Panel text for Type it here. -->
-    <string name="settings_help_add_type_here">Type an Xtream login, an M3U address or a Stalker portal with the remote, then start the import from the panel.</string>
     <!-- Translators: Row on From your phone while the TV waits for the phone to send the form. -->
     <string name="settings_remote_waiting">Waiting for the other device</string>
     <!-- Translators: Line under Waiting for your phone. -->
@@ -3171,7 +3201,7 @@
     <!-- Translators: Row on the Add source form: Xtream, M3U or Stalker. -->
     <string name="settings_source_type">Type</string>
     <!-- Translators: Line under Type on the Add source form. -->
-    <string name="settings_line_source_type">Xtream, M3U or Stalker portal</string>
+    <string name="settings_line_source_type">Xtream, M3U, Stalker portal, Jellyfin, WebDAV or SMB</string>
     <!-- Translators: Row on the M3U form: pick a playlist file stored on the TV. -->
     <string name="settings_choose_local_file">Choose a local file…</string>
     <!-- Translators: Line under Choose a local file. -->
@@ -3293,7 +3323,7 @@
     <!-- Translators: Phone version of settings_help_add_from_phone: the Remote sheet when adding a playlist on a phone. -->
     <string name="settings_help_add_from_phone_mobile">Open the address or scan the code in a browser on any device on the same Wi-Fi — a computer, a tablet or a TV — fill in your playlist there and send it here. Much faster than typing a URL on a phone.</string>
     <!-- Translators: Phone version of settings_line_add_type_here: line under "Type it here" when adding a playlist. -->
-    <string name="settings_line_add_type_here_mobile">Xtream, M3U or Stalker</string>
+    <string name="settings_line_add_type_here_mobile">Xtream, M3U, Stalker or Jellyfin</string>
     <!-- Translators: Phone version of settings_line_local_file: under "Choose a local file…" in the add form. -->
     <string name="setup_local_file_hint_mobile">.m3u or .m3u8 on this phone</string>
     <!-- Translators: Settings › Playlists, crumb under the title: how many playlists there are, e.g. “3 sources”. -->
@@ -3329,7 +3359,7 @@
     <!-- Translators: Phone version of settings_line_quick_channel_numbers: line under Channel numbers in Quick (typing a channel number tunes to it). -->
     <string name="settings_line_quick_channel_numbers_mobile">Type a number to tune</string>
     <!-- Translators: Line under the Playlists setting on a phone. -->
-    <string name="settings_line_playlists_mobile">Add, re-sync or remove M3U / Xtream / Stalker</string>
+    <string name="settings_line_playlists_mobile">Add, re-sync or remove M3U / Xtream / Stalker / Jellyfin</string>
     <!-- Translators: Phone version of settings_line_accent: line under Accent color. -->
     <string name="settings_line_accent_mobile">Tints buttons, highlights and bars everywhere</string>
     <!-- Translators: Phone version of settings_line_glass_bg: line under Glass & background. -->
@@ -3386,4 +3416,66 @@
         <item quantity="one">catch-up on <xliff:g id="count">%1$s</xliff:g></item>
         <item quantity="other">catch-up on <xliff:g id="count">%1$s</xliff:g></item>
     </plurals>
+    <!-- Translators: Settings heading (Metadata screen) for the skip intro, recap, credits and preview options. -->
+    <string name="settings_skip_group">Skip intro &amp; credits</string>
+    <!-- Translators: Settings row: what happens when a film or episode's intro plays. -->
+    <string name="settings_skip_intro">Intro</string>
+    <!-- Translators: Settings row: what happens when an episode's 'previously on' recap plays. -->
+    <string name="settings_skip_recap">Recap</string>
+    <!-- Translators: Settings row: what happens when the end credits play. -->
+    <string name="settings_skip_credits">End credits</string>
+    <!-- Translators: Settings row: what happens when a preview of the next episode plays. -->
+    <string name="settings_skip_preview">Preview</string>
+    <!-- Translators: One-line description under each skip row (Intro, Recap, End credits, Preview). -->
+    <string name="settings_line_skip_part">Off, a button, or skipped automatically</string>
+    <!-- Translators: Help text for the skip rows. TheIntroDB is a service name: keep it as is. -->
+    <string name="settings_skip_part_description">What happens when this part plays. Skip times come from TheIntroDB, shared by viewers, for films and episodes matched with movie and series details.</string>
+    <!-- Translators: Choice for a skip row: show a skip button while the part plays. -->
+    <string name="settings_skip_mode_button">Show a button</string>
+    <!-- Translators: Choice for a skip row: skip the part without asking. -->
+    <string name="settings_skip_mode_auto">Skip automatically</string>
+    <!-- Translators: Settings row: how long the skip button stays on screen. -->
+    <string name="settings_skip_button_show">Skip button</string>
+    <!-- Translators: One-line description under the Skip button row. -->
+    <string name="settings_line_skip_button_show">How long the button stays on screen</string>
+    <!-- Translators: Choice: the skip button shows for the first 10 seconds of the part (and again when the controls open). -->
+    <string name="settings_skip_button_start">First 10 seconds</string>
+    <!-- Translators: Choice: the skip button shows for the first 30 seconds of the part (and again when the controls open). -->
+    <string name="settings_skip_button_start_30">First 30 seconds</string>
+    <!-- Translators: Choice: the skip button shows for the whole part. -->
+    <string name="settings_skip_button_whole">Whole part</string>
+    <!-- Translators: Settings row and dialog title for the optional TheIntroDB API key. TheIntroDB is a service name. -->
+    <string name="settings_theintrodb_account">TheIntroDB account</string>
+    <!-- Translators: One-line description under the TheIntroDB account row. -->
+    <string name="settings_line_theintrodb">Optional key for more lookups</string>
+    <!-- Translators: Label of the text field for the user's own TheIntroDB API key. -->
+    <string name="settings_theintrodb_api_key">TheIntroDB API key</string>
+    <!-- Translators: Steps to get a TheIntroDB key. 'Docs' and 'Your API Key' are the English labels on theintrodb.org: keep them in English. -->
+    <string name="settings_theintrodb_key_steps">Not needed: skip times work without a key. To use your own, sign in at theintrodb.org, open Docs and copy “Your API Key”.</string>
+    <!-- Translators: Button that checks the entered TheIntroDB key and shows how many lookups are left today. -->
+    <string name="settings_theintrodb_check">Check key</string>
+    <!-- Translators: Status after a successful key check. 'count' is how many skip times this account has submitted. -->
+    <string name="settings_theintrodb_connected">Connected · submissions: <xliff:g id="count">%1$d</xliff:g></string>
+    <!-- Translators: Status when no TheIntroDB key is entered: lookups use the free daily allowance of the current internet connection. -->
+    <string name="settings_theintrodb_no_key">No key · the free allowance of this network</string>
+    <!-- Translators: Status when TheIntroDB refuses the entered key. -->
+    <string name="settings_theintrodb_invalid">Key not accepted</string>
+    <!-- Translators: Status when the key check could not reach TheIntroDB. -->
+    <string name="settings_theintrodb_unreachable">TheIntroDB could not be reached</string>
+    <!-- Translators: Toast on the TV when a TheIntroDB key arrives from another device. -->
+    <string name="settings_theintrodb_key_received">TheIntroDB key received</string>
+    <!-- Translators: Credit line under the TheIntroDB logo on the Metadata screen. TheIntroDB is a service name. -->
+    <string name="settings_theintrodb_attribution">Skip times are provided by TheIntroDB and its community. This product is not endorsed by TheIntroDB.</string>
+    <!-- Translators: Heading in Settings > Content & metadata above the TMDB and TheIntroDB rows. -->
+    <string name="settings_heading_metadata">Metadata</string>
+    <!-- Translators: Settings row opening the TMDB (The Movie Database) settings. A service name: keep it as is. -->
+    <string name="settings_tmdb">TMDB</string>
+    <!-- Translators: Settings row and screen title for the TheIntroDB skip-intro settings. A service name: keep it as is. -->
+    <string name="settings_theintrodb">TheIntroDB</string>
+    <!-- Translators: Description under the TheIntroDB settings row. -->
+    <string name="settings_theintrodb_root_description">Skip intro, recap and credits</string>
+    <!-- Translators: Note under the TheIntroDB logo and in the Check TheIntroDB result. theintrodb.org is a web address: keep it. -->
+    <string name="settings_theintrodb_contribute">TheIntroDB doesn’t have every film and series: its times are added by viewers. If one is missing, you can add it yourself — sign in at theintrodb.org and submit the times, and everyone watching it gets the skip button.</string>
+    <!-- Translators: Switch in Settings › Network. When on, the mpv player refuses HTTPS streams whose security certificate the device does not trust. mpv is a player name: keep it. -->
+    <string name="settings_verify_mpv_certificates">Check certificates on mpv</string>
 </resources>

@@ -16,6 +16,9 @@ interface DownloadDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsert(download: DownloadEntity): Long
 
+    @Query("SELECT * FROM downloads WHERE profileId = :profileId AND mediaType = :mediaType AND itemId = :itemId")
+    suspend fun find(profileId: Long, mediaType: tv.own.owntv.core.model.MediaType, itemId: Long): DownloadEntity?
+
     @Delete
     suspend fun delete(download: DownloadEntity)
 

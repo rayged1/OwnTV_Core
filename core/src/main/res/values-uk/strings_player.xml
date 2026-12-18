@@ -71,6 +71,7 @@
     <string name="player_image_track"><xliff:g id="label">%1$s</xliff:g> · зображення</string>
     <string name="player_av_sync">Синхронізація аудіо/відео</string>
     <string name="player_av_sync_remember">Запам’ятати цю затримку</string>
+    <string name="player_av_sync_tunneled">У тунельному режимі затримка звуку <xliff:g id="delay">%1$s</xliff:g> не застосовується.</string>
     <string name="player_no_offset">Без затримки</string>
     <string name="player_subtitles_later">Показ субтитрів із затримкою</string>
     <string name="player_subtitles_earlier">Субтитри з’являються раніше</string>
@@ -311,6 +312,8 @@
     <string name="player_sleep_timer_screen_off_unavailable">Цей пристрій не дозволяє застосункам вимикати екран.</string>
     <string name="player_pip_expand">Розгорнути</string>
     <string name="player_error_cast_unsupported">Пристрій, на який ви транслюєте, не може відтворити цей потік. Багато каналів у прямому ефірі використовують формат, який він не підтримує, тож відтворіть його на своєму телефоні.</string>
+    <string name="player_error_cast_connection_lost">Зʼєднання з пристроєм, на який ви транслюєте, втрачено. Переконайтеся, що він увімкнений і в тій самій мережі Wi-Fi, і спробуйте ще раз.</string>
+    <string name="player_error_file_gone">Цього файлу більше немає на сервері. Можливо, його переміщено або видалено.</string>
     <string name="player_cast_playing_on">Відтворюється на <xliff:g id="device">%1$s</xliff:g></string>
     <string name="multiview_button">Мультиперегляд</string>
     <string name="multiview_add_channel">Додати канал</string>
@@ -346,4 +349,35 @@
     <string name="player_trailer_open_youtube">Відкрити в YouTube</string>
     <string name="player_lock_screen">Заблокувати екран</string>
     <string name="player_hold_to_unlock">Утримуйте, щоб розблокувати</string>
+    <string name="player_skip_intro">Пропустити заставку</string>
+    <string name="player_skip_recap">Пропустити переказ</string>
+    <string name="player_skip_credits">Пропустити титри</string>
+    <string name="player_skip_preview">Пропустити анонс</string>
+    <string name="player_skipped_intro">Заставку пропущено</string>
+    <string name="player_skipped_recap">Переказ пропущено</string>
+    <string name="player_skipped_credits">Титри пропущено</string>
+    <string name="player_skipped_preview">Анонс пропущено</string>
+    <string name="player_watch_credits">Дивитися титри</string>
+    <string name="player_keep_credits">Натисніть будь-яку кнопку, щоб дивитися титри</string>
+    <string name="player_keep_credits_mobile">Торкніться, щоб дивитися титри</string>
+    <string name="player_rotate_screen">Повернути екран</string>
+    <string name="audio_lyrics">Текст пісні</string>
+    <string name="audio_up_next">Далі</string>
+    <string name="audio_no_lyrics">Текст пісні недоступний</string>
+    <string name="audio_online_lyrics">Шукати тексти пісень в інтернеті</string>
+    <string name="audio_online_covers">Шукати обкладинки альбомів в інтернеті</string>
+    <string name="audio_back_keeps_playing">Не зупиняти музику кнопкою Назад</string>
+    <string name="audio_back_keeps_playing_description">Увімк.: кнопка Назад згортає музичний плеєр до панелі вгорі, і музика грає далі. Вимк.: кнопка Назад зупиняє музику.</string>
+    <string name="audio_back_keeps_playing_description_mobile">Увімк.: кнопка Назад згортає музичний плеєр до мініплеєра, і музика грає далі. Вимк.: кнопка Назад зупиняє музику.</string>
+    <string name="audio_shuffle">Випадковий порядок</string>
+    <string name="audio_repeat">Повтор</string>
+    <string name="audio_repeat_all">Повторювати все</string>
+    <string name="audio_repeat_one">Повторювати трек</string>
+    <string name="audio_source_file">Текст: файл</string>
+    <string name="audio_source_online">Текст: LRCLIB</string>
+    <string name="audio_minimize">Згорнути</string>
+    <string name="audio_lyrics_synced">Синхронізований текст</string>
+    <string name="audio_album">Альбом</string>
+    <string name="audio_track">Трек</string>
+    <string name="audio_file">Файл</string>
 </resources>

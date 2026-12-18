@@ -45,6 +45,17 @@ interface MovieDao {
     @Query("SELECT * FROM movies WHERE id IN (:ids)")
     suspend fun getByIds(ids: List<Long>): List<MovieEntity>
 
+    /** Fills the fields the film list left empty with the provider's own details; a field it has is kept. */
+    @Query(
+        "UPDATE movies SET plot = CASE WHEN plot IS NULL OR plot = '' THEN :plot ELSE plot END, " +
+            "year = COALESCE(year, :year), rating = COALESCE(rating, :rating), " +
+            "durationSecs = COALESCE(durationSecs, :durationSecs), " +
+            "backdropUrl = CASE WHEN backdropUrl IS NULL OR backdropUrl = '' THEN :backdropUrl ELSE backdropUrl END, " +
+            "posterUrl = CASE WHEN posterUrl IS NULL OR posterUrl = '' THEN :posterUrl ELSE posterUrl END " +
+            "WHERE id = :id",
+    )
+    suspend fun fillDetails(id: Long, plot: String?, year: Int?, rating: Double?, durationSecs: Int?, backdropUrl: String?, posterUrl: String?)
+
     // --- Stable-key lookups (Backup & Restore resolution: content ids change on re-sync) ---
     @Query("SELECT * FROM movies WHERE sourceId = :sourceId AND remoteId = :remoteId LIMIT 1")
     suspend fun findByRemote(sourceId: Long, remoteId: String): MovieEntity?

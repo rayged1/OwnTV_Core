@@ -203,7 +203,10 @@ class TsCutter(
             if (randomAccess) return elapsed >= targetMs
             // A stream that never flags keyframes: cut on a picture start once a piece has run long,
             // so the buffer still moves. The first frames after such a cut may show blocks.
-            return !sawRandomAccess && pusi && elapsed >= targetMs * NO_KEYFRAME_FACTOR
+            if (!sawRandomAccess) return pusi && elapsed >= targetMs * NO_KEYFRAME_FACTOR
+            // One that flagged them and then stopped (a provider switching encoders mid-run) gets the same
+            // cut, later: without it the piece never ends, the window is never trimmed and the disk fills.
+            return pusi && elapsed >= targetMs * KEYFRAMES_STOPPED_FACTOR
         }
         // Radio: no video, every audio frame is a valid start.
         return pid == firstPesPid && pusi && elapsed >= targetMs
@@ -290,6 +293,10 @@ class TsCutter(
         const val TARGET_PIECE_MS = 2_000L
 
         private const val NO_KEYFRAME_FACTOR = 3
+
+        /** Far past any real GOP (a few seconds at most), so a stream that does flag keyframes is never cut
+         *  between them; only one that has stopped flagging them reaches it. */
+        private const val KEYFRAMES_STOPPED_FACTOR = 10
 
         /** The longest replay a provider sends on a new connection, with room to spare. */
         private const val MAX_REPLAY_MS = 120_000L

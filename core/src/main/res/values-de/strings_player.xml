@@ -68,6 +68,7 @@
     <string name="player_image_track"><xliff:g id="label">%1$s</xliff:g> · Bild</string>
     <string name="player_av_sync">A/V-Synchronisierung</string>
     <string name="player_av_sync_remember">Diese Verzögerung merken</string>
+    <string name="player_av_sync_tunneled">Bei aktivem Tunneling bleibt die Audioverzögerung von <xliff:g id="delay">%1$s</xliff:g> ohne Wirkung.</string>
     <string name="player_no_offset">Keine Verschiebung</string>
     <string name="player_subtitles_later">Untertitel werden später angezeigt</string>
     <string name="player_subtitles_earlier">Untertitel werden früher angezeigt</string>
@@ -297,6 +298,8 @@
     <string name="player_sleep_timer_screen_off_unavailable">Dieses Gerät erlaubt Apps nicht, den Bildschirm auszuschalten.</string>
     <string name="player_pip_expand">Vergrößern</string>
     <string name="player_error_cast_unsupported">Das Gerät, auf das du überträgst, kann diesen Stream nicht abspielen. Viele Live-Kanäle nutzen ein Format, das es nicht unterstützt – spiele ihn stattdessen auf dem Telefon ab.</string>
+    <string name="player_error_cast_connection_lost">Die Verbindung zum Gerät, auf das du überträgst, wurde unterbrochen. Prüfe, ob es eingeschaltet und im selben WLAN ist, und versuche es erneut.</string>
+    <string name="player_error_file_gone">Diese Datei ist nicht mehr auf dem Server. Sie wurde möglicherweise verschoben oder gelöscht.</string>
     <string name="player_cast_playing_on">Wird auf <xliff:g id="device">%1$s</xliff:g> abgespielt</string>
     <string name="multiview_button">Multiview</string>
     <string name="multiview_add_channel">Sender hinzufügen</string>
@@ -328,4 +331,35 @@
     <string name="player_trailer_open_youtube">In YouTube öffnen</string>
     <string name="player_lock_screen">Bildschirm sperren</string>
     <string name="player_hold_to_unlock">Zum Entsperren gedrückt halten</string>
+    <string name="player_skip_intro">Intro überspringen</string>
+    <string name="player_skip_recap">Rückblick überspringen</string>
+    <string name="player_skip_credits">Abspann überspringen</string>
+    <string name="player_skip_preview">Vorschau überspringen</string>
+    <string name="player_skipped_intro">Intro übersprungen</string>
+    <string name="player_skipped_recap">Rückblick übersprungen</string>
+    <string name="player_skipped_credits">Abspann übersprungen</string>
+    <string name="player_skipped_preview">Vorschau übersprungen</string>
+    <string name="player_watch_credits">Abspann ansehen</string>
+    <string name="player_keep_credits">Beliebige Taste drücken, um den Abspann zu sehen</string>
+    <string name="player_keep_credits_mobile">Tippen, um den Abspann zu sehen</string>
+    <string name="player_rotate_screen">Bildschirm drehen</string>
+    <string name="audio_lyrics">Songtext</string>
+    <string name="audio_up_next">Als Nächstes</string>
+    <string name="audio_no_lyrics">Kein Songtext verfügbar</string>
+    <string name="audio_online_lyrics">Songtexte online suchen</string>
+    <string name="audio_online_covers">Albumcover online suchen</string>
+    <string name="audio_back_keeps_playing">Musik bei „Zurück“ weiterspielen</string>
+    <string name="audio_back_keeps_playing_description">An: „Zurück“ verkleinert den Musikplayer auf die Leiste oben, und die Musik läuft weiter. Aus: „Zurück“ stoppt die Musik.</string>
+    <string name="audio_back_keeps_playing_description_mobile">An: „Zurück“ verkleinert den Musikplayer auf den Mini-Player, und die Musik läuft weiter. Aus: „Zurück“ stoppt die Musik.</string>
+    <string name="audio_shuffle">Zufallswiedergabe</string>
+    <string name="audio_repeat">Wiederholen</string>
+    <string name="audio_repeat_all">Alle wiederholen</string>
+    <string name="audio_repeat_one">Titel wiederholen</string>
+    <string name="audio_source_file">Songtext: Datei</string>
+    <string name="audio_source_online">Songtext: LRCLIB</string>
+    <string name="audio_minimize">Minimieren</string>
+    <string name="audio_lyrics_synced">Synchronisierter Songtext</string>
+    <string name="audio_album">Album</string>
+    <string name="audio_track">Titel</string>
+    <string name="audio_file">Datei</string>
 </resources>

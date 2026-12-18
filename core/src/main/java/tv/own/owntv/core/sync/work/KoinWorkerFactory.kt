@@ -16,6 +16,10 @@ class KoinWorkerFactory : WorkerFactory() {
     ): ListenableWorker? {
         val koin = GlobalContext.get()
         return when (workerClassName) {
+            tv.own.owntv.core.files.FileCopyWorker::class.java.name ->
+                tv.own.owntv.core.files.FileCopyWorker(appContext, workerParameters, koin.get(), koin.get(), koin.get())
+            tv.own.owntv.core.jellyfin.JellyfinProgressWorker::class.java.name ->
+                tv.own.owntv.core.jellyfin.JellyfinProgressWorker(appContext, workerParameters, koin.get())
             EpgSyncWorker::class.java.name -> EpgSyncWorker(
                 appContext,
                 workerParameters,

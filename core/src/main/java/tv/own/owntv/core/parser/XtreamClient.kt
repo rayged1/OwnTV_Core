@@ -42,6 +42,16 @@ data class XtEpisode(
 )
 data class XtSeriesInfo(val episodes: List<XtEpisode>)
 
+/** A film's details from `get_vod_info`; null wherever the panel gave nothing usable. */
+data class XtVodInfo(
+    val plot: String? = null,
+    val year: Int? = null,
+    val rating: Double? = null,
+    val durationSecs: Int? = null,
+    val backdropUrl: String? = null,
+    val posterUrl: String? = null,
+)
+
 /**
  * [value] as one URL path segment, for the Xtream stream paths (`…/live/{user}/{pass}/{id}.ts`).
  * Only what a segment cannot hold raw is percent-encoded — `/ ? # %`, spaces, other ASCII outside
@@ -266,6 +276,77 @@ class XtreamClient(private val http: HttpClient) {
             api(s, "get_series_info", "&series_id=$seriesId"), s.userAgent, maxAttempts = SERIES_INFO_MAX_ATTEMPTS,
         ) { input -> readSeriesInfoEpisodes(input) }
         return XtSeriesInfo(numberBlankEpisodes(episodes))
+    }
+
+    /**
+     * One film's details. Some panels list films in `get_vod_streams` with no plot at all and keep the
+     * details for this per-film call.
+     */
+    suspend fun getVodInfo(s: SourceEntity, vodId: String): XtVodInfo =
+        http.get(api(s, "get_vod_info", "&vod_id=${URLEncoder.encode(vodId, "UTF-8")}"), s.userAgent) { readVodInfo(it) }
+
+    /** The `info` object of a `get_vod_info` body. Panels send `[]` for a film they know nothing about. */
+    internal fun readVodInfo(input: InputStream): XtVodInfo {
+        var plot: String? = null
+        var description: String? = null
+        var released: String? = null
+        var rating: Double? = null
+        var durationSecs: Int? = null
+        var duration: String? = null
+        var backdrop: String? = null
+        var cover: String? = null
+        var image: String? = null
+        JsonReader(input.reader(Charsets.UTF_8)).use { reader ->
+            reader.isLenient = true
+            if (reader.peek() != JsonToken.BEGIN_OBJECT) { reader.skipValue(); return@use }
+            reader.beginObject()
+            while (reader.hasNext()) {
+                if (reader.nextName() != "info" || reader.peek() != JsonToken.BEGIN_OBJECT) { reader.skipValue(); continue }
+                reader.beginObject()
+                while (reader.hasNext()) {
+                    when (reader.nextName()) {
+                        "plot" -> plot = reader.nextScalarStringOrNull()
+                        "description" -> description = reader.nextScalarStringOrNull()
+                        "releasedate", "release_date" -> released = released ?: reader.nextScalarStringOrNull()
+                        "rating" -> rating = reader.nextDoubleOrNull()
+                        "duration_secs" -> durationSecs = reader.nextIntOrNull()
+                        "duration" -> duration = reader.nextScalarStringOrNull()
+                        // A list of pictures on most panels, a single address on some.
+                        "backdrop_path" -> backdrop = when (reader.peek()) {
+                            JsonToken.BEGIN_ARRAY -> {
+                                reader.beginArray()
+                                var first: String? = null
+                                while (reader.hasNext()) reader.nextScalarStringOrNull().let { if (first.isNullOrBlank()) first = it }
+                                reader.endArray()
+                                first
+                            }
+                            else -> reader.nextScalarStringOrNull()
+                        }
+                        "cover_big" -> cover = reader.nextScalarStringOrNull()
+                        "movie_image" -> image = reader.nextScalarStringOrNull()
+                        else -> reader.skipValue()
+                    }
+                }
+                reader.endObject()
+            }
+            reader.endObject()
+        }
+        fun String?.text() = this?.trim()?.takeIf { it.isNotEmpty() }
+        return XtVodInfo(
+            plot = plot.text() ?: description.text(),
+            year = released?.let { YEAR.find(it)?.value?.toInt() },
+            rating = rating?.takeIf { it > 0 },
+            durationSecs = durationSecs?.takeIf { it > 0 } ?: duration?.let(::clockSeconds),
+            backdropUrl = backdrop.text(),
+            posterUrl = image.text() ?: cover.text(),
+        )
+    }
+
+    /** `01:52:30` as seconds; null for anything else. */
+    private fun clockSeconds(text: String): Int? {
+        val parts = text.trim().split(':').map { it.toIntOrNull() ?: return null }
+        if (parts.size != 3) return null
+        return (parts[0] * 3600 + parts[1] * 60 + parts[2]).takeIf { it > 0 }
     }
 
     /** The episodes of a `get_series_info` body, in panel order. */
@@ -1047,6 +1128,8 @@ class XtreamClient(private val http: HttpClient) {
         val EPISODE_IMAGE_KEYS = listOf("movie_image", "cover_big", "stream_icon")
         /** Enough of an HLS response to see `#EXTM3U` (or that an HTML error page came instead). */
         const val HLS_PROBE_BYTES = 512
+        /** The year in a release date, whatever form the panel writes it in. */
+        val YEAR = Regex("\\b(19|20)\\d{2}\\b")
     }
 
     private fun <T : Any> readLiveStreamAs(

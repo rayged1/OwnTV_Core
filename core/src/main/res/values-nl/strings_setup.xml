@@ -29,7 +29,7 @@
     <string name="setup_get_started">Aan de slag</string>
     <string name="setup_display_size_title">Maak het comfortabel leesbaar</string>
     <string name="setup_before_you_start">Voordat je begint</string>
-    <string name="setup_disclaimer">OwnTV is uitsluitend een mediaspeler. De app bevat geen zenders, afspeellijsten of content. Je bent zelf verantwoordelijk voor het toevoegen van je eigen legaal toegankelijke Xtream-, M3U- of Stalker-bronnen.</string>
+    <string name="setup_disclaimer">OwnTV is uitsluitend een mediaspeler. De app bevat geen zenders, afspeellijsten of content. Je bent zelf verantwoordelijk voor het toevoegen van je eigen legaal toegankelijke Xtream-, M3U-, Stalker- of Jellyfin-bronnen.</string>
     <string name="setup_i_understand">Ik begrijp het</string>
     <string name="setup_set_up_owntv">OwnTV configureren</string>
     <string name="setup_setup_choice_description">Begin opnieuw of herstel je profielen, afspeellijsten en favorieten vanuit een back-upbestand of een ander apparaat.</string>
@@ -94,7 +94,7 @@
     <string name="setup_edit_source">Bron bewerken</string>
     <string name="setup_edit_from_phone">Bewerken vanaf een ander apparaat</string>
     <string name="setup_edit_source_description">Werk de gegevens van deze bron bij of wijzig de instelling voor automatisch vernieuwen.</string>
-    <string name="setup_byo_source_description">OwnTV is een speler — voeg je eigen Xtream-, M3U- of Stalker-bron toe.</string>
+    <string name="setup_byo_source_description">OwnTV is een speler — voeg je eigen Xtream-, M3U-, Stalker- of Jellyfin-bron toe.</string>
     <string name="setup_xtream">Xtream</string>
     <string name="setup_m3u">M3U / M3U8</string>
     <string name="setup_stalker_mac">Stalker (MAC)</string>
@@ -112,6 +112,7 @@
     <string name="setup_playlist_example">http://…/playlist.m3u</string>
     <string name="setup_playlist_file_unavailable">Kan het afspeellijstbestand niet openen. Kies het opnieuw; het is mogelijk verplaatst.</string>
     <string name="setup_playlist_path_unsupported">Dit lokale pad naar de afspeellijst wordt niet ondersteund.</string>
+    <string name="setup_invalid_address">Dit adres is ongeldig. Het moet beginnen met http:// of https://.</string>
     <string name="setup_local_file_choose">Kies een lokaal .m3u- of .m3u8-bestand…</string>
     <string name="setup_local_file_prefix">Lokaal bestand: <xliff:g id="name">%1$s</xliff:g></string>
     <string name="setup_portal_url">Portaal-URL</string>
@@ -178,6 +179,7 @@
     <string name="companion_saved_page_title">OwnTV — Verzonden</string>
     <string name="companion_saved_heading">Naar je tv verzonden ✓</string>
     <string name="companion_saved_source_body"><xliff:g id="name">%1$s</xliff:g> staat nu op het scherm Bron toevoegen van de tv. Controleer daar de gegevens en druk met de afstandsbediening op Importeren starten.</string>
+    <string name="companion_saved_server_body"><xliff:g id="name">%1$s</xliff:g> staat nu op het scherm Bron toevoegen van de tv. Controleer daar de gegevens en druk met de afstandsbediening op Opslaan.</string>
     <string name="companion_saved_send_another">Nog een bron verzenden</string>
     <string name="companion_edit_page_title">OwnTV — Bron bewerken</string>
     <string name="companion_edit_heading"><xliff:g id="name">%1$s</xliff:g> bewerken</string>

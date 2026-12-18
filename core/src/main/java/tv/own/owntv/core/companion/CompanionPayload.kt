@@ -4,9 +4,9 @@ import tv.own.owntv.core.model.SourceType
 import tv.own.owntv.core.sync.SyncScopeChoice
 
 /**
- * One add-source submission from the Remote companion web form. A single shape covers all three
- * source kinds; irrelevant fields stay blank for a given [type] (e.g. Xtream leaves [portalUrl]/[mac]
- * blank, Stalker leaves [server]/[user]/[pass] blank).
+ * One add-source submission from the Remote companion web form. A single shape covers every source
+ * kind and the home servers ([storage]); irrelevant fields stay blank for a given kind (e.g. Xtream
+ * leaves [portalUrl]/[mac] blank, Stalker leaves [server]/[user]/[pass] blank).
  *
  * The remote browser only *fills* this — it never starts the import. The TV pre-fills its Add Source form from
  * the payload and the user presses Start Import.
@@ -39,4 +39,14 @@ data class CompanionPayload(
     val syncMovies: SyncScopeChoice = SyncScopeChoice.Now,
     val syncSeries: SyncScopeChoice = SyncScopeChoice.Now,
     val isDefault: Boolean = false,
-)
+    /**
+     * Set when the submission is a home server rather than a playlist: [server] is its address,
+     * [user]/[pass] its account, and [type] is ignored. A server is not a playlist row; the TV saves
+     * it as a download server profile.
+     */
+    val storage: Storage? = null,
+    /** Servers only: browse and play, never a destination for downloads or recordings. */
+    val readOnly: Boolean = true,
+) {
+    enum class Storage { WEBDAV, SMB }
+}

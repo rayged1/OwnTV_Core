@@ -342,6 +342,13 @@ class EspnParserTest {
         assertEquals("https://example.org/x.png", EspnParser.logo("https://example.org/x.png"))
         assertNull(EspnParser.logo(""))
     }
+
+    @Test fun `a cricket match between sessions shows why play stopped, not the overs`() {
+        assertEquals("Stumps", EspnParser.breakOf(MatchState.IN, "Stumps"))
+        assertEquals("Starts at 10:30 local", EspnParser.breakOf(MatchState.IN, "Starts at 10:30 local"))
+        assertEquals(null, EspnParser.breakOf(MatchState.IN, "Live"))
+        assertEquals(null, EspnParser.breakOf(MatchState.POST, "Result"))
+    }
 }
 
 internal fun fixture(name: String): String =

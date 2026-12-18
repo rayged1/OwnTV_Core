@@ -31,6 +31,7 @@ sealed interface FriendlySyncFailure {
     data object GuideMatchesNoChannel : FriendlySyncFailure
     data object PlaylistFileUnavailable : FriendlySyncFailure
     data object PlaylistPathUnsupported : FriendlySyncFailure
+    data object InvalidAddress : FriendlySyncFailure
     data class Unknown(val rawMessage: String) : FriendlySyncFailure
 }
 
@@ -68,6 +69,8 @@ fun classifySyncFailure(raw: String?, online: Boolean): FriendlySyncFailure = wh
     raw.containsAny("Portal returned no guide", "no programmes in the guide window") -> FriendlySyncFailure.GuideEmpty
     raw.contains("playlist_file_unavailable", ignoreCase = true) -> FriendlySyncFailure.PlaylistFileUnavailable
     raw.contains("playlist_path_unsupported", ignoreCase = true) -> FriendlySyncFailure.PlaylistPathUnsupported
+    // OkHttp's own refusals of an address it cannot parse.
+    raw.containsAny("Expected URL scheme", "Invalid URL host", "unexpected url", "Unexpected URL") -> FriendlySyncFailure.InvalidAddress
     else -> FriendlySyncFailure.Unknown(raw)
 }
 

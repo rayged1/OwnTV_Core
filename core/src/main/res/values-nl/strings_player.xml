@@ -68,6 +68,7 @@
     <string name="player_image_track"><xliff:g id="label">%1$s</xliff:g> · afbeelding</string>
     <string name="player_av_sync">A/V-synchronisatie</string>
     <string name="player_av_sync_remember">Deze vertraging onthouden</string>
+    <string name="player_av_sync_tunneled">De audiovertraging van <xliff:g id="delay">%1$s</xliff:g> geldt niet tijdens tunneling.</string>
     <string name="player_no_offset">Geen verschuiving</string>
     <string name="player_subtitles_later">Ondertiteling wordt later weergegeven</string>
     <string name="player_subtitles_earlier">Ondertiteling wordt eerder weergegeven</string>
@@ -297,6 +298,8 @@
     <string name="player_sleep_timer_screen_off_unavailable">Dit apparaat staat niet toe dat apps het scherm uitzetten.</string>
     <string name="player_pip_expand">Vergroten</string>
     <string name="player_error_cast_unsupported">Het apparaat waarnaar je cast, kan deze stream niet afspelen. Veel livekanalen gebruiken een indeling die het niet ondersteunt — speel de stream in plaats daarvan af op je telefoon.</string>
+    <string name="player_error_cast_connection_lost">De verbinding met het apparaat waarnaar je cast, is verbroken. Controleer of het aanstaat en op hetzelfde wifi-netwerk zit en probeer het opnieuw.</string>
+    <string name="player_error_file_gone">Dit bestand staat niet meer op de server. Het is mogelijk verplaatst of verwijderd.</string>
     <string name="player_cast_playing_on">Speelt af op <xliff:g id="device">%1$s</xliff:g></string>
     <string name="multiview_button">Multiview</string>
     <string name="multiview_add_channel">Kanaal toevoegen</string>
@@ -328,4 +331,35 @@
     <string name="player_trailer_open_youtube">Openen in YouTube</string>
     <string name="player_lock_screen">Scherm vergrendelen</string>
     <string name="player_hold_to_unlock">Houd vast om te ontgrendelen</string>
+    <string name="player_skip_intro">Intro overslaan</string>
+    <string name="player_skip_recap">Terugblik overslaan</string>
+    <string name="player_skip_credits">Aftiteling overslaan</string>
+    <string name="player_skip_preview">Vooruitblik overslaan</string>
+    <string name="player_skipped_intro">Intro overgeslagen</string>
+    <string name="player_skipped_recap">Terugblik overgeslagen</string>
+    <string name="player_skipped_credits">Aftiteling overgeslagen</string>
+    <string name="player_skipped_preview">Vooruitblik overgeslagen</string>
+    <string name="player_watch_credits">Aftiteling bekijken</string>
+    <string name="player_keep_credits">Druk op een toets om de aftiteling te bekijken</string>
+    <string name="player_keep_credits_mobile">Tik om de aftiteling te bekijken</string>
+    <string name="player_rotate_screen">Scherm draaien</string>
+    <string name="audio_lyrics">Songtekst</string>
+    <string name="audio_up_next">Hierna</string>
+    <string name="audio_no_lyrics">Geen songtekst beschikbaar</string>
+    <string name="audio_online_lyrics">Zoek songteksten online</string>
+    <string name="audio_online_covers">Zoek albumhoezen online</string>
+    <string name="audio_back_keeps_playing">Muziek doorspelen bij Terug</string>
+    <string name="audio_back_keeps_playing_description">Aan: Terug verkleint de muziekspeler tot de balk bovenaan en de muziek speelt door. Uit: Terug stopt de muziek.</string>
+    <string name="audio_back_keeps_playing_description_mobile">Aan: Terug verkleint de muziekspeler tot de minispeler en de muziek speelt door. Uit: Terug stopt de muziek.</string>
+    <string name="audio_shuffle">Willekeurige volgorde</string>
+    <string name="audio_repeat">Herhalen</string>
+    <string name="audio_repeat_all">Alles herhalen</string>
+    <string name="audio_repeat_one">Nummer herhalen</string>
+    <string name="audio_source_file">Songtekst: bestand</string>
+    <string name="audio_source_online">Songtekst: LRCLIB</string>
+    <string name="audio_minimize">Minimaliseren</string>
+    <string name="audio_lyrics_synced">Gesynchroniseerde songtekst</string>
+    <string name="audio_album">Album</string>
+    <string name="audio_track">Nummer</string>
+    <string name="audio_file">Bestand</string>
 </resources>

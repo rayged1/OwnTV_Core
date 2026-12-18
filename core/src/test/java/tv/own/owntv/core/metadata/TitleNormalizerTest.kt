@@ -73,4 +73,61 @@ class TitleNormalizerTest {
     fun seasonTailNeverEmptiesTheQuery() {
         assertEquals("S01E01", q("S01E01"))
     }
+
+    @Test
+    fun stripsHyphenatedColonAndPipePrefixes() {
+        assertEquals(TitleNormalizer.Normalized("ظرف طارق", null), TitleNormalizer.normalize("AR-ST: ظرف طارق"))
+        assertEquals(TitleNormalizer.Normalized("وقت اضافي", null), TitleNormalizer.normalize("AR-EG: وقت اضافي"))
+        assertEquals(
+            TitleNormalizer.Normalized("Avatar the Last Airbender", 2024),
+            TitleNormalizer.normalize("4K-AR: Avatar the Last Airbender (2024)"),
+        )
+        assertEquals(
+            TitleNormalizer.Normalized("The Movie", 2025),
+            TitleNormalizer.normalize("EN| 4K-OSN+: The Movie (2025)"),
+        )
+    }
+
+    @Test
+    fun preservesTitleCaseHyphenatedColons() {
+        assertEquals(
+            TitleNormalizer.Normalized("Spider-Man: No Way Home", 2021),
+            TitleNormalizer.normalize("Spider-Man: No Way Home (2021)"),
+        )
+        assertEquals(
+            TitleNormalizer.Normalized("X-Men: Days of Future Past", 2014),
+            TitleNormalizer.normalize("X-Men: Days of Future Past (2014)"),
+        )
+    }
+
+    @Test
+    fun doesNotStripMalformedHyphenatedPrefixes() {
+        assertEquals(TitleNormalizer.Normalized("AR: Something", null), TitleNormalizer.normalize("-AR: Something"))
+        assertEquals(TitleNormalizer.Normalized("AR-: Something", null), TitleNormalizer.normalize("AR-: Something"))
+    }
+
+    @Test
+    fun `an upper-case title with a hyphen before a colon is a title, not a tag`() {
+        assertEquals("X-MEN: Apocalypse", q("X-MEN: Apocalypse"))
+        assertEquals("X-MEN: Apocalypse", q("EN| X-MEN: Apocalypse (2016)"))
+        assertEquals("Apocalypse", q("AR-ST: Apocalypse"))
+        assertEquals("Movie", q("4K-OSN+: Movie"))
+        assertEquals("Movie", q("FR-FHD| Movie"))
+    }
+
+    @Test
+    fun `a dash prefix is stripped whichever dash and space the panel used`() {
+        assertEquals("Dune", q("FR – Dune"))
+        assertEquals("Dune", q("FR — Dune"))
+        assertEquals("Dune", q("FR\u00A0-\u00A0Dune"))
+        assertEquals("Dune Part Two", q("4K\u202F–\u202FDune Part Two"))
+    }
+
+    @Test
+    fun `a translation in another script after the title is dropped`() {
+        assertEquals("Red Sonja", q("Red Sonja سونیای سرخ"))
+        assertEquals("Red Sonja 2", q("Red Sonja 2 سونیای سرخ"))
+        assertEquals("Pokémon", q("Pokémon ポケモン"))
+        assertEquals("سونیای سرخ", q("سونیای سرخ"))
+    }
 }

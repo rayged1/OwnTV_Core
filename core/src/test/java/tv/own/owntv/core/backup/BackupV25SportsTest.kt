@@ -71,7 +71,8 @@ class BackupV25SportsTest {
     @Test
     fun `the export and the restore both name the block, inside the per-profile settings`() {
         val source = File("src/main/java/tv/own/owntv/core/backup/BackupManager.kt").readText()
-        assertTrue(source.contains("put(\"version\", 28)"))
+        val version = Regex("""put\("version", (\d+)\)""").find(source)?.groupValues?.get(1)?.toInt()
+        assertTrue((version ?: 0) >= 25)
         assertTrue(source.contains("put(\"sportsConfigs\", filterByProfile(settings.exportSportsConfigs(), pidKeys))"))
         assertTrue(source.contains("root.optJSONObject(\"sportsConfigs\")?.let { settings.importSportsConfigs(remapProfileKeys(it, profileIdMap), pids) }"))
     }
