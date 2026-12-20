@@ -51,6 +51,15 @@ object HlsPlaylist {
         return "$whole.${frac.toString().padStart(3, '0')}"
     }
 
-    /** How many segments a live window may hold before the oldest is dropped from the document. */
-    const val WINDOW = 40
+    /**
+     * How many segments a media playlist may list. A stop, not a window.
+     *
+     * The ring already trims itself to the rewind length, so the honest document lists **everything
+     * still held** — that is what lets a viewer scrub the whole copy the setting promises instead of
+     * the 80 seconds a 40-segment cap allowed with a healthy feed's ~2 s pieces (measured on the onn
+     * 2026-12-20: 40 segments, ~82 s, against a 15-minute setting). The cap only exists so a
+     * pathologically long piece list cannot make a refresh expensive; 600 pieces is 20 minutes at
+     * 2 s and several hours at the long pieces a starved feed cuts, so it never binds in practice.
+     */
+    const val WINDOW = 600
 }

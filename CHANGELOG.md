@@ -8,6 +8,14 @@
 > contributors), each left out when empty. The detail is in the commit itself. Sections before
 > core-1.0.72 keep their old form.
 
+## core-1.0.73-rayge.51 — 2026-12-20
+
+**The saved copy offers its whole length to the player**
+
+### 🐛 Fixes
+
+- **A 15-minute rewind setting is 15 minutes of scrubbing, not 80 seconds** — the served document was capped at 40 segments, which on a healthy feed is ~82 s of a setting that promises 15 minutes (measured on the onn: 40 segments, head moving 1033 → 1059 in 55 s); the ring already trims itself to the rewind length, so the document now lists everything it still holds, with 600 segments kept only as a stop against a pathological list
+
 ## core-1.0.73-rayge.50 — 2026-12-20
 
 **The copy's clock follows the window the player is reading**

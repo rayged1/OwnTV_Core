@@ -11,4 +11,4 @@ plugins {
     alias(libs.plugins.ksp) apply false
 }
 
-extra["coreVersion"] = "1.0.73-rayge.50"
+extra["coreVersion"] = "1.0.73-rayge.51"
