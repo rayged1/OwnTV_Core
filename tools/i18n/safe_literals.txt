@@ -7396,9 +7396,13 @@
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	engine toggle '${channel.name}' -> ${if (goToMpv) "mpv" else "exoplayer"}
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	engine: $message
 1	technical	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	exoplayer
+1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	for ${(now - meterMarkAtMs) / 1000}s — not publishing a behind-live figure
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	frames dropped faster than shown
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	leaving it ${behind / 1000}s behind live
 1	technical	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	live
+1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	meter: paused — the clock is allowed to grow
+1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	meter: the picture is playing but the player's position has held near ${pos}ms
+1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	meter: the player's position is moving again — following it
 2	technical	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	mpv
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	mpv couldn't play it
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	mpv handoff for '${channel.name}' abandoned — the channel changed while ExoPlayer released

@@ -635,7 +635,7 @@ class LiveTuneController(
             val edge = session.playableEdgeWallMs() ?: return 0
             return ((edge - oldest) / 1000).toInt().coerceAtLeast(0)
         }
-        override fun watchingWallMs(): Long? = if (current == null) null else timeshiftWatchingWallMs()
+        override fun watchingWallMs(): Long? = if (current == null) null else meterWatchingWallMs()
         override fun liveEdgeWallMs(): Long? = ts?.playableEdgeWallMs()
         override fun seek(wallMs: Long?) = seekTimeshift(wallMs)
         override fun onHole(report: (lostMs: Long) -> Unit) {
@@ -653,6 +653,75 @@ class LiveTuneController(
     fun timeshiftWatchingWallMs(): Long? {
         val session = ts ?: return null
         return session.readingFromWallMs?.plus(engines.positionMs(_liveOnExo.value))
+    }
+
+    /** The timeline the meter is judging, where its position last stood, and when. */
+    private var meterBaseWall = 0L
+    private var meterMarkPosMs = -1L
+    private var meterMarkAtMs = 0L
+    private var meterSilenced = false
+
+    /**
+     * What is on screen, for the HUD's behind-live figure — or null when the player's position cannot
+     * be believed.
+     *
+     * The copy's clock is its start instant plus the player's position, so a position that stops
+     * advancing while the picture keeps playing becomes a "behind live" number that grows one second
+     * per second. On 2026-12-19 at 9:49 PM the S22's pill walked from −0:10 to −6:33 over a picture
+     * that was live the whole time (19 clean minutes, 0 stalls, 0.0s frozen) — worse than no figure at
+     * all, because it draws the rewind chrome and tells the viewer they are watching the past.
+     *
+     * Judged on **net** progress, never on movement: the broken position in that report lurched
+     * backwards and forwards inside one piece, so any "it moved" test passes straight through it. A
+     * paused picture legitimately holds its position, so a stopped engine is not judged at all. Every
+     * other caller keeps [timeshiftWatchingWallMs], whose null would cost a parked resume point.
+     */
+    fun meterWatchingWallMs(): Long? {
+        val session = ts ?: return null
+        val base = session.readingFromWallMs ?: return null
+        val onExo = _liveOnExo.value
+        val pos = engines.positionMs(onExo)
+        val now = System.currentTimeMillis()
+        if (base != meterBaseWall) {
+            // A new open is a new timeline: judge it from where it starts.
+            meterBaseWall = base
+            meterMarkPosMs = pos
+            meterMarkAtMs = now
+            meterSilenced = false
+        }
+        if (!engines.isPlaying(onExo)) {
+            // Paused: the position is meant to stand still, and the clock is meant to grow.
+            meterMarkPosMs = pos
+            meterMarkAtMs = now
+            if (meterSilenced) {
+                meterSilenced = false
+                LiveDiagnosticsLog.event("meter: paused — the clock is allowed to grow")
+            }
+            return base + pos
+        }
+        if (pos >= meterMarkPosMs + METER_PROGRESS_MS) {
+            meterMarkPosMs = pos
+            meterMarkAtMs = now
+            if (meterSilenced) {
+                meterSilenced = false
+                LiveDiagnosticsLog.event("meter: the player's position is moving again — following it")
+            }
+            return base + pos
+        }
+        if (now - meterMarkAtMs >= METER_STALL_MS) {
+            if (!meterSilenced) {
+                meterSilenced = true
+                LiveDiagnosticsLog.event(
+                    "meter: the picture is playing but the player's position has held near ${pos}ms " +
+                        "for ${(now - meterMarkAtMs) / 1000}s — not publishing a behind-live figure",
+                )
+            }
+            // Re-anchor, so an honest position that resumes is trusted six seconds later and no later.
+            meterMarkPosMs = pos
+            meterMarkAtMs = now
+            return null
+        }
+        return base + pos
     }
 
     /**
@@ -2054,6 +2123,16 @@ class LiveTuneController(
 
         /** How often the catch-up retries while the buffer is too thin to seek from. */
         const val CATCH_UP_RETRY_MS = 15_000L
+
+        /** A playing engine's position must gain this much to count as moving (a frame or two). */
+        const val METER_PROGRESS_MS = 400L
+
+        /**
+         * How long a playing engine's position may stand still before the behind-live meter stops
+         * quoting it. Two seconds of standstill is ordinary at a piece boundary; six is a position
+         * that is not describing the picture any more.
+         */
+        const val METER_STALL_MS = 6_000L
 
         /** Tries per starved rewind: ~6 minutes at [CATCH_UP_AFTER_MS] + 23 × [CATCH_UP_RETRY_MS]. */
         const val CATCH_UP_ATTEMPTS = 24

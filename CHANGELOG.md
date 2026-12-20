@@ -8,6 +8,15 @@
 > contributors), each left out when empty. The detail is in the commit itself. Sections before
 > core-1.0.72 keep their old form.
 
+## core-1.0.73-rayge.49 — 2026-12-19
+
+**The behind-live figure can no longer be invented by a stopped position**
+
+### 🐛 Fixes
+
+- **A behind-live figure that grows on its own is withheld, not shown** — the saved copy's clock is its start plus the player's position, so a position that stops describing the picture turned a live 19-minute run into "6 min 33 s behind live" on the S22. After 6 s without 400 ms of net progress the figure is no longer published, the pill stops drawing rewind chrome, and one `meter:` line names it in the report
+- **The judgement is net progress, never movement** — the broken position lurched ±2 s inside one piece, which passed every "did it move" test; a paused picture is exempt, because there the clock is supposed to grow
+
 ## core-1.0.73-rayge.48 — 2026-12-18
 
 **Upstream 1.0.73, with the fork's live-recovery work still on top**

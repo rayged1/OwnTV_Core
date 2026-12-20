@@ -32,6 +32,7 @@ the phone at once. App-level behaviour (screens, lists, settings surfaces) lives
 | CR9 | Pause and rewind need **384 MB free** + start margin. Below it the channel plays live and the reason is printed in More → Error log. | `test:` `TimeshiftRules` |
 | CR10 | A refused or dropped copy connection is **retried**, with the ring keeping what it already has; a gap in the ring is a gap, not a rewind target. | `test:` retry tests |
 | CR11 | The stall ladder escapes **forward**: tuning failure → retry, mid-stream failure → engine handover, exhausted budget → error. A give-up never re-opens the same dead address. | `test:` ladder tests |
+| CR12 | The behind-live meter never quotes a **playing engine's position that has stopped advancing**: after 6 s without 400 ms of net progress the figure is withheld (and the bad meter logged), never grown. Judged on net progress, so a position that lurches backwards and forwards inside one piece is caught; a paused engine is exempt. | `log:` 2026-12-19 9:49 PM S22 |
 
 ## Captures (why each rule exists)
 
@@ -89,6 +90,20 @@ the phone at once. App-level behaviour (screens, lists, settings surfaces) lives
   *other* ESPN entry (`USA FHD: ESPN 1080/59`) was starving on the TV at 36–45% of realtime — so
   "which duplicate" can matter more than the channel: ETV delivered 11 Mbps here while the /59 feed
   could not keep up.
+- **The meter, not the picture — 2026-12-19 9:37:49–9:56:22 PM, S22, CBS 2 NY: ETV (mobile 1.8d,
+  core rayge.48).** A 19-minute run with **0 stalls, 0.0 s frozen, 0 dropped frames, 76,603 frames
+  rendered**, WiFi 5 GHz −35…−47 dBm at a 47 Mbps link, probes 79 ms median, copy median 92% — and a
+  report reading **`behind live: 393.3s`**. It cannot be true from its own numbers: the playlist the
+  player reads is 955 bytes (40 segments, ~80 s) from the first poll to the last, so a playhead 6½
+  minutes back would be asking for pieces the ring had already dropped; read-ahead never left
+  17.8–32.7 s; and frames kept arriving at 60/s throughout. At **9:49:30 PM** the reported position
+  stopped advancing (857,778 → 869,779 → a ±2 s lurch inside one piece) while the copy kept
+  delivering, and `behind live` then grew at exactly **1 s per second**. Ray: *"I didn't notice any
+  skipping, it looked live — but I did notice the amber pill over 6 min behind when I parked."* The
+  picture was live; the saved copy's clock is start + player position, so a position that stops
+  describing the picture turns into a rewind the viewer never asked for. Hence CR12, and the root
+  cause of the standstill (why an ExoPlayer position on the `/‹piece›.m3u8` path lurches and holds)
+  is still open — the `meter:` line now names it in the next report.
 
 ## Done — the live contract, and what a report has to prove (Ray, 2026-12-14)
 

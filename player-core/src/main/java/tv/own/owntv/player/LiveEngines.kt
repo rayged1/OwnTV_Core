@@ -177,6 +177,13 @@ interface LiveEngines {
 
     /** How far into its current stream the live engine on screen is — for a saved copy's clock. */
     fun positionMs(onExo: Boolean): Long = 0L
+
+    /**
+     * Whether the live engine on screen is playing. A saved copy's clock may not read a position that
+     * has stopped moving, and only a *playing* engine can be judged for that — a paused picture really
+     * is a rewind, and its clock is supposed to grow.
+     */
+    fun isPlaying(onExo: Boolean): Boolean = false
 }
 
 /** Start [url] on a live ExoPlayer engine with everything [request] carries — a tune, or a Multiview tile. */
@@ -267,4 +274,7 @@ class EnginePair(private val exo: LivePreviewEngine, private val mpv: OwnTVPlaye
     }
 
     override fun positionMs(onExo: Boolean): Long = if (onExo) exo.livePositionMs() else mpv.position.value
+
+    override fun isPlaying(onExo: Boolean): Boolean =
+        if (onExo) exo.isPlaying.value else mpv.isPlaying.value
 }
