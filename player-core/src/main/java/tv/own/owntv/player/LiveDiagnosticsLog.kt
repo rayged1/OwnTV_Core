@@ -83,10 +83,12 @@ object LiveDiagnosticsLog {
             ring.addLast(line)
             while (ring.size > MAX_EVENTS) ring.pollFirst()
         }
-        if (enabled) {
-            android.util.Log.i(TAG, message)
-            writeLine(line)
-        }
+        // The file is always written, the logcat copy only when the toggle is on: the file is capped
+        // (256 KB rolling), already redacted, and was otherwise empty on a normal install — the toggle
+        // shipped off, so moving the file somewhere readable (v1.8j) changed nothing until it was flipped
+        // by hand (2026-12-20). Logcat stays behind the toggle: it is the expensive one.
+        if (enabled) android.util.Log.i(TAG, message)
+        writeLine(line)
     }
 
     private fun writeLine(line: String) {

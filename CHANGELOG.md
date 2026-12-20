@@ -8,6 +8,14 @@
 > contributors), each left out when empty. The detail is in the commit itself. Sections before
 > core-1.0.72 keep their old form.
 
+## core-1.0.73-rayge.53 — 2026-12-20
+
+**The playback file is written even with the toggle off**
+
+### 🐛 Fixes
+
+- **The rolling log is no longer behind the diagnostics toggle** — the gate stayed off on a normal install, so the readable location added in .52 held nothing; the capped, redacted file is written always and only the logcat copy follows the setting
+
 ## core-1.0.73-rayge.52 — 2026-12-20
 
 **The playback log lives where a tool can read it again**
