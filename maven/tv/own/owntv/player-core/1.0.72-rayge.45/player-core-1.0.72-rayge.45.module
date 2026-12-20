@@ -1,0 +1,201 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "tv.own.owntv",
+    "module": "player-core",
+    "version": "1.0.72-rayge.45",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.8.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "tv.own.owntv",
+          "module": "libmpv",
+          "version": {
+            "requires": "2026.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.20"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "player-core-1.0.72-rayge.45.aar",
+          "url": "player-core-1.0.72-rayge.45.aar",
+          "size": 1433292,
+          "sha512": "cc7b76d56ab960317d6e475e6c413b63f97aff6eaee49dd7f855ca200b3840ddb185afc302415369c278db89c4c20fc9b415ea381ab77fb37e16ec594022cdb0",
+          "sha256": "a08cdd6de5b3ee11c0d5c0cbc4b6bfaa10e72d884a3c317b4a4cf0c380801c48",
+          "sha1": "95424ae6b7c95393f4c5aa584c7f8acd134b0b44",
+          "md5": "1ac4d476c7b750add6bdb39d181643d2"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "tv.own.owntv",
+          "module": "core",
+          "version": {
+            "requires": "1.0.72-rayge.45"
+          }
+        },
+        {
+          "group": "androidx.core",
+          "module": "core-ktx",
+          "version": {
+            "requires": "1.19.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-android",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "androidx.media3",
+          "module": "media3-exoplayer",
+          "version": {
+            "requires": "1.11.1"
+          }
+        },
+        {
+          "group": "androidx.media3",
+          "module": "media3-exoplayer-hls",
+          "version": {
+            "requires": "1.11.1"
+          }
+        },
+        {
+          "group": "androidx.media3",
+          "module": "media3-exoplayer-dash",
+          "version": {
+            "requires": "1.11.1"
+          }
+        },
+        {
+          "group": "androidx.media3",
+          "module": "media3-ui",
+          "version": {
+            "requires": "1.11.1"
+          }
+        },
+        {
+          "group": "androidx.media3",
+          "module": "media3-datasource-okhttp",
+          "version": {
+            "requires": "1.11.1"
+          }
+        },
+        {
+          "group": "com.squareup.okhttp3",
+          "module": "okhttp",
+          "version": {
+            "requires": "5.5.0"
+          }
+        },
+        {
+          "group": "io.insert-koin",
+          "module": "koin-bom",
+          "version": {
+            "requires": "4.2.2"
+          },
+          "attributes": {
+            "org.gradle.category": "platform"
+          }
+        },
+        {
+          "group": "io.insert-koin",
+          "module": "koin-android"
+        },
+        {
+          "group": "androidx.compose",
+          "module": "compose-bom",
+          "version": {
+            "requires": "2026.08.00"
+          },
+          "attributes": {
+            "org.gradle.category": "platform"
+          }
+        },
+        {
+          "group": "androidx.compose.runtime",
+          "module": "runtime"
+        },
+        {
+          "group": "tv.own.owntv",
+          "module": "libmpv",
+          "version": {
+            "requires": "2026.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.20"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "player-core-1.0.72-rayge.45.aar",
+          "url": "player-core-1.0.72-rayge.45.aar",
+          "size": 1433292,
+          "sha512": "cc7b76d56ab960317d6e475e6c413b63f97aff6eaee49dd7f855ca200b3840ddb185afc302415369c278db89c4c20fc9b415ea381ab77fb37e16ec594022cdb0",
+          "sha256": "a08cdd6de5b3ee11c0d5c0cbc4b6bfaa10e72d884a3c317b4a4cf0c380801c48",
+          "sha1": "95424ae6b7c95393f4c5aa584c7f8acd134b0b44",
+          "md5": "1ac4d476c7b750add6bdb39d181643d2"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseSourcePublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "player-core-1.0.72-rayge.45-sources.jar",
+          "url": "player-core-1.0.72-rayge.45-sources.jar",
+          "size": 438799,
+          "sha512": "916c1450a04084521dac685f8f7f307a8c3ff4ecc5857b99f539612dc2087d6ee0b86942cc187ba5eef7ee0ee16246355e83e907c7e21b5095b192300dd1cccd",
+          "sha256": "ed0714b0cb33d0a12e23b96fcdd733eb63cf62925818872d7255692c7cc8c53e",
+          "sha1": "ebc46f0b873b8ed05cf3e166fe44d2cb9aae8646",
+          "md5": "0accfe0c7886a0e03c0fc601307e2d77"
+        }
+      ]
+    }
+  ]
+}

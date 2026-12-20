@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<metadata>
+  <groupId>tv.own.owntv</groupId>
+  <artifactId>player-core</artifactId>
+  <versioning>
+    <latest>1.0.73-rayge.53</latest>
+    <release>1.0.73-rayge.53</release>
+    <versions>
+      <version>1.0.72-rayge.21</version>
+      <version>1.0.72-rayge.22</version>
+      <version>1.0.72-rayge.23</version>
+      <version>1.0.72-rayge.24</version>
+      <version>1.0.72-rayge.25</version>
+      <version>1.0.72-rayge.26</version>
+      <version>1.0.72-rayge.27</version>
+      <version>1.0.72-rayge.28</version>
+      <version>1.0.72-rayge.29</version>
+      <version>1.0.72-rayge.30</version>
+      <version>1.0.72-rayge.31</version>
+      <version>1.0.72-rayge.32</version>
+      <version>1.0.72-rayge.33</version>
+      <version>1.0.72-rayge.34</version>
+      <version>1.0.72-rayge.38</version>
+      <version>1.0.72-rayge.39</version>
+      <version>1.0.72-rayge.40</version>
+      <version>1.0.72-rayge.41</version>
+      <version>1.0.72-rayge.42</version>
+      <version>1.0.72-rayge.43</version>
+      <version>1.0.72-rayge.44</version>
+      <version>1.0.72-rayge.45</version>
+      <version>1.0.72-rayge.46</version>
+      <version>1.0.72-rayge.47</version>
+      <version>1.0.73-rayge.48</version>
+      <version>1.0.73-rayge.49</version>
+      <version>1.0.73-rayge.50</version>
+      <version>1.0.73-rayge.51</version>
+      <version>1.0.73-rayge.52</version>
+      <version>1.0.73-rayge.53</version>
+    </versions>
+    <lastUpdated>20261220172146</lastUpdated>
+  </versioning>
+</metadata>
