@@ -80,6 +80,12 @@ interface PlaybackEngine {
     /** Resume video output (Audio Mode exit → back to fullscreen/mini). No-op if not audio-only. */
     fun exitAudioOnly() {}
 
+    /**
+     * The picture is about to move onto a different Surface on purpose, so the frame-based watchdogs
+     * should expect a gap. No-op for engines that have none.
+     */
+    fun noteSurfaceSwap(holdMs: Long = 2_000L) {}
+
     fun togglePlayPause()
     fun setZoomMode(mode: ZoomMode)
     fun adjustVolume(delta: Int)
@@ -197,6 +203,7 @@ class MpvPlaybackEngine(private val p: OwnTVPlayer) : PlaybackEngine {
     override val audioOnlyMedia get() = p.audioOnlyMedia
     override fun enterAudioOnly() = p.enterAudioOnly()
     override fun exitAudioOnly() = p.exitAudioOnly()
+    // mpv has no frame-based freeze ladder to stand down — the live ExoPlayer engine overrides this.
     override val position get() = p.position
     override val duration get() = p.duration
     override val bufferedMs get() = p.bufferedMs

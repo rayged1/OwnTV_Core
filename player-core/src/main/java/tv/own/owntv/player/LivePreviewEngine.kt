@@ -1014,7 +1014,9 @@ class LivePreviewEngine(
                 // sits still — that's expected, not a frozen picture. Skip the frame-based freeze check;
                 // the position/no-progress backstop above still catches a genuinely dead feed.
                 // A tunneled decoder never calls the frame hook: there the position backstop is all.
-                val framesStuck = !tunneledNow && !_audioOnly.value && tune.everRendered && hasVideo && frames == tune.lastFrameCount
+                val swappingSurface = now < surfaceSwapUntilMs
+                val framesStuck = !swappingSurface && !tunneledNow && !_audioOnly.value &&
+                    tune.everRendered && hasVideo && frames == tune.lastFrameCount
                 tune.lastFrameCount = frames
                 if (framesStuck) {
                     if (++tune.frozenChecks >= FROZEN_LIMIT) {
@@ -1368,6 +1370,9 @@ class LivePreviewEngine(
             when (playbackState) {
                 Player.STATE_BUFFERING -> {
                     _state.value = State.LOADING; _buffering.value = true
+                    // A deliberate surface swap re-buffers by design; arming the watchdog here would
+                    // reconnect a stream that is about to show its next frame (see [noteSurfaceSwap]).
+                    if (android.os.SystemClock.elapsedRealtime() < surfaceSwapUntilMs) return
                     // After it has played, a long buffer == a dropped feed → reconnect (live streams don't
                     // resume on their own here). Before first play, leave initial load alone.
                     if (tune.hasPlayed && !tune.gaveUp) {
@@ -2853,6 +2858,22 @@ class LivePreviewEngine(
         setVideoTrackDisabled(false)
         surface?.let { player?.setVideoSurface(it) }
     }
+
+    /**
+     * The picture is being moved onto a different Surface on purpose.
+     *
+     * Re-enabling the video track and handing the renderer a new Surface both stop the frame hook for a
+     * moment. The frame-based ladder cannot tell that from a frozen picture, so it rebuilt the decoder and
+     * re-tuned the channel: measured on the S22 (2026-12-20, v1.8m) leaving sound-only cost a 32.8 s buffer,
+     * a 0.8 s freeze and a second open of the same channel. Standing the watchers down for the swap keeps
+     * the buffer, and the swap's own retune is the app's business, not a fault.
+     */
+    override fun noteSurfaceSwap(holdMs: Long) {
+        surfaceSwapUntilMs = android.os.SystemClock.elapsedRealtime() + holdMs
+    }
+
+    /** Set by [noteSurfaceSwap]: until then the frame-based watchdogs and the stall watchdog stand down. */
+    @Volatile private var surfaceSwapUntilMs = 0L
 
     /**
      * Dropping the surface alone only stops the *drawing*: ExoPlayer keeps decoding every video frame into

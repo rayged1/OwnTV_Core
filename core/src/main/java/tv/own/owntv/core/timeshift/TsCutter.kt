@@ -21,6 +21,16 @@ package tv.own.owntv.core.timeshift
  */
 class TsCutter(
     private val targetMs: Long = TARGET_PIECE_MS,
+    /**
+     * The first piece is cut sooner than the rest.
+     *
+     * A copy with nothing in it is served to the player as its raw byte stream until a piece closes, and
+     * a stream that arrives slower than realtime runs that read dry: measured on the S22 (2026-12-20) the
+     * provider delivered the first 2 s of media in 7 s, the picture drained its 2 s and froze for another
+     * 2 s before the piece closed. Cutting the first piece at 1.2 s puts a playlist under the player
+     * before that happens, and costs the rest of the session nothing.
+     */
+    private val firstPieceMs: Long = FIRST_PIECE_MS,
     /** The stream clock (ms) of the newest picture already saved; null for a copy with nothing in it. */
     private val resumeAfterPcrMs: Long? = null,
     private val wallClock: () -> Long = System::currentTimeMillis,
@@ -34,6 +44,9 @@ class TsCutter(
 
     private val carry = ByteArray(PACKET)
     private var carried = 0
+
+    /** Pieces handed to the sink so far: the first one is cut at [firstPieceMs]. */
+    private var piecesCut = 0
 
     private var patPacket: ByteArray? = null
     private var pmtPacket: ByteArray? = null
@@ -171,6 +184,7 @@ class TsCutter(
         }
         if (isCutPoint(pid, pusi, randomAccess)) {
             sink.cut(pieceDurationMs())
+            piecesCut++
             startPiece()
             // Every piece is a valid start: the tables first, then the keyframe itself.
             patPacket?.let { sink.write(it, 0, PACKET) }
@@ -197,19 +211,20 @@ class TsCutter(
         if (pieceStartWallMs < 0) return false // the very first packet opens the first piece, no cut
         if (patPacket == null || pmtPacket == null) return false
         val elapsed = pieceDurationMs()
+        val target = if (piecesCut == 0) firstPieceMs else targetMs
         if (videoPid >= 0) {
             if (pid != videoPid) return false
             if (randomAccess) sawRandomAccess = true
-            if (randomAccess) return elapsed >= targetMs
+            if (randomAccess) return elapsed >= target
             // A stream that never flags keyframes: cut on a picture start once a piece has run long,
             // so the buffer still moves. The first frames after such a cut may show blocks.
-            if (!sawRandomAccess) return pusi && elapsed >= targetMs * NO_KEYFRAME_FACTOR
+            if (!sawRandomAccess) return pusi && elapsed >= target * NO_KEYFRAME_FACTOR
             // One that flagged them and then stopped (a provider switching encoders mid-run) gets the same
             // cut, later: without it the piece never ends, the window is never trimmed and the disk fills.
-            return pusi && elapsed >= targetMs * KEYFRAMES_STOPPED_FACTOR
+            return pusi && elapsed >= target * KEYFRAMES_STOPPED_FACTOR
         }
         // Radio: no video, every audio frame is a valid start.
-        return pid == firstPesPid && pusi && elapsed >= targetMs
+        return pid == firstPesPid && pusi && elapsed >= target
     }
 
     private fun startPiece() {
@@ -291,6 +306,9 @@ class TsCutter(
         /** Short pieces: a rewind can land within two seconds of where it was aimed, and the live edge
          *  starts at most one piece back. */
         const val TARGET_PIECE_MS = 2_000L
+
+        /** The first piece, cut early so a cold tune has a playlist to move onto (see [firstPieceMs]). */
+        const val FIRST_PIECE_MS = 1_200L
 
         private const val NO_KEYFRAME_FACTOR = 3
 
