@@ -8,6 +8,14 @@
 > contributors), each left out when empty. The detail is in the commit itself. Sections before
 > core-1.0.72 keep their old form.
 
+## core-1.0.73-rayge.52 — 2026-12-20
+
+**The playback log lives where a tool can read it again**
+
+### 🐛 Fixes
+
+- **The diagnostics file is readable without tapping "Send to support"** — it was written to the app's internal directory, which a release build refuses to expose (`run-as` is refused on a non-debuggable package), so reading a live session always meant a report first; it now lands in the app's own external directory, same redacted lines, reachable over adb
+
 ## core-1.0.73-rayge.51 — 2026-12-20
 
 **The saved copy offers its whole length to the player**

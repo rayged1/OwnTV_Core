@@ -64,7 +64,13 @@ object LiveDiagnosticsLog {
         if (logFile != null) return
         maxFileBytes = if (PlayerBudget.of(context).lowSpec) MAX_FILE_BYTES_LOW_SPEC else MAX_FILE_BYTES
         runCatching {
-            val dir = File(context.filesDir, "diagnostics").apply { mkdirs() }
+            // The app's own external directory, not filesDir: a release build is not debuggable, so
+            // `run-as` is refused and the file was unreachable exactly when a fault needed reading —
+            // every look at a live session meant asking Ray to tap "Send to support" first (2026-12-20).
+            // Nothing private is added by moving it: the lines are already redacted of URLs and
+            // credentials, and only adb or a file manager on this device can read this directory.
+            val base = context.getExternalFilesDir(null) ?: context.filesDir
+            val dir = File(base, "diagnostics").apply { mkdirs() }
             logFile = File(dir, "live_diagnostics.log")
         }
     }
