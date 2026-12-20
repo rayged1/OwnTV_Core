@@ -8,6 +8,15 @@
 > contributors), each left out when empty. The detail is in the commit itself. Sections before
 > core-1.0.72 keep their old form.
 
+## core-1.0.73-rayge.50 — 2026-12-20
+
+**The copy's clock follows the window the player is reading**
+
+### 🐛 Fixes
+
+- **The behind-live figure stops standing still on a rolling copy** — the figure was the open's anchor plus the player's position, and the first segment that position is measured from slides forward every time the saved copy trims (measured on the onn: 40 segments, head 1033 → 1059 in 55 s), so the number froze and was withheld 148 times in five hours over a picture with 0 stalls; `TimeshiftSession.wallAt` now maps the position onto the piece under the playhead, walked over the window as it is served, and mpv keeps the old arithmetic because it reads one continuous stream
+- **The same mapping answers the catch-up and the parked resume point** — both ask "what is on screen" of the same position, so a rejoin aims at the edge the picture is actually near instead of at a start that moved
+
 ## core-1.0.73-rayge.49 — 2026-12-19
 
 **The behind-live figure can no longer be invented by a stopped position**
