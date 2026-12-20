@@ -652,7 +652,25 @@ class LiveTuneController(
     /** What is on screen on the wall clock, while playing from a copy. */
     fun timeshiftWatchingWallMs(): Long? {
         val session = ts ?: return null
-        return session.readingFromWallMs?.plus(engines.positionMs(_liveOnExo.value))
+        val onExo = _liveOnExo.value
+        val pos = engines.positionMs(onExo)
+        return watchingWallFor(session, onExo, pos) ?: session.readingFromWallMs?.plus(pos)
+    }
+
+    /**
+     * The wall-clock instant of the picture at [pos], mapped through the document that engine is reading.
+     *
+     * The two engines are not reading the same shape and must not share a mapping. mpv takes one
+     * continuous byte stream from the piece it opened, so its position really is an offset from that
+     * piece and the open's own anchor answers it. ExoPlayer takes a media playlist, and the first
+     * segment of that list is dropped as the ring trims — so the same position is later handed back
+     * against a start that has moved, and "anchor + position" stands still while the picture plays.
+     * That is the whole of the 2026-12-19 phone drift and the metered silences of 2026-12-20; see
+     * [TimeshiftSession.wallAt]. A null from it (nothing listed) falls back to the old arithmetic.
+     */
+    private fun watchingWallFor(session: TimeshiftSession, onExo: Boolean, pos: Long): Long? {
+        if (!onExo) return session.readingFromWallMs?.plus(pos)
+        return session.wallAt(tsFromIndex, pos)
     }
 
     /** The timeline the meter is judging, where its position last stood, and when. */
@@ -681,6 +699,9 @@ class LiveTuneController(
         val base = session.readingFromWallMs ?: return null
         val onExo = _liveOnExo.value
         val pos = engines.positionMs(onExo)
+        // The figure is the picture's own wall time, mapped through the window the player is reading
+        // right now — not this open's anchor plus a position that re-bases under it.
+        val watching = watchingWallFor(session, onExo, pos) ?: base + pos
         val now = System.currentTimeMillis()
         if (base != meterBaseWall) {
             // A new open is a new timeline: judge it from where it starts.
@@ -697,7 +718,7 @@ class LiveTuneController(
                 meterSilenced = false
                 LiveDiagnosticsLog.event("meter: paused — the clock is allowed to grow")
             }
-            return base + pos
+            return watching
         }
         if (pos >= meterMarkPosMs + METER_PROGRESS_MS) {
             meterMarkPosMs = pos
@@ -706,7 +727,7 @@ class LiveTuneController(
                 meterSilenced = false
                 LiveDiagnosticsLog.event("meter: the player's position is moving again — following it")
             }
-            return base + pos
+            return watching
         }
         if (now - meterMarkAtMs >= METER_STALL_MS) {
             if (!meterSilenced) {
@@ -721,7 +742,7 @@ class LiveTuneController(
             meterMarkAtMs = now
             return null
         }
-        return base + pos
+        return watching
     }
 
     /**

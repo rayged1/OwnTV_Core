@@ -282,6 +282,37 @@ class TimeshiftSession(
     fun wallStartOf(index: Long): Long? = synchronized(lock) { pieces.firstOrNull { it.index == index }?.wallStartMs }
 
     /**
+     * The wall-clock instant of the picture at [positionMs] inside the document served from [from].
+     *
+     * A player's position is measured from the **first segment of the document it loaded**, and that
+     * first segment does not stand still: once the ring trims, [playlistSegments] lists from the oldest
+     * piece still held, so the same position is handed back against a window that has moved forward.
+     * The copy's clock is therefore "the piece under the playhead plus the offset inside it", walked over
+     * the window as it is served *now* — never the open's own anchor plus a position that re-bases
+     * underneath it. Measured 2026-12-20 on the onn: the window head advanced 1033 → 1059 in 55 s while
+     * every document held 40 segments, and the figure built from the open's anchor stood still for the
+     * rest of the session (148 metered silences in 5 h) over a picture that never stalled.
+     *
+     * Null only when nothing is listed, which is the caller's cue to fall back.
+     */
+    fun wallAt(from: Long?, positionMs: Long): Long? {
+        val segments = playlistSegments(from, HlsPlaylist.WINDOW)
+        if (segments.isEmpty()) return null
+        var walked = 0L
+        for (segment in segments) {
+            val start = wallStartOf(segment.index) ?: continue
+            val offset = positionMs - walked
+            if (offset < segment.durationMs) return start + offset.coerceAtLeast(0)
+            walked += segment.durationMs
+        }
+        // Past the last listed segment: the player has not refreshed yet and holds a longer document
+        // than the ring lists. Keep counting from the listed edge instead of dropping the figure.
+        val last = segments.last()
+        val start = wallStartOf(last.index) ?: return null
+        return start + last.durationMs + (positionMs - walked)
+    }
+
+    /**
      * The piece holding wall-clock instant [wallMs]; the oldest when that has already been dropped.
      *
      * A torn piece is returned as itself on purpose: a rewind aimed at it still lands in the right part

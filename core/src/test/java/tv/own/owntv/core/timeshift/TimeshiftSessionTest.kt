@@ -173,6 +173,32 @@ class TimeshiftSessionTest {
     }
 
     @Test
+    fun `the picture's wall time does not move when the window head moves`() {
+        fun add(n: Int) = repeat(n) {
+            piece(byteArrayOf(1), 2_000)
+            now.addAndGet(2_000)
+        }
+        // More pieces than the document lists, so the head is the newest-40th piece and not the ring's first.
+        add(45)
+        assertEquals(5L, session.playlistSegments(null, HlsPlaylist.WINDOW).first().index)
+        val pictureAtHead = session.wallAt(null, 0)!!
+        assertEquals(session.wallStartOf(5)!!, pictureAtHead)
+
+        // A picture 10 s into the document, remembered by its wall time. Two more pieces close: the head
+        // walks forward 4 s, so that same picture now sits 4 s in — and its wall time must not move. A
+        // figure anchored to the open instead stood still for a whole session (2026-12-20: 148 metered
+        // silences over a picture that never stalled).
+        val picture = session.wallAt(null, 10_000)!!
+        add(2)
+        assertEquals(7L, session.playlistSegments(null, HlsPlaylist.WINDOW).first().index)
+        assertEquals(picture, session.wallAt(null, 10_000 - 4_000))
+
+        // Past the last listed segment (a player that has not refreshed yet), keep counting from the edge.
+        val edge = session.liveEdgeWallMs()!!
+        assertEquals(edge + 1_000, session.wallAt(null, 40L * 2_000 + 1_000))
+    }
+
+    @Test
     fun `closing ends every reader and deletes the folder`() {
         piece(byteArrayOf(1), 2_000)
         val reader = session.open(1) // not written yet: blocks
