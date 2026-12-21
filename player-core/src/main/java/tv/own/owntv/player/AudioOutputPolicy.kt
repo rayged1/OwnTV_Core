@@ -5,6 +5,7 @@ import android.content.ContextWrapper
 import android.os.Handler
 import androidx.media3.common.Format
 import androidx.media3.common.MimeTypes
+import androidx.media3.common.Player
 import androidx.media3.common.audio.ChannelMixingAudioProcessor
 import androidx.media3.common.audio.ChannelMixingMatrix
 import androidx.media3.common.util.UnstableApi
@@ -45,6 +46,16 @@ object AudioOutputPolicy {
     /** Underruns within [UNDERRUN_WINDOW_MS] that mean the sink is starving, not hiccuping. */
     const val UNDERRUN_LIMIT = 4
     const val UNDERRUN_WINDOW_MS = 10_000L
+
+    /**
+     * How long after the player leaves STATE_BUFFERING an underrun still belongs to the stream.
+     *
+     * A starving feed empties the player and the audio track runs dry for want of data, not because
+     * the sink cannot play the format: measured on the S22 2026-12-20, six "audio output underran"
+     * rebuilds landed 2–3.5 s after a buffering recovery while the feed was draining. The sink is
+     * judged only on a player that has been fed continuously for this long.
+     */
+    const val UNDERRUN_SETTLE_MS = 5_000L
 
     @Volatile private var latched = false
     @Volatile var latchReason: String? = null
@@ -347,7 +358,7 @@ object StereoDownmix {
  * A hit calls back once per player instance; the owner is expected to latch stereo and rebuild.
  */
 @UnstableApi
-class AudioWatchdog : AnalyticsListener {
+class AudioWatchdog(private val clock: () -> Long = { android.os.SystemClock.elapsedRealtime() }) : AnalyticsListener {
 
     /** Set when a failure is detected; consumed by [poll]. Cleared on [reset]. */
     @Volatile private var pendingReason: String? = null
@@ -358,6 +369,11 @@ class AudioWatchdog : AnalyticsListener {
     /** Accumulated *playing* milliseconds since the audio format was accepted. */
     @Volatile private var playingSinceArmMs = 0L
     @Volatile private var lastTickMs = 0L
+
+    /** The player's playback state as last reported (see [onPlaybackStateChanged]). */
+    @Volatile private var playbackState: Int = Player.STATE_IDLE
+    /** When the player last entered STATE_BUFFERING; 0 = not seen. */
+    @Volatile private var lastBufferingAtMs = 0L
 
     private val underrunTimes = ArrayDeque<Long>()
 
@@ -390,7 +406,22 @@ class AudioWatchdog : AnalyticsListener {
         armed = false; advancing = false
         playingSinceArmMs = 0L; lastTickMs = 0L
         synchronized(underrunTimes) { underrunTimes.clear() }
+        playbackState = Player.STATE_IDLE; lastBufferingAtMs = 0L
         audioFormat = null; passthrough = false; decoderInitialized = false
+    }
+
+    /**
+     * The player ran out of the stream (a starving feed, a reconnect): from here the audio track goes
+     * dry for want of data, not because the sink cannot play the format. Forget the underruns counted
+     * up to now, and ignore the ones reported as it resumes — [UNDERRUN_SETTLE_MS] of continuous
+     * playback must follow before an underrun is charged to the sink again.
+     */
+    override fun onPlaybackStateChanged(eventTime: AnalyticsListener.EventTime, playbackState: Int) {
+        this.playbackState = playbackState
+        if (playbackState == Player.STATE_BUFFERING) {
+            lastBufferingAtMs = clock()
+            synchronized(underrunTimes) { underrunTimes.clear() }
+        }
     }
 
     override fun onAudioInputFormatChanged(
@@ -466,7 +497,7 @@ class AudioWatchdog : AnalyticsListener {
         bufferSizeMs: Long,
         elapsedSinceLastFeedMs: Long,
     ) {
-        val now = android.os.SystemClock.elapsedRealtime()
+        val now = clock()
         // Individual underruns were silent until the limit tripped, which made "sound keeps cutting
         // out" impossible to confirm from a log: below the limit there was no evidence at all, and at
         // the limit only a verdict. One line each is cheap — healthy playback produces none.
@@ -474,6 +505,18 @@ class AudioWatchdog : AnalyticsListener {
             "AudioOutputPolicy",
             "audio underrun: buffer=${bufferSize}B/${bufferSizeMs}ms, ${elapsedSinceLastFeedMs}ms since last feed",
         )
+        // Not a statement about the sink while the stream is not feeding the player: the track ran dry
+        // for want of data. Only a player that has played continuously for UNDERRUN_SETTLE_MS is judged.
+        val sinceBuffering = now - lastBufferingAtMs
+        if (playbackState == Player.STATE_BUFFERING ||
+            (lastBufferingAtMs != 0L && sinceBuffering < AudioOutputPolicy.UNDERRUN_SETTLE_MS)
+        ) {
+            android.util.Log.i(
+                "AudioOutputPolicy",
+                "audio underrun not counted: the stream was buffering ${sinceBuffering}ms ago",
+            )
+            return
+        }
         val hit = synchronized(underrunTimes) {
             underrunTimes.addLast(now)
             while (underrunTimes.isNotEmpty() && now - underrunTimes.first() > AudioOutputPolicy.UNDERRUN_WINDOW_MS) {
@@ -517,7 +560,7 @@ class AudioWatchdog : AnalyticsListener {
     fun poll(isPlaying: Boolean): String? {
         pendingReason?.let { pendingReason = null; return it }
         if (!armed || advancing) { lastTickMs = 0L; return null }
-        val now = android.os.SystemClock.elapsedRealtime()
+        val now = clock()
         if (!isPlaying) { lastTickMs = 0L; return null }
         if (lastTickMs != 0L) playingSinceArmMs += (now - lastTickMs).coerceAtMost(2_000L)
         lastTickMs = now

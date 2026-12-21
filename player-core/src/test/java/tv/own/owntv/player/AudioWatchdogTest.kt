@@ -2,10 +2,13 @@ package tv.own.owntv.player
 
 import androidx.media3.common.Format
 import androidx.media3.common.MimeTypes
+import androidx.media3.common.Player
 import androidx.media3.common.Timeline
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.analytics.AnalyticsListener
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -64,5 +67,52 @@ class AudioWatchdogTest {
         w.onAudioPositionAdvancing(t, 0)
         assertTrue(w.passthrough)
         assertFalse(w.outputWasStereoPcm)
+    }
+
+    @Test
+    fun `four underruns on a player that is being fed are a sink failure`() {
+        var now = 1_000L
+        val w = AudioWatchdog { now }
+        w.onPlaybackStateChanged(t, Player.STATE_READY)
+        repeat(4) {
+            w.onAudioUnderrun(t, 1024, 32, 20)
+            now += 500
+        }
+        assertNotNull("a stable player that underruns four times is the sink's failure", w.poll(isPlaying = true))
+    }
+
+    @Test
+    fun `underruns during buffering and just after it are the stream's, not the sink's`() {
+        // Measured on the S22 2026-12-20: six "audio output underran 4x in 10s" rebuilds landed 2-3.5 s
+        // after a buffering recovery while the feed was draining.
+        var now = 1_000L
+        val w = AudioWatchdog { now }
+        w.onPlaybackStateChanged(t, Player.STATE_READY)
+        w.onPlaybackStateChanged(t, Player.STATE_BUFFERING)
+        repeat(6) {
+            w.onAudioUnderrun(t, 1024, 32, 700)
+            now += 300
+        }
+        w.onPlaybackStateChanged(t, Player.STATE_READY)
+        repeat(3) {
+            now += 1_000
+            w.onAudioUnderrun(t, 1024, 32, 40)
+        }
+        assertNull("a starving stream must not rebuild the player", w.poll(isPlaying = true))
+    }
+
+    @Test
+    fun `the sink is judged again once the player has been stable for the settle window`() {
+        var now = 1_000L
+        val w = AudioWatchdog { now }
+        w.onPlaybackStateChanged(t, Player.STATE_BUFFERING)
+        now += 2_000
+        w.onPlaybackStateChanged(t, Player.STATE_READY)
+        now += AudioOutputPolicy.UNDERRUN_SETTLE_MS + 1
+        repeat(4) {
+            w.onAudioUnderrun(t, 1024, 32, 20)
+            now += 500
+        }
+        assertNotNull("after a stable stretch, four underruns count again", w.poll(isPlaying = true))
     }
 }

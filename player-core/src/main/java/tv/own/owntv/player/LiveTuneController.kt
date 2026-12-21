@@ -665,9 +665,19 @@ class LiveTuneController(
      * [TimeshiftSession.wallAt]. A null from it (nothing listed) falls back to the old arithmetic.
      */
     private fun watchingWallFor(session: TimeshiftSession, onExo: Boolean, pos: Long): Long? {
-        if (!onExo) return session.readingFromWallMs?.plus(pos)
+        // mpv reads a continuous byte stream from the piece it opened, so its position is an offset from
+        // that open's anchor. ExoPlayer normally reads a playlist, whose first segment moves as the ring
+        // trims, so its position goes through the window (wallAt). After a rebuild at the live edge it
+        // reads the byte stream too (edgeUrlProvider) — and the playlist anchor is then a piece from
+        // before the rebuild: mapping through it put the picture at that old piece. Measured on the S22
+        // 2026-12-20, "behind live" read 53 s -> 82 s -> 114.7 s over a picture sitting at the edge.
+        if (!onExo || isStreamOpen(engines.exoUrl)) return session.readingFromWallMs?.plus(pos)
         return session.wallAt(tsFromIndex, pos)
     }
+
+    /** The copy's byte stream, not its HLS playlist: the open a rebuild at the live edge makes. */
+    private fun isStreamOpen(url: String?): Boolean =
+        url != null && TimeshiftServer.isLocal(url) && !url.endsWith(".m3u8")
 
     /** The timeline the meter is judging, where its position last stood, and when. */
     private var meterBaseWall = 0L
@@ -1504,7 +1514,13 @@ class LiveTuneController(
         // to reopen the copy's live edge instead of the piece that happened to be open. Measured
         // 2026-12-13 9:20:04 PM: reopening a stored piece left the Pixel 6.4 minutes behind live.
         engines.edgeUrlProvider = {
-            ts?.takeIf { !it.isClosed }?.let { TimeshiftServer.urlFor(it, null) }
+            ts?.takeIf { !it.isClosed }?.let {
+                // The byte stream at the edge from here on: the old piece index no longer describes what
+                // ExoPlayer is reading (watchingWallFor maps such an open by its own anchor, not by the
+                // playlist's piece), and the next playlist open is the live edge again.
+                tsFromIndex = null
+                TimeshiftServer.urlFor(it, null)
+            }
         }
         exoWatchJob = scope.launch {
             engines.watchExo(

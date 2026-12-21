@@ -8,6 +8,15 @@
 > contributors), each left out when empty. The detail is in the commit itself. Sections before
 > core-1.0.72 keep their old form.
 
+## core-1.0.73-rayge.56 — 2026-12-20
+
+**A rebuild no longer fakes "behind live", and a starving feed no longer trips the audio watchdog**
+
+### 🐛 Fixes
+
+- **The "behind live" figure after an audio-watchdog rebuild** — a rebuild reopens the saved copy at its live edge as the byte stream, but the figure was still mapped through the piece the playlist had started from: over a picture at the edge it read 53 s, then 82 s, then 114.7 s behind (S22, 10:39:52–10:41:53 PM), and the catch-up waited on a rejoin that was never needed. Such an open is now metered from its own anchor, like mpv's
+- **The audio watchdog no longer rebuilds the player when the feed starves** — four audio underruns in 10 s during buffering said the sink was failing; on a draining feed the audio track runs dry for want of data. Underruns during buffering, and for 5 s after it, are no longer charged to the sink: six false rebuilds on the S22 (10:39:48–10:42:17 PM) each reopened the player with a second of buffer and stalled again
+
 ## core-1.0.73-rayge.55 — 2026-12-20
 
 **One open at the tune — the seam is gone**

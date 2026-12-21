@@ -34,6 +34,8 @@ the phone at once. App-level behaviour (screens, lists, settings surfaces) lives
 | CR11 | The stall ladder escapes **forward**: tuning failure → retry, mid-stream failure → engine handover, exhausted budget → error. A give-up never re-opens the same dead address. | `test:` ladder tests |
 | CR12 | The behind-live meter never quotes a **playing engine's position that has stopped advancing**: after 6 s without 400 ms of net progress the figure is withheld (and the bad meter logged), never grown. Judged on net progress, so a position that lurches backwards and forwards inside one piece is caught; a paused engine is exempt. | `log:` 2026-12-19 9:49 PM S22 |
 | CR13 | A tune opens the saved copy **once**: ExoPlayer is handed the playlist from the start, and the loopback server holds a cold playlist request for the first piece to close (≤3 s, then 503). No byte-stream tune followed by a move onto the playlist. | `test:` TimeshiftServer hold tests |
+| CR14 | After a rebuild at the live edge ExoPlayer reads the copy's **byte stream**, and the "behind live" figure is metered from that open's own anchor (like mpv's) — never through the piece the playlist had started from before the rebuild. | `log:` 2026-12-20 10:39:52–10:41:53 PM S22 |
+| CR15 | The audio watchdog charges an underrun to the sink only on a player **fed continuously**: underruns while the player is `STATE_BUFFERING`, or within 5 s of leaving it, are the stream's and do not count toward the 4-in-10 s rule. | `log:` 2026-12-20 10:39:48–10:42:17 PM S22 |
 
 ## Captures (why each rule exists)
 
@@ -112,6 +114,13 @@ the phone at once. App-level behaviour (screens, lists, settings surfaces) lives
   10:29:51.899 `play() …/live.ts`, 10:29:52.391 first frame, 10:29:53.913 `play() …/0.m3u8`). The
   playlist request is now held on the server until the first piece closes (3 s cap, then 503), so
   the tune has one open; the first picture is that much later.
+- **The phantom "behind live" after a rebuild — 2026-12-20, S22 report (mobile 1.8q), 10:39:48–10:42:20
+  PM.** The feed had drained and spent all six rewinds; six audio-watchdog rebuilds then reopened
+  ExoPlayer on the copy's live edge (`/live.ts`) while the controller still anchored the position at
+  piece 253 (the 10:38:51 PM rejoin). The meter read 53 s, 82 s, 114.7 s behind at 10:39:52, 10:40:52,
+  10:41:53 PM over a picture at the copy's edge (< 2 s), and the catch-up kept "waiting for the buffer
+  before rejoining the edge". The audio watchdog itself also fired falsely: "4× in 10s" verdicts 2–3.5 s
+  after buffering recoveries, each rebuilding with ~1 s buffered and stalling again 2–3 s later.
 
 ## Done — the live contract, and what a report has to prove (Ray, 2026-12-14)
 

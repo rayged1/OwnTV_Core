@@ -85,6 +85,7 @@ class LiveTuneControllerTimeshiftTest {
         override var exoBufferedAheadMs = -1L
         var exoPositionMs = 0L
         var exoWatch: CompletableDeferred<String?>? = null
+        override var edgeUrlProvider: (() -> String?)? = null
 
         override fun positionMs(onExo: Boolean): Long = if (onExo) exoPositionMs else 0L
 
@@ -168,6 +169,48 @@ class LiveTuneControllerTimeshiftTest {
         assertEquals(exo.substringBeforeLast('.'), mpv.substringBeforeLast('.'))
         assertEquals("one open at the tune — no byte-stream load followed by a move onto the playlist",
             1, engines.log.count { it.startsWith("exo:") })
+    }
+
+    @Test
+    fun `after a rebuild at the live edge the meter counts from that open, not the playlist's old piece`() = runBlocking {
+        // Measured on the S22 2026-12-20: six audio-watchdog rebuilds reopened ExoPlayer on the copy's
+        // live edge (/live.ts) while the controller still anchored the position at piece 253 — the
+        // 10:38:51 rejoin — so "behind live" read 53 s -> 82 s -> 114.7 s over a picture at the edge.
+        val engines = Engines()
+        val c = LiveTuneController(scope, engines, Host())
+        c.tune(channel(70))
+        awaitLog(engines) { log -> log.any { it.startsWith("exo:") } }
+        engines.exoWatch!!.complete(null)
+        readLikeAPlayer(engines.exoUrl!!)
+        val session = c.localTimeshift.value!!.session
+        withTimeoutOrNull(10_000) {
+            while (session.readingFromWallMs == null || session.pieceAt(System.currentTimeMillis()) == null) delay(50)
+        }
+        // Let the ring grow, then rewind onto the oldest piece: that is the playlist anchor now.
+        delay(4_500)
+        val oldest = session.pieceAt(0L)!!
+        c.seekTimeshift(session.wallStartOf(oldest)!! + 100)
+        awaitLog(engines) { log -> log.count { it.startsWith("exo:") } >= 2 }
+        assertTrue("rewound onto a piece: ${engines.exoUrl}", engines.exoUrl!!.endsWith("/$oldest.m3u8"))
+        // The edge moves on while the anchor stays on that piece, then the audio watchdog rebuilds:
+        // ExoPlayer reopens the copy at its live edge as the byte stream.
+        delay(4_500)
+        val edge = engines.edgeUrlProvider!!.invoke()!!
+        assertTrue("the rebuild opens the live edge: $edge", edge.endsWith("/live.ts"))
+        val before = session.readingFromWallMs
+        engines.exoPlay(edge, false, engines.exoRequest!!)
+        readLikeAPlayer(edge)
+        withTimeoutOrNull(10_000) { while (session.readingFromWallMs == before) delay(50) }
+        engines.exoPositionMs = 1_000L
+        val watching = c.timeshiftWatchingWallMs()!!
+        assertEquals(
+            "the meter counts from the rebuilt open's anchor",
+            session.readingFromWallMs!! + 1_000L, watching,
+        )
+        assertTrue(
+            "within a few seconds of live, not the old piece: ${session.playableEdgeWallMs()!! - watching} ms behind",
+            session.playableEdgeWallMs()!! - watching < 4_000L,
+        )
     }
 
     @Test
