@@ -114,8 +114,12 @@ object TimeshiftServer {
                     return
                 }
                 if (wantsPlaylist) {
-                    val segments = session.playlistSegments(from, HlsPlaylist.WINDOW)
-                    if (segments.isEmpty()) {
+                    // A cold copy has no closed piece yet: hold the playlist request for the second or
+                    // two the first cut needs instead of handing the player a growing `.ts` and pulling
+                    // it onto the playlist a moment later. One open, no seam; the cost is a slower first
+                    // picture. Nothing closed in the hold still answers 503 (the player retries).
+                    val segments = session.awaitPlaylist(from, playlistHoldMs)
+                    if (segments == null) {
                         // Nothing complete yet: a live player must retry rather than be handed a document with
                         // no segments, which some players treat as the end of the stream.
                         out.write(BUSY.toByteArray(Charsets.ISO_8859_1))
@@ -149,6 +153,16 @@ object TimeshiftServer {
 
     /** How long a connection may take to send its request; a player sends it at once. */
     @Volatile internal var requestTimeoutMs = 10_000
+
+    /**
+     * How long a playlist request waits for a cold copy's first piece to close.
+     *
+     * The first piece is cut at [TsCutter.FIRST_PIECE_MS] (1.2 s of stream clock) on the next
+     * keyframe; measured 2026-12-20 at 2.0 s from the tune to the closed piece. 3 s covers a 2 s GOP
+     * with margin and stays well inside the streaming client's 10 s read timeout. It runs out only on
+     * a copy that never sent enough to close a piece — the answer is still 503 and the player retries.
+     */
+    @Volatile internal var playlistHoldMs = 3_000L
 
     private const val HOST = "127.0.0.1"
     private const val LIVE = "live"

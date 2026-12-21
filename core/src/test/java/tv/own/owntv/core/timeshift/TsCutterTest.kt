@@ -140,8 +140,9 @@ class TsCutterTest {
         val sink = Pieces()
         val bytes = stream(30, rai = false)
         TsCutter(2_000L) { 0L }.feed(bytes, 0, bytes.size, sink)
-        // No random-access flags: cut on a picture start after three targets (6 s), at 6 s and 12 s.
-        assertEquals(listOf(6_000L, 6_000L), sink.durations)
+        // No random-access flags: cut on a picture start after three targets. The first piece's target is
+        // the early one (1.2 s, see FIRST_PIECE_MS), so its cut lands at 4 s; then three 2 s targets = 6 s.
+        assertEquals(listOf(4_000L, 6_000L), sink.durations)
     }
 
     @Test

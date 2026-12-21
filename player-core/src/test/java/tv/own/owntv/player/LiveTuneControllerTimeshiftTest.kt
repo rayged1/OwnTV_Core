@@ -54,9 +54,11 @@ class LiveTuneControllerTimeshiftTest {
                             val out = it.getOutputStream()
                             out.write("HTTP/1.1 200 OK\r\nConnection: close\r\n\r\n".toByteArray())
                             while (open && !outage) {
-                                out.write(nullPacket)
-                                out.flush()
-                                Thread.sleep(1)
+                                // A minimal MPEG-TS the cutter can cut (PAT, PMT naming the video PID, a
+                                // random-access PES header): pieces close on the wall clock with no PCR, so
+                                // the ring grows pieces just like a real channel and the held playlist answers.
+                                out.write(PAT); out.write(PMT); out.write(VIDEO); out.flush()
+                                Thread.sleep(5)
                             }
                         }
                     }
@@ -151,16 +153,21 @@ class LiveTuneControllerTimeshiftTest {
         c.tune(channel(1))
         awaitLog(engines) { log -> log.any { it.startsWith("exo:") } }
         val exo = engines.log.first { it.startsWith("exo:") }.removePrefix("exo:")
-        assertTrue("ExoPlayer is given the copy, at the live edge: $exo", TimeshiftServer.isLocal(exo) && exo.contains("/live."))
+        assertTrue(
+            "ExoPlayer is given the playlist, at the live edge — not the byte stream: $exo",
+            TimeshiftServer.isLocal(exo) && exo.endsWith("/live.m3u8"),
+        )
         assertNotNull(c.localTimeshift.value)
         // A zoom or volume chosen on the copy is the channel's, never its loopback address's.
         assertEquals(channel(1).streamUrl, engines.exoRequest?.meta?.contentKey)
 
-        // ExoPlayer fails: mpv is handed the same copy, never the provider.
+        // ExoPlayer fails: mpv is handed the same copy (its byte stream, not the playlist), never the provider.
         engines.exoWatch!!.complete("decoder error")
         awaitLog(engines) { log -> log.any { it.startsWith("mpv:") } }
         val mpv = engines.log.first { it.startsWith("mpv:") }.removePrefix("mpv:")
-        assertEquals(exo, mpv)
+        assertEquals(exo.substringBeforeLast('.'), mpv.substringBeforeLast('.'))
+        assertEquals("one open at the tune — no byte-stream load followed by a move onto the playlist",
+            1, engines.log.count { it.startsWith("exo:") })
     }
 
     @Test
@@ -291,8 +298,8 @@ class LiveTuneControllerTimeshiftTest {
         engines.exoWatch!!.complete("ExoPlayer gave up mid-stream: playback kept re-buffering (12 re-buffers in 771ms, position advanced 0ms)")
         awaitLog(engines) { log -> log.count { it.startsWith("exo:") } >= 3 }
         val urls = engines.log.filter { it.startsWith("exo:") }.map { it.removePrefix("exo:") }
-        assertTrue("the repeat give-up jumped to the live edge: $urls", urls.last().endsWith("/live.ts"))
-        assertTrue("the engine is on the live address now", engines.exoUrl!!.endsWith("/live.ts"))
+        assertTrue("the repeat give-up jumped to the live edge: $urls", urls.last().endsWith("/live.m3u8"))
+        assertTrue("the engine is on the live address now", engines.exoUrl!!.endsWith("/live.m3u8"))
         assertFalse("no mpv hand-off: ${engines.log}", engines.log.any { it.startsWith("mpv:") })
     }
 
@@ -346,6 +353,11 @@ class LiveTuneControllerTimeshiftTest {
         awaitLog(engines) { log -> log.any { it.startsWith("exo:") } }
         engines.exoWatch!!.complete(null)
         readLikeAPlayer(engines.exoUrl!!)
+        // The playlist open waits for the first piece to close (~1.2 s): let the reader attach before
+        // the outage, or a copy with no readers parks itself after four seconds and never reports the loss.
+        val session = c.localTimeshift.value!!.session
+        withTimeoutOrNull(10_000) { while (session.readingFromWallMs == null) delay(50) }
+        assertNotNull("a reader registered on the copy", session.readingFromWallMs)
         outage = true
         // Re-tuned during the outage: the new copy is refused, so the channel plays directly.
         awaitGiveUp(engines) { log -> log.contains("exo:${ch.streamUrl}") }
@@ -367,6 +379,9 @@ class LiveTuneControllerTimeshiftTest {
         c.preview(ch, muted = true)
         assertNotNull(c.localTimeshift.value)
         readLikeAPlayer(engines.exoUrl!!)
+        val session = c.localTimeshift.value!!.session
+        withTimeoutOrNull(10_000) { while (session.readingFromWallMs == null) delay(50) }
+        assertNotNull("a reader registered on the copy", session.readingFromWallMs)
         outage = true
         awaitGiveUp(engines) { log -> log.contains("exo:${ch.streamUrl}") }
         assertTrue("previewed on its direct address: ${engines.log}", engines.log.contains("exo:${ch.streamUrl}"))
@@ -402,9 +417,43 @@ class LiveTuneControllerTimeshiftTest {
     }
 
     private companion object {
-        /** A null TS packet: valid MPEG-TS the cutter syncs on, and enough to open a buffer. */
-        val nullPacket = ByteArray(188).also {
-            it[0] = 0x47; it[1] = 0x1F; it[2] = 0xFF.toByte(); it[3] = 0x10
+        // A minimal MPEG-TS the cutter can cut: PAT, PMT naming video PID 0x101, and a random-access
+        // PES header. No PCR — pieces close on the wall clock, so the ring grows pieces like a real channel.
+        val PAT = tsPacket(pid = 0x0000, pusi = true, payload = byteArrayOf(
+            0x00, // pointer_field
+            0x00, 0xB0.toByte(), 0x0D.toByte(), // table 0, section_length 13
+            0x00, 0x01, 0xC1.toByte(), 0x00, 0x00, // tsid, version, section 0, last 0
+            0x00, 0x01, 0xE1.toByte(), 0x00, // program 1 -> PMT pid 0x100
+            0, 0, 0, 0, // CRC (not read by TsCutter)
+        ))
+        val PMT = tsPacket(pid = 0x0100, pusi = true, payload = byteArrayOf(
+            0x00,
+            0x02, 0xB0.toByte(), 0x12.toByte(), // table 2, section_length 18
+            0x00, 0x01, 0xC1.toByte(), 0x00, 0x00, // program 1, version, section 0, last 0
+            0xE1.toByte(), 0x01, // PCR pid 0x101 (no PCR is sent)
+            0xF0.toByte(), 0x00, // program info length 0
+            0x1B, 0xE1.toByte(), 0x01, // H.264 on pid 0x101
+            0xF0.toByte(), 0x00, // ES info length 0
+            0, 0, 0, 0, // CRC
+        ))
+        val VIDEO = tsPacket(pid = 0x0101, pusi = true, randomAccess = true,
+            payload = byteArrayOf(0x00, 0x00, 0x01, 0xE0.toByte()))
+
+        private fun tsPacket(pid: Int, pusi: Boolean, randomAccess: Boolean = false, payload: ByteArray): ByteArray {
+            val b = ByteArray(188)
+            b[0] = 0x47
+            b[1] = ((if (pusi) 0x40 else 0) or ((pid shr 8) and 0x1F)).toByte()
+            b[2] = (pid and 0xFF).toByte()
+            if (randomAccess) {
+                b[3] = 0x31 // adaptation field + payload
+                b[4] = 0x01 // adaptation_field_length
+                b[5] = 0x40 // random_access_indicator
+                System.arraycopy(payload, 0, b, 6, payload.size)
+            } else {
+                b[3] = 0x10 // payload only
+                System.arraycopy(payload, 0, b, 4, payload.size)
+            }
+            return b
         }
     }
 }

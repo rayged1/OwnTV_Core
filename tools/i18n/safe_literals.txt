@@ -7377,8 +7377,6 @@
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	'${channel.name}' — no fallback left ($detail)
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	'${channel.name}' — no fallback left ($detail); leaving ExoPlayer's own reconnects running
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	'${channel.name}' — nothing left to read in the saved copy and nothing arrived for
-1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	'${channel.name}' — the copy closed no piece in ${PLAYLIST_MOVE_CHECKS * PLAYLIST_MOVE_INTERVAL_MS / 1000}s; leaving it on its byte stream
-1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	'${channel.name}' — the copy has a closed piece now; moving ExoPlayer onto its playlist at piece $piece
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	'${channel.name}' — the engine gave up on the decode itself ($reason), not on the feed;
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	'${channel.name}' — the saved copy is drained at piece $piece (${behind}ms behind live):
 3	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	'${channel.name}': $detail
@@ -7386,7 +7384,6 @@
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	'${channel.name}': the portal gave no link for it
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	'${pane.first.name}' — the pane's saved copy lost the connection ($why); previewing it directly
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	(the rewind you chose)
-2	protocol	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	.m3u8
 1	technical	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	ExoPlayer
 1	technical	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	LiveEngine
 1	log	player-core/src/main/java/tv/own/owntv/player/LiveTuneController.kt	ahead — waiting for the buffer before rejoining the edge

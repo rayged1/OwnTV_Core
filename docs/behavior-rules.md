@@ -24,7 +24,7 @@ the phone at once. App-level behaviour (screens, lists, settings surfaces) lives
 | CR1 | A live channel answers Left with its **own saved copy** first. The other engine is never the first answer to a freeze: an engine swap cannot produce a byte the ring does not have. | `test:` starved-copy tests |
 | CR2 | A stall with media **still buffered ahead** of the playhead is not a rewind — above 750 ms ahead the ladder owns it (`STARVED_AHEAD_MS`). | `read:` |
 | CR3 | A starved copy (≤750 ms ahead) is rewound **short and escalating**: 10 s first, ×2 up to 20 s, at most 6 per tune, and a quiet 90 s resets the depth. | `test:` |
-| CR4 | Once a rewind has replayed a piece, a give-up asking for **that same piece** never replays it: it opens `/live.ts` — the address the HUD's Live button opens. One dead feed costs one rewind, then live. | `test:` drained-copy guards |
+| CR4 | Once a rewind has replayed a piece, a give-up asking for **that same piece** never replays it: it opens the live edge — the address the HUD's Live button opens (`/live.m3u8` for ExoPlayer, `/live.ts` for mpv). One dead feed costs one rewind, then live. | `test:` drained-copy guards |
 | CR5 | A **decoder that gave up** (saturation) is never rewound: the same heavy piece fails the same way ~20 s later. | `read:` `isDecoderSaturation` |
 | CR6 | A rewind that worked is walked back to **8 s behind the edge**, at most **one rejoin a minute**, and the job stays armed through a frozen or skipping copy (24 passes ≈ 6 min). | `test:` catch-up tests |
 | CR7 | A rejoin is only aimed at an edge that has **settled**: a frozen edge makes "close to live" a lie, and an edge sprinting at 120–300% of realtime loses the ground again within seconds. | `read:` `catchUpStep` |
@@ -33,6 +33,7 @@ the phone at once. App-level behaviour (screens, lists, settings surfaces) lives
 | CR10 | A refused or dropped copy connection is **retried**, with the ring keeping what it already has; a gap in the ring is a gap, not a rewind target. | `test:` retry tests |
 | CR11 | The stall ladder escapes **forward**: tuning failure → retry, mid-stream failure → engine handover, exhausted budget → error. A give-up never re-opens the same dead address. | `test:` ladder tests |
 | CR12 | The behind-live meter never quotes a **playing engine's position that has stopped advancing**: after 6 s without 400 ms of net progress the figure is withheld (and the bad meter logged), never grown. Judged on net progress, so a position that lurches backwards and forwards inside one piece is caught; a paused engine is exempt. | `log:` 2026-12-19 9:49 PM S22 |
+| CR13 | A tune opens the saved copy **once**: ExoPlayer is handed the playlist from the start, and the loopback server holds a cold playlist request for the first piece to close (≤3 s, then 503). No byte-stream tune followed by a move onto the playlist. | `test:` TimeshiftServer hold tests |
 
 ## Captures (why each rule exists)
 
@@ -104,6 +105,13 @@ the phone at once. App-level behaviour (screens, lists, settings surfaces) lives
   describing the picture turns into a rewind the viewer never asked for. Hence CR12, and the root
   cause of the standstill (why an ExoPlayer position on the `/‹piece›.m3u8` path lurches and holds)
   is still open — the `meter:` line now names it in the next report.
+- **The tune's double load — 2026-12-20, S22 report (mobile 1.8q) and Ray: "I want the seam gone; I
+  can't get over the double load."** A cold copy has no closed piece when ExoPlayer is handed its URL,
+  so `localUrl` fell back to the growing `/live.ts`, the picture came up, and about two seconds later
+  the playlist move reopened the player on `/0.m3u8` — two loads with a visible seam (the report's
+  10:29:51.899 `play() …/live.ts`, 10:29:52.391 first frame, 10:29:53.913 `play() …/0.m3u8`). The
+  playlist request is now held on the server until the first piece closes (3 s cap, then 503), so
+  the tune has one open; the first picture is that much later.
 
 ## Done — the live contract, and what a report has to prove (Ray, 2026-12-14)
 

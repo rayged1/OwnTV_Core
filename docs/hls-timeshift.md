@@ -51,7 +51,11 @@ buildPlaylist(fromIndex: Long?, pieces: List<Pair<Long, Long>>, token: String): 
 ```
 
 Rules: **never list an open piece** (that is the atomicity win — a torn start becomes impossible), never list
-a piece older than the ring still holds (no 404s), and answer instantly (a playlist that blocks is a stall).
+a piece older than the ring still holds (no 404s), and answer from a snapshot under the session lock so the
+downloader is never waited on. **A cold copy is the one exception** (2026-12-20): with no closed piece yet, the
+request is held up to 3 s until the first piece closes, so ExoPlayer gets the playlist from its first open and
+there is no byte-stream load followed by a move onto the playlist (the tune's double load). Nothing closed in
+the hold still answers 503.
 
 **3. ExoPlayer opens the playlist; mpv keeps the byte stream.** One line at the URL choice: live and rewind
 opens ask for `.m3u8` when the engine is ExoPlayer. mpv plays our `.ts` fine and is the fallback — leaving it

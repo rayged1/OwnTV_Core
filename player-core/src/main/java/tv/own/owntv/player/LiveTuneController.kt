@@ -240,9 +240,6 @@ class LiveTuneController(
     /** A rewind that worked, waiting to see whether the link holds before rejoining the live edge. */
     private var catchUpJob: Job? = null
 
-    /** The one move of a byte-stream tune onto its playlist (see [armPlaylistMove]). */
-    private var playlistMoveJob: Job? = null
-
     /**
      * Which tune is in charge. Bumped by everything that ends one — a new tune, the engine button, leaving
      * full screen, a stop, the app being hidden — and compared after every wait, so a step resuming after
@@ -540,7 +537,6 @@ class LiveTuneController(
         engines.starvedStallHook = null
         engines.edgeUrlProvider = null
         catchUpJob?.cancel()
-        playlistMoveJob?.cancel()
         viewerOffsetMs = null
         cancelTune()
         releaseForArchive()
@@ -924,13 +920,11 @@ class LiveTuneController(
      * the fallback that must not depend on the thing being tested.
      */
     private fun localUrl(playlist: Boolean = false): String? = ts?.takeIf { !it.isClosed }?.let {
-        // A playlist with no complete segment is a 503, and a tune that opens one is a black screen: until the
-        // ring has closed its first piece the byte stream is the only address that can open at all.
-        if (playlist && it.playlistSegments(tsFromIndex, 1).isNotEmpty()) {
-            TimeshiftServer.playlistUrlFor(it, tsFromIndex)
-        } else {
-            TimeshiftServer.urlFor(it, tsFromIndex)
-        }
+        // ExoPlayer is always given the playlist — a cold copy included: the server holds that request
+        // for the second or two the first piece needs to close, so the tune has one open rather than a
+        // byte stream shown for a moment and then replaced by the playlist. mpv keeps the byte stream
+        // (its own path seeks fine and needs no playlist).
+        if (playlist) TimeshiftServer.playlistUrlFor(it, tsFromIndex) else TimeshiftServer.urlFor(it, tsFromIndex)
     }
 
     /**
@@ -998,7 +992,8 @@ class LiveTuneController(
             // The give-up ladder wants the piece the last rewind already re-opened, and a rewind can
             // only replay the ring that is already there — there are no new bytes behind the playhead.
             // Jump to the live edge instead: the same address the HUD's Live button opens
-            // (urlFor(session, null) = /live.ts), which startOnExo plays once tsFromIndex is null.
+            // (a null from-index — /live.ts for mpv, /live.m3u8 for ExoPlayer), which startOnExo
+            // opens once tsFromIndex is null.
             engineLog(
                 "'${channel.name}' — the saved copy is drained at piece $piece (${behind}ms behind live): " +
                     "the last rewind already replayed it; opening the live feed",
@@ -1127,43 +1122,6 @@ class LiveTuneController(
         val behind = ts?.takeIf { !it.isClosed }?.playableEdgeWallMs()
             ?.let { edge -> timeshiftWatchingWallMs()?.let { edge - it } } ?: return
         if (behind > CATCH_UP_BEHIND_MS + CATCH_UP_MIN_REJOIN_GAIN_MS) scheduleCatchUp(channel, token)
-    }
-
-    /**
-     * Move an ExoPlayer that is reading the ring's byte stream onto its playlist, once per tune.
-     *
-     * [localUrl] hands over `/live.ts` while the ring holds no closed piece — a playlist with nothing in
-     * it is a 503, and a tune that opens one is a black screen. Nothing used to ask again, so a channel
-     * tuned in its first seconds stayed on the growing `.ts` for the whole session: exactly the shape
-     * `androidx/media` #320 mangles, where a seek lands in a file whose duration was fixed at first read.
-     * Measured 2026-12-16: the S22 read `/live.ts` for thirteen minutes and fell to 8% of realtime, while
-     * the Flip7 — re-opened by a seek — read the playlist with a 33 s window through the same outage.
-     *
-     * The playhead is kept: the playlist is asked to start at the piece under the read head, not at the
-     * catch-up's aim, so the move costs at most the start of one piece rather than a jump back to the
-     * 30 s target. One shot — a ring never un-closes a piece, so a second move has nothing to do.
-     */
-    private fun armPlaylistMove(channel: ChannelEntity, source: SourceEntity?, token: Int) {
-        playlistMoveJob?.cancel()
-        val onExo = _liveOnExo.value
-        playlistMoveJob = scope.launch {
-            repeat(PLAYLIST_MOVE_CHECKS) {
-                delay(PLAYLIST_MOVE_INTERVAL_MS)
-                if (!isCurrent(token) || _liveOnExo.value != onExo) return@launch
-                val session = ts?.takeIf { !it.isClosed } ?: return@launch
-                if (!TimeshiftServer.isLocal(engines.exoUrl)) return@launch
-                if (session.playlistSegments(tsFromIndex, 1).isEmpty()) return@repeat
-                val watching = timeshiftWatchingWallMs() ?: session.playableEdgeWallMs() ?: return@launch
-                val piece = session.startablePieceAt(watching) ?: session.pieceAt(watching) ?: return@launch
-                tsFromIndex = piece
-                val url = localUrl(playlist = true) ?: return@launch
-                if (!url.endsWith(".m3u8", ignoreCase = true)) return@launch
-                engineLog("'${channel.name}' — the copy has a closed piece now; moving ExoPlayer onto its playlist at piece $piece")
-                engines.exoPlay(url, muted = false, tsRequest ?: request(channel, source))
-                return@launch
-            }
-            engineLog("'${channel.name}' — the copy closed no piece in ${PLAYLIST_MOVE_CHECKS * PLAYLIST_MOVE_INTERVAL_MS / 1000}s; leaving it on its byte stream")
-        }
     }
 
     /**
@@ -1366,14 +1324,6 @@ class LiveTuneController(
                 exoPlay(channel, local, muted = false, tsRequest ?: request(channel, source))
             }
             host.onEngineStarted()
-            // A ring that had not closed a piece yet could only be handed over as the byte stream (see
-            // [localUrl]). ExoPlayer cannot seek in a growing file (androidx/media #320), so the picture
-            // moves onto the playlist the moment one piece is closed. Measured 2026-12-16 on the S22,
-            // which tuned onto `/live.ts` and stayed there for thirteen minutes while the Flip7 — one
-            // seek later — read the playlist with a 33 s window through the same outage.
-            if (TimeshiftServer.isLocal(local) && !local.endsWith(".m3u8", ignoreCase = true)) {
-                armPlaylistMove(channel, source, token)
-            }
             armCatchUpIfBehind(channel, token)
             watchExo(channel, source, token)
             return
@@ -2130,17 +2080,6 @@ class LiveTuneController(
 
         /** How long a rewound picture must hold before it is walked back toward the live edge. */
         const val CATCH_UP_AFTER_MS = 30_000L
-
-        /**
-         * How long a tune that opened on the ring's byte stream waits for the ring to close a piece
-         * before going to the playlist (see [armPlaylistMove]).
-         *
-         * A piece closes about every two seconds once the downloader is running, so fifteen checks is
-         * generous for a slow panel and still short enough that a channel watched for a minute is on the
-         * playlist for all of it.
-         */
-        const val PLAYLIST_MOVE_CHECKS = 15
-        const val PLAYLIST_MOVE_INTERVAL_MS = 1_000L
 
         /** How often the catch-up retries while the buffer is too thin to seek from. */
         const val CATCH_UP_RETRY_MS = 15_000L

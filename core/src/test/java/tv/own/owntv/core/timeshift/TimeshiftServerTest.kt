@@ -9,6 +9,7 @@ import java.io.File
 import java.net.HttpURLConnection
 import java.net.URL
 import java.nio.file.Files
+import kotlin.concurrent.thread
 
 /** The players read the buffer over loopback HTTP, from any piece, and only with the token. */
 class TimeshiftServerTest {
@@ -73,5 +74,42 @@ class TimeshiftServerTest {
         val good = TimeshiftServer.urlFor(session, 0)
         val conn = URL(good.replace("secret-token", "guess")).openConnection() as HttpURLConnection
         assertEquals(404, conn.responseCode)
+    }
+
+    @Test
+    fun `a cold copy's playlist request waits for the first piece to close instead of answering 503`() {
+        TimeshiftServer.register(session)
+        val url = TimeshiftServer.playlistUrlFor(session, null)
+        // The first piece closes 300 ms after the request is already waiting: a held request answers
+        // with a playlist that lists it, and the player never saw a byte stream.
+        val closer = thread(isDaemon = true) {
+            Thread.sleep(300)
+            piece(1, 2, 3)
+        }
+        val conn = URL(url).openConnection() as HttpURLConnection
+        conn.readTimeout = 5_000
+        conn.connectTimeout = 5_000
+        val startedAt = System.nanoTime()
+        assertEquals(200, conn.responseCode)
+        val body = conn.inputStream.bufferedReader().use { it.readText() }
+        assertTrue("the request was held, not answered at once", (System.nanoTime() - startedAt) / 1_000_000 >= 250)
+        assertTrue("a playlist listing the closed piece: $body", body.contains("#EXTM3U") && body.contains("0.ts"))
+        conn.disconnect()
+        closer.join(1_000)
+    }
+
+    @Test
+    fun `a playlist request on a copy that closes nothing in the hold still answers 503`() {
+        TimeshiftServer.register(session)
+        val before = TimeshiftServer.playlistHoldMs
+        TimeshiftServer.playlistHoldMs = 300
+        try {
+            val conn = URL(TimeshiftServer.playlistUrlFor(session, null)).openConnection() as HttpURLConnection
+            conn.readTimeout = 5_000
+            assertEquals(503, conn.responseCode)
+            conn.disconnect()
+        } finally {
+            TimeshiftServer.playlistHoldMs = before
+        }
     }
 }

@@ -263,6 +263,36 @@ class TimeshiftSession(
         complete.drop(start).take(window).map { HlsPlaylist.Segment(it.index, durationOfLocked(it).coerceAtLeast(1)) }
     }
 
+    /**
+     * The playlist for [from], waiting up to [timeoutMs] for the first piece to close.
+     *
+     * A freshly opened copy holds one piece still being written, and a playlist may never list an open
+     * piece (its tail is a half-written packet). Handing the player the byte stream until one piece
+     * closes and moving it onto the playlist a second later is two loads with a seam between them — the
+     * tune opens the growing `.ts`, shows a frame, and then the player is torn down and reopened on the
+     * playlist. The player is given the playlist from the start instead, and the server holds the
+     * request for the second or two the first cut needs (measured 2026-12-20: 2.0 s from the tune to
+     * the first closed piece). Null when nothing closed in [timeoutMs] or the session closed — the
+     * caller answers 503 and the player retries.
+     *
+     * Waits on the session's own monitor, which [beginPiece] and [endPiece] notify, so the cut wakes
+     * this the moment it happens; the deadline is real elapsed time, not [clock], so a test's frozen
+     * clock cannot spin the wait.
+     */
+    fun awaitPlaylist(from: Long?, timeoutMs: Long): List<HlsPlaylist.Segment>? {
+        val deadlineNs = System.nanoTime() + timeoutMs * 1_000_000L
+        synchronized(lock) {
+            while (!closed) {
+                val segments = playlistSegments(from, HlsPlaylist.WINDOW)
+                if (segments.isNotEmpty()) return segments
+                val leftMs = (deadlineNs - System.nanoTime()) / 1_000_000L
+                if (leftMs <= 0) return null
+                lock.wait(leftMs)
+            }
+            return null
+        }
+    }
+
     /** The wall-clock instant the oldest saved picture belongs to. */
     fun oldestWallMs(): Long? = synchronized(lock) { pieces.firstOrNull()?.wallStartMs }
 

@@ -8,6 +8,14 @@
 > contributors), each left out when empty. The detail is in the commit itself. Sections before
 > core-1.0.72 keep their old form.
 
+## core-1.0.73-rayge.55 — 2026-12-20
+
+**One open at the tune — the seam is gone**
+
+### 🐛 Fixes
+
+- **A channel's saved copy no longer loads twice at the start** — ExoPlayer was handed the growing byte stream until a piece closed and then moved onto the playlist a second later (two opens, a seam between them). The loopback server now holds the playlist request for the second or two the first piece needs to close, so the tune has one open; the cost is a slightly later first picture
+
 ## core-1.0.73-rayge.53 — 2026-12-20
 
 **The playback file is written even with the toggle off**
