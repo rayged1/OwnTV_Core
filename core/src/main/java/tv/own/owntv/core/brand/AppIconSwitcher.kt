@@ -87,10 +87,13 @@ object AppIconSwitcher {
      */
     fun restart(activity: Activity) = restartInto(activity, launchComponent(activity))
 
-    private fun restartInto(activity: Activity, target: ComponentName) {
+    /** The same from a screen in a process of its own; [appPid] is the app's process, -1 when there is none. */
+    internal fun restartFrom(activity: Activity, appPid: Int) = restartInto(activity, launchComponent(activity), appPid)
+
+    private fun restartInto(activity: Activity, target: ComponentName, pid: Int = Process.myPid()) {
         activity.startActivity(
             Intent(activity, AppRestartActivity::class.java)
-                .putExtra(AppRestartActivity.EXTRA_PID, Process.myPid())
+                .putExtra(AppRestartActivity.EXTRA_PID, pid)
                 .putExtra(AppRestartActivity.EXTRA_COMPONENT, target.flattenToString())
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
         )

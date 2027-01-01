@@ -91,6 +91,18 @@ class CatalogSyncScheduler(private val context: Context) {
         )
     }
 
+    /** Builds the TMDB rows of a Home row just switched on, beside a Now Trending build and without restarting it. */
+    fun enqueueTmdbLists(sourceId: Long) {
+        val request = OneTimeWorkRequestBuilder<TrendingRefreshWorker>()
+            .setInputData(
+                workDataOf(TrendingRefreshWorker.KEY_SOURCE_ID to sourceId, TrendingRefreshWorker.KEY_LISTS_ONLY to true),
+            )
+            .setConstraints(Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build())
+            .build()
+        WorkManager.getInstance(context)
+            .enqueueUniqueWork("tmdb-lists-$sourceId", ExistingWorkPolicy.REPLACE, request)
+    }
+
     /**
      * Measure this provider's stream limit in the background.
      *

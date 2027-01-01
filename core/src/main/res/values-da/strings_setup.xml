@@ -79,8 +79,8 @@
         <item quantity="one"><xliff:g id="items">%1$d</xliff:g> element blev gendannet. Synkroniser dine kilder igen for at indlæse indhold.</item>
         <item quantity="other"><xliff:g id="items">%1$d</xliff:g> elementer blev gendannet. Synkroniser dine kilder igen for at indlæse indhold.</item>
     </plurals>
-    <string name="setup_passwords_omitted">Indtast eventuelle gemte adgangskoder igen bagefter.</string>
-    <string name="setup_need_password">Ingen gemt adgangskode, så endnu ikke indlæst: <xliff:g id="names">%1$s</xliff:g>. Åbn afspilningslisten i Indstillinger, og indtast dens adgangskode.</string>
+    <string name="setup_passwords_omitted">Indtast eventuelle gemte adgangskoder og adresser, der viser ***, igen bagefter.</string>
+    <string name="setup_need_password">Login mangler, så endnu ikke indlæst: <xliff:g id="names">%1$s</xliff:g>. Åbn afspilningslisten i Indstillinger, og indtast dens adgangskode, eller hele adressen, hvis den viser ***.</string>
     <string name="setup_name_numbered"><xliff:g id="name">%1$s</xliff:g> <xliff:g id="number">%2$d</xliff:g></string>
     <plurals name="setup_skipped_sources">
         <item quantity="one"><xliff:g id="count">%1$d</xliff:g> kilde blev sprunget over, fordi denne version ikke understøtter dens type afspilningsliste.</item>

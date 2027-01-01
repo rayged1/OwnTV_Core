@@ -181,6 +181,11 @@ data class SourceEntity(
      * backed up.
      */
     @ColumnInfo(defaultValue = "0") val catchupPreferHls: Boolean = false,
+    /**
+     * The playlist's place in every list of playlists (v59), smallest first and the same for all profiles.
+     * A new playlist goes to the end; `createdAt` and `id` decide between equal numbers. Backed up.
+     */
+    @ColumnInfo(defaultValue = "0") val sortOrder: Int = 0,
 )
 
 /** Many-to-many link letting a source be shared across profiles (hybrid model). */

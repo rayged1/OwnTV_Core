@@ -113,6 +113,42 @@ class WatchReaderTest {
         assertEquals("asked again with the guide unchanged: the cached answer", 1, reader.runs)
     }
 
+    @Test fun `remembered finds the pick without reading the guide or ranking a match`() = runBlocking {
+        val fake = Fake()
+        val reader = WatchReader(fake)
+        val m = match("1", frankfurt, koln)
+        assertEquals(skyUk, reader.remembered(m, WatchFilter()) { RememberedChannel("SKY SPORTS FOOTBALL", "UK") })
+        assertEquals(0, fake.programmeReads)
+        assertEquals(0, reader.runs)
+        assertEquals(null, reader.found(m))
+    }
+
+    @Test fun `remembered returns null when the picked channel is gone`() = runBlocking {
+        val reader = WatchReader(Fake())
+        assertEquals(null, reader.remembered(match("1", frankfurt, koln), WatchFilter()) { RememberedChannel("PEACOCK", "US") })
+    }
+
+    @Test fun `remembered skips a different country with the same name`() = runBlocking {
+        val fake = object : WatchData by Fake() {
+            override suspend fun channelsNamingAll(words: List<String>) = listOf(ch("DE| SKY SPORTS FOOTBALL FHD"), skyUk)
+        }
+        val reader = WatchReader(fake)
+        assertEquals(skyUk, reader.remembered(match("1", frankfurt, koln), WatchFilter()) { RememberedChannel("SKY SPORTS FOOTBALL", "UK") })
+    }
+
+    @Test fun `remembered obeys a strict filter and ignores one that only sorts`() = runBlocking {
+        val reader = WatchReader(Fake())
+        val m = match("1", frankfurt, koln)
+        val pick = RememberedChannel("SKY SPORTS FOOTBALL", "UK")
+        assertEquals(null, reader.remembered(m, WatchFilter(onlyConfirmed = true)) { pick })
+        assertEquals(null, reader.remembered(m, WatchFilter(countries = setOf("DE"))) { pick })
+        assertEquals(skyUk, reader.remembered(m, WatchFilter(countries = setOf("DE"), strict = false)) { pick })
+    }
+
+    @Test fun `remembered returns null without a pick`() = runBlocking {
+        assertEquals(null, WatchReader(Fake()).remembered(match("1", frankfurt, koln), WatchFilter()) { null })
+    }
+
     @Test fun `found - what a screen already searched, never a search of its own`() = runBlocking {
         val fake = Fake()
         val reader = WatchReader(fake)

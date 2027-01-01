@@ -1,6 +1,7 @@
 package tv.own.owntv.core.timeshift
 
 import android.content.Context
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -12,6 +13,7 @@ import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import okhttp3.OkHttpClient
 import java.io.File
 import java.util.UUID
@@ -47,6 +49,8 @@ class TimeshiftManager(
         var windowMs: Long,
     ) {
         var download: Job? = null
+        /** The download it was parked with, which can be inside a read for a moment longer. */
+        var ending: Job? = null
         var idleJob: Job? = null
         var closeJob: Job? = null
         /** The wall-clock instant on screen when the user left, for "Resume from buffer". */
@@ -54,6 +58,13 @@ class TimeshiftManager(
         /** When it was parked, on the wall clock — see [outlived]. */
         var parkedAtWallMs: Long? = null
         val parked: Boolean get() = download == null
+
+        /** How the first download ended, if it did before anything was saved — see [awaitFirstPiece]. */
+        val firstResult = CompletableDeferred<TimeshiftDownloader.Result>()
+        /** Calls of [open] waiting for the first piece. */
+        var openers = 0
+        /** A caller was given this buffer: from then on no waiting [open] may close it. */
+        var handedOut = false
     }
 
     /**
@@ -108,9 +119,9 @@ class TimeshiftManager(
 
     /**
      * The buffer for [channelKey], downloading: the running one, the parked one woken up, or a new one.
-     * Null when this stream cannot be buffered (unsupported, refused, too little space) — the caller
-     * then plays the channel the ordinary way. Any other channel's download is parked first, so there is
-     * never a second connection.
+     * Null when this stream cannot be buffered (unsupported, refused, too little space) or another
+     * channel was opened meanwhile — the caller then plays the channel the ordinary way. Any other
+     * channel's download is parked first, so there is never a second connection.
      */
     suspend fun open(
         channelKey: String,
@@ -123,32 +134,8 @@ class TimeshiftManager(
         val windowMs = windowMinutes * 60_000L
         synchronized(lock) {
             watchingKey = channelKey
-            val current = active
-            if (current != null && current.session.channelKey == channelKey) {
-                current.windowMs = windowMs
-                lastRefusal = null
-                return Opened(current.session, null)
-            }
-            // The parked buffer is taken out BEFORE the channel being left is parked: parking evicts
-            // whatever is parked, and on a return (A → B → A) that is exactly the buffer wanted.
-            val waiting = parked?.takeIf { it.session.channelKey == channelKey }
-            val back = waiting?.takeUnless(::outlived)
-            if (waiting != null && back == null) closeBuffer(waiting) // too old to resume: a new one below
-            if (back != null) {
-                parked = null
-                back.closeJob?.cancel()
-            }
-            current?.let { parkLocked(it, leftAtWallMs = leavingWallMs) }
-            if (back != null) {
-                back.target = target
-                back.windowMs = windowMs
-                back.session.markGap()
-                startDownloadLocked(back)
-                active = back
-                lastRefusal = null
-                return Opened(back.session, back.leftAtWallMs)
-            }
-        }
+            existingLocked(channelKey, target, windowMs, leavingWallMs)
+        }?.let { (buffer, resumeAt) -> return awaitFirstPiece(buffer, firstPieceTimeoutMs, resumeAt) }
         val folder = root()
         val space = withContext(Dispatchers.IO) { folder.mkdirs(); folder.usableSpace }
         if (!TimeshiftRules.canStart(space)) {
@@ -157,38 +144,90 @@ class TimeshiftManager(
             trace("not buffering: $why")
             return null
         }
+        val (buffer, resumeAt) = synchronized(lock) {
+            // The disk can take its time, and everything may have changed meanwhile. Another channel was
+            // chosen: that one keeps the connection. The same channel was opened twice: both get one buffer.
+            if (watchingKey != channelKey) return null
+            existingLocked(channelKey, target, windowMs, leavingWallMs)
+                ?: (createLocked(channelKey, target, windowMs, folder) to null)
+        }
+        return awaitFirstPiece(buffer, firstPieceTimeoutMs, resumeAt)
+    }
+
+    /** The running or parked buffer of [channelKey], downloading, and where the user left it; null without one. */
+    private fun existingLocked(
+        channelKey: String,
+        target: TimeshiftDownloader.Target,
+        windowMs: Long,
+        leavingWallMs: Long?,
+    ): Pair<Buffer, Long?>? {
+        val current = active
+        if (current != null && current.session.channelKey == channelKey) {
+            current.windowMs = windowMs
+            current.openers++
+            return current to null
+        }
+        // The parked buffer is taken out BEFORE the channel being left is parked: parking evicts
+        // whatever is parked, and on a return (A → B → A) that is exactly the buffer wanted.
+        val waiting = parked?.takeIf { it.session.channelKey == channelKey }
+        val back = waiting?.takeUnless(::outlived)
+        if (waiting != null && back == null) closeBuffer(waiting) // too old to resume: a new one
+        if (back != null) {
+            parked = null
+            back.closeJob?.cancel()
+        }
+        current?.let { parkLocked(it, leftAtWallMs = leavingWallMs) }
+        if (back == null) return null
+        back.target = target
+        back.windowMs = windowMs
+        lastRefusal = null
+        back.session.markGap()
+        startDownloadLocked(back)
+        active = back
+        back.handedOut = true
+        back.openers++
+        return back to back.leftAtWallMs
+    }
+
+    private fun createLocked(channelKey: String, target: TimeshiftDownloader.Target, windowMs: Long, folder: File): Buffer {
         val token = UUID.randomUUID().toString().replace("-", "")
         val session = TimeshiftSession(token, channelKey, File(folder, token), clock)
         val buffer = Buffer(session, target, windowMs)
-        val result = kotlinx.coroutines.CompletableDeferred<TimeshiftDownloader.Result>()
-        synchronized(lock) {
-            active = buffer
-            startDownloadLocked(buffer, result)
-        }
+        buffer.openers++
+        active = buffer
         TimeshiftServer.register(session)
         session.onReadersChanged = { onReadersChanged(buffer) }
-        // The first piece, or the download's refusal — whichever comes first.
+        startDownloadLocked(buffer, buffer.firstResult)
+        return buffer
+    }
+
+    /** Waits for the first piece, or the download's refusal — whichever comes first. */
+    private suspend fun awaitFirstPiece(buffer: Buffer, firstPieceTimeoutMs: Long, resumeAtWallMs: Long?): Opened? {
+        val session = buffer.session
+        val result = buffer.firstResult
         val deadline = clock() + firstPieceTimeoutMs
         try {
+            if (synchronized(lock) { buffer.handedOut }) return Opened(session, resumeAtWallMs)
             while (clock() < deadline && !result.isCompleted) {
                 if (withContext(Dispatchers.IO) { session.awaitFirstPiece(FIRST_PIECE_SLICE_MS) }) {
+                    synchronized(lock) { buffer.handedOut = true }
                     // Idle-parking counts from here: the player is about to be told the address.
                     onReadersChanged(buffer)
                     lastRefusal = null
-                    return Opened(session, null)
+                    return Opened(session, resumeAtWallMs)
                 }
             }
-        } catch (e: kotlinx.coroutines.CancellationException) {
-            // The caller gave up during the wait (a newer tune, Back). It never learns of this buffer, so
-            // nothing else would stop the download: it would hold the provider connection until the next tune.
-            closeBuffer(buffer)
-            throw e
+            val why = if (result.isCompleted) refusalOf(result.await()) else "no data in ${firstPieceTimeoutMs}ms"
+            lastRefusal = why
+            trace("not buffering: $why")
+            return null
+        } finally {
+            // Refused, too slow, or the caller gave up during the wait (a newer tune, Back). It never learns
+            // of this buffer, so nothing else would stop the download: it would hold the provider connection
+            // until the next tune. Unless another open of the channel waits for it, or already has it.
+            val abandoned = synchronized(lock) { --buffer.openers == 0 && !buffer.handedOut }
+            if (abandoned) closeBuffer(buffer)
         }
-        val why = if (result.isCompleted) refusalOf(result.await()) else "no data in ${firstPieceTimeoutMs}ms"
-        lastRefusal = why
-        trace("not buffering: $why")
-        closeBuffer(buffer)
-        return null
     }
 
     /** The user is watching [channelKey] without a buffer (a catch-up channel, or buffering refused). */
@@ -223,7 +262,7 @@ class TimeshiftManager(
 
     // --- Internals ---------------------------------------------------------------------------------
 
-    private fun startDownloadLocked(buffer: Buffer, result: kotlinx.coroutines.CompletableDeferred<TimeshiftDownloader.Result>? = null) {
+    private fun startDownloadLocked(buffer: Buffer, result: CompletableDeferred<TimeshiftDownloader.Result>? = null) {
         buffer.idleJob?.cancel()
         buffer.parkedAtWallMs = null
         val downloader = TimeshiftDownloader(
@@ -234,7 +273,10 @@ class TimeshiftManager(
             log = ::trace,
             clock = clock,
         )
+        val ending = buffer.ending
         buffer.download = scope.launch {
+            // Both write into the same copy; the old one's last words must not be taken for the new one's.
+            withTimeoutOrNull(ENDING_MS) { ending?.join() }
             val outcome = downloader.run()
             result?.complete(outcome)
             if (!isActive) return@launch
@@ -257,10 +299,12 @@ class TimeshiftManager(
 
     private fun parkLocked(buffer: Buffer, leftAtWallMs: Long?) {
         if (active === buffer) active = null
+        buffer.download?.let { buffer.ending = it }
         buffer.download?.cancel()
         buffer.download = null
         buffer.idleJob?.cancel()
-        // Cancelled under a running write: the tail is torn, not a piece a player may start on.
+        // Cancelled under a running write: the tail is torn, not a piece a player may start on. It also
+        // marks the gap: whatever is saved next follows a hole, and a player opening the live edge waits for it.
         buffer.session.endTornPiece()
         buffer.parkedAtWallMs = clock()
         buffer.leftAtWallMs = leftAtWallMs ?: buffer.session.playableEdgeWallMs()
@@ -339,6 +383,8 @@ class TimeshiftManager(
     }
 
     private companion object {
+        /** Longer than a cancelled read normally takes to return, short enough to wait for. */
+        const val ENDING_MS = 2_000L
         const val TAG = "Timeshift"
         /** No player reading this long = nobody is watching; a handover between engines takes ≈1 s. */
         const val IDLE_PARK_MS = 4_000L

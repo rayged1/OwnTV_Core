@@ -1,9 +1,11 @@
 package tv.own.owntv.core.settings
 
+import tv.own.owntv.core.backup.AddressSecrets
 import tv.own.owntv.core.player.MiniPlayerPosition
 import tv.own.owntv.core.sports.SportsCatalog
 import tv.own.owntv.core.sports.SportsConfig
 import tv.own.owntv.core.sports.SportsRefreshPolicy
+import tv.own.owntv.core.sports.model.League
 
 /**
  * What a restored setting may be. The Settings screens can only ever write values in range, but a
@@ -22,11 +24,34 @@ internal object SettingsImportRules {
     const val SUB_SCALE_MIN = 0.25
     const val SUB_SCALE_MAX = 4.0
 
+    /** How far a guide or a provider's clock can be set off: every time zone there is. */
+    val CLOCK_OFFSET_MINUTES = -12 * 60..14 * 60
+
+    const val MAX_PREROLL_SECS = 30
+
+    /** Settings that hold a server's address; without a backup password it is written without its account. */
+    val ADDRESSES = setOf("dns_doh_url", "metadata_server_url", "open_subtitles_server_url")
+
+    /** The numbers that are read as they are stored, with the range their settings row offers. */
+    private val ranges = mapOf(
+        "focus_highlight_width" to 1..6,
+        "gesture_sensitivity_pct" to 50..200,
+        "guide_density_pct" to 70..130,
+        // -1 follows the device's caption style.
+        "sub_bg_opacity" to -1..100,
+        "vod_grid_columns" to 0..12,
+        "epg_offset_minutes" to CLOCK_OFFSET_MINUTES,
+        "catchup_offset_minutes" to CLOCK_OFFSET_MINUTES,
+    )
+
     fun int(name: String, v: Int): Int? = when (name) {
         "seek_step_sec" -> v.takeIf { it in SeekSteps.SEEK_CHOICES }
         "live_rewind_step_sec" -> v.takeIf { it in SeekSteps.LIVE_REWIND_CHOICES }
         "audio_delay_ms" -> v.coerceIn(-AUDIO_DELAY_LIMIT_MS, AUDIO_DELAY_LIMIT_MS)
-        else -> v
+        // Another port is another server, so a wrong one is left out rather than moved to the nearest.
+        "proxy_port" -> v.takeIf { it in 0..65_535 }
+        "dns_port" -> v.takeIf { it in 1..65_535 }
+        else -> ranges[name]?.let { v.coerceIn(it) } ?: v
     }
 
     /** Named presets must name one this build has; the readers would fall back anyway, but silently. */
@@ -38,6 +63,7 @@ internal object SettingsImportRules {
         "player_dpad_up_down" -> v.takeIf { value -> PlayerDpadUpDownAction.entries.any { it.name == value } }
         "skip_intro", "skip_recap", "skip_credits", "skip_preview" ->
             v.takeIf { value -> tv.own.owntv.core.skip.SkipMode.entries.any { it.name == value } }
+        in ADDRESSES -> v.takeUnless { AddressSecrets.isMasked(it) }
         "skip_button_show" -> v.takeIf { value -> tv.own.owntv.core.skip.SkipButtonShow.entries.any { it.name == value } }
         else -> v
     }
@@ -58,8 +84,22 @@ internal object SettingsImportRules {
     fun sportsCalendarRefresh(v: Int): Int =
         v.takeIf { it in SportsConfig.CALENDAR_REFRESH_CHOICES } ?: SportsConfig.DEFAULT_CALENDAR_REFRESH_DAYS
 
-    /** Only leagues this build can fetch; one from a newer build's catalogue is dropped. */
-    fun sportsLeagues(keys: List<String>): List<String> = keys.filter { SportsCatalog.league(it) != null }.distinct()
+    fun sportsFindChannels(v: Int): Int =
+        v.takeIf { it in SportsConfig.FIND_CHANNELS_CHOICES } ?: SportsConfig.DEFAULT_FIND_CHANNELS_MINUTES
+
+    /** Only leagues this build can fetch, or this profile [added]; one from a newer build's catalogue is dropped. */
+    fun sportsLeagues(keys: List<String>, added: List<League> = emptyList()): List<String> =
+        keys.filter { k -> SportsCatalog.isBuiltIn(k) || added.any { it.key == k } }.distinct()
+
+    /**
+     * Added leagues that can be used: named, not in the catalogue already, and with an id that is nothing
+     * but an id, because it goes into the address of every request.
+     */
+    fun sportsAddedLeagues(leagues: List<League>): List<League> = leagues
+        .filter { it.name.isNotBlank() && LEAGUE_ID.matches(it.slug) && !SportsCatalog.isBuiltIn(it.key) }
+        .distinctBy { it.key }.take(SportsConfig.MAX_ADDED_LEAGUES)
+
+    private val LEAGUE_ID = Regex("[A-Za-z0-9][A-Za-z0-9._-]{0,59}")
 
     /**
      * Play counts: positive, named, and only the [SportsConfig.MAX_PLAYED] most played — a backup

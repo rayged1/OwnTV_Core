@@ -66,6 +66,7 @@
     <string name="player_subtitle_folder_auto_description">Een film of aflevering zonder eigen ondertitel krijgt het ene bestand hier dat bij de naam past. Passen er meerdere, dan wordt er geen geladen.</string>
     <string name="player_no_tracks">Geen sporen beschikbaar.</string>
     <string name="player_image_track"><xliff:g id="label">%1$s</xliff:g> · afbeelding</string>
+    <string name="player_teletext_track"><xliff:g id="label">%1$s</xliff:g> · teletekst</string>
     <string name="player_av_sync">A/V-synchronisatie</string>
     <string name="player_av_sync_remember">Deze vertraging onthouden</string>
     <string name="player_av_sync_tunneled">De audiovertraging van <xliff:g id="delay">%1$s</xliff:g> geldt niet tijdens tunneling.</string>
@@ -100,7 +101,9 @@
     <string name="player_smoothness_hint">Dit kanaal verliest beelden. Als je de speler overschakelt naar mpv, kan het vloeiender afspelen.</string>
     <string name="player_error_image_subtitle_audio">Beeldondertiteling is niet beschikbaar voor de audio-indeling van deze video.</string>
     <string name="player_error_both_engines_exo_first">Afspelen is met beide video-engines mislukt (eerst ExoPlayer, daarna mpv). Het bestand is mogelijk beschadigd of gebruikt een indeling die deze tv niet kan afspelen.</string>
+    <string name="player_error_both_engines_exo_first_mobile">Afspelen is met beide video-engines mislukt (eerst ExoPlayer, daarna mpv). Het bestand is mogelijk beschadigd of gebruikt een indeling die dit apparaat niet kan afspelen.</string>
     <string name="player_error_both_engines_mpv_first">Afspelen is met beide video-engines mislukt (mpv en ExoPlayer). Het bestand is mogelijk beschadigd of gebruikt een indeling die deze tv niet kan afspelen. (<xliff:g id="error">%1$s</xliff:g>)</string>
+    <string name="player_error_both_engines_mpv_first_mobile">Afspelen is met beide video-engines mislukt (mpv en ExoPlayer). Het bestand is mogelijk beschadigd of gebruikt een indeling die dit apparaat niet kan afspelen. (<xliff:g id="error">%1$s</xliff:g>)</string>
     <string name="player_error_stream_link">Kan geen streamlink ophalen van het portaal. Controleer de verbinding en probeer het opnieuw.</string>
     <string name="player_error_not_streaming">Deze video is niet geschikt gemaakt voor streaming. Vraag de aanbieder om de video opnieuw te coderen met fast-start of download de video eerst.</string>
     <string name="player_error_lost_connection">De verbinding met deze zender is verbroken.</string>
@@ -115,6 +118,7 @@
     <string name="player_error_file_corrupt">Het bestand van deze video is ongeldig of beschadigd en kan niet worden afgespeeld.</string>
     <string name="player_error_multiple_videos">Meerdere video\'s konden niet worden afgespeeld. De bron is mogelijk niet beschikbaar of de bestanden zijn beschadigd.</string>
     <string name="player_error_decoder_busy">De videodecoder van deze tv is bezet. Probeer het zo nogmaals.</string>
+    <string name="player_error_decoder_busy_mobile">De videodecoder van dit apparaat is bezet. Probeer het zo nogmaals.</string>
     <string name="player_error_no_internet">Geen internetverbinding. Controleer je netwerk en probeer het opnieuw.</string>
     <string name="player_error_stream_unavailable">Kan deze stream niet afspelen. De bron is mogelijk offline of gebruikt een niet-ondersteunde indeling. <xliff:g id="hint">%1$s</xliff:g></string>
     <string name="player_error_account_in_use">Dit account speelt al af op een ander apparaat of in een andere app. Stop het daar en druk dan op Opnieuw proberen.</string>
@@ -123,6 +127,7 @@
     <string name="player_error_fairplay">Deze stream is beveiligd met Apple FairPlay, dat Android-apparaten niet kunnen afspelen. De playlist is gemaakt voor Apple-apparaten.</string>
     <string name="player_error_surround">Deze audio-uitgang ondersteunt geen surroundgeluid — overgeschakeld naar stereo.</string>
     <string name="player_error_hardware_fallback">De indeling van deze stream kon op deze tv niet door hardware worden gedecodeerd. Daarom is teruggevallen op softwaredecodering, die <xliff:g id="resolution">%1$s</xliff:g> niet kan verwerken zonder de tv te overbelasten. Andere 4K-content kan mogelijk wel goed worden afgespeeld op de tv; de indeling van deze specifieke stream is het probleem.</string>
+    <string name="player_error_hardware_fallback_mobile">De indeling van deze stream kon op dit apparaat niet door hardware worden gedecodeerd. Daarom is teruggevallen op softwaredecodering, die <xliff:g id="resolution">%1$s</xliff:g> niet kan verwerken zonder het apparaat te overbelasten. Andere 4K-content kan mogelijk wel goed worden afgespeeld op het apparaat; de indeling van deze specifieke stream is het probleem.</string>
     <string name="player_error_hardware_disabled">Hardwaredecodering is uitgeschakeld — softwaredecodering kan geen video met een resolutie van <xliff:g id="resolution">%1$s</xliff:g> verwerken. Schakel hardwaredecodering in via Instellingen → Videospeler.</string>
     <string name="player_error_custom_user_agent">Deze aanbieder vereist mogelijk een aangepaste User-Agent in de broninstellingen.</string>
     <string name="player_reason_decoder_busy">De hardwaredecoder voor video is bezet of kan deze stream niet verwerken</string>
@@ -274,6 +279,7 @@
     <string name="player_stream_readahead">readahead <xliff:g id="seconds">%1$s</xliff:g>s</string>
     <string name="player_stream_playlist_override">afspeellijst-override</string>
     <string name="player_error_hardware_format">De videohardware van deze tv kan <xliff:g id="resolution">%1$s</xliff:g> <xliff:g id="codec">%2$s</xliff:g> niet decoderen. Het bestand is prima, maar de tv kan dit formaat op deze resolutie niet afspelen.</string>
+    <string name="player_error_hardware_format_mobile">De videohardware van dit apparaat kan <xliff:g id="resolution">%1$s</xliff:g> <xliff:g id="codec">%2$s</xliff:g> niet decoderen. Het bestand is prima, maar het apparaat kan dit formaat op deze resolutie niet afspelen.</string>
     <string name="player_report_saved">Streamrapport opgeslagen in het weergavelog</string>
     <string name="player_subtitles_filter_title">Filteren op taal</string>
     <string name="player_subtitles_filter_description">Uit toont elke taal die OpenSubtitles voor een titel heeft, zodat je uit de volledige lijst kunt kiezen. Aan toont alleen je gekozen taal.</string>

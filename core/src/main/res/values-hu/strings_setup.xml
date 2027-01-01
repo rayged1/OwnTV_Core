@@ -79,8 +79,8 @@
         <item quantity="one"><xliff:g id="items">%1$d</xliff:g> elem visszaállítva. Szinkronizáld újra a forrásaidat a tartalom betöltéséhez.</item>
         <item quantity="other"><xliff:g id="items">%1$d</xliff:g> elem visszaállítva. Szinkronizáld újra a forrásaidat a tartalom betöltéséhez.</item>
     </plurals>
-    <string name="setup_passwords_omitted">Utána add meg újra a mentett jelszavakat.</string>
-    <string name="setup_need_password">Nincs mentett jelszó, ezért még nincs betöltve: <xliff:g id="names">%1$s</xliff:g>. Nyisd meg a lejátszási listát a Beállításokban, és add meg a jelszavát.</string>
+    <string name="setup_passwords_omitted">Utána add meg újra a mentett jelszavakat és a ***-ot mutató címeket.</string>
+    <string name="setup_need_password">Hiányoznak a belépési adatok, ezért még nincs betöltve: <xliff:g id="names">%1$s</xliff:g>. Nyisd meg a lejátszási listát a Beállításokban, és add meg a jelszavát, vagy a teljes címét, ha *** látható benne.</string>
     <string name="setup_name_numbered"><xliff:g id="name">%1$s</xliff:g> <xliff:g id="number">%2$d</xliff:g></string>
     <plurals name="setup_skipped_sources">
         <item quantity="one"><xliff:g id="count">%1$d</xliff:g> forrás kimaradt, mert ez a verzió nem támogatja a lejátszásilista-típusát.</item>

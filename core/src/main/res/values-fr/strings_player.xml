@@ -66,6 +66,7 @@
     <string name="player_subtitle_folder_auto_description">Un film ou un épisode sans sous-titres propres reçoit le seul fichier d\'ici qui correspond à son nom. Si plusieurs correspondent, aucun n\'est chargé.</string>
     <string name="player_no_tracks">Aucune piste disponible.</string>
     <string name="player_image_track"><xliff:g id="label">%1$s</xliff:g> · image</string>
+    <string name="player_teletext_track"><xliff:g id="label">%1$s</xliff:g> · télétexte</string>
     <string name="player_av_sync">Synchronisation A/V</string>
     <string name="player_av_sync_remember">Mémoriser ce décalage</string>
     <string name="player_av_sync_tunneled">Le décalage audio de <xliff:g id="delay">%1$s</xliff:g> est sans effet en mode tunnel.</string>
@@ -100,7 +101,9 @@
     <string name="player_smoothness_hint">Cette chaîne perd des images. Passer le lecteur sur mpv peut la rendre plus fluide.</string>
     <string name="player_error_image_subtitle_audio">Les sous-titres graphiques ne sont pas disponibles avec le format audio de cette vidéo.</string>
     <string name="player_error_both_engines_exo_first">La lecture a échoué avec les deux moteurs vidéo (ExoPlayer, puis mpv). Le fichier est peut-être corrompu ou utilise un format que ce téléviseur ne peut pas lire.</string>
+    <string name="player_error_both_engines_exo_first_mobile">La lecture a échoué avec les deux moteurs vidéo (ExoPlayer, puis mpv). Le fichier est peut-être corrompu ou utilise un format que cet appareil ne peut pas lire.</string>
     <string name="player_error_both_engines_mpv_first">La lecture a échoué avec les deux moteurs vidéo (mpv et ExoPlayer). Le fichier est peut-être corrompu ou utilise un format que ce téléviseur ne peut pas lire. (<xliff:g id="error">%1$s</xliff:g>)</string>
+    <string name="player_error_both_engines_mpv_first_mobile">La lecture a échoué avec les deux moteurs vidéo (mpv et ExoPlayer). Le fichier est peut-être corrompu ou utilise un format que cet appareil ne peut pas lire. (<xliff:g id="error">%1$s</xliff:g>)</string>
     <string name="player_error_stream_link">Impossible d’obtenir un lien vers le flux depuis le portail. Vérifiez la connexion et réessayez.</string>
     <string name="player_error_not_streaming">Cette vidéo n’est pas formatée pour la diffusion en continu. Demandez au fournisseur de la réencoder avec un démarrage rapide, ou téléchargez-la d’abord.</string>
     <string name="player_error_lost_connection">Connexion à cette chaîne perdue.</string>
@@ -115,6 +118,7 @@
     <string name="player_error_file_corrupt">Le fichier de cette vidéo est mal formé ou corrompu et ne peut pas être lu.</string>
     <string name="player_error_multiple_videos">La lecture de plusieurs vidéos a échoué. La source est peut-être indisponible ou les fichiers sont corrompus.</string>
     <string name="player_error_decoder_busy">Le décodeur vidéo matériel de ce téléviseur est occupé. Réessayez dans un instant.</string>
+    <string name="player_error_decoder_busy_mobile">Le décodeur vidéo matériel de cet appareil est occupé. Réessayez dans un instant.</string>
     <string name="player_error_no_internet">Aucune connexion Internet. Vérifiez votre réseau et réessayez.</string>
     <string name="player_error_stream_unavailable">Impossible de lire ce flux. La source est peut-être hors connexion ou utilise un format non pris en charge. <xliff:g id="hint">%1$s</xliff:g></string>
     <string name="player_error_account_in_use">Ce compte est déjà en lecture sur un autre appareil ou une autre application. Arrêtez la lecture là-bas, puis appuyez sur Réessayer.</string>
@@ -123,6 +127,7 @@
     <string name="player_error_fairplay">Ce flux est protégé par Apple FairPlay, que les appareils Android ne peuvent pas lire. La playlist est conçue pour les appareils Apple.</string>
     <string name="player_error_surround">Cette sortie audio ne prend pas en charge le son surround — passage en stéréo.</string>
     <string name="player_error_hardware_fallback">Le format de ce flux n’a pas pu être décodé matériellement sur ce téléviseur. Le décodage logiciel a donc été utilisé, mais il ne peut pas maintenir une résolution de <xliff:g id="resolution">%1$s</xliff:g> sans surcharger le téléviseur. Le téléviseur peut tout de même lire correctement d’autres contenus 4K ; le problème vient du format de ce flux en particulier.</string>
+    <string name="player_error_hardware_fallback_mobile">Le format de ce flux n’a pas pu être décodé matériellement sur cet appareil. Le décodage logiciel a donc été utilisé, mais il ne peut pas maintenir une résolution de <xliff:g id="resolution">%1$s</xliff:g> sans surcharger l’appareil. L’appareil peut tout de même lire correctement d’autres contenus 4K ; le problème vient du format de ce flux en particulier.</string>
     <string name="player_error_hardware_disabled">Le décodage matériel est désactivé — le décodage logiciel ne peut pas traiter une vidéo en <xliff:g id="resolution">%1$s</xliff:g>. Activez-le dans Paramètres → Lecteur vidéo.</string>
     <string name="player_error_custom_user_agent">Ce fournisseur peut nécessiter un User-Agent personnalisé dans les paramètres de la source.</string>
     <string name="player_reason_decoder_busy">Le décodeur vidéo matériel est occupé ou ne peut pas traiter ce flux</string>
@@ -281,6 +286,7 @@
     <string name="player_stream_readahead">lecture anticipée <xliff:g id="seconds">%1$s</xliff:g>s</string>
     <string name="player_stream_playlist_override">remplacement de la liste de lecture</string>
     <string name="player_error_hardware_format">Le matériel vidéo de ce téléviseur ne peut pas décoder <xliff:g id="resolution">%1$s</xliff:g> <xliff:g id="codec">%2$s</xliff:g>. Le fichier n\'est pas en cause, mais le téléviseur ne peut pas lire ce format à cette résolution.</string>
+    <string name="player_error_hardware_format_mobile">Le matériel vidéo de cet appareil ne peut pas décoder <xliff:g id="resolution">%1$s</xliff:g> <xliff:g id="codec">%2$s</xliff:g>. Le fichier n\'est pas en cause, mais l’appareil ne peut pas lire ce format à cette résolution.</string>
     <string name="player_report_saved">Rapport du flux enregistré dans le journal de lecture</string>
     <string name="player_subtitles_filter_title">Filtrer par langue</string>
     <string name="player_subtitles_filter_description">Désactivé : affiche toutes les langues qu\'OpenSubtitles propose pour un titre, afin que vous puissiez choisir dans la liste complète. Activé : n\'affiche que la langue que vous avez choisie.</string>

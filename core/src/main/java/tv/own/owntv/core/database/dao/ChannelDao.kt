@@ -9,6 +9,8 @@ import androidx.room.Query
 import androidx.room.Transaction
 import androidx.room.Update
 import kotlinx.coroutines.flow.Flow
+import tv.own.owntv.core.content.listedInPlaylistOrder
+import tv.own.owntv.core.content.pagedInPlaylistOrder
 import tv.own.owntv.core.database.entity.ChannelEntity
 import tv.own.owntv.core.database.entity.nameKeyOf
 import tv.own.owntv.core.database.entity.ChannelNumberProjection
@@ -85,8 +87,7 @@ interface ChannelDao {
     suspend fun channelsForGuide(sourceIds: List<Long>, limit: Int): List<ChannelEntity>
 
     /** Every channel for these sources (incl. those with no/blank epg id) — drives bulk EPG auto-matching. */
-    @Query("SELECT * FROM channels WHERE sourceId IN (:sourceIds) ORDER BY sourceId ASC, sortOrder ASC, name ASC LIMIT :limit")
-    suspend fun allForSources(sourceIds: List<Long>, limit: Int): List<ChannelEntity>
+    suspend fun allForSources(sourceIds: List<Long>, limit: Int): List<ChannelEntity> = snapshotAll(sourceIds, limit)
 
     /** Distinct normalised (lower+trim) tvg-ids across ALL channels — the set of EPG ids the user's
      *  channels actually reference, used to filter the bulk EPG sync down from the whole feed. */
@@ -246,10 +247,14 @@ interface ChannelDao {
 
 
     // --- Direct tune (channel-number lookup) ---
-    /** All channels whose provider number matches [number] in the given sources. Non-unique because
-     *  provider data can contain duplicates; the caller applies visibility and zap-context policy. */
+    /** All channels whose provider number matches [number] in the given sources, in the order the sources
+     *  are given. Non-unique because provider data can contain duplicates; the caller applies visibility
+     *  and zap-context policy. */
+    suspend fun findByNumber(sourceIds: List<Long>, number: Int): List<ChannelEntity> =
+        findByNumberUnordered(sourceIds, number).sortedBy { sourceIds.indexOf(it.sourceId) }
+
     @Query("SELECT * FROM channels WHERE sourceId IN (:sourceIds) AND number = :number ORDER BY sourceId ASC, sortOrder ASC, name ASC, id ASC")
-    suspend fun findByNumber(sourceIds: List<Long>, number: Int): List<ChannelEntity>
+    suspend fun findByNumberUnordered(sourceIds: List<Long>, number: Int): List<ChannelEntity>
 
     /** Bounded window of channels in provider order AFTER [afterSortOrder]/[afterId] within a category.
      *  Combined with [channelsBeforeCategory] to build a neighbourhood around a tuned channel.
@@ -282,8 +287,12 @@ interface ChannelDao {
     @Query("SELECT * FROM channels WHERE sourceId IN (:sourceIds) ORDER BY nameKey ASC, name ASC")
     fun pagingAll(sourceIds: List<Long>): PagingSource<Int, ChannelEntity>
 
+    /** Playlist by playlist in the order of [sourceIds], each in its provider's own order. */
+    fun pagingAllOriginal(sourceIds: List<Long>): PagingSource<Int, ChannelEntity> =
+        pagedInPlaylistOrder(sourceIds, ::pagingAllBySource)
+
     @Query("SELECT * FROM channels WHERE sourceId IN (:sourceIds) ORDER BY sourceId ASC, sortOrder ASC, name ASC")
-    fun pagingAllOriginal(sourceIds: List<Long>): PagingSource<Int, ChannelEntity>
+    fun pagingAllBySource(sourceIds: List<Long>): PagingSource<Int, ChannelEntity>
 
     // --- Catch-up rail: every channel whose provider advertises an archive. A filter over the same
     //     rows as ALL, so it needs no sync work and stays correct after every re-sync. Deliberately
@@ -292,8 +301,12 @@ interface ChannelDao {
     @Query("SELECT * FROM channels WHERE sourceId IN (:sourceIds) AND catchup = 1 ORDER BY nameKey ASC, name ASC")
     fun pagingCatchup(sourceIds: List<Long>): PagingSource<Int, ChannelEntity>
 
+    /** As [pagingAllOriginal], the channels with an archive. */
+    fun pagingCatchupOriginal(sourceIds: List<Long>): PagingSource<Int, ChannelEntity> =
+        pagedInPlaylistOrder(sourceIds, ::pagingCatchupBySource)
+
     @Query("SELECT * FROM channels WHERE sourceId IN (:sourceIds) AND catchup = 1 ORDER BY sourceId ASC, sortOrder ASC, name ASC")
-    fun pagingCatchupOriginal(sourceIds: List<Long>): PagingSource<Int, ChannelEntity>
+    fun pagingCatchupBySource(sourceIds: List<Long>): PagingSource<Int, ChannelEntity>
 
     // --- Manual order (Move) — LEFT JOIN content_order; a row with a saved position keeps it, the rest
     //     follow A–Z or the provider/playlist order around it. ---
@@ -335,12 +348,18 @@ interface ChannelDao {
 
     /** Bounded snapshot across all of a profile's playlists, in provider order — the in-player zap /
      *  channel-list fallback for a channel that has no category of its own. */
+    suspend fun snapshotAll(sourceIds: List<Long>, limit: Int): List<ChannelEntity> =
+        listedInPlaylistOrder(sourceIds, limit, ::snapshotAllBySource)
+
     @Query("SELECT * FROM channels WHERE sourceId IN (:sourceIds) ORDER BY sourceId ASC, sortOrder ASC, name ASC LIMIT :limit")
-    suspend fun snapshotAll(sourceIds: List<Long>, limit: Int): List<ChannelEntity>
+    suspend fun snapshotAllBySource(sourceIds: List<Long>, limit: Int): List<ChannelEntity>
 
     /** Bounded snapshot of the Catch-up rail in provider order — the in-player category sheet's pick. */
+    suspend fun snapshotCatchup(sourceIds: List<Long>, limit: Int): List<ChannelEntity> =
+        listedInPlaylistOrder(sourceIds, limit, ::snapshotCatchupBySource)
+
     @Query("SELECT * FROM channels WHERE sourceId IN (:sourceIds) AND catchup = 1 ORDER BY sourceId ASC, sortOrder ASC, name ASC LIMIT :limit")
-    suspend fun snapshotCatchup(sourceIds: List<Long>, limit: Int): List<ChannelEntity>
+    suspend fun snapshotCatchupBySource(sourceIds: List<Long>, limit: Int): List<ChannelEntity>
 
     /** Bounded snapshot of Favorites in manual order, for the Move session's in-memory reorder. */
     @Query(

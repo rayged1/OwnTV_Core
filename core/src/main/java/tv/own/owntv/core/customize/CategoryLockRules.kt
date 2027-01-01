@@ -1,5 +1,7 @@
 package tv.own.owntv.core.customize
 
+import tv.own.owntv.core.content.AdultCategoryClassifier
+import tv.own.owntv.core.database.entity.CategoryEntity
 import tv.own.owntv.core.live.LiveKey
 
 /**
@@ -41,3 +43,17 @@ fun SectionCustomizations.seals(key: LiveKey?): Boolean = when (key) {
  */
 fun SectionCustomizations.sealsItemIn(categoryId: Long?): Boolean =
     categoryId != null && categoryId in sealedCategoryIds
+
+/**
+ * The provider folders each custom category shows, among [categories] and in their order. A sealed folder
+ * is left out, so its items stay away from every list, count and search until the PIN opens it; so is an
+ * adult one on a [kids] profile. A folder the user only hid stays: the custom category is where they want it.
+ */
+fun SectionCustomizations.linkedFolders(categories: List<CategoryEntity>, kids: Boolean): Map<String, List<Long>> {
+    val linked = customCategories.filter { it.folders.isNotEmpty() }
+    if (linked.isEmpty()) return emptyMap()
+    val shown = categories.map { CustomizeKeys.category(it) to it }
+        .filter { (key, cat) -> key !in sealedCategories && !(kids && AdultCategoryClassifier.isAdult(cat.name)) }
+    return linked.associate { custom -> custom.id to shown.filter { it.first in custom.folders }.map { it.second.id } }
+        .filterValues { it.isNotEmpty() }
+}

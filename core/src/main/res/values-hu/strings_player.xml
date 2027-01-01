@@ -66,6 +66,7 @@
     <string name="player_subtitle_folder_auto_description">Az a film vagy epizód, amelynek nincs saját felirata, az innen származó egyetlen, a nevével egyező fájlt kapja. Ha több egyezik, egyik sem töltődik be.</string>
     <string name="player_no_tracks">Nincs elérhető sáv.</string>
     <string name="player_image_track"><xliff:g id="label">%1$s</xliff:g> · kép</string>
+    <string name="player_teletext_track"><xliff:g id="label">%1$s</xliff:g> · teletext</string>
     <string name="player_av_sync">A/V-szinkron</string>
     <string name="player_av_sync_remember">Ennek a késleltetésnek a megjegyzése</string>
     <string name="player_av_sync_tunneled">Aktív alagútmódban a <xliff:g id="delay">%1$s</xliff:g> hangkésleltetés nem érvényesül.</string>
@@ -100,7 +101,9 @@
     <string name="player_smoothness_hint">Ez a csatorna képkockákat ejt el. Ha a lejátszót MPV-re váltod, simábban futhat.</string>
     <string name="player_error_image_subtitle_audio">A képalapú feliratok nem érhetők el ennek a videónak a hangformátumához.</string>
     <string name="player_error_both_engines_exo_first">A lejátszás mindkét videómotorral meghiúsult (előbb ExoPlayer, majd mpv). Lehet, hogy a fájl sérült, vagy olyan formátumot használ, amelyet ez a tévé nem tud lejátszani.</string>
+    <string name="player_error_both_engines_exo_first_mobile">A lejátszás mindkét videómotorral meghiúsult (előbb ExoPlayer, majd mpv). Lehet, hogy a fájl sérült, vagy olyan formátumot használ, amelyet ez az eszköz nem tud lejátszani.</string>
     <string name="player_error_both_engines_mpv_first">A lejátszás mindkét videómotorral meghiúsult (mpv és ExoPlayer). Lehet, hogy a fájl sérült, vagy olyan formátumot használ, amelyet ez a tévé nem tud lejátszani. (<xliff:g id="error">%1$s</xliff:g>)</string>
+    <string name="player_error_both_engines_mpv_first_mobile">A lejátszás mindkét videómotorral meghiúsult (mpv és ExoPlayer). Lehet, hogy a fájl sérült, vagy olyan formátumot használ, amelyet ez az eszköz nem tud lejátszani. (<xliff:g id="error">%1$s</xliff:g>)</string>
     <string name="player_error_stream_link">A portálról nem sikerült adatfolyam-hivatkozást lekérni. Ellenőrizd a kapcsolatot, és próbáld újra.</string>
     <string name="player_error_not_streaming">Ez a videó nincs adatfolyamos lejátszásra előkészítve. Kérd meg a szolgáltatót, hogy kódolja újra Fast Start beállítással, vagy előbb töltsd le.</string>
     <string name="player_error_lost_connection">A csatornához fűződő kapcsolat megszakadt.</string>
@@ -115,6 +118,7 @@
     <string name="player_error_file_corrupt">Ennek a videónak a fájlja hibás vagy sérült, ezért nem játszható le.</string>
     <string name="player_error_multiple_videos">Több videót sem sikerült lejátszani. Lehet, hogy a forrás nem érhető el, vagy a fájlok sérültek.</string>
     <string name="player_error_decoder_busy">Ennek a tévének a videódekódere le van terhelve. Próbáld újra egy pillanat múlva.</string>
+    <string name="player_error_decoder_busy_mobile">Ennek az eszköznek a videódekódere le van terhelve. Próbáld újra egy pillanat múlva.</string>
     <string name="player_error_no_internet">Nincs internetkapcsolat. Ellenőrizd a hálózatot, és próbáld újra.</string>
     <string name="player_error_stream_unavailable">Ezt az adatfolyamot nem sikerült lejátszani. Lehet, hogy a forrás offline, vagy nem támogatott formátumot használ. <xliff:g id="hint">%1$s</xliff:g></string>
     <string name="player_error_account_in_use">Ez a fiók már lejátszik egy másik eszközön vagy alkalmazásban. Állítsa le ott, majd nyomja meg az Újra gombot.</string>
@@ -123,6 +127,7 @@
     <string name="player_error_fairplay">Ezt az adatfolyamot Apple FairPlay védi, amelyet az Android-eszközök nem tudnak lejátszani. A lista Apple-eszközökre készült.</string>
     <string name="player_error_surround">Ez a hangkimenet nem támogatja a térhangzást — átváltás sztereóra.</string>
     <string name="player_error_hardware_fallback">Ennek az adatfolyamnak a formátumát nem sikerült hardveresen dekódolni ezen a tévén, ezért a szoftveres dekódolás vette át, amely a(z) <xliff:g id="resolution">%1$s</xliff:g> felbontással már nem bír a tévé túlterhelése nélkül. Más 4K-s tartalmak továbbra is gond nélkül működhetnek; az okot ennek az adatfolyamnak a formátuma jelenti.</string>
+    <string name="player_error_hardware_fallback_mobile">Ennek az adatfolyamnak a formátumát nem sikerült hardveresen dekódolni ezen az eszközön, ezért a szoftveres dekódolás vette át, amely a(z) <xliff:g id="resolution">%1$s</xliff:g> felbontással már nem bír az eszköz túlterhelése nélkül. Más 4K-s tartalmak továbbra is gond nélkül működhetnek; az okot ennek az adatfolyamnak a formátuma jelenti.</string>
     <string name="player_error_hardware_disabled">A hardveres dekódolás ki van kapcsolva — a szoftveres dekódolás nem bír a(z) <xliff:g id="resolution">%1$s</xliff:g> felbontású videóval. Kapcsold be a Beállítások → Videolejátszó menüben.</string>
     <string name="player_error_custom_user_agent">Lehet, hogy ez a szolgáltató egyedi User-Agent beállítást igényel a forrás beállításaiban.</string>
     <string name="player_reason_decoder_busy">A hardveres dekóder le van terhelve, vagy nem tudja kezelni ezt az adatfolyamot</string>
@@ -274,6 +279,7 @@
     <string name="player_stream_readahead">Előreolvasás <xliff:g id="seconds">%1$s</xliff:g> mp</string>
     <string name="player_stream_playlist_override">Lejátszásilista-felülbírálás</string>
     <string name="player_error_hardware_format">Ennek a tévének a videóhardvere nem tudja dekódolni a(z) <xliff:g id="resolution">%1$s</xliff:g> <xliff:g id="codec">%2$s</xliff:g> tartalmat. A fájllal nincs baj, de a tévé nem tudja lejátszani ezt a formátumot ekkora felbontásban.</string>
+    <string name="player_error_hardware_format_mobile">Ennek az eszköznek a videóhardvere nem tudja dekódolni a(z) <xliff:g id="resolution">%1$s</xliff:g> <xliff:g id="codec">%2$s</xliff:g> tartalmat. A fájllal nincs baj, de az eszköz nem tudja lejátszani ezt a formátumot ekkora felbontásban.</string>
     <string name="player_report_saved">Az adatfolyam-jelentés mentve a lejátszási naplóba</string>
     <string name="player_subtitles_filter_title">Szűrés nyelv szerint</string>
     <string name="player_subtitles_filter_description">Kikapcsolt állapotban minden nyelv látszik, amit az OpenSubtitles kínál egy címhez, így a teljes listából választhatsz. Bekapcsolva csak a kiválasztott nyelv jelenik meg.</string>

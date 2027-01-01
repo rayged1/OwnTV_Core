@@ -151,13 +151,4 @@ interface HistoryDao {
             ")",
     )
     suspend fun purgeSnapshotOrphan(profileId: Long, type: MediaType, itemId: Long)
-
-    /** Drops history rows orphaned by a re-sync (see FavoriteDao.purgeOrphans); episodes excluded. */
-    @Query(
-        "DELETE FROM watch_history WHERE " +
-            "(mediaType = 'LIVE'   AND itemId NOT IN (SELECT id FROM channels)) OR " +
-            "(mediaType = 'MOVIE'  AND itemId NOT IN (SELECT id FROM movies))   OR " +
-            "(mediaType = 'SERIES' AND itemId NOT IN (SELECT id FROM series))",
-    )
-    suspend fun purgeOrphans()
 }

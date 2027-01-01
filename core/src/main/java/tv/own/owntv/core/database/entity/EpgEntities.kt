@@ -17,7 +17,7 @@ import java.util.Objects
 @Entity(
     tableName = "epg_channels",
     indices = [
-        Index("sourceId"),
+        // Also serves every read by source: no separate index for that.
         Index(value = ["sourceId", "epgChannelId"], unique = true),
         Index("normName"),
     ],

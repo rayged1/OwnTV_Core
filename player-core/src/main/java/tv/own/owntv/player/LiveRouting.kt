@@ -19,18 +19,24 @@ object LiveRouting {
         val why: String,
     )
 
+    /** RTSP, RTMP, UDP and RTP: ExoPlayer has no reader for them here, mpv has. */
+    fun onlyMpvOpens(url: String): Boolean = url.substringBefore("://", "").lowercase().let { scheme ->
+        scheme == "rtsp" || scheme == "rtsps" || scheme == "udp" || scheme == "rtp" || scheme.startsWith("rtmp")
+    }
+
     /**
      * The inputs in descending authority:
      *
      *  1. **A protected channel is ExoPlayer's, always.** mpv ships no CDM, so it cannot fetch a key
      *     from a licence server; handing one over can only produce a failure. It outranks the pin as
      *     well as the setting, because it is a fact about the stream.
-     *  2. **The per-channel pin** ("compatibility mode") — the user saying so about this one channel.
-     *  3. **A learned lesson**: the panel was caught refusing its own signed segment URLs, which
+     *  2. **An address only mpv can open** ([onlyMpvOpens]) — a fact about the stream as well.
+     *  3. **The per-channel pin** ("compatibility mode") — the user saying so about this one channel.
+     *  4. **A learned lesson**: the panel was caught refusing its own signed segment URLs, which
      *     ExoPlayer can never satisfy, or ExoPlayer refused its certificate, which mpv does not check.
      *     Only while the setting allows both engines and the channel is unpinned — a lesson the app
      *     taught itself may not overturn a choice the user made.
-     *  4. **The setting** — this playlist's own, else the global one (resolved by the caller).
+     *  5. **The setting** — this playlist's own, else the global one (resolved by the caller).
      *
      * A pin that contradicts an "only" setting re-opens the handover for that one channel. Otherwise
      * the exception channel would be locked to the engine the user just said cannot play it, with the
@@ -42,7 +48,9 @@ object LiveRouting {
         drmProtected: Boolean,
         panelRefusesSegments: Boolean,
         untrustedCertificate: Boolean = false,
+        onlyMpvOpens: Boolean = false,
     ): Route {
+        if (onlyMpvOpens && !drmProtected) return Route(true, EnginePreference.MPV_ONLY, "mpv (address type)")
         val lessonApplies = pin == null && setting.allowsHandover
         val refusing = lessonApplies && panelRefusesSegments
         val untrusted = lessonApplies && untrustedCertificate

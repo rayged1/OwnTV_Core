@@ -66,6 +66,7 @@
     <string name="player_subtitle_folder_auto_description">没有自带字幕的电影或剧集会加载此处与其名称匹配的唯一文件。若有多个文件匹配，则不加载任何文件。</string>
     <string name="player_no_tracks">没有可用轨道。</string>
     <string name="player_image_track"><xliff:g id="label">%1$s</xliff:g> · 图像</string>
+    <string name="player_teletext_track"><xliff:g id="label">%1$s</xliff:g> · 图文电视</string>
     <string name="player_av_sync">音视频同步</string>
     <string name="player_av_sync_remember">记住此延迟</string>
     <string name="player_av_sync_tunneled">启用隧道播放时，音频延迟 <xliff:g id="delay">%1$s</xliff:g> 不生效。</string>
@@ -100,7 +101,9 @@
     <string name="player_smoothness_hint">此频道正在丢帧。将播放器切换至 mpv 可能会更流畅。</string>
     <string name="player_error_image_subtitle_audio">此视频的音频格式不支持图像字幕。</string>
     <string name="player_error_both_engines_exo_first">两个视频引擎均播放失败（先尝试 ExoPlayer，再尝试 mpv）。文件可能已损坏，或使用了此电视无法播放的格式。</string>
+    <string name="player_error_both_engines_exo_first_mobile">两个视频引擎均播放失败（先尝试 ExoPlayer，再尝试 mpv）。文件可能已损坏，或使用了此设备无法播放的格式。</string>
     <string name="player_error_both_engines_mpv_first">两个视频引擎均播放失败（mpv 和 ExoPlayer）。文件可能已损坏，或使用了此电视无法播放的格式。（<xliff:g id="error">%1$s</xliff:g>）</string>
+    <string name="player_error_both_engines_mpv_first_mobile">两个视频引擎均播放失败（mpv 和 ExoPlayer）。文件可能已损坏，或使用了此设备无法播放的格式。（<xliff:g id="error">%1$s</xliff:g>）</string>
     <string name="player_error_stream_link">无法从门户获取流媒体链接。请检查连接并重试。</string>
     <string name="player_error_not_streaming">此视频的格式不适合流式播放。请让服务提供商使用快速启动重新编码，或先下载视频。</string>
     <string name="player_error_lost_connection">与此频道的连接已断开。</string>
@@ -115,6 +118,7 @@
     <string name="player_error_file_corrupt">此视频文件格式异常或已损坏，无法播放。</string>
     <string name="player_error_multiple_videos">多个视频播放失败。源可能不可用，或文件已损坏。</string>
     <string name="player_error_decoder_busy">此电视的视频解码器正忙。请稍后重试。</string>
+    <string name="player_error_decoder_busy_mobile">此设备的视频解码器正忙。请稍后重试。</string>
     <string name="player_error_no_internet">无互联网连接。请检查网络并重试。</string>
     <string name="player_error_stream_unavailable">无法播放此流媒体。源可能已离线，或使用了不受支持的格式。<xliff:g id="hint">%1$s</xliff:g></string>
     <string name="player_error_account_in_use">此账户已在其他设备或应用上播放。请在那里停止播放，然后按“重试”。</string>
@@ -123,6 +127,7 @@
     <string name="player_error_fairplay">此流媒体受 Apple FairPlay 保护，Android 设备无法播放。该播放列表是为 Apple 设备制作的。</string>
     <string name="player_error_surround">此音频输出不支持环绕声——已切换为立体声。</string>
     <string name="player_error_hardware_fallback">此电视无法对该流媒体格式进行硬件解码，因此已回退到软件解码，但软件解码无法在不过度占用电视资源的情况下流畅处理 <xliff:g id="resolution">%1$s</xliff:g>。此电视可能仍能正常播放其他 4K 内容；问题出在此流媒体的特定格式。</string>
+    <string name="player_error_hardware_fallback_mobile">此设备无法对该流媒体格式进行硬件解码，因此已回退到软件解码，但软件解码无法在不过度占用设备资源的情况下流畅处理 <xliff:g id="resolution">%1$s</xliff:g>。此设备可能仍能正常播放其他 4K 内容；问题出在此流媒体的特定格式。</string>
     <string name="player_error_hardware_disabled">硬件解码已关闭——软件解码无法处理 <xliff:g id="resolution">%1$s</xliff:g> 视频。请前往“设置 → 视频播放器”将其启用。</string>
     <string name="player_error_custom_user_agent">此服务提供商可能要求在源设置中使用自定义 User-Agent。</string>
     <string name="player_reason_decoder_busy">硬件视频解码器正忙或无法处理此流媒体</string>
@@ -267,6 +272,7 @@
     <string name="player_stream_readahead">预读 <xliff:g id="seconds">%1$s</xliff:g> 秒</string>
     <string name="player_stream_playlist_override">播放列表覆盖</string>
     <string name="player_error_hardware_format">此电视的视频硬件无法解码 <xliff:g id="resolution">%1$s</xliff:g> <xliff:g id="codec">%2$s</xliff:g>。文件本身没有问题，但电视无法在此分辨率下播放该格式。</string>
+    <string name="player_error_hardware_format_mobile">此设备的视频硬件无法解码 <xliff:g id="resolution">%1$s</xliff:g> <xliff:g id="codec">%2$s</xliff:g>。文件本身没有问题，但设备无法在此分辨率下播放该格式。</string>
     <string name="player_report_saved">流报告已保存到播放日志</string>
     <string name="player_subtitles_filter_title">按语言筛选</string>
     <string name="player_subtitles_filter_description">关闭时会显示 OpenSubtitles 中该标题的所有语言，因此你可以从完整列表中选择。开启时只显示你选择的语言。</string>

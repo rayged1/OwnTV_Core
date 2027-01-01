@@ -76,6 +76,7 @@ class SportsRebuildTest {
             return StandingsTable(league.key, emptyList())
         }
 
+        override suspend fun leagues(sport: tv.own.owntv.core.sports.model.Sport): List<League> = emptyList()
         override suspend fun teams(league: League): List<Team> = emptyList()
         override suspend fun month(league: League, month: YearMonth) = MonthBoard(emptyList(), null)
         override suspend fun rankings(league: League): Ranking {

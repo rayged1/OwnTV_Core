@@ -10,6 +10,7 @@
         <item quantity="other">It contains <xliff:g id="programmes">%1$d</xliff:g> programmes.</item>
     </plurals>
     <string name="settings_epg_sources_status_synced">Synced, but no programmes were found in the time window.</string>
+    <string name="settings_sources_delete_message">This removes the source and all its channels, movies and series from every profile. Their favourites, watch history and resume positions go too. Downloads and recordings stay.</string>
     <string name="settings_backup_section_favorites">Favourites</string>
     <string name="settings_accent">Accent colour</string>
     <string name="settings_startup_favorites">Live · Favourites</string>

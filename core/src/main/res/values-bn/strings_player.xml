@@ -66,6 +66,7 @@
     <string name="player_subtitle_folder_auto_description">যে সিনেমা বা পর্বের নিজস্ব কোনো সাবটাইটেল নেই, সেটি এখানে তার নামের সঙ্গে মেলে এমন একমাত্র ফাইলটি পায়। একাধিক ফাইল মিললে কোনোটিই লোড হয় না।</string>
     <string name="player_no_tracks">কোনো ট্র্যাক পাওয়া যায়নি।</string>
     <string name="player_image_track"><xliff:g id="label">%1$s</xliff:g> · ছবি</string>
+    <string name="player_teletext_track"><xliff:g id="label">%1$s</xliff:g> · টেলিটেক্সট</string>
     <string name="player_av_sync">A/V সিঙ্ক</string>
     <string name="player_av_sync_remember">এই বিলম্ব মনে রাখুন</string>
     <string name="player_av_sync_tunneled">টানেলিং চালু থাকলে <xliff:g id="delay">%1$s</xliff:g> অডিও বিলম্ব প্রয়োগ করা হয় না।</string>
@@ -100,7 +101,9 @@
     <string name="player_smoothness_hint">এই চ্যানেলে ফ্রেম বাদ পড়ছে। প্লেয়ার mpv-তে পরিবর্তন করলে এটি আরও মসৃণভাবে চলতে পারে।</string>
     <string name="player_error_image_subtitle_audio">এই ভিডিওর অডিও ফরম্যাটে ছবিভিত্তিক সাবটাইটেল পাওয়া যায় না।</string>
     <string name="player_error_both_engines_exo_first">দুটি ভিডিও ইঞ্জিনেই প্লেব্যাক ব্যর্থ হয়েছে (প্রথমে ExoPlayer, তারপর mpv)। ফাইলটি নষ্ট হতে পারে অথবা এমন কোনো ফরম্যাট ব্যবহার করতে পারে যা এই টিভিতে চালানো যায় না।</string>
+    <string name="player_error_both_engines_exo_first_mobile">দুটি ভিডিও ইঞ্জিনেই প্লেব্যাক ব্যর্থ হয়েছে (প্রথমে ExoPlayer, তারপর mpv)। ফাইলটি নষ্ট হতে পারে অথবা এমন কোনো ফরম্যাট ব্যবহার করতে পারে যা এই ডিভাইসতে চালানো যায় না।</string>
     <string name="player_error_both_engines_mpv_first">দুটি ভিডিও ইঞ্জিনেই প্লেব্যাক ব্যর্থ হয়েছে (mpv এবং ExoPlayer)। ফাইলটি নষ্ট হতে পারে অথবা এমন কোনো ফরম্যাট ব্যবহার করতে পারে যা এই টিভিতে চালানো যায় না। (<xliff:g id="error">%1$s</xliff:g>)</string>
+    <string name="player_error_both_engines_mpv_first_mobile">দুটি ভিডিও ইঞ্জিনেই প্লেব্যাক ব্যর্থ হয়েছে (mpv এবং ExoPlayer)। ফাইলটি নষ্ট হতে পারে অথবা এমন কোনো ফরম্যাট ব্যবহার করতে পারে যা এই ডিভাইসতে চালানো যায় না। (<xliff:g id="error">%1$s</xliff:g>)</string>
     <string name="player_error_stream_link">পোর্টাল থেকে স্ট্রিমের লিংক পাওয়া যায়নি। সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।</string>
     <string name="player_error_not_streaming">এই ভিডিওটি স্ট্রিমিংয়ের উপযোগী ফরম্যাটে নেই। প্রদানকারীকে fast-start দিয়ে আবার এনকোড করতে বলুন অথবা প্রথমে এটি ডাউনলোড করুন।</string>
     <string name="player_error_lost_connection">এই চ্যানেলের সঙ্গে সংযোগ বিচ্ছিন্ন হয়েছে।</string>
@@ -115,6 +118,7 @@
     <string name="player_error_file_corrupt">এই ভিডিওর ফাইলটি ত্রুটিপূর্ণ অথবা নষ্ট এবং এটি চালানো যায় না।</string>
     <string name="player_error_multiple_videos">একাধিক ভিডিও চালানো যায়নি। উৎসটি অনুপলব্ধ হতে পারে অথবা ফাইলগুলো নষ্ট হতে পারে।</string>
     <string name="player_error_decoder_busy">এই টিভির ভিডিও ডিকোডার ব্যস্ত। কিছুক্ষণ পর আবার চেষ্টা করুন।</string>
+    <string name="player_error_decoder_busy_mobile">এই ডিভাইসের ভিডিও ডিকোডার ব্যস্ত। কিছুক্ষণ পর আবার চেষ্টা করুন।</string>
     <string name="player_error_no_internet">ইন্টারনেট সংযোগ নেই। আপনার নেটওয়ার্ক পরীক্ষা করে আবার চেষ্টা করুন।</string>
     <string name="player_error_stream_unavailable">এই স্ট্রিমটি চালানো যায়নি। উৎসটি অফলাইন হতে পারে অথবা অসমর্থিত কোনো ফরম্যাট ব্যবহার করতে পারে। <xliff:g id="hint">%1$s</xliff:g></string>
     <string name="player_error_account_in_use">এই অ্যাকাউন্টটি ইতিমধ্যে অন্য কোনো ডিভাইস বা অ্যাপে চলছে। সেখানে বন্ধ করুন, তারপর আবার চেষ্টা করুন চাপুন।</string>
@@ -123,6 +127,7 @@
     <string name="player_error_fairplay">এই স্ট্রিমটি Apple FairPlay দিয়ে সুরক্ষিত, যা Android ডিভাইসে চালানো যায় না। এই প্লেলিস্টটি Apple ডিভাইসের জন্য তৈরি।</string>
     <string name="player_error_surround">এই অডিও আউটপুটে সারাউন্ড চালানো যায় না — স্টেরিওতে পরিবর্তন করা হয়েছে।</string>
     <string name="player_error_hardware_fallback">এই টিভিতে স্ট্রিমটির ফরম্যাট হার্ডওয়্যার দিয়ে ডিকোড করা যায়নি, তাই সফটওয়্যার ডিকোডিংয়ে পরিবর্তন করা হয়েছে — যা টিভিতে অতিরিক্ত চাপ না ফেলে <xliff:g id="resolution">%1$s</xliff:g> চালিয়ে যেতে পারে না। টিভিটি অন্য 4K কনটেন্ট ঠিকভাবেই চালাতে পারে; সমস্যাটি শুধু এই নির্দিষ্ট স্ট্রিমের ফরম্যাটে।</string>
+    <string name="player_error_hardware_fallback_mobile">এই ডিভাইসতে স্ট্রিমটির ফরম্যাট হার্ডওয়্যার দিয়ে ডিকোড করা যায়নি, তাই সফটওয়্যার ডিকোডিংয়ে পরিবর্তন করা হয়েছে — যা ডিভাইসতে অতিরিক্ত চাপ না ফেলে <xliff:g id="resolution">%1$s</xliff:g> চালিয়ে যেতে পারে না। ডিভাইসটি অন্য 4K কনটেন্ট ঠিকভাবেই চালাতে পারে; সমস্যাটি শুধু এই নির্দিষ্ট স্ট্রিমের ফরম্যাটে।</string>
     <string name="player_error_hardware_disabled">হার্ডওয়্যার ডিকোডিং বন্ধ আছে — সফটওয়্যার ডিকোডিং <xliff:g id="resolution">%1$s</xliff:g> ভিডিও চালাতে পারে না। সেটিংস → ভিডিও প্লেয়ার থেকে এটি চালু করুন।</string>
     <string name="player_error_custom_user_agent">এই প্রদানকারীর জন্য উৎসের সেটিংসে কাস্টম User-Agent প্রয়োজন হতে পারে।</string>
     <string name="player_reason_decoder_busy">হার্ডওয়্যার ভিডিও ডিকোডার ব্যস্ত অথবা এই স্ট্রিমটি পরিচালনা করতে পারে না</string>
@@ -274,6 +279,7 @@
     <string name="player_stream_readahead">রিডহেড <xliff:g id="seconds">%1$s</xliff:g> সেকেন্ড</string>
     <string name="player_stream_playlist_override">প্লেলিস্ট ওভাররাইড</string>
     <string name="player_error_hardware_format">এই টিভির ভিডিও হার্ডওয়্যার <xliff:g id="resolution">%1$s</xliff:g> <xliff:g id="codec">%2$s</xliff:g> ডিকোড করতে পারে না। ফাইলটি ঠিক আছে, কিন্তু টিভিটি এই রেজোলিউশনে এই ফরম্যাটটি চালাতে পারে না।</string>
+    <string name="player_error_hardware_format_mobile">এই ডিভাইসর ভিডিও হার্ডওয়্যার <xliff:g id="resolution">%1$s</xliff:g> <xliff:g id="codec">%2$s</xliff:g> ডিকোড করতে পারে না। ফাইলটি ঠিক আছে, কিন্তু ডিভাইসটি এই রেজোলিউশনে এই ফরম্যাটটি চালাতে পারে না।</string>
     <string name="player_report_saved">স্ট্রিম রিপোর্টটি প্লেব্যাক লগে সংরক্ষিত হয়েছে।</string>
     <string name="player_subtitles_filter_title">ভাষা অনুযায়ী ফিল্টার</string>
     <string name="player_subtitles_filter_description">বন্ধ থাকলে OpenSubtitles-এ একটি শিরোনামের জন্য যত ভাষা আছে সবগুলো দেখায়, তাই আপনি সম্পূর্ণ তালিকা থেকে বেছে নিতে পারেন। চালু থাকলে কেবল আপনার নির্বাচিত ভাষা দেখায়।</string>

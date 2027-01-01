@@ -2,8 +2,10 @@ package tv.own.owntv.core.repository
 
 import java.io.IOException
 import kotlinx.coroutines.withTimeoutOrNull
+import tv.own.owntv.core.backup.AddressSecrets
 import tv.own.owntv.core.database.dao.SourceDao
 import tv.own.owntv.core.database.entity.SourceEntity
+import tv.own.owntv.core.epg.EpgSourceStore
 import tv.own.owntv.core.jellyfin.JellyfinClient
 import tv.own.owntv.core.jellyfin.jellyfinSession
 import tv.own.owntv.core.model.SourceType
@@ -22,6 +24,7 @@ class SourceEditor(
     private val catalogSync: CatalogSyncScheduler,
     private val importFinalizer: ImportFinalizer,
     private val jellyfin: JellyfinClient,
+    private val epgSources: EpgSourceStore,
 ) {
     suspend fun editJellyfin(id: Long, name: String, connection: JellyfinClient.Connection? = null) {
         val source = sourceDao.getById(id)?.takeIf { it.type == SourceType.JELLYFIN } ?: return
@@ -61,7 +64,8 @@ class SourceEditor(
      */
     suspend fun save(existing: SourceEntity, edited: SourceEntity) {
         if (existing.type == SourceType.STALKER) stalkerAuth.invalidate(existing.id)
-        sourceDao.update(edited)
+        sourceDao.update(withWholeGuideAddress(edited))
+        completeGuides()
         if (scopeChanged(existing, edited)) catalogSync.cancelSync(existing.id)
         if (needsResync(existing, edited)) {
             val counts = importFinalizer.contentCounts(existing.id)
@@ -74,7 +78,24 @@ class SourceEditor(
         }
     }
 
+    /**
+     * The guides restored without their login get it back once a playlist on the same server has one:
+     * nobody should have to type an address the app can put together.
+     */
+    private suspend fun completeGuides() {
+        val masked = epgSources.getAll().filter { AddressSecrets.isMasked(it.url) }
+        if (masked.isEmpty()) return
+        val sources = sourceDao.getAllOnce()
+        masked.forEach { feed -> AddressSecrets.fillFrom(feed.url, sources)?.let { epgSources.update(feed.copy(url = it)) } }
+    }
+
     internal companion object {
+        /** [source] with the login put back into a guide address of its own that was restored without it. */
+        fun withWholeGuideAddress(source: SourceEntity): SourceEntity {
+            val masked = source.epgUrl?.takeIf { AddressSecrets.isMasked(it) } ?: return source
+            return source.copy(epgUrl = AddressSecrets.fill(masked, source) ?: masked)
+        }
+
         fun scopeChanged(a: SourceEntity, b: SourceEntity): Boolean =
             a.syncLive != b.syncLive || a.syncMovies != b.syncMovies || a.syncSeries != b.syncSeries
 

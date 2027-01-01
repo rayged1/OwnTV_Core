@@ -71,6 +71,10 @@ class LiveReconnectLadderTest {
         assertTrue(LivePreviewEngine.isHlsResponse("http://cdn.test/live/7.m3u8?token=x", "application/octet-stream"))
         assertTrue(LivePreviewEngine.isHlsResponse("http://cdn.test/live/7", "application/x-mpegURL; charset=UTF-8"))
         assertTrue(LivePreviewEngine.isHlsResponse("http://cdn.test/live/7", "application/vnd.apple.mpegurl"))
+        assertTrue(LivePreviewEngine.isHlsResponse("http://cdn.test/live/7.ts", "audio/mpegurl"))
+        assertTrue(LivePreviewEngine.isHlsResponse("http://cdn.test/live/7.ts", "audio/x-mpegURL"))
+        assertTrue(LivePreviewEngine.isHlsResponse("http://cdn.test/live/7.ts", "application/mpegurl"))
+        assertFalse(LivePreviewEngine.isHlsResponse("http://cdn.test/live/7.ts", "audio/mpeg"))
         assertFalse(LivePreviewEngine.isHlsResponse("http://cdn.test/live/7.ts", "video/MP2T"))
     }
 

@@ -1,0 +1,621 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="profiles_pin">PIN</string>
+    <string name="profiles_new">פרופיל חדש</string>
+    <string name="profiles_edit">עריכת פרופיל</string>
+    <string name="profiles_name">שם</string>
+    <string name="profiles_name_hint">למשל אלכס</string>
+    <string name="profiles_avatar">אווטאר</string>
+    <string name="profiles_avatar_own_picture">תמונה משלך</string>
+    <string name="profiles_kids">פרופיל ילדים</string>
+    <string name="profiles_kids_description">גלישה פשוטה ובטוחה</string>
+    <string name="profiles_allow_downloads">אפשר הורדות</string>
+    <string name="profiles_allow_downloads_description">כבוי מסתיר כל כפתור הורדה בפרופיל הזה</string>
+    <string name="profiles_save_history">שמור היסטוריית צפייה</string>
+    <string name="profiles_save_history_description">כבוי משאיר את מה שהפרופיל הזה צופה מחוץ להיסטוריה ול\'המשך צפייה\'. נקודות ההמשך עדיין נשמרות</string>
+    <string name="profiles_remove_pin">הסרת נעילת PIN</string>
+    <string name="profiles_no_pin">הפרופיל הזה נפתח בלי PIN</string>
+    <string name="profiles_change_pin">שינוי PIN (ריק = בלי שינוי)</string>
+    <string name="profiles_optional_pin">PIN (אופציונלי)</string>
+    <string name="profiles_pin_digits">4–6 ספרות</string>
+    <string name="profiles_pin_placeholder">····</string>
+    <string name="profiles_name_taken">השם הזה כבר תפוס — בחר שם אחר.</string>
+    <string name="profiles_create">יצירה</string>
+    <string name="profiles_save">שמירה</string>
+    <string name="profiles_gate_title">מי צופה?</string>
+    <string name="profiles_gate_subtitle">לכל פרופיל מועדפים והיסטוריה משלו</string>
+    <string name="profiles_wrong_pin">PIN שגוי — נסה שוב</string>
+    <string name="profiles_enter_pin"><xliff:g id="name">%1$s</xliff:g> — הזן PIN</string>
+    <string name="profiles_protected_edit">יש לו נעילת פרופיל או נעילת הגדרות. הזן אחד משני קודי ה-PIN כדי לשנות אותו.</string>
+    <string name="profiles_kids_badge">ילדים</string>
+    <string name="profiles_add">הוספת פרופיל</string>
+    <string name="profiles_title">פרופילים</string>
+    <string name="profiles_delete_title">למחוק את \"<xliff:g id="name">%1$s</xliff:g>\"?</string>
+    <string name="profiles_delete_message">מסיר את הפרופיל הזה ואת המועדפים וההיסטוריה שלו. המקורות נשמרים.</string>
+    <string name="profiles_kids_tag">ילדים</string>
+    <string name="profiles_locked_tag">נעול ב-PIN</string>
+    <string name="search_title">חיפוש</string>
+    <string name="search_continue">המשך צפייה</string>
+    <string name="search_unwatched">לא נצפו</string>
+    <string name="search_recent">חיפושים אחרונים</string>
+    <string name="search_nothing_in_list">אין עדיין כלום ב-<xliff:g id="list">%1$s</xliff:g>.</string>
+    <string name="search_clear">ניקוי</string>
+    <string name="search_jump_to">קפיצה אל</string>
+    <string name="search_open_series">פתח סדרה</string>
+    <string name="search_movie">סרט</string>
+    <string name="search_series">סדרה</string>
+    <string name="search_channels">ערוצים</string>
+    <string name="search_on_tv">תוכניות טלוויזיה</string>
+    <string name="search_go_to_channel">עבור לערוץ</string>
+    <string name="search_go_to_movie">עבור לסרט</string>
+    <string name="search_clear_recent">ניקוי חיפושים אחרונים</string>
+    <string name="search_field_hint">ערוצים, סרטים וסדרות</string>
+    <string name="search_voice">חיפוש קולי</string>
+    <string name="search_voice_prompt">אמור ערוץ, סרט או סדרה</string>
+    <string name="search_card_title">מצא כל דבר בפלייליסטים שלך</string>
+    <string name="search_card_body">ערוצים, סרטים וסדרות מכל פלייליסט שמוצג. בחר תוצאה כדי לעבור ישר אליה, ואז נגן, הורד או פתח את האפשרויות שלה שם. תוכניות טלוויזיה שמשודרות עכשיו או מאוחר יותר היום נמצאות גם לפי הכותרת שלהן.</string>
+    <string name="search_nothing_found">לא נמצא כלום עבור \"<xliff:g id="query">%1$s</xliff:g>\"</string>
+    <string name="search_nothing_found_body">החיפוש מחפש בשמות ערוצים, סרטים וסדרות בפלייליסטים שמוצגים. קטגוריות מוסתרות לא נכללות בחיפוש. תוכניות טלוויזיה נמצאות לפי הכותרת שלהן במדריך שהורד.</string>
+    <string name="search_query_quoted">\"<xliff:g id="query">%1$s</xliff:g>\"</string>
+    <plurals name="search_result_count">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> תוצאה</item>
+        <item quantity="two"><xliff:g id="count">%1$d</xliff:g> תוצאות</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> תוצאות</item>
+    </plurals>
+    <plurals name="search_all_channels">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> ערוץ</item>
+        <item quantity="two">כל <xliff:g id="count">%1$d</xliff:g> הערוצים</item>
+        <item quantity="other">כל <xliff:g id="count">%1$d</xliff:g> הערוצים</item>
+    </plurals>
+    <string name="profiles_default_name">פרופיל</string>
+    <string name="launcher_recent_live_title">שידור חי אחרון</string>
+    <string name="launcher_recent_live_description">ערוצים חיים שנצפו לאחרונה</string>
+    <string name="launcher_movie_type">סרט</string>
+    <string name="launcher_episode_number">פרק <xliff:g id="episode">%1$d</xliff:g></string>
+    <plurals name="home_library_loading">
+        <item quantity="one">טוען את הספרייה · <xliff:g id="count">%1$s</xliff:g> כותר עד כה</item>
+        <item quantity="two">טוען את הספרייה · <xliff:g id="count">%1$s</xliff:g> כותרים עד כה</item>
+        <item quantity="other">טוען את הספרייה · <xliff:g id="count">%1$s</xliff:g> כותרים עד כה</item>
+    </plurals>
+    <string name="home_library_loading_trending">\"עכשיו בטרנד\" יופיע ככל שהספרייה שלך נטענת.</string>
+    <string name="home_no_preview">אין עדיין מה להציג בתצוגה מקדימה.</string>
+    <string name="home_no_rows">כל השורות במסך הבית מוסתרות.</string>
+    <string name="home_enable_rows">הפעל את השורות מחדש בהגדרות → מסך הבית.</string>
+    <string name="home_start_watching">התחל לצפות כדי לראות כאן את הפעילות שלך.</string>
+    <string name="home_continue_empty">פריטי \'המשך צפייה\' שלך יופיעו כאן כשתהיה היסטוריית ניגון.</string>
+    <string name="home_last_watched_now">נצפה לאחרונה ממש עכשיו</string>
+    <plurals name="home_last_watched_minutes">
+        <item quantity="one">נצפה לאחרונה לפני <xliff:g id="count">%1$d</xliff:g> דקה</item>
+        <item quantity="two">נצפה לאחרונה לפני <xliff:g id="count">%1$d</xliff:g> דקות</item>
+        <item quantity="other">נצפה לאחרונה לפני <xliff:g id="count">%1$d</xliff:g> דקות</item>
+    </plurals>
+    <plurals name="home_last_watched_hours">
+        <item quantity="one">נצפה לאחרונה לפני <xliff:g id="count">%1$d</xliff:g> שעה</item>
+        <item quantity="two">נצפה לאחרונה לפני <xliff:g id="count">%1$d</xliff:g> שעות</item>
+        <item quantity="other">נצפה לאחרונה לפני <xliff:g id="count">%1$d</xliff:g> שעות</item>
+    </plurals>
+    <plurals name="home_last_watched_days">
+        <item quantity="one">נצפה לאחרונה לפני <xliff:g id="count">%1$d</xliff:g> יום</item>
+        <item quantity="two">נצפה לאחרונה לפני <xliff:g id="count">%1$d</xliff:g> ימים</item>
+        <item quantity="other">נצפה לאחרונה לפני <xliff:g id="count">%1$d</xliff:g> ימים</item>
+    </plurals>
+    <string name="home_row_cards">כרטיסים</string>
+    <string name="home_row_now_trending">עכשיו בטרנד</string>
+    <string name="home_row_keep_watching">המשך לצפות</string>
+    <string name="home_row_continue_movies">המשך צפייה בסרטים</string>
+    <string name="home_row_continue_series">המשך צפייה בסדרות</string>
+    <string name="home_row_recent_channels">ערוצים אחרונים</string>
+    <string name="home_row_favorite_channels">ערוצים מועדפים</string>
+    <string name="home_row_favorite_movies">סרטים מועדפים</string>
+    <string name="home_row_favorite_series">סדרות מועדפות</string>
+    <string name="home_row_on_now">עכשיו בשידור</string>
+    <string name="home_row_hero_description">שורת התצוגה המקדימה הגדולה למעלה</string>
+    <string name="home_row_trending_description">מציג 4–10 פריטים רק כשכותרי הטרנדים של TMDB תואמים לסרטים או לסדרות בקטלוג של הספק שלך.</string>
+    <string name="home_trending_style">פריסת טרנדים</string>
+    <string name="home_trending_style_hero">כרטיס מפורט</string>
+    <string name="home_trending_style_posters">פוסטרים בלבד</string>
+    <string name="home_trending_rank">#<xliff:g id="rank">%1$d</xliff:g> בטרנדים · <xliff:g id="section">%2$s</xliff:g></string>
+    <string name="home_trending_in_playlist">בפלייליסט שלך</string>
+    <string name="home_trending_style_full_bleed">לכל רוחב המסך</string>
+    <string name="home_duration_hours_minutes"><xliff:g id="hours">%1$d</xliff:g> ש\' <xliff:g id="minutes">%2$02d</xliff:g> דק\'</string>
+    <string name="home_time_left">נותרו <xliff:g id="duration">%1$s</xliff:g></string>
+    <string name="settings_trending_status_off">\"עכשיו בטרנד\" כבוי.</string>
+    <string name="settings_trending_status_building">\"עכשיו בטרנד\" בהכנה אחרי סנכרון הספק.</string>
+    <string name="settings_trending_status_metadata_disabled">\"עכשיו בטרנד\" צריך מטא-דאטה של TMDB. בחר \'TMDB בלבד\' או \'ספק + TMDB\'.</string>
+    <string name="settings_trending_status_no_vod">\"עכשיו בטרנד\" מוסתר כי לספק הזה אין סרטים או סדרות מופעלים.</string>
+    <string name="settings_trending_status_no_matches">\"עכשיו בטרנד\" מוסתר כי שום כותר של הספק לא הותאם.</string>
+    <string name="settings_trending_status_failed">לא הצלחתי לרענן את \"עכשיו בטרנד\". נסה לסנכרן את הספק שוב.</string>
+    <string name="settings_trending_status_waiting">השלם סנכרון ספק כדי לבנות את \"עכשיו בטרנד\".</string>
+    <plurals name="settings_trending_status_below_threshold">
+        <item quantity="one">\"עכשיו בטרנד\" מוסתר כי רק <xliff:g id="count">%1$d</xliff:g> כותר של הספק הותאם. צריך לפחות 4.</item>
+        <item quantity="two">\"עכשיו בטרנד\" מוסתר כי רק <xliff:g id="count">%1$d</xliff:g> כותרים של הספק הותאמו. צריך לפחות 4.</item>
+        <item quantity="other">\"עכשיו בטרנד\" מוסתר כי רק <xliff:g id="count">%1$d</xliff:g> כותרים של הספק הותאמו. צריך לפחות 4.</item>
+    </plurals>
+    <plurals name="settings_trending_status_showing">
+        <item quantity="one">\"עכשיו בטרנד\" מציג <xliff:g id="count">%1$d</xliff:g> כותר שהותאם.</item>
+        <item quantity="two">\"עכשיו בטרנד\" מציג <xliff:g id="count">%1$d</xliff:g> כותרים שהותאמו.</item>
+        <item quantity="other">\"עכשיו בטרנד\" מציג <xliff:g id="count">%1$d</xliff:g> כותרים שהותאמו.</item>
+    </plurals>
+    <plurals name="settings_trending_status_showing_refresh_failed">
+        <item quantity="one">\"עכשיו בטרנד\" מציג <xliff:g id="count">%1$d</xliff:g> כותר מהרענון המוצלח האחרון.</item>
+        <item quantity="two">\"עכשיו בטרנד\" מציג <xliff:g id="count">%1$d</xliff:g> כותרים מהרענון המוצלח האחרון.</item>
+        <item quantity="other">\"עכשיו בטרנד\" מציג <xliff:g id="count">%1$d</xliff:g> כותרים מהרענון המוצלח האחרון.</item>
+    </plurals>
+    <string name="home_trending_movie">סרט</string>
+    <string name="home_trending_series">סדרה</string>
+    <string name="home_trending_provider_match">התאמה אצל הספק</string>
+    <string name="home_trending_why_label">למה הפריט הזה מופיע</string>
+    <string name="home_trending_reason_title">מקום #<xliff:g id="rank">%1$d</xliff:g> ב-TMDB <xliff:g id="media_type">%2$s</xliff:g> + התאמה אצל הספק</string>
+    <string name="home_trending_reason_preferred">הגרסה של הספק בשפה <xliff:g id="language">%1$s</xliff:g> שנבחרה מקבלת עדיפות על פני גרסאות בשפה אחרת.</string>
+    <string name="home_trending_reason_english">לא הותאמה גרסת ספק ב-<xliff:g id="language">%1$s</xliff:g>, ולכן נבחר הערך האנגלי של הספק.</string>
+    <string name="home_trending_reason_untagged">לא הותאמה תגית שפה <xliff:g id="language">%1$s</xliff:g> או אנגלית, ולכן נבחר הערך של הספק בלי תגית שפה.</string>
+    <string name="home_trending_reason_other">נבחרה הגרסה הקרובה ביותר של הספק שאפשר לנגן, אחרי שערכים בשפה המועדפת ובאנגלית לא היו זמינים.</string>
+    <plurals name="home_trending_seasons">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> עונה</item>
+        <item quantity="two"><xliff:g id="count">%1$d</xliff:g> עונות</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> עונות</item>
+    </plurals>
+    <string name="home_trending_play">ניגון</string>
+    <string name="home_trending_open_episodes">פתח פרקים</string>
+    <string name="home_trending_trailer">קדימון</string>
+    <string name="home_trending_more_details">פרטים נוספים</string>
+    <string name="home_trending_all_versions">כל הגרסאות</string>
+    <string name="home_trending_why_menu">למה הכותר הזה כאן</string>
+    <string name="home_trending_pause">השהיה</string>
+    <string name="home_trending_unavailable">הגרסה הזו כבר לא זמינה</string>
+    <string name="home_row_continue_movies_description">סרטים עם נקודת המשך שמורה</string>
+    <string name="home_row_popular">פופולרי</string>
+    <string name="home_row_popular_description">מה שאנשים צופים בו הכי הרבה, לפי TMDB, מתוך הפלייליסטים שלך</string>
+    <string name="home_row_top_rated">המדורגים ביותר</string>
+    <string name="home_row_top_rated_description">הסרטים והסדרות המדורגים הכי גבוה ב-TMDB, מתוך הפלייליסטים שלך</string>
+    <string name="home_row_new">חדש בקולנוע ובטלוויזיה</string>
+    <string name="home_row_new_description">סרטים שמוקרנים עכשיו וסדרות עם פרקים חדשים, מתוך הפלייליסטים שלך</string>
+    <string name="home_row_continue_series_description">פרקים להמשך או לניגון הבא</string>
+    <string name="home_row_recent_description">ערוצים חיים שעברת אליהם לאחרונה</string>
+    <string name="home_row_favorite_description">הערוצים החיים המועדפים שלך</string>
+    <string name="home_row_favorite_movies_description">הסרטים המועדפים שלך</string>
+    <string name="home_row_favorite_series_description">הסדרות המועדפות שלך</string>
+    <string name="update_title">עדכון האפליקציה</string>
+    <string name="update_checking">בודק עדכונים…</string>
+    <string name="update_whats_new">מה חדש</string>
+    <string name="update_downloading">מוריד עדכון… <xliff:g id="percent">%1$d</xliff:g>%%</string>
+    <string name="update_available">עדכון זמין</string>
+    <string name="update_latest">אתה בגרסה האחרונה (v<xliff:g id="version">%1$s</xliff:g>).</string>
+    <string name="update_available_version">גרסה <xliff:g id="available">%1$s</xliff:g> זמינה (לך יש v<xliff:g id="current">%2$s</xliff:g>).</string>
+    <string name="update_installer">מתקין המערכת ייפתח כשההורדה תסתיים.</string>
+    <string name="update_later">מאוחר יותר</string>
+    <string name="update_now">עדכן עכשיו</string>
+    <string name="update_try_again">נסה שוב</string>
+    <string name="update_failed_check">לא הצלחתי לבדוק עדכונים.</string>
+    <string name="update_failed_check_http">שרת העדכונים החזיר HTTP <xliff:g id="code">%1$s</xliff:g> בזמן הבדיקה.</string>
+    <string name="update_no_compatible_apk">לא נמצאה בגרסה חבילת עדכון למכשיר הזה.</string>
+    <string name="update_invalid_release_response">שרת העדכונים החזיר תיאור גרסה לא תקין.</string>
+    <string name="update_failed_download">לא הצלחתי להוריד את העדכון בגלל כשל בבקשת הרשת.</string>
+    <string name="update_failed_download_http">הורדת העדכון החזירה HTTP <xliff:g id="code">%1$s</xliff:g>.</string>
+    <string name="update_empty_download">שרת העדכונים החזיר APK ריק.</string>
+    <string name="update_install_failed">מתקין המערכת לא הצליח לפתוח את העדכון שהורד.</string>
+    <string name="update_not_enough_space">אין מספיק מקום פנוי לעדכון. פנה מקום של כ-<xliff:g id="size">%1$s</xliff:g> ונסה שוב.</string>
+    <string name="update_damaged_download">העדכון לא הורד במלואו. בדוק את החיבור ונסה שוב.</string>
+    <string name="update_install_rejected">מתקין המערכת סירב לעדכון: <xliff:g id="reason">%1$s</xliff:g></string>
+    <string name="update_ready">OwnTV v<xliff:g id="available">%1$s</xliff:g> מוכן (לך יש v<xliff:g id="current">%2$s</xliff:g>).</string>
+    <string name="goback_title">חזרה לגרסה הקודמת</string>
+    <string name="goback_button">חזרה לגרסה הקודמת</string>
+    <string name="goback_looking">מחפש את הגרסה הקודמת…</string>
+    <string name="goback_not_offered">אין גרסה קודמת לחזור אליה במהדורה הזו.</string>
+    <string name="goback_no_room">אי אפשר לחזור אחורה. העדכון שינה את מסד הנתונים, ולא היה מספיק מקום פנוי לשמור עותק של הישן.</string>
+    <string name="goback_body">OwnTV חוזר לגרסה <xliff:g id="version">%1$s</xliff:g>. הפלייליסטים, המועדפים, ההיסטוריה וההגדרות נשארים, כולל מה ששינית מאז העדכון. כשההורדה תסתיים, המערכת תבקש ממך להתקין את הגרסה הזו.</string>
+    <string name="goback_downloading">מוריד את הגרסה הקודמת… <xliff:g id="percent">%1$d</xliff:g>%%</string>
+    <string name="goback_saving">שומר את הנתונים שלך…</string>
+    <string name="goback_not_saved">לא הצלחתי לשמור את הנתונים שלך, ולכן OwnTV לא חזר אחורה. שום דבר לא השתנה.</string>
+    <string name="goback_failed">לא הצלחתי להוריד או להתקין את הגרסה הקודמת. בדוק את החיבור ואת המקום הפנוי, ונסה שוב.</string>
+    <string name="goback_rescue_title">OwnTV לא עולה</string>
+    <string name="goback_rescue_body">OwnTV נסגר שלוש פעמים ברצף בזמן העלייה. אפשר לחזור לגרסה הקודמת או לנסות שוב.</string>
+    <string name="goback_rescue_not_saved">לא הצלחתי לשמור את הנתונים שלך. אם תחזור אחורה בכל זאת, הפלייליסטים, המועדפים, ההיסטוריה וההגדרות יהיו כפי שהיו לפני העדכון. מה ששינית מאז הולך לאיבוד.</string>
+    <string name="goback_anyway">לחזור בכל זאת</string>
+    <string name="recovery_title">OwnTV לא הצליח לפתוח את מסד הנתונים</string>
+    <string name="recovery_data_safe_full">הפרופילים, הפלייליסטים, המועדפים וההיסטוריה שלך לא נמחקו — זה כשל בשדרוג מסד הנתונים, והנתונים עדיין במכשיר הזה.\n\nאנא דווח על זה כדי שנוכל לתקן, וצרף את ההודעה שלמטה.</string>
+    <string name="recovery_retry">נסה שוב</string>
+    <string name="recovery_backup_hint">אם יש לך קובץ גיבוי אפשר לאפס את האפליקציה ולשחזר אותו אחר כך. איפוס מוחק הכול מהמכשיר הזה.</string>
+    <string name="recovery_confirm_reset">אישור: מחיקת כל נתוני האפליקציה</string>
+    <string name="recovery_reset">איפוס נתוני האפליקציה (מוצא אחרון)</string>
+    <string name="recording_notification_title">הקלטה</string>
+    <string name="auto_start_notification_channel">הפעלה אוטומטית בהתעוררות</string>
+    <string name="auto_start_notification_text">OwnTV נפתח כשהטלוויזיה מתעוררת</string>
+    <string name="recording_failed_no_space">הופסק: אין מקום פנוי</string>
+    <string name="recording_failed_no_connection">אין חיבור פנוי אצל הספק</string>
+    <string name="recording_failed_clash">הקלטה אחרת השתמשה בחיבור</string>
+    <string name="recording_failed_network">החיבור אבד</string>
+    <string name="recording_failed_unavailable">לא ניתן היה לנגן את הערוץ</string>
+    <string name="recording_failed_channel_gone">הערוץ הזה כבר לא בפלייליסט שלך</string>
+    <string name="recording_failed_unknown">זה לא הוקלט</string>
+    <string name="recording_title">הקלטות</string>
+    <string name="recording_empty">עוד לא הוקלט כלום. לחץ \'הקלטה\' על תוכנית במדריך השידורים, או לחץ לחיצה ארוכה על ערוץ כדי להקליט אותו או לקבוע זמן.</string>
+    <string name="recording_group_now">מקליט עכשיו</string>
+    <string name="recording_group_scheduled">מתוכנן</string>
+    <string name="recording_group_completed">הוקלט</string>
+    <string name="recording_group_failed">נכשל</string>
+    <string name="recording_group_missed">הוחמץ</string>
+    <string name="recording_group_series">כל שידור</string>
+    <string name="recording_record">הקלטה</string>
+    <string name="recording_stop">עצור הקלטה</string>
+    <string name="recording_delete_message">מסיר את ההקלטה ואת הקובץ שלה מהמכשיר הזה. אי אפשר לבטל.</string>
+    <string name="recording_record_series">הקלט כל שידור</string>
+    <string name="recording_stop_series">עצור הקלטה של כל שידור</string>
+    <string name="recording_from_archive">הקלטה מצפייה חוזרת</string>
+    <string name="recording_schedule">קביעת הקלטה…</string>
+    <string name="recording_schedule_hint">בחר את היום, ההתחלה והסיום. זה יוקלט גם אם לערוץ הזה אין מדריך שידורים.</string>
+    <string name="recording_schedule_start">התחלה</string>
+    <string name="recording_schedule_end">סיום</string>
+    <string name="recording_schedule_next_day">למחרת</string>
+    <string name="recording_schedule_past">הזמן הזה כבר עבר</string>
+    <string name="recording_scheduled_for">יוקלט <xliff:g id="time">%1$s</xliff:g></string>
+    <string name="recording_badge">REC</string>
+    <string name="recording_pill_line">מקליט <xliff:g id="title">%1$s</xliff:g></string>
+    <string name="recording_stopped_named">ההקלטה הופסקה: <xliff:g id="title">%1$s</xliff:g></string>
+    <string name="recording_pill_line_locked">מקליט מקטגוריה נעולה</string>
+    <string name="recording_clash_with">מתנגש עם <xliff:g id="programme">%1$s</xliff:g></string>
+    <string name="recording_settings_group">הקלטה</string>
+    <string name="settings_recording_reserve">השאר שידור אחד פנוי לצפייה</string>
+    <string name="settings_recording_reserve_description">הקלטות משאירות אחד מהחיבורים של הספק פנוי, כך שתמיד יש על מה לצפות. כבה כדי להקליט בכל החיבורים.</string>
+    <string name="settings_recording_pre_roll">התחל מוקדם</string>
+    <string name="settings_recording_pre_roll_description">כמה זמן לפני שעת ההתחלה הרשומה להתחיל להקליט, כדי לתפוס את הפתיחה גם אם התוכנית מתחילה קצת מוקדם.</string>
+    <string name="settings_recording_post_roll">המשך אחרי הסוף</string>
+    <string name="settings_recording_post_roll_description">כמה זמן אחרי שעת הסיום הרשומה להמשיך להקליט, כדי שתוכנית שמתארכת לא תיחתך.</string>
+    <string name="settings_recording_timers_inexact">המכשיר הזה לא מאפשר ל-OwnTV לקבוע תזמון מדויק, ולכן הקלטה עשויה להתחיל כמה דקות מאוחר. ההקלטות מתחילות מוקדם יותר כדי לפצות.</string>
+    <plurals name="recording_minutes">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> דקה</item>
+        <item quantity="two"><xliff:g id="count">%1$d</xliff:g> דקות</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> דקות</item>
+    </plurals>
+    <string name="recording_failed_encrypted">הערוץ הזה משובש (מוצפן) ואי אפשר להקליט אותו</string>
+    <string name="recording_failed_drm">הערוץ הזה מוגן ב-DRM, ולכן אפשר לצפות בו אבל לא להקליט. ההגנה מגיעה מהספק שלך, לא מ-OwnTV.</string>
+    <string name="recording_failed_separate_sound">הערוץ הזה שולח את השמע בנפרד, בצורה שאי אפשר להקליט</string>
+    <string name="recording_failed_metered">לא הוקלט בגלישה סלולרית</string>
+    <string name="recording_card_empty_title">עוד לא הוקלט כלום</string>
+    <string name="recording_card_body">בחר תוכנית במדריך השידורים ובחר \'הקלטה\', או לחץ לחיצה ארוכה על ערוץ וקבע זמן. זה יגיע לכאן, גם בזמן שאתה צופה במשהו אחר.</string>
+    <string name="recording_open_guide">פתח מדריך שידורים</string>
+    <plurals name="recording_card_count">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> הקלטה</item>
+        <item quantity="two"><xliff:g id="count">%1$d</xliff:g> הקלטות</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> הקלטות</item>
+    </plurals>
+    <string name="settings_recording_mobile_data">הקלט גם בגלישה סלולרית</string>
+    <string name="settings_record_watching">הקלט את מה שאני צופה בו</string>
+    <string name="settings_record_watching_description">מוסיף כפתור הקלטה לנגן ששומר את הערוץ שאתה צופה בו. הוא מושך את הערוץ בעצמו, ולכן משתמש בעוד חיבור של הספק כל עוד הוא פועל, וממשיך להקליט גם אחרי שתחליף ערוץ או תצא מהנגן.</string>
+    <string name="settings_record_watching_warning_title">חיבור אחד בלבד</string>
+    <string name="settings_record_watching_warning_description">ההקלטה מושכת את הערוץ בפעם השנייה, ולכן משתמשת בעוד חיבור של הספק. בחשבון שמאפשר רק אחד, ההקלטה תידחה בזמן שאתה צופה. ברגע שהתחילה היא ממשיכה לבד — החלף ערוץ, צא מהנגן, והיא ממשיכה עד שהתוכנית נגמרת או שתעצור אותה ב\'הקלטות\'.</string>
+    <string name="settings_record_watching_keep_off">השאר כבוי</string>
+    <string name="settings_record_watching_turn_on">הפעל</string>
+    <string name="player_recording_conflict">הספק שלך מאפשר שידור אחד בכל פעם, וההקלטה משתמשת בו.</string>
+    <string name="player_keep_watching_stop_recording">המשך לצפות (עוצר את ההקלטה)</string>
+    <string name="sports_channel_goal_alerts">התראות שערים</string>
+    <string name="sports_channel_live_match">משחק חי</string>
+    <string name="sports_channel_match_reminders">תזכורות משחקים</string>
+    <string name="sports_score_line"><xliff:g id="home">%1$s</xliff:g> <xliff:g id="home_score">%2$s</xliff:g>–<xliff:g id="away_score">%3$s</xliff:g> <xliff:g id="away">%4$s</xliff:g></string>
+    <string name="sports_pair"><xliff:g id="home">%1$s</xliff:g> – <xliff:g id="away">%2$s</xliff:g></string>
+    <string name="sports_alert_goal">⚽ שער! <xliff:g id="score">%1$s</xliff:g></string>
+    <string name="sports_alert_wicket">וויקט! <xliff:g id="score">%1$s</xliff:g></string>
+    <string name="sports_alert_red_card">כרטיס אדום · <xliff:g id="score">%1$s</xliff:g></string>
+    <string name="sports_alert_half_time">מחצית · <xliff:g id="score">%1$s</xliff:g></string>
+    <string name="sports_alert_full_time">סיום המשחק · <xliff:g id="score">%1$s</xliff:g></string>
+    <string name="sports_alert_kickoff">המשחק התחיל · <xliff:g id="match">%1$s</xliff:g></string>
+    <string name="sports_alert_postponed">נדחה · <xliff:g id="match">%1$s</xliff:g></string>
+    <string name="sports_alert_cancelled">בוטל · <xliff:g id="match">%1$s</xliff:g></string>
+    <string name="sports_alert_corrected">התוצאה תוקנה · <xliff:g id="score">%1$s</xliff:g></string>
+    <string name="sports_alert_detail"><xliff:g id="what">%1$s</xliff:g> · <xliff:g id="competition">%2$s</xliff:g></string>
+    <plurals name="sports_reminder_title">
+        <item quantity="one">המשחק מתחיל בעוד <xliff:g id="minutes">%1$d</xliff:g> דק\': <xliff:g id="match">%2$s</xliff:g></item>
+        <item quantity="two">המשחק מתחיל בעוד <xliff:g id="minutes">%1$d</xliff:g> דק\': <xliff:g id="match">%2$s</xliff:g></item>
+        <item quantity="other">המשחק מתחיל בעוד <xliff:g id="minutes">%1$d</xliff:g> דק\': <xliff:g id="match">%2$s</xliff:g></item>
+    </plurals>
+    <string name="sports_reminder_on">ב-<xliff:g id="channel">%1$s</xliff:g></string>
+    <plurals name="sports_reminder_on_more">
+        <item quantity="one">ב-<xliff:g id="channel">%1$s</xliff:g> ועוד <xliff:g id="count">%2$d</xliff:g></item>
+        <item quantity="two">ב-<xliff:g id="channel">%1$s</xliff:g> ועוד <xliff:g id="count">%2$d</xliff:g></item>
+        <item quantity="other">ב-<xliff:g id="channel">%1$s</xliff:g> ועוד <xliff:g id="count">%2$d</xliff:g></item>
+    </plurals>
+    <string name="sports_action_stop_updates">עצור עדכונים</string>
+    <string name="sports_title">ספורט</string>
+    <plurals name="sports_hub_live">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> בשידור חי</item>
+        <item quantity="two"><xliff:g id="count">%1$d</xliff:g> בשידור חי</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> בשידור חי</item>
+    </plurals>
+    <plurals name="sports_hub_matches">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> משחק</item>
+        <item quantity="two"><xliff:g id="count">%1$d</xliff:g> משחקים</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> משחקים</item>
+    </plurals>
+    <string name="sports_scores_espn">תוצאות: ESPN</string>
+    <string name="sports_my_teams">הקבוצות שלי</string>
+    <string name="sports_live_now">עכשיו בשידור</string>
+    <string name="sports_not_on_channels">לא בערוצים שלך</string>
+    <string name="sports_on_channels_now">ספורט בערוצים שלך עכשיו</string>
+    <string name="sports_on_channels_now_mobile">ספורט בערוצים שלך</string>
+    <string name="sports_on_channels_now_hint">מהמדריך שלך — כולל ספורט ש-ESPN לא מכסה</string>
+    <string name="sports_starting_soon">מתחיל בקרוב</string>
+    <string name="sports_hint_match_page">עמוד המשחק</string>
+    <string name="sports_hint_follow_remind">עקוב · הזכר</string>
+    <string name="sports_hint_day_matches">המשחקים באותו יום</string>
+    <string name="sports_hint_day">יום</string>
+    <string name="sports_hint_week">שבוע</string>
+    <string name="sports_hint_show_score">הצג תוצאה</string>
+    <string name="sports_hint_back_to_day">חזרה ליום</string>
+    <string name="sports_hint_open_league">פתח ליגה</string>
+    <string name="sports_hint_sport_chips">תגי ענפים</string>
+    <string name="sports_hint_league_chips">תגי ליגות</string>
+    <string name="sports_hint_follow_unfollow">עקוב · הפסק לעקוב</string>
+    <string name="sports_reminder_set">תזכורת</string>
+    <string name="sports_until">עד <xliff:g id="time">%1$s</xliff:g></string>
+    <string name="sports_set">מערכה <xliff:g id="set">%1$d</xliff:g></string>
+    <string name="sports_overs"><xliff:g id="overs">%1$s</xliff:g> אוברים</string>
+    <string name="sports_empty_nothing">אין משחקים היום במה שאתה עוקב אחריו</string>
+    <string name="sports_empty_unreachable">אין גישה לתוצאות כרגע. הערוצים שלך עדיין עובדים.</string>
+    <string name="sports_paused">התוצאות מושהות — מנסה שוב בעוד כמה דקות</string>
+    <string name="sports_sport_soccer">כדורגל</string>
+    <string name="sports_sport_basketball">כדורסל</string>
+    <string name="sports_sport_tennis">טניס</string>
+    <string name="sports_sport_cricket">קריקט</string>
+    <string name="sports_sport_hockey">הוקי קרח</string>
+    <string name="sports_sport_football">NFL</string>
+    <string name="sports_sport_mma">MMA</string>
+    <string name="sports_sport_baseball">בייסבול</string>
+    <string name="sports_sport_golf">גולף</string>
+    <string name="sports_sport_rugby">רוגבי</string>
+    <string name="sports_sport_rugby_league">רוגבי ליג</string>
+    <string name="sports_sport_aussie_rules">פוטבול אוסטרלי</string>
+    <string name="sports_sport_volleyball">כדורעף</string>
+    <string name="sports_sport_lacrosse">לקרוס</string>
+    <string name="sports_sport_handball">כדוריד</string>
+    <string name="sports_sport_motorsport">מוטורספורט</string>
+    <string name="sports_sport_darts">חצים</string>
+    <string name="sports_sport_snooker">סנוקר</string>
+    <string name="sports_sport_cycling">אופניים</string>
+    <string name="sports_sport_combat">ענפי לחימה</string>
+    <string name="sports_sport_american_football">פוטבול אמריקאי</string>
+    <string name="sports_sport_athletics">אתלטיקה</string>
+    <string name="sports_sport_winter">ספורט חורף</string>
+    <string name="sports_sport_other">ספורט</string>
+    <string name="sports_tab_timeline">ציר זמן</string>
+    <string name="sports_tab_stats">סטטיסטיקה</string>
+    <string name="sports_tab_lineups">הרכבים</string>
+    <string name="sports_tab_table">טבלה</string>
+    <string name="sports_tab_standings">טבלת דירוג</string>
+    <string name="sports_following">עוקב</string>
+    <string name="sports_follow">עקוב</string>
+    <string name="sports_event_goal">שער · <xliff:g id="player">%1$s</xliff:g></string>
+    <string name="sports_event_own_goal">שער עצמי · <xliff:g id="player">%1$s</xliff:g></string>
+    <string name="sports_event_penalty">פנדל · <xliff:g id="player">%1$s</xliff:g></string>
+    <string name="sports_event_yellow">כרטיס צהוב · <xliff:g id="player">%1$s</xliff:g></string>
+    <string name="sports_event_red">כרטיס אדום · <xliff:g id="player">%1$s</xliff:g></string>
+    <string name="sports_event_sub">חילוף · <xliff:g id="player_on">%1$s</xliff:g> ↔ <xliff:g id="player_off">%2$s</xliff:g></string>
+    <string name="sports_event_assist">בישול <xliff:g id="player">%1$s</xliff:g></string>
+    <string name="sports_event_wicket">וויקט · <xliff:g id="player">%1$s</xliff:g></string>
+    <string name="sports_event_kickoff">פתיחה</string>
+    <string name="sports_event_half_time">מחצית</string>
+    <string name="sports_event_full_time">סיום המשחק</string>
+    <string name="sports_stat_red_cards">כרטיסים אדומים</string>
+    <string name="sports_watch_live">צפה בשידור חי</string>
+    <plurals name="sports_watch_live_count">
+        <item quantity="one">צפה בשידור חי · <xliff:g id="count">%1$d</xliff:g> ערוץ</item>
+        <item quantity="two">צפה בשידור חי · <xliff:g id="count">%1$d</xliff:g> ערוצים</item>
+        <item quantity="other">צפה בשידור חי · <xliff:g id="count">%1$d</xliff:g> ערוצים</item>
+    </plurals>
+    <string name="sports_language_first"><xliff:g id="language">%1$s</xliff:g> קודם · מהגדרות</string>
+    <string name="sports_any_country">כל מדינה</string>
+    <string name="sports_reason_guide">מדריך: <xliff:g id="programme">%1$s</xliff:g></string>
+    <string name="sports_reason_event">ערוץ אירוע · השם מתאים לשתי הקבוצות</string>
+    <string name="sports_reason_pick">הבחירה שלך ל-<xliff:g id="competition">%1$s</xliff:g></string>
+    <string name="sports_reason_likely">בדרך כלל משדר <xliff:g id="competition">%1$s</xliff:g></string>
+    <string name="sports_confirmed">אושר על ידי המדריך</string>
+    <plurals name="sports_hidden">
+        <item quantity="one">+ <xliff:g id="count">%1$d</xliff:g> מוסתר על ידי הסינון</item>
+        <item quantity="two">+ <xliff:g id="count">%1$d</xliff:g> מוסתרים על ידי הסינון</item>
+        <item quantity="other">+ <xliff:g id="count">%1$d</xliff:g> מוסתרים על ידי הסינון</item>
+    </plurals>
+    <string name="sports_watch_full_screen">צפה במסך מלא</string>
+    <string name="sports_preview_another">תצוגה מקדימה של ערוץ אחר</string>
+    <string name="sports_always_use">תמיד השתמש עבור <xliff:g id="competition">%1$s</xliff:g></string>
+    <string name="sports_filter_title">סינון ערוצים</string>
+    <string name="sports_showing_of">מציג <xliff:g id="shown">%1$d</xliff:g> מתוך <xliff:g id="total">%2$d</xliff:g></string>
+    <string name="sports_filter_country">מדינה</string>
+    <string name="sports_filter_match">התאמה</string>
+    <string name="sports_unknown">לא ידוע</string>
+    <string name="sports_any">הכול</string>
+    <string name="sports_all_playlists">כל הפלייליסטים</string>
+    <string name="sports_quality_hd">HD ומעלה</string>
+    <string name="sports_quality_fhd">FHD ומעלה</string>
+    <string name="sports_quality_uhd">4K בלבד</string>
+    <string name="sports_only_confirmed">רק ערוצים שהמדריך אישר</string>
+    <string name="sports_only_confirmed_description">הסתר ערוצים \"סבירים\" וערוצים שנשמרו בזיכרון</string>
+    <string name="sports_only_confirmed_mobile">רק ערוצים שאושרו במדריך</string>
+    <string name="sports_remember_filters">זכור את הסינון הזה לכל משחק</string>
+    <string name="sports_remember_filters_description">נשמר בהגדרות → ספורט עבור הפרופיל הזה</string>
+    <string name="sports_remember_filters_mobile">זכור לכל משחק</string>
+    <plurals name="sports_show_channels">
+        <item quantity="one">הצג <xliff:g id="count">%1$d</xliff:g> ערוץ</item>
+        <item quantity="two">הצג <xliff:g id="count">%1$d</xliff:g> ערוצים</item>
+        <item quantity="other">הצג <xliff:g id="count">%1$d</xliff:g> ערוצים</item>
+    </plurals>
+    <string name="sports_filter_only_this">רק זה</string>
+    <string name="sports_filter_toggle">סימון / ביטול</string>
+    <string name="sports_goal_toast">שער לקבוצה שאתה עוקב אחריה</string>
+    <string name="sports_switch">החלף</string>
+    <string name="sports_other_channels">ערוצים אחרים</string>
+    <string name="sports_other_channels_count">ערוצים אחרים · <xliff:g id="count">%1$d</xliff:g></string>
+    <string name="sports_other_channels_title">ערוצים אחרים למשחק הזה</string>
+    <string name="sports_playing_now">משודר עכשיו</string>
+    <string name="sports_switch_channel">החלף ערוץ</string>
+    <string name="sports_tab_fixtures">משחקים קרובים</string>
+    <string name="sports_tab_games">משחקים</string>
+    <string name="sports_tab_results">תוצאות</string>
+    <string name="sports_tab_scores">תוצאות</string>
+    <string name="sports_tab_calendar">לוח שנה</string>
+    <string name="sports_tab_leagues">ליגות</string>
+    <string name="sports_previous_month">חודש קודם</string>
+    <string name="sports_next_month">חודש הבא</string>
+    <string name="sports_next">הבא: <xliff:g id="match">%1$s</xliff:g></string>
+    <string name="sports_next_badge">הבא</string>
+    <string name="sports_no_table_series">אין טבלה — הסדרות מתחלפות כל שבוע</string>
+    <string name="sports_follow_league">עקוב אחרי הליגה</string>
+    <string name="sports_unfollow_league">הפסק לעקוב אחרי הליגה</string>
+    <string name="sports_no_matches_on">אין משחקים בספורט שלך ב-<xliff:g id="day">%1$s</xliff:g></string>
+    <string name="sports_nothing_on_day">אין כלום ביום הזה</string>
+    <string name="sports_nothing_in_sport">אין כלום ב-<xliff:g id="sport">%1$s</xliff:g> ביום הזה</string>
+    <string name="sports_change_leagues_hint">הוסף או הסר ליגות בהגדרות → ספורט</string>
+    <string name="sports_loading_month">טוען <xliff:g id="month">%1$s</xliff:g>…</string>
+    <string name="sports_offline_saved">מציג מה שנשמר ב-<xliff:g id="time">%1$s</xliff:g> — לא ניתן להתחבר ל-ESPN</string>
+    <string name="sports_team_page">עמוד הקבוצה</string>
+    <string name="sports_next_match">המשחק הבא</string>
+    <string name="sports_last_five">חמשת האחרונים</string>
+    <string name="sports_league_position">מקום בליגה</string>
+    <string name="sports_in_my_teams">ב\'קבוצות שלי\'</string>
+    <string name="sports_open_match_page">פתח עמוד משחק</string>
+    <string name="sports_open_team_page">פתח עמוד קבוצה</string>
+    <string name="sports_my_teams_leagues">הליגות שבהן משחקות הקבוצות שלך</string>
+    <string name="sports_tab_drivers">נהגים</string>
+    <string name="sports_tab_constructors">יצרנים</string>
+    <string name="sports_tab_races">מרוצים</string>
+    <string name="sports_tab_rankings">דירוג</string>
+    <string name="sports_tab_matches">משחקים</string>
+    <string name="sports_next_race_weekend">סוף השבוע הבא של מרוצים</string>
+    <string name="sports_last_weekend">סוף השבוע שעבר</string>
+    <string name="sports_session_practice_1">אימון 1</string>
+    <string name="sports_session_practice_2">אימון 2</string>
+    <string name="sports_session_practice_3">אימון 3</string>
+    <string name="sports_session_sprint_qualifying">מקצה דירוג לספרינט</string>
+    <string name="sports_session_qualifying">מקצה דירוג</string>
+    <string name="sports_session_sprint">ספרינט</string>
+    <string name="sports_session_race">מרוץ</string>
+    <string name="sports_table_team">קבוצה</string>
+    <string name="sports_table_played">מ</string>
+    <string name="sports_table_won">נ</string>
+    <string name="sports_table_drawn">ת</string>
+    <string name="sports_table_lost">ה</string>
+    <string name="sports_table_difference">הפרש</string>
+    <string name="sports_table_points">נק\'</string>
+    <string name="sports_table_tied">תיקו</string>
+    <string name="sports_table_ot_losses">הא\' בהארכה</string>
+    <string name="sports_table_win_percent">אחוז</string>
+    <string name="sports_table_games_behind">פיגור</string>
+    <string name="sports_table_form">כושר</string>
+    <string name="sports_this_matchday">המחזור הזה</string>
+    <string name="sports_settings_what">מה להציג</string>
+    <string name="sports_show_in_menu">הצג ספורט בתפריט</string>
+    <string name="sports_show_in_menu_description">דלוק כברירת מחדל, עם או בלי פלייליסט</string>
+    <string name="sports_leagues">ענפים וליגות</string>
+    <plurals name="sports_league_count">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> ליגה</item>
+        <item quantity="two"><xliff:g id="count">%1$d</xliff:g> ליגות</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> ליגות</item>
+    </plurals>
+    <string name="sports_spoiler_free">בלי ספוילרים</string>
+    <string name="sports_spoiler_free_description">הסתר תוצאות עד שתלחץ OK עליהן</string>
+    <string name="sports_spoiler_free_description_mobile">הקש על תוצאה כדי לחשוף אותה</string>
+    <string name="sports_settings_watching">צפייה</string>
+    <string name="sports_languages">שפות פרשנות מועדפות</string>
+    <string name="sports_languages_mobile">שפות פרשנות</string>
+    <string name="sports_languages_description">מדורגות ראשונות ב\'צפה בשידור חי\'</string>
+    <string name="sports_countries">מדינות מועדפות</string>
+    <string name="sports_countries_description">לפי קידומות של ערוצים כמו \"DE|\"</string>
+    <string name="sports_picture_description">הסתר ערוצים מתחת לזה</string>
+    <string name="sports_settings_while_watching">בזמן צפייה</string>
+    <string name="sports_score_info_bar">תוצאה בפס המידע</string>
+    <string name="sports_score_info_bar_description">מוצג רק כשהפס פתוח, כך שהוא לא יכול לקלקל לך שער</string>
+    <string name="sports_score_info_bar_description_mobile">רק כשהפס פתוח</string>
+    <string name="sports_goal_alerts_description">לקבוצות שלי, בזמן שאני צופה במשהו אחר</string>
+    <string name="sports_match_reminders_description">לפני הפתיחה, עם הערוץ הטוב ביותר</string>
+    <string name="sports_remembered_channels">ערוצים שנשמרו בזיכרון</string>
+    <string name="sports_remembered_one"><xliff:g id="competition">%1$s</xliff:g> → <xliff:g id="channel">%2$s</xliff:g></string>
+    <plurals name="sports_remembered_summary">
+        <item quantity="one"><xliff:g id="competition">%1$s</xliff:g> → <xliff:g id="channel">%2$s</xliff:g> · עוד <xliff:g id="count">%3$d</xliff:g></item>
+        <item quantity="two"><xliff:g id="competition">%1$s</xliff:g> → <xliff:g id="channel">%2$s</xliff:g> · עוד <xliff:g id="count">%3$d</xliff:g></item>
+        <item quantity="other"><xliff:g id="competition">%1$s</xliff:g> → <xliff:g id="channel">%2$s</xliff:g> · עוד <xliff:g id="count">%3$d</xliff:g></item>
+    </plurals>
+    <string name="sports_show_likely">הצג ערוצים \"סבירים\"</string>
+    <string name="sports_show_likely_description">ערוצי ספורט בלי אישור מהמדריך</string>
+    <string name="sports_settings_data">נתונים</string>
+    <string name="sports_live_refresh">רענון חי</string>
+    <string name="sports_live_refresh_description">רק כשמסך ספורט או תוצאה מוצגים</string>
+    <string name="sports_about">על נתוני הספורט</string>
+    <string name="sports_about_summary">תוצאות: ESPN · ערוצים: הפלייליסט והמדריך שלך</string>
+    <string name="sports_alerts_when_closed">התראות כש-OwnTV סגור</string>
+    <string name="sports_alerts_when_closed_description">מבקש הרשאת התראות פעם אחת</string>
+    <string name="sports_alert_me_about">התראות על</string>
+    <string name="sports_kind_goals">שערים וויקטים</string>
+    <string name="sports_kind_kickoff_full_time">פתיחה וסיום</string>
+    <string name="sports_alerts_for">עבור</string>
+    <string name="sports_followed_leagues">ליגות שאתה עוקב אחריהן</string>
+    <string name="sports_followed_leagues_description">כל משחק, וזה יכול להיות הרבה</string>
+    <string name="sports_live_card">כרטיס תוצאה חי</string>
+    <string name="sports_live_card_offer">הצע כרטיס תוצאה חי</string>
+    <string name="sports_live_card_description">מתעדכן כל 30 שנ\' עד סיום המשחק; אתה מפעיל אותו מתוך משחק</string>
+    <string name="sports_alerts_footnote">כש-OwnTV סגור, ההתראות מגיעות בדרך כלל בתוך דקה. אם הטלפון שכב בלי תנועה והמסך כבוי זמן רב, אנדרואיד עשוי לעכב אותן עד כ-15 דקות. כרטיס התוצאה החי לא מעוכב.</string>
+    <string name="sports_search_teams">חיפוש קבוצות, שחקנים, ליגות</string>
+    <string name="sports_suggested">מוצע לפי מה שאתה צופה בו</string>
+    <plurals name="sports_watched_matches">
+        <item quantity="one">צפית ב-<xliff:g id="count">%1$d</xliff:g> מהמשחקים שלהם</item>
+        <item quantity="two">צפית ב-<xliff:g id="count">%1$d</xliff:g> מהמשחקים שלהם</item>
+        <item quantity="other">צפית ב-<xliff:g id="count">%1$d</xliff:g> מהמשחקים שלהם</item>
+    </plurals>
+    <string name="sports_league_label">ליגה</string>
+    <string name="sports_no_playlist_title">הוסף פלייליסט כדי לצפות במשחקים</string>
+    <string name="sports_no_playlist_body">תוצאות, טבלאות והתראות עובדות גם בלי. עם פלייליסט, OwnTV מוצא כל ערוץ שמשדר את המשחק הזה.</string>
+    <string name="sports_add_playlist">הוספת פלייליסט</string>
+    <string name="sports_home_row">ספורט חי</string>
+    <string name="sports_home_row_description">משחקים שאתה עוקב אחריהם, כשאחד חי או עומד להתחיל</string>
+    <string name="sports_empty_nothing_followed">עוד לא נבחרו ענפים או ליגות</string>
+    <string name="sports_empty_choose_in">בחר אותם בהגדרות → אפליקציה → ספורט → ענפים וליגות.</string>
+    <string name="sports_load_time_warning">ככל שתבחר יותר ענפים וליגות, הטעינה והבנייה ייקחו יותר זמן.</string>
+    <string name="sports_sport_buttons">כפתורי ענפים</string>
+    <string name="sports_sport_buttons_mine">הענפים שלי</string>
+    <string name="sports_sport_buttons_all">כל הענפים</string>
+    <string name="sports_sport_buttons_description">הענפים שלי: רק מה שבחרת. כל הענפים: כל ליגה ש-OwnTV מכיר, וזה לוקח יותר זמן לטעון.</string>
+    <string name="sports_auto_rebuild">בנייה מחדש אוטומטית</string>
+    <string name="sports_auto_rebuild_description">באיזו תדירות תוצאות, פרטי משחקים וטבלאות נטענים מחדש מעצמם</string>
+    <plurals name="sports_auto_rebuild_hours">
+        <item quantity="one">כל <xliff:g id="count">%1$d</xliff:g> שעה</item>
+        <item quantity="two">כל <xliff:g id="count">%1$d</xliff:g> שעות</item>
+        <item quantity="other">כל <xliff:g id="count">%1$d</xliff:g> שעות</item>
+    </plurals>
+    <string name="sports_auto_rebuild_app_start">בכל הפעלה של האפליקציה</string>
+    <string name="sports_calendar_refresh">רענון לוח השנה</string>
+    <string name="sports_calendar_refresh_description">באיזו תדירות חודשים שמורים נטענים מחדש</string>
+    <plurals name="sports_calendar_refresh_days">
+        <item quantity="one">כל <xliff:g id="count">%1$d</xliff:g> יום</item>
+        <item quantity="two">כל <xliff:g id="count">%1$d</xliff:g> ימים</item>
+        <item quantity="other">כל <xliff:g id="count">%1$d</xliff:g> ימים</item>
+    </plurals>
+    <string name="sports_watch_on">צפה ב-<xliff:g id="channel">%1$s</xliff:g></string>
+    <string name="sports_find_channels">מצא ערוצים</string>
+    <string name="sports_find_channels_description">מחפש במדריך ובשמות הערוצים את המשחק הזה. בפלייליסט גדול זה יכול לקחת רגע.</string>
+    <string name="sports_finding_channels">מחפש בערוצים שלך…</string>
+    <string name="sports_strict_filter">סינון קפדני</string>
+    <string name="sports_strict_filter_description">דלוק: מוצגים רק ערוצים שעוברים את הסינון שלך. כבוי: כל הערוצים מוצגים, אלה שעוברים קודם.</string>
+    <string name="sports_rebuilding">בונה מחדש את הספורט…</string>
+    <string name="sports_rebuild_failed">לא הצלחתי לעדכן את נתוני הספורט</string>
+    <string name="sports_refresh_data_now">רענן נתוני ספורט עכשיו</string>
+    <string name="sports_last_updated">עודכן לאחרונה <xliff:g id="time">%1$s</xliff:g></string>
+    <string name="sports_find_channels_from">אפשר למצוא ערוצים מ-<xliff:g id="time">%1$s</xliff:g>, 30 דקות לפני הפתיחה.</string>
+    <string name="sports_find_channels_time">חיפוש ערוצים לפני הפתיחה</string>
+    <string name="sports_find_channels_time_description">כמה זמן מראש אפשר לחפש ערוצים שמשדרים משחק. זמן רב לפני הפתיחה ייתכן שהוא עדיין לא מופיע בלוח השידורים.</string>
+    <plurals name="sports_find_channels_hours">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> שעה</item>
+        <item quantity="two"><xliff:g id="count">%1$d</xliff:g> שעות</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> שעות</item>
+    </plurals>
+    <string name="sports_add_league">הוספת ליגה</string>
+    <string name="sports_add_league_description">חיפוש ב-ESPN של ליגה שחסרה ברשימה</string>
+    <string name="sports_add_league_search">שם הליגה, למשל EPL</string>
+    <string name="sports_add_league_none">אין ב-ESPN ליגה בשם הזה.</string>
+    <string name="sports_add_league_empty">אין ב-ESPN משחקים נוכחיים או טבלה עבור <xliff:g id="league">%1$s</xliff:g>, ולכן היא לא נוספה.</string>
+    <string name="sports_add_league_failed">לא ניתן להתחבר ל-ESPN. כדאי לנסות שוב בעוד רגע.</string>
+    <string name="sports_added_leagues">ליגות שנוספו</string>
+    <string name="sports_find_channels_ended">המשחק הזה נגמר, ולכן אין ערוצים למצוא.</string>
+    <string name="sports_tab_broadcasts">שידורים</string>
+    <string name="sports_broadcasts_guide">במדריך שלך</string>
+    <string name="sports_broadcasts_espn">מ-ESPN (ארצות הברית בלבד)</string>
+    <string name="sports_broadcasts_find_first">השתמש ב\'מצא ערוצים\' כדי לראות את הערוצים במדריך שלך שמשדרים את המשחק הזה.</string>
+    <string name="sports_broadcasts_none">לא רשום כלום</string>
+    <string name="sports_move_instructions">▲/▼ לבחירה · OK להרמה או הנחה · שמירה בסיום</string>
+</resources>

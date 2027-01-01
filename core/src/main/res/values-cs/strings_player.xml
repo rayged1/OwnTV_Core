@@ -66,6 +66,7 @@
     <string name="player_subtitle_folder_auto_description">Film nebo epizoda bez vlastních titulků dostane jediný soubor odsud, který odpovídá jejímu názvu. Pokud odpovídá více souborů, nenačte se žádný.</string>
     <string name="player_no_tracks">Nejsou dostupné žádné stopy.</string>
     <string name="player_image_track"><xliff:g id="label">%1$s</xliff:g> · obrazové</string>
+    <string name="player_teletext_track"><xliff:g id="label">%1$s</xliff:g> · teletext</string>
     <string name="player_av_sync">Synchronizace A/V</string>
     <string name="player_av_sync_remember">Zapamatovat toto zpoždění</string>
     <string name="player_av_sync_tunneled">Při aktivním tunelování se zpoždění zvuku <xliff:g id="delay">%1$s</xliff:g> nepoužije.</string>
@@ -100,7 +101,9 @@
     <string name="player_smoothness_hint">Tento kanál zahazuje snímky. Přepnutí přehrávače na mpv může zajistit plynulejší přehrávání.</string>
     <string name="player_error_image_subtitle_audio">Obrazové titulky nejsou pro zvukový formát tohoto videa dostupné.</string>
     <string name="player_error_both_engines_exo_first">Přehrávání selhalo v obou přehrávacích jádrech (nejprve ExoPlayer, poté mpv). Soubor může být poškozený nebo používat formát, který tento televizor nedokáže přehrát.</string>
+    <string name="player_error_both_engines_exo_first_mobile">Přehrávání selhalo v obou přehrávacích jádrech (nejprve ExoPlayer, poté mpv). Soubor může být poškozený nebo používat formát, který toto zařízení nedokáže přehrát.</string>
     <string name="player_error_both_engines_mpv_first">Přehrávání selhalo v obou přehrávacích jádrech (mpv a ExoPlayer). Soubor může být poškozený nebo používat formát, který tento televizor nedokáže přehrát. (<xliff:g id="error">%1$s</xliff:g>)</string>
+    <string name="player_error_both_engines_mpv_first_mobile">Přehrávání selhalo v obou přehrávacích jádrech (mpv a ExoPlayer). Soubor může být poškozený nebo používat formát, který toto zařízení nedokáže přehrát. (<xliff:g id="error">%1$s</xliff:g>)</string>
     <string name="player_error_stream_link">Z portálu se nepodařilo získat odkaz na stream. Zkontrolujte připojení a zkuste to znovu.</string>
     <string name="player_error_not_streaming">Toto video nemá formát vhodný pro streamování. Požádejte poskytovatele, aby ho znovu zakódoval s rychlým spuštěním, nebo ho nejprve stáhněte.</string>
     <string name="player_error_lost_connection">Připojení k tomuto kanálu bylo ztraceno.</string>
@@ -115,6 +118,7 @@
     <string name="player_error_file_corrupt">Soubor tohoto videa je poškozený nebo má nesprávnou strukturu a nelze ho přehrát.</string>
     <string name="player_error_multiple_videos">Několik videí se nepodařilo přehrát. Zdroj může být nedostupný nebo jsou soubory poškozené.</string>
     <string name="player_error_decoder_busy">Videodekodér tohoto televizoru je zaneprázdněný. Zkuste to za chvíli znovu.</string>
+    <string name="player_error_decoder_busy_mobile">Videodekodér tohoto zařízení je zaneprázdněný. Zkuste to za chvíli znovu.</string>
     <string name="player_error_no_internet">Není k dispozici připojení k internetu. Zkontrolujte síť a zkuste to znovu.</string>
     <string name="player_error_stream_unavailable">Tento stream se nepodařilo přehrát. Zdroj může být bez připojení nebo používat nepodporovaný formát. <xliff:g id="hint">%1$s</xliff:g></string>
     <string name="player_error_account_in_use">Tento účet už přehrává na jiném zařízení nebo v jiné aplikaci. Zastavte přehrávání tam a stiskněte Zkusit znovu.</string>
@@ -123,6 +127,7 @@
     <string name="player_error_fairplay">Tento stream je chráněn technologií Apple FairPlay, kterou zařízení s Androidem nedokážou přehrát. Seznam je určen pro zařízení Apple.</string>
     <string name="player_error_surround">Tento zvukový výstup nepodporuje prostorový zvuk — přepnuto na stereo.</string>
     <string name="player_error_hardware_fallback">Formát tohoto streamu se na tomto televizoru nepodařilo hardwarově dekódovat, proto se přešlo na softwarové dekódování — to však nedokáže plynule zpracovat <xliff:g id="resolution">%1$s</xliff:g> bez přetížení televizoru. Televizor přesto může jiný obsah v rozlišení 4K přehrávat bez problémů; příčinou je formát tohoto konkrétního streamu.</string>
+    <string name="player_error_hardware_fallback_mobile">Formát tohoto streamu se na tomto zařízení nepodařilo hardwarově dekódovat, proto se přešlo na softwarové dekódování — to však nedokáže plynule zpracovat <xliff:g id="resolution">%1$s</xliff:g> bez přetížení zařízení. Zařízení přesto může jiný obsah v rozlišení 4K přehrávat bez problémů; příčinou je formát tohoto konkrétního streamu.</string>
     <string name="player_error_hardware_disabled">Hardwarové dekódování je vypnuté — softwarové dekódování nezvládne video v rozlišení <xliff:g id="resolution">%1$s</xliff:g>. Zapněte ho v nabídce Nastavení → Přehrávač videa.</string>
     <string name="player_error_custom_user_agent">Tento poskytovatel může v nastavení zdroje vyžadovat vlastní User-Agent.</string>
     <string name="player_reason_decoder_busy">Hardwarový videodekodér je zaneprázdněný nebo tento stream nezvládá</string>
@@ -288,6 +293,7 @@
     <string name="player_stream_readahead">readahead <xliff:g id="seconds">%1$s</xliff:g>s</string>
     <string name="player_stream_playlist_override">přepsání playlistu</string>
     <string name="player_error_hardware_format">Video hardware této televize nedokáže dekódovat <xliff:g id="resolution">%1$s</xliff:g> <xliff:g id="codec">%2$s</xliff:g>. Soubor je v pořádku, ale televize tento formát v tomto rozlišení nedokáže přehrát.</string>
+    <string name="player_error_hardware_format_mobile">Video hardware tohoto zařízení nedokáže dekódovat <xliff:g id="resolution">%1$s</xliff:g> <xliff:g id="codec">%2$s</xliff:g>. Soubor je v pořádku, ale zařízení tento formát v tomto rozlišení nedokáže přehrát.</string>
     <string name="player_report_saved">Diagnostika streamu byla uložena do protokolu přehrávání</string>
     <string name="player_subtitles_filter_title">Filtrovat podle jazyka</string>
     <string name="player_subtitles_filter_description">Vypnuto zobrazí všechny jazyky, které OpenSubtitles pro daný titul nabízí, takže si můžete vybrat z celého seznamu. Zapnuto zobrazí pouze vámi zvolený jazyk.</string>

@@ -1,5 +1,6 @@
 package tv.own.owntv.core.recording
 
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -21,6 +22,15 @@ import tv.own.owntv.core.model.SourceType
  * concurrency/reserve rule and clash → MISSED — are all here.
  */
 class RecordingRulesTest {
+    @Test
+    fun `only unsuccessful attempts can be scheduled again`() {
+        assertTrue(RecordingRules.canSchedule(null))
+        assertEquals(
+            setOf(RecordingStatus.FAILED, RecordingStatus.MISSED, RecordingStatus.CANCELLED),
+            RecordingStatus.entries.filter { RecordingRules.canSchedule(it) }.toSet(),
+        )
+    }
+
 
     // --- The 500 MB floor ---
 
@@ -105,11 +115,14 @@ class RecordingRulesTest {
     }
 
     @Test
-    fun `running out of room stays a failure however much was captured`() {
-        // The user has to be told why it is short, and "completed" would not tell them.
+    fun `a recording cut short by a full drive can be watched and says why it is short`() {
+        assertEquals(
+            RecordingStatus.COMPLETED to RecordingFailure.NO_SPACE,
+            RecordingRules.outcomeOf(bytes = 4_000_000_000L, failure = RecordingFailure.NO_SPACE),
+        )
         assertEquals(
             RecordingStatus.FAILED to RecordingFailure.NO_SPACE,
-            RecordingRules.outcomeOf(bytes = 4_000_000_000L, failure = RecordingFailure.NO_SPACE),
+            RecordingRules.outcomeOf(bytes = 0, failure = RecordingFailure.NO_SPACE),
         )
     }
 
@@ -228,5 +241,60 @@ class RecordingRulesTest {
     @Test
     fun `a recording with no title still gets a file name`() {
         assertTrue(RecordingRules.fileName("", "", 1_757_700_000_000L).endsWith(".ts"))
+    }
+
+    // --- Going on after an interruption ---
+
+    @Test
+    fun `the system cutting a recording off is not its end, the user stopping it is`() {
+        assertTrue(RecordingRules.staysOpen(stoppedByUser = false, now = 100, stopMs = 200))
+        assertFalse(RecordingRules.staysOpen(stoppedByUser = true, now = 100, stopMs = 200))
+        assertFalse(RecordingRules.staysOpen(stoppedByUser = false, now = 200, stopMs = 200))
+    }
+
+    @Test
+    fun `a minute of good recording earns the short wait back`() {
+        assertFalse(RecordingRules.wasHealthy(59_999))
+        assertTrue(RecordingRules.wasHealthy(60_000))
+    }
+
+    @Test
+    fun `only what connecting again cannot change ends a recording early`() {
+        val final = RecordingFailure.entries.filter(RecordingRules::isFinal).toSet()
+        assertEquals(
+            setOf(RecordingFailure.NO_SPACE, RecordingFailure.ENCRYPTED, RecordingFailure.DRM_PROTECTED, RecordingFailure.SEPARATE_SOUND),
+            final,
+        )
+    }
+
+    // --- Drives that take no large file ---
+
+    @Test
+    fun `the later files of a recording are numbered`() {
+        assertEquals("News - 2026-01-01 21-00 (2).ts", RecordingRules.partName("News - 2026-01-01 21-00.ts", 2, "ts"))
+        assertEquals("News (3).mp4", RecordingRules.partName("News.ts", 3, "mp4"))
+    }
+
+    @Test
+    fun `a page or a message is told from a stream`() {
+        assertTrue(RecordingRules.looksLikePage("\uFEFF\r\n <!DOCTYPE html>\n<html>"))
+        assertTrue(RecordingRules.looksLikePage("{\"error\":\"max connections\"}"))
+        assertFalse(RecordingRules.looksLikePage(""))
+        assertFalse(RecordingRules.looksLikePage("G\u0000<html>"))
+        assertFalse("binary that happens to begin so", RecordingRules.looksLikePage("{\u0001\uFFFD"))
+    }
+
+    @Test
+    fun `only a FAT32 volume has a limit, also when Android shows it through its own layer`() {
+        val mounts = """
+            /dev/block/dm-5 /data f2fs rw 0 0
+            /dev/fuse /storage/emulated fuse rw 0 0
+            /dev/block/vold/public:8,1 /mnt/media_rw/1A2B-3C4D vfat rw 0 0
+            /dev/fuse /storage/1A2B-3C4D fuse rw 0 0
+            /dev/block/vold/public:8,17 /mnt/media_rw/5E6F-7A8B exfat rw 0 0
+        """.trimIndent()
+        assertEquals(RecordingRules.FAT32_PART_BYTES, RecordingRules.fileLimitFor("/storage/1A2B-3C4D/OwnTV/TV/a.ts", mounts))
+        assertNull(RecordingRules.fileLimitFor("/storage/5E6F-7A8B/OwnTV/TV/a.ts", mounts))
+        assertNull(RecordingRules.fileLimitFor("/storage/emulated/0/OwnTV/TV/a.ts", mounts))
     }
 }

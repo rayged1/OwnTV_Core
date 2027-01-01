@@ -179,6 +179,8 @@
     <string name="content_storage_chosen_folder">Gewählter Ordner</string>
     <string name="content_storage_folder_lost">Dieser Ordner ist nicht mehr verfügbar. Wähle ihn erneut oder wähle einen anderen.</string>
     <string name="content_storage_folder_fallback">Dein Download-Ordner ist gerade nicht verfügbar. Downloads werden deshalb im eigenen Ordner von OwnTV gespeichert, bis er wieder da ist.</string>
+    <string name="content_storage_app_folder_used">Bei dieser Android-Version kann OwnTV auf diesem Laufwerk nur in seinem eigenen Ordner speichern. Wenn du OwnTV deinstallierst, werden dieser Ordner und sein gesamter Inhalt gelöscht.</string>
+    <string name="content_storage_folder_not_writable">OwnTV kann in diesem Ordner keine Dateien speichern. Wähle einen anderen.</string>
     <string name="content_downloads_queued">In Warteschlange…</string>
     <string name="content_downloads_failed_group">Fehlgeschlagen</string>
     <string name="content_downloads_play">Abspielen</string>

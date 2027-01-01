@@ -79,8 +79,8 @@
         <item quantity="one"><xliff:g id="items">%1$d</xliff:g> objekt återställt. Omsynkronisera dina källor för att läsa in innehåll.</item>
         <item quantity="other"><xliff:g id="items">%1$d</xliff:g> objekt återställda. Omsynkronisera dina källor för att läsa in innehåll.</item>
     </plurals>
-    <string name="setup_passwords_omitted">Ange eventuella sparade lösenord igen efteråt.</string>
-    <string name="setup_need_password">Inget sparat lösenord, så inte inläst ännu: <xliff:g id="names">%1$s</xliff:g>. Öppna spellistan i Inställningar och ange dess lösenord.</string>
+    <string name="setup_passwords_omitted">Ange eventuella sparade lösenord och adresser som visar *** igen efteråt.</string>
+    <string name="setup_need_password">Inloggning saknas, så inte inläst ännu: <xliff:g id="names">%1$s</xliff:g>. Öppna spellistan i Inställningar och ange dess lösenord, eller hela adressen om den visar ***.</string>
     <string name="setup_name_numbered"><xliff:g id="name">%1$s</xliff:g> <xliff:g id="number">%2$d</xliff:g></string>
     <plurals name="setup_skipped_sources">
         <item quantity="one"><xliff:g id="count">%1$d</xliff:g> källa hoppades över eftersom den här versionen inte stöder dess spellistetyp.</item>

@@ -89,9 +89,9 @@
     <string name="content_episodes">Avsnitt</string>
     <string name="content_oldest_first">Äldsta först</string>
     <string name="content_newest_first">Nyaste först</string>
-    <string name="content_delete_subtitles">Ta bort OpenSub-undertexter</string>
+    <string name="content_delete_subtitles">Ta bort undertexter från OpenSubtitles</string>
     <string name="content_play_trailer">Spela upp trailer</string>
-    <string name="content_refetch_tmdb">Hämta TMDB-detaljer igen</string>
+    <string name="content_refetch_tmdb">Uppdatera detaljer</string>
     <string name="content_set_tmdb_name">Ange TMDB-namn</string>
     <string name="content_close">Stäng</string>
     <string name="content_rename_hint">Gäller endast den här profilen. Lämna tomt för att återställa det ursprungliga namnet.</string>
@@ -179,6 +179,8 @@
     <string name="content_storage_chosen_folder">Vald mapp</string>
     <string name="content_storage_folder_lost">Den mappen är inte längre tillgänglig. Välj den igen eller välj en annan.</string>
     <string name="content_storage_folder_fallback">Nedladdningsmappen är inte tillgänglig just nu, så nedladdningar sparas i OwnTV:s egen mapp tills den är tillbaka.</string>
+    <string name="content_storage_app_folder_used">I den här Android-versionen kan OwnTV bara spara i sin egen mapp på den här enheten. Om du avinstallerar OwnTV raderas mappen och allt i den.</string>
+    <string name="content_storage_folder_not_writable">OwnTV kan inte spara filer i den här mappen. Välj en annan.</string>
     <string name="content_downloads_queued">I kö…</string>
     <string name="content_downloads_failed_group">Misslyckade</string>
     <string name="content_downloads_play">Spela upp</string>

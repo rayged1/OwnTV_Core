@@ -41,6 +41,7 @@ fun FriendlySyncFailure.displayText(res: Resources): String = when (this) {
     FriendlySyncFailure.PlaylistFileUnavailable -> res.getString(R.string.setup_playlist_file_unavailable)
     FriendlySyncFailure.PlaylistPathUnsupported -> res.getString(R.string.setup_playlist_path_unsupported)
     FriendlySyncFailure.InvalidAddress -> res.getString(R.string.setup_invalid_address)
+    FriendlySyncFailure.AddressIncomplete -> res.getString(R.string.sync_error_address_incomplete)
     is FriendlySyncFailure.Unknown -> rawMessage
 }
 

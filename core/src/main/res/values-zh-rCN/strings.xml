@@ -109,6 +109,7 @@
     <string name="sync_error_portal">无法访问门户。请检查门户 URL，它通常以 /c/ 结尾。</string>
     <string name="sync_error_session">门户会话已过期。请重试。</string>
     <string name="sync_error_auth">服务器拒绝了你的登录请求。请检查用户名和密码。</string>
+    <string name="sync_error_address_incomplete">由于备份没有设置密码，此地址中缺少登录信息（***）。请编辑并输入完整地址。</string>
     <string name="sync_error_not_found">在服务器上未找到请求的内容。请检查 URL。</string>
     <string name="sync_error_server">服务器出现问题。请稍后重试。</string>
     <string name="sync_error_secure">安全连接失败——服务器证书可能无效。</string>

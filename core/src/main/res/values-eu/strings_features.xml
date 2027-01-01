@@ -154,6 +154,12 @@
     <string name="home_trending_pause">Pausatu</string>
     <string name="home_trending_unavailable">Bertsio hau ez dago eskuragarri jada</string>
     <string name="home_row_continue_movies_description">Posizioa gordeta duten filmak</string>
+    <string name="home_row_popular">Ezagunak</string>
+    <string name="home_row_popular_description">TMDBren arabera gehien ikusten diren zure erreprodukzio-zerrendetako izenburuak</string>
+    <string name="home_row_top_rated">Baloratuenak</string>
+    <string name="home_row_top_rated_description">TMDBn baloraziorik onena duten zure erreprodukzio-zerrendetako filmak eta telesailak</string>
+    <string name="home_row_new">Berritasunak zineman eta telebistan</string>
+    <string name="home_row_new_description">Zure erreprodukzio-zerrendetako filmak eta telesailak: orain zinema-aretoetan dauden filmak eta atal berriak dituzten telesailak</string>
     <string name="home_row_continue_series_description">Jarraitzeko edo hurrengo erreproduzitzeko atalak</string>
     <string name="home_row_recent_description">Duela gutxi sintonizatu dituzun zuzeneko kanalak</string>
     <string name="home_row_favorite_description">Zure gogoko zuzeneko kanalak</string>
@@ -182,6 +188,20 @@
     <string name="update_damaged_download">Eguneraketa ez da guztiz deskargatu. Egiaztatu konexioa eta saiatu berriro.</string>
     <string name="update_install_rejected">Sistemaren instalatzaileak eguneraketa baztertu du: <xliff:g id="reason">%1$s</xliff:g></string>
     <string name="update_ready">OwnTV v<xliff:g id="available">%1$s</xliff:g> prest dago (v<xliff:g id="current">%2$s</xliff:g> duzu).</string>
+    <string name="goback_title">Itzuli aurreko bertsiora</string>
+    <string name="goback_button">Itzuli</string>
+    <string name="goback_looking">Aurreko bertsioa bilatzen…</string>
+    <string name="goback_not_offered">Argitalpen honetarako ez dago itzultzeko bertsio zaharragorik.</string>
+    <string name="goback_no_room">Ezin da itzuli. Eguneraketak datu-basea aldatu zuen, eta ez zegoen biltegiratze libre nahikorik zaharraren kopia bat gordetzeko.</string>
+    <string name="goback_body">OwnTV <xliff:g id="version">%1$s</xliff:g> bertsiora itzuliko da. Zure zerrendak, gogokoak, historia eta ezarpenak mantendu egingo dira, eguneratu ondoren aldatu duzuna barne. Deskarga amaitzean, sistemak bertsio hori instalatzeko eskatuko dizu.</string>
+    <string name="goback_downloading">Aurreko bertsioa deskargatzen… <xliff:g id="percent">%1$d</xliff:g>%%</string>
+    <string name="goback_saving">Zure datuak gordetzen…</string>
+    <string name="goback_not_saved">Ezin izan dira zure datuak gorde; beraz, OwnTV ez da itzuli. Ez da ezer aldatu.</string>
+    <string name="goback_failed">Ezin izan da aurreko bertsioa deskargatu edo instalatu. Egiaztatu konexioa eta biltegiratze librea, eta saiatu berriro.</string>
+    <string name="goback_rescue_title">OwnTV ez da abiarazten</string>
+    <string name="goback_rescue_body">OwnTV hiru aldiz jarraian itxi da abiaraztean. Aurreko bertsiora itzul zaitezke edo berriro saiatu.</string>
+    <string name="goback_rescue_not_saved">Ezin izan dira zure datuak gorde. Hala ere itzultzen bazara, zure zerrendak, gogokoak, historia eta ezarpenak eguneratu aurretik bezala geratuko dira. Ordutik aldatu duzuna galdu egingo da.</string>
+    <string name="goback_anyway">Itzuli hala ere</string>
     <string name="recovery_title">OwnTVk ezin izan du bere datu-basea ireki</string>
     <string name="recovery_data_safe_full">Zure profilak, erreprodukzio-zerrendak, gogokoak eta historia EZ dira ezabatu — datu-baseen bertsio-berritzeak huts egin du, eta datuak gailu honetan daude oraindik.\n\nInformatu hau konpon dadin, eta sartu beheko mezua.</string>
     <string name="recovery_retry">Saiatu berriro</string>
@@ -238,6 +258,7 @@
     </plurals>
     <string name="recording_failed_encrypted">Kanal hau kodetuta dago eta ezin da grabatu</string>
     <string name="recording_failed_drm">Kanal hau DRM bidez babestuta dago, beraz ikusi daiteke baina ezin da grabatu. Babesa zure hornitzailearengandik dator, ez OwnTVtik.</string>
+    <string name="recording_failed_separate_sound">Kanal honek soinua bereizita bidaltzen du, grabatu ezin den formatu batean</string>
     <string name="recording_failed_metered">Ez da grabatu datu mugikorrekin</string>
     <string name="recording_card_empty_title">Oraindik ez da ezer grabatu</string>
     <string name="recording_card_body">Aukeratu programa bat Telebista-gidan eta sakatu Grabatu, edo luze sakatu kanal bat eta programatu ordu bat. Hemen agertzen da, beste zerbait ikusten ari zaren bitartean ere.</string>
@@ -537,6 +558,7 @@
     <string name="sports_auto_rebuild_app_start">Aplikazioa abiarazten den bakoitzean</string>
     <string name="sports_calendar_refresh">Agendaren freskatzea</string>
     <string name="sports_calendar_refresh_description">Gordetako hilabeteak zenbatean behin berriro eskuratzen diren</string>
+    <string name="sports_watch_on">Ikusi <xliff:g id="channel">%1$s</xliff:g> kanalean</string>
     <plurals name="sports_calendar_refresh_days">
         <item quantity="one"><xliff:g id="count">%1$d</xliff:g> egunean behin</item>
         <item quantity="other"><xliff:g id="count">%1$d</xliff:g> egunean behin</item>
@@ -550,7 +572,20 @@
     <string name="sports_rebuild_failed">Ezin izan dira kirol-datuak eguneratu</string>
     <string name="sports_refresh_data_now">Freskatu kirol-datuak orain</string>
     <string name="sports_last_updated">Azken eguneratzea: <xliff:g id="time">%1$s</xliff:g></string>
-    <string name="sports_find_channels_from">Kateak <xliff:g id="time">%1$s</xliff:g>-(e)tik bila daitezke, hasiera baino 30 minutu lehenago.</string>
+    <string name="sports_find_channels_from">Kateak <xliff:g id="time">%1$s</xliff:g>-(e)tik aurrera bila daitezke.</string>
+    <string name="sports_find_channels_time">Bilatu kateak hasiera baino lehen</string>
+    <string name="sports_find_channels_time_description">Zenbat lehenago bila ditzakezun partida bat ematen duten kateak. Hasiera baino askoz lehenago, baliteke gidan oraindik ez agertzea.</string>
+    <plurals name="sports_find_channels_hours">
+        <item quantity="one">Ordu <xliff:g id="count">%1$d</xliff:g></item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> ordu</item>
+    </plurals>
+    <string name="sports_add_league">Gehitu liga</string>
+    <string name="sports_add_league_description">Bilatu ESPNn zerrendan falta den liga bat</string>
+    <string name="sports_add_league_search">Ligaren izena, adibidez EPL</string>
+    <string name="sports_add_league_none">ESPNk ez du izen hori duen ligarik.</string>
+    <string name="sports_add_league_empty">ESPNk ez du uneko partidarik edo sailkapenik <xliff:g id="league">%1$s</xliff:g> ligarako, eta ez da gehitu.</string>
+    <string name="sports_add_league_failed">Ezin izan da ESPNrekin konektatu. Saiatu berriro une bat barru.</string>
+    <string name="sports_added_leagues">Gehitutako ligak</string>
     <string name="sports_find_channels_ended">Partida hau amaitu da; ez dago bilatzeko katerik.</string>
     <string name="sports_tab_broadcasts">Emankizunak</string>
     <string name="sports_broadcasts_guide">Zure gidan</string>

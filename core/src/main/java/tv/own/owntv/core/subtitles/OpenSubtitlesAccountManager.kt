@@ -1,6 +1,7 @@
 package tv.own.owntv.core.subtitles
 
 import android.util.Log
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -38,8 +39,15 @@ class OpenSubtitlesAccountManager(
      * IOException upward for the UI's error dialogs.
      */
     suspend fun signIn(profileId: Long, username: String, password: String, staySignedIn: Boolean): OpenSubtitlesAuthStore.Session {
+        val session = login(username, password, staySignedIn)
+        store.save(profileId, session)
+        publish(profileId, session)
+        return session
+    }
+
+    private suspend fun login(username: String, password: String, staySignedIn: Boolean): OpenSubtitlesAuthStore.Session {
         val result = client.login(username.trim(), password)
-        val session = OpenSubtitlesAuthStore.Session(
+        return OpenSubtitlesAuthStore.Session(
             username = result.user.username ?: username.trim(),
             password = if (staySignedIn) password else null,
             token = result.token,
@@ -50,9 +58,6 @@ class OpenSubtitlesAccountManager(
             allowedDownloads = result.user.allowedDownloads,
             resetTime = result.user.resetTime,
         )
-        store.save(profileId, session)
-        publish(profileId, session)
-        return session
     }
 
     /** Signs [profileId] out: best-effort server logout, then permanent local erasure. */
@@ -78,8 +83,11 @@ class OpenSubtitlesAccountManager(
             client.userInfo(current.token, current.apiHost, current.username)
         } catch (e: OpenSubtitlesClient.ApiException) {
             if (e.code != 401) throw e
+            // Signing out ends the token too; that must not sign the account back in.
+            if (!isCurrent(profileId, current)) return session(profileId)
             return silentReLogin(profileId, current)
         }
+        if (!isCurrent(profileId, current)) return session(profileId)
         val updated = current.copy(
             level = info.level ?: current.level,
             vip = info.vip,
@@ -100,13 +108,27 @@ class OpenSubtitlesAccountManager(
             eraseFor(profileId)
             return null
         }
-        return runCatching { signIn(profileId, expired.username, password, staySignedIn = true) }
-            .getOrElse {
-                Log.w(TAG, "silent re-login failed — manual sign-in needed")
-                eraseFor(profileId)
-                null
-            }
+        val renewed = try {
+            login(expired.username, password, staySignedIn = true)
+        } catch (e: CancellationException) {
+            throw e // the screen was left: no reason to erase the account
+        } catch (_: Exception) {
+            null
+        }
+        if (!isCurrent(profileId, expired)) return session(profileId)
+        if (renewed == null) {
+            Log.w(TAG, "silent re-login failed — manual sign-in needed")
+            eraseFor(profileId)
+            return null
+        }
+        store.save(profileId, renewed)
+        publish(profileId, renewed)
+        return renewed
     }
+
+    /** False once the profile signed out, or in again, while a request made with [asked] was under way. */
+    private fun isCurrent(profileId: Long, asked: OpenSubtitlesAuthStore.Session): Boolean =
+        session(profileId)?.token == asked.token
 
     private fun publish(profileId: Long, session: OpenSubtitlesAuthStore.Session) {
         _sessions.value = _sessions.value + (profileId to session)

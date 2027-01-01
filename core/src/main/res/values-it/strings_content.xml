@@ -187,6 +187,8 @@
     <string name="content_storage_chosen_folder">Cartella scelta</string>
     <string name="content_storage_folder_lost">Quella cartella non è più disponibile. Scegliela di nuovo o selezionane un’altra.</string>
     <string name="content_storage_folder_fallback">La cartella dei download non è disponibile al momento, quindi i download vengono salvati nella cartella di OwnTV finché non torna disponibile.</string>
+    <string name="content_storage_app_folder_used">Su questa versione di Android, OwnTV può salvare solo nella propria cartella su questa unità. Disinstallando OwnTV vengono eliminati quella cartella e tutto il suo contenuto.</string>
+    <string name="content_storage_folder_not_writable">OwnTV non può salvare file in questa cartella. Scegline un’altra.</string>
     <string name="content_downloads_queued">In coda…</string>
     <string name="content_downloads_failed_group">Non riusciti</string>
     <string name="content_downloads_play">Riproduci</string>

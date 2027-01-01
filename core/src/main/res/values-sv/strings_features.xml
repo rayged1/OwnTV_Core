@@ -104,6 +104,12 @@
     <string name="home_row_on_now">Sänds nu</string>
     <string name="home_row_hero_description">Den stora förhandsvisningsraden längst upp</string>
     <string name="home_row_continue_movies_description">Filmer med en sparad uppspelningsposition</string>
+    <string name="home_row_popular">Populära</string>
+    <string name="home_row_popular_description">De titlar i dina spellistor som flest tittar på enligt TMDB</string>
+    <string name="home_row_top_rated">Högst betyg</string>
+    <string name="home_row_top_rated_description">Filmerna och serierna i dina spellistor med högst betyg på TMDB</string>
+    <string name="home_row_new">Nytt på bio och tv</string>
+    <string name="home_row_new_description">Bioaktuella filmer och serier med nya avsnitt från dina spellistor</string>
     <string name="home_row_continue_series_description">Avsnitt att återuppta eller spela härnäst</string>
     <string name="home_row_recent_description">Livekanaler du nyligen tittat på</string>
     <string name="home_row_favorite_description">Dina favoritkanaler på live-tv</string>
@@ -132,13 +138,27 @@
     <string name="update_damaged_download">Uppdateringen hämtades inte helt. Kontrollera anslutningen och försök igen.</string>
     <string name="update_install_rejected">Systemets installationsprogram avvisade uppdateringen: <xliff:g id="reason">%1$s</xliff:g></string>
     <string name="update_ready">OwnTV v<xliff:g id="available">%1$s</xliff:g> är klar (du har v<xliff:g id="current">%2$s</xliff:g>).</string>
+    <string name="goback_title">Gå tillbaka till föregående version</string>
+    <string name="goback_button">Gå tillbaka</string>
+    <string name="goback_looking">Söker efter föregående version…</string>
+    <string name="goback_not_offered">Det finns ingen tidigare version att gå tillbaka till för den här utgåvan.</string>
+    <string name="goback_no_room">Det går inte att gå tillbaka. Uppdateringen ändrade databasen och det fanns inte tillräckligt med ledigt utrymme för att spara en kopia av den gamla.</string>
+    <string name="goback_body">OwnTV går tillbaka till version <xliff:g id="version">%1$s</xliff:g>. Dina spellistor, favoriter, din historik och dina inställningar behålls, även det du har ändrat sedan uppdateringen. När nedladdningen är klar ber systemet dig att installera den versionen.</string>
+    <string name="goback_downloading">Hämtar föregående version… <xliff:g id="percent">%1$d</xliff:g>%%</string>
+    <string name="goback_saving">Sparar dina data…</string>
+    <string name="goback_not_saved">Dina data kunde inte sparas, så OwnTV gick inte tillbaka. Ingenting ändrades.</string>
+    <string name="goback_failed">Det gick inte att ladda ned eller installera föregående version. Kontrollera anslutningen och det lediga utrymmet och försök igen.</string>
+    <string name="goback_rescue_title">OwnTV startar inte</string>
+    <string name="goback_rescue_body">OwnTV stängdes tre gånger i rad vid start. Du kan gå tillbaka till föregående version eller försöka igen.</string>
+    <string name="goback_rescue_not_saved">Dina data kunde inte sparas. Om du går tillbaka ändå blir dina spellistor, favoriter, din historik och dina inställningar som före uppdateringen. Det du har ändrat sedan dess går förlorat.</string>
+    <string name="goback_anyway">Gå tillbaka ändå</string>
     <string name="recovery_title">OwnTV kunde inte öppna sin databas</string>
     <string name="recovery_data_safe_full">Dina profiler, spellistor, favoriter och din historik har INTE raderats — det här beror på att en databasuppgradering misslyckades, och data finns fortfarande kvar på den här enheten.\n\nRapportera detta så att felet kan åtgärdas och inkludera meddelandet nedan.</string>
     <string name="recovery_retry">Försök igen</string>
     <string name="recovery_backup_hint">Om du har en säkerhetskopieringsfil kan du nollställa appen och återställa säkerhetskopian efteråt. Nollställning raderar allt som lagras på den här enheten.</string>
     <string name="recovery_confirm_reset">Bekräfta: radera alla appdata</string>
     <string name="recovery_reset">Nollställ appdata (sista utvägen)</string>
-    <string name="home_row_now_trending">Trendar just nu</string>
+    <string name="home_row_now_trending">Populärt just nu</string>
     <string name="home_row_trending_description">Visar endast 4–10 objekt när populära TMDB-titlar matchar filmer eller serier i leverantörens katalog.</string>
     <string name="home_trending_style">Layout för trender</string>
     <string name="home_trending_style_hero">Detaljerat kort</string>
@@ -238,6 +258,7 @@
     </plurals>
     <string name="recording_failed_encrypted">Den här kanalen är krypterad och kan inte spelas in</string>
     <string name="recording_failed_drm">Den här kanalen är DRM-skyddad, så den går att se men inte spela in. Skyddet kommer från din leverantör, inte från OwnTV.</string>
+    <string name="recording_failed_separate_sound">Den här kanalen skickar ljudet separat, i en form som inte kan spelas in</string>
     <string name="recording_failed_metered">Spelades inte in via mobildata</string>
     <string name="recording_card_empty_title">Inget inspelat än</string>
     <string name="recording_card_body">Välj ett program i tv-guiden och välj Spela in, eller håll in en kanal och schemalägg en tid. Det hamnar här, även medan du tittar på något annat.</string>
@@ -537,6 +558,7 @@
     <string name="sports_auto_rebuild_app_start">Vid varje appstart</string>
     <string name="sports_calendar_refresh">Kalenderuppdatering</string>
     <string name="sports_calendar_refresh_description">Hur ofta sparade månader hämtas på nytt</string>
+    <string name="sports_watch_on">Titta på <xliff:g id="channel">%1$s</xliff:g></string>
     <plurals name="sports_calendar_refresh_days">
         <item quantity="one">Var <xliff:g id="count">%1$d</xliff:g>:e dag</item>
         <item quantity="other">Var <xliff:g id="count">%1$d</xliff:g>:e dag</item>
@@ -550,7 +572,20 @@
     <string name="sports_rebuild_failed">Det gick inte att uppdatera sportdata</string>
     <string name="sports_refresh_data_now">Uppdatera sportdata nu</string>
     <string name="sports_last_updated">Senast uppdaterad <xliff:g id="time">%1$s</xliff:g></string>
-    <string name="sports_find_channels_from">Kanaler kan sökas från <xliff:g id="time">%1$s</xliff:g>, 30 minuter före avspark.</string>
+    <string name="sports_find_channels_from">Kanaler kan sökas från <xliff:g id="time">%1$s</xliff:g>.</string>
+    <string name="sports_find_channels_time">Hitta kanaler före avspark</string>
+    <string name="sports_find_channels_time_description">Hur tidigt du kan söka efter kanaler som visar en match. Långt före avspark finns den kanske inte i guiden än.</string>
+    <plurals name="sports_find_channels_hours">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> timme</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> timmar</item>
+    </plurals>
+    <string name="sports_add_league">Lägg till liga</string>
+    <string name="sports_add_league_description">Sök på ESPN efter en liga som saknas i listan</string>
+    <string name="sports_add_league_search">Ligans namn, till exempel EPL</string>
+    <string name="sports_add_league_none">ESPN har ingen liga med det namnet.</string>
+    <string name="sports_add_league_empty">ESPN har inga aktuella matcher eller någon tabell för <xliff:g id="league">%1$s</xliff:g>, så den lades inte till.</string>
+    <string name="sports_add_league_failed">ESPN kunde inte nås. Försök igen om en stund.</string>
+    <string name="sports_added_leagues">Tillagda ligor</string>
     <string name="sports_find_channels_ended">Matchen är slut, så det finns inga kanaler att hitta.</string>
     <string name="sports_tab_broadcasts">Sändningar</string>
     <string name="sports_broadcasts_guide">I din tablå</string>

@@ -211,6 +211,8 @@
     <string name="content_storage_chosen_folder">المجلد المختار</string>
     <string name="content_storage_folder_lost">لم يعد هذا المجلد متاحًا. اخترهُ مرة أخرى، أو اختر مجلدًا آخر.</string>
     <string name="content_storage_folder_fallback">مجلد التنزيلات غير متاح الآن، لذا تُحفظ التنزيلات في مجلد OwnTV الخاص حتى يعود.</string>
+    <string name="content_storage_app_folder_used">في إصدار أندرويد هذا، لا يمكن لـ OwnTV الحفظ إلا في مجلده الخاص على محرك الأقراص هذا. تؤدي إزالة OwnTV إلى حذف ذلك المجلد وكل ما بداخله.</string>
+    <string name="content_storage_folder_not_writable">لا يمكن لـ OwnTV حفظ الملفات في هذا المجلد. اختر مجلدًا آخر.</string>
     <string name="content_downloads_queued">في قائمة الانتظار…</string>
     <string name="content_downloads_failed_group">الفاشلة</string>
     <string name="content_downloads_play">تشغيل</string>

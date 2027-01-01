@@ -112,6 +112,30 @@ object StorageAccess {
     }
 
     /**
+     * The folder to use instead of [picked] on Android 10 and older, or null to use [picked] itself.
+     *
+     * There, an app may write to an SD card or USB drive only inside its own folder on it: the storage
+     * permission covers the internal storage alone, and "All files access" does not exist yet.
+     */
+    fun appFolderFor(context: Context, picked: String): File? {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R || MediaTarget.isDocument(picked)) return null
+        return appFolderOn(File(picked), appRoots(context))
+    }
+
+    /** The app's own folder on the removable volume [picked] is on; [picked] itself when it is already inside it. */
+    internal fun appFolderOn(picked: File, appRoots: List<StorageRoot>): File? {
+        for (root in appRoots) {
+            if (root.kind != RootKind.REMOVABLE) continue
+            // <volume>/Android/data/<package>/files/OwnTV
+            val files = root.file.parentFile ?: continue
+            val volume = files.parentFile?.parentFile?.parentFile?.parentFile ?: continue
+            if (picked.startsWith(files)) return picked
+            if (picked.startsWith(volume)) return root.file
+        }
+        return null
+    }
+
+    /**
      * Keep something the user just picked — a download folder, or a file they exported to — across
      * reboots.
      *
@@ -159,8 +183,8 @@ object StorageAccess {
     }
 
     /**
-     * Give a folder back when it stops being the download folder, so the app does not sit on a pile
-     * of grants the user can see in system settings and did not ask to keep.
+     * Give a folder back when it was picked and could not be adopted, so the app does not sit on
+     * grants the user can see in system settings and did not ask to keep.
      */
     fun releaseTree(context: Context, stored: String?) {
         if (!MediaTarget.isDocument(stored)) return

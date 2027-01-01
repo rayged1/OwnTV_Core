@@ -146,15 +146,17 @@ object WatchMatcher {
         }
         guide.forEach(::add)
         event.forEach { add(WatchOption(it, WatchTier.EVENT)) }
-        if (remembered != null) {
-            val key = EpgMatcher.normalizeForEpg(remembered.name)
-            rememberedCandidates.asSequence()
-                .map { WatchOption(it, WatchTier.REMEMBERED) }
-                .filter { it.facets.portableKey == key && (remembered.country == null || it.facets.country == null || it.facets.country == remembered.country) }
-                .forEach(::add)
-        }
+        if (remembered != null) rememberedOptions(rememberedCandidates, remembered).forEach(::add)
         likely.forEach { add(WatchOption(it, WatchTier.LIKELY)) }
         return out.values.sortedBy { it.tier.ordinal }
+    }
+
+    internal fun rememberedOptions(candidates: List<ChannelEntity>, remembered: RememberedChannel): Sequence<WatchOption> {
+        val key = EpgMatcher.normalizeForEpg(remembered.name)
+        return candidates.asSequence()
+            .filterNot { isSeparator(it.name) }
+            .map { WatchOption(it, WatchTier.REMEMBERED) }
+            .filter { it.facets.portableKey == key && (remembered.country == null || it.facets.country == null || it.facets.country == remembered.country) }
     }
 
     private val ASCII_WORD = Regex("[A-Za-z]{4,}")

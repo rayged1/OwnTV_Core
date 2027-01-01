@@ -127,6 +127,7 @@
     <string name="sync_error_portal">Não foi possível acessar o portal. Verifique a URL do portal — ela geralmente termina em /c/.</string>
     <string name="sync_error_session">A sessão do portal expirou. Tente novamente.</string>
     <string name="sync_error_auth">O servidor rejeitou seu login. Verifique seu nome de usuário e sua senha.</string>
+    <string name="sync_error_address_incomplete">Faltam os dados de login neste endereço (***) porque o backup não tinha senha. Edite-o e digite o endereço completo.</string>
     <string name="sync_error_not_found">Não encontrado no servidor. Verifique a URL.</string>
     <string name="sync_error_server">Ocorreu um problema no servidor. Tente novamente mais tarde.</string>
     <string name="sync_error_secure">Falha na conexão segura — o certificado do servidor pode ser inválido.</string>

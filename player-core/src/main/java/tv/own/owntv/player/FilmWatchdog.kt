@@ -68,6 +68,13 @@ internal class FilmWatchdog {
         /** Measured on a real panel, a healthy file or archive opens in 1.5–2.1 s. */
         const val OPEN_TIMEOUT_MS = 10_000L
 
+        /** Past this an open is stuck, whatever the connection timeout chosen in Settings. */
+        const val MAX_OPEN_TIMEOUT_MS = 60_000L
+
+        /** The open limit with the user's film connection timeout ([networkTimeoutSecs], 0 = automatic). */
+        fun openTimeoutMs(networkTimeoutSecs: Int): Long =
+            (networkTimeoutSecs * 1000L).coerceIn(OPEN_TIMEOUT_MS, MAX_OPEN_TIMEOUT_MS)
+
         /**
          * A catch-up asked for as HLS: the timeshift server builds the whole playlist before answering —
          * measured at 4 s for 30 minutes, 6.5 s for an hour and 19–22 s for three — so the usual ten

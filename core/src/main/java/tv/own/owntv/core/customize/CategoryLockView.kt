@@ -9,6 +9,7 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import tv.own.owntv.core.database.dao.CategoryDao
+import tv.own.owntv.core.database.dao.ProfileDao
 import tv.own.owntv.core.model.MediaType
 import tv.own.owntv.core.settings.SettingsRepository
 
@@ -22,10 +23,11 @@ class CategoryLockView(
     private val settings: SettingsRepository,
     private val session: CategoryUnlockSession,
     private val categoryDao: CategoryDao,
+    private val profileDao: ProfileDao,
 ) {
     fun visible(profileId: Long, type: MediaType, raw: Flow<SectionCustomizations>): Flow<SectionCustomizations> =
         combine(raw, hasPin(profileId), session.unlocked(profileId, type)) { c, pin, open -> c.withLocks(pin, open) }
-            .flatMapLatest { c -> withSealedIds(type, c) }
+            .flatMapLatest { c -> withCategoryIds(profileId, type, c) }
             .distinctUntilChanged()
 
     /**
@@ -75,12 +77,18 @@ class CategoryLockView(
 
     private fun hasPin(profileId: Long): Flow<Boolean> = settings.customizePin(profileId).map { it != null }
 
-    /** Resolves the sealed provider folders to DB ids; custom ids have no row and stay key-only. */
-    private fun withSealedIds(type: MediaType, c: SectionCustomizations): Flow<SectionCustomizations> {
-        val sourceIds = c.sealedCategories.mapNotNull { it.substringBefore(':').toLongOrNull() }.distinct()
+    /** Resolves the sealed and the linked provider folders to DB ids; custom ids have no row and stay key-only. */
+    private fun withCategoryIds(profileId: Long, type: MediaType, c: SectionCustomizations): Flow<SectionCustomizations> {
+        val linked = c.customCategories.any { it.folders.isNotEmpty() }
+        val sourceIds = (c.sealedCategories + c.customCategories.flatMap { it.folders })
+            .mapNotNull { it.substringBefore(':').toLongOrNull() }.distinct()
         if (sourceIds.isEmpty()) return flowOf(c)
-        return categoryDao.observe(sourceIds, type).map { cats ->
-            c.copy(sealedCategoryIds = cats.filter { CustomizeKeys.category(it) in c.sealedCategories }.mapTo(HashSet()) { it.id })
+        val isKids = if (!linked) flowOf(false) else profileDao.observeById(profileId).map { it?.isKids == true }.distinctUntilChanged()
+        return combine(categoryDao.observe(sourceIds, type), isKids) { cats, kids ->
+            c.copy(
+                sealedCategoryIds = cats.filter { CustomizeKeys.category(it) in c.sealedCategories }.mapTo(HashSet()) { it.id },
+                linkedFolderIds = c.linkedFolders(cats, kids),
+            )
         }
     }
 

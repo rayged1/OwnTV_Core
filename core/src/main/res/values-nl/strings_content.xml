@@ -179,6 +179,8 @@
     <string name="content_storage_chosen_folder">Gekozen map</string>
     <string name="content_storage_folder_lost">Die map is niet meer beschikbaar. Kies de map opnieuw of selecteer een andere.</string>
     <string name="content_storage_folder_fallback">Je downloadmap is nu niet beschikbaar, dus downloads worden in de eigen map van OwnTV opgeslagen tot hij terug is.</string>
+    <string name="content_storage_app_folder_used">Op deze Android-versie kan OwnTV op deze schijf alleen in zijn eigen map opslaan. Als je OwnTV verwijdert, worden die map en alles erin gewist.</string>
+    <string name="content_storage_folder_not_writable">OwnTV kan geen bestanden opslaan in deze map. Kies een andere.</string>
     <string name="content_downloads_queued">In wachtrij…</string>
     <string name="content_downloads_failed_group">Mislukt</string>
     <string name="content_downloads_play">Afspelen</string>

@@ -12,25 +12,25 @@
 # --- Build toolchain ---
 # AGP brings its own Kotlin, but the Compose compiler plugin below pulls the Kotlin Gradle plugin up
 # to the version pinned here — so `kotlin` is what actually compiles the library. Keep the Compose
-# compiler plugin on this exact version. Verified 2026-09-14 on 9.4.0 / 2.4.20, in all three repos
+# compiler plugin on this exact version. Verified 2026-12-28 on 9.5.3 / 2.5.0, in all three repos
 # together: they share one composite build and Gradle cannot mix two AGP or Kotlin versions across it.
-agp = "9.4.0"
-kotlin = "2.4.20"
+agp = "9.5.3"
+kotlin = "2.5.0"
 
 # --- AndroidX / Jetpack ---
 coreKtx = "1.19.0"
-composeBom = "2026.08.00"
+composeBom = "2026.12.00"
 tvProvider = "1.1.0"
 datastore = "1.3.0"
 work = "2.11.2"
 documentFile = "1.1.0"
 
 # --- Build tooling ---
-# KSP2 (decoupled versioning). Used by Room. Verified 2026-08-27.
+# KSP2 (decoupled versioning). Used by Room. Verified 2026-12-28.
 # 2.3.10 fixed R-class resolution when AGP 9's built-in Kotlin is active (KSP #2857).
-# There is no 2.4.x line yet; 2.3.11 compiles fine against the Kotlin pinned above — KSP2's
+# Its number stays 2.3.x; 2.3.16 compiles fine against the Kotlin pinned above — KSP2's
 # versioning is decoupled from the compiler's, so the mismatch in the number is expected.
-ksp = "2.3.11"
+ksp = "2.3.16"
 
 # --- Database / paging ---
 room = "2.8.5"
@@ -44,10 +44,10 @@ lifecycle = "2.11.0"
 # Bumped to 1.11.0: AudioTrack init + HLS live timestamp/refresh fixes, TTML timing, MPEG-TS DTS-HD.
 # Two defaults changed here: playback now uses dynamic scheduling instead of a fixed interval, and
 # the default PCM buffer is a fixed 500ms — both are felt by the forced-stereo DefaultAudioSink path.
-media3 = "1.11.1"
+media3 = "1.11.2"
 # libmpv (FFmpeg-based) — OwnTV's own build (ahXN00/OwnTV_libmpv): pinned mpv master, FFmpeg release, filters.
 # Versions are YYYY.MM.N; a new one arrives as a "Pin libmpv" pull request and waits for the device test.
-libmpv = "2026.12.1"
+libmpv = "2027.01.0"
 
 # --- Kotlin libs ---
 coroutines = "1.11.0"
@@ -118,6 +118,8 @@ androidx-lifecycle-process = { group = "androidx.lifecycle", name = "lifecycle-p
 # Room (database) + Paging. No paging-compose — that is UI.
 androidx-sqlite = { group = "androidx.sqlite", name = "sqlite", version.ref = "sqlite" }
 androidx-sqlite-bundled = { group = "androidx.sqlite", name = "sqlite-bundled", version.ref = "sqlite" }
+# The same engine built for the PC, so unit tests run the SQLite the app ships.
+androidx-sqlite-bundled-jvm = { group = "androidx.sqlite", name = "sqlite-bundled-jvm", version.ref = "sqlite" }
 androidx-sqlite-framework = { group = "androidx.sqlite", name = "sqlite-framework", version.ref = "sqlite" }
 androidx-room-runtime = { group = "androidx.room", name = "room-runtime", version.ref = "room" }
 androidx-room-ktx = { group = "androidx.room", name = "room-ktx", version.ref = "room" }

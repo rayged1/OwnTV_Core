@@ -44,6 +44,14 @@ data class JellyfinProgressEvent(
     val profileId: Long? = null,
 )
 
+/**
+ * This event with the time of [previous] when nothing was played in between. A paused title is reported
+ * every few seconds, and the time decides which device's position wins: a fresh one each time would beat
+ * the place reached meanwhile somewhere else.
+ */
+internal fun JellyfinProgressEvent.keepingTimeOf(previous: JellyfinProgressEvent): JellyfinProgressEvent =
+    if (positionMs == previous.positionMs && watched == previous.watched) copy(at = previous.at) else this
+
 class JellyfinProgress(
     context: Context,
     private val client: JellyfinClient,
@@ -59,6 +67,9 @@ class JellyfinProgress(
 
     private data class Report(val sourceId: Long, val userId: String, val item: String, val event: JellyfinProgressEvent)
 
+    /** The last event delivered; only the reports loop touches it. */
+    private var last: Report? = null
+
     private val background = CoroutineScope(Dispatchers.IO + SupervisorJob())
 
     init {
@@ -73,7 +84,10 @@ class JellyfinProgress(
         reports.trySend(Report(source.id, user, item, event))
     }
 
-    private suspend fun deliver(report: Report) {
+    private suspend fun deliver(sent: Report) {
+        val report = last?.takeIf { it.sourceId == sent.sourceId && it.userId == sent.userId && it.item == sent.item }
+            ?.let { sent.copy(event = sent.event.keepingTimeOf(it.event)) } ?: sent
+        last = report
         val source = sourceFor(report) ?: return
         if (report.event.audio && report.event.kind != JellyfinProgressKind.START) {
             rememberTrack(report)
@@ -184,7 +198,7 @@ class JellyfinProgress(
         for ((key, raw) in pending.all) {
             val report = (raw as? String)?.let(::decode)
             val source = report?.let { sourceFor(it) }
-            if (source != null && report != null) {
+            if (source != null) {
                 try {
                     client.reportOfflinePlayback(source, report.item, report.event)
                 } catch (e: IOException) {

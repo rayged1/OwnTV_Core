@@ -68,7 +68,7 @@ data class SubtitleCacheEntity(
         // Deleting a cached file nulls the reference; the selection then falls back gracefully.
         ForeignKey(entity = SubtitleCacheEntity::class, parentColumns = ["id"], childColumns = ["cacheId"], onDelete = ForeignKey.SET_NULL),
     ],
-    indices = [Index("profileId"), Index("cacheId")],
+    indices = [Index("cacheId")],
 )
 data class SubtitleSelectionEntity(
     val profileId: Long,
@@ -99,7 +99,7 @@ data class SubtitleSelectionEntity(
         ForeignKey(entity = ProfileEntity::class, parentColumns = ["id"], childColumns = ["profileId"], onDelete = ForeignKey.CASCADE),
         ForeignKey(entity = SubtitleCacheEntity::class, parentColumns = ["id"], childColumns = ["cacheId"], onDelete = ForeignKey.CASCADE),
     ],
-    indices = [Index("profileId"), Index("cacheId"), Index(value = ["profileId", "mediaType"])],
+    indices = [Index("cacheId"), Index(value = ["profileId", "mediaType"])],
 )
 data class SubtitleLinkEntity(
     val profileId: Long,
@@ -118,7 +118,6 @@ data class SubtitleLinkEntity(
     foreignKeys = [
         ForeignKey(entity = ProfileEntity::class, parentColumns = ["id"], childColumns = ["profileId"], onDelete = ForeignKey.CASCADE),
     ],
-    indices = [Index("profileId")],
 )
 data class SubtitleTimingEntity(
     val profileId: Long,

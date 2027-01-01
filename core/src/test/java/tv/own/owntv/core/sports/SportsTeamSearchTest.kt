@@ -20,6 +20,7 @@ class SportsTeamSearchTest {
     private class Source : SportsSource {
         val calls = mutableListOf<String>()
         val failing = mutableSetOf<String>()
+        override suspend fun leagues(sport: tv.own.owntv.core.sports.model.Sport): List<League> = emptyList()
         override suspend fun teams(league: League): List<Team> {
             calls += league.key
             if (league.key in failing) throw IOException("down")

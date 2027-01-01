@@ -32,8 +32,33 @@ object DatabaseUpgrade {
         }
     }
 
+    /** Something else that takes long runs before the database opens: the copy for going back. */
+    internal fun working() {
+        _running.value = true
+    }
+
     /** The database is open: whatever ran before it has finished. */
     internal fun opened() {
+        everOpened = true
+        _running.value = held
+    }
+
+    /** Whether the database has been opened in this process. */
+    @Volatile
+    internal var everOpened = false
+        private set
+
+    @Volatile
+    private var held = false
+
+    /** Keeps the screen up beyond the open, until [release]: the data the app would show is not complete yet. */
+    internal fun hold() {
+        held = true
+        _running.value = true
+    }
+
+    internal fun release() {
+        held = false
         _running.value = false
     }
 }

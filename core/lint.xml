@@ -63,6 +63,8 @@
          APKs), not one allocation of a known size, which is what allocateBytes is for. -->
     <issue id="UsableSpace">
         <ignore path="src/main/java/tv/own/owntv/core/storage/MediaRoot.kt" />
+        <ignore path="src/main/java/tv/own/owntv/core/recording/HlsPair.kt" />
+        <ignore path="src/main/java/tv/own/owntv/core/recording/RecordingJoin.kt" />
         <ignore path="src/main/java/tv/own/owntv/core/storage/MediaTarget.kt" />
         <ignore path="src/main/java/tv/own/owntv/core/timeshift/TimeshiftManager.kt" />
         <ignore path="src/main/java/tv/own/owntv/core/timeshift/TimeshiftSession.kt" />

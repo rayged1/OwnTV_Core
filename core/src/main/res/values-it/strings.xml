@@ -127,6 +127,7 @@
     <string name="sync_error_portal">Impossibile raggiungere il portale. Controlla l\'URL del portale: in genere termina con /c/.</string>
     <string name="sync_error_session">La sessione del portale è scaduta. Riprova.</string>
     <string name="sync_error_auth">Il server ha rifiutato le credenziali di accesso. Controlla il nome utente e la password.</string>
+    <string name="sync_error_address_incomplete">In questo indirizzo mancano le credenziali di accesso (***) perché il backup non aveva una password. Modificalo e inserisci l’indirizzo completo.</string>
     <string name="sync_error_not_found">Elemento non trovato sul server. Controlla l\'URL.</string>
     <string name="sync_error_server">Si è verificato un problema con il server. Riprova più tardi.</string>
     <string name="sync_error_secure">Connessione sicura non riuscita: il certificato del server potrebbe non essere valido.</string>

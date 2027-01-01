@@ -109,6 +109,7 @@
     <string name="sync_error_portal">ポータルに到達できませんでした。ポータルのURLを確認してください — 通常は/c/で終わります。</string>
     <string name="sync_error_session">ポータルのセッションの有効期限が切れました。もう一度お試しください。</string>
     <string name="sync_error_auth">サーバーがログインを拒否しました。ユーザー名とパスワードを確認してください。</string>
+    <string name="sync_error_address_incomplete">バックアップにパスワードがなかったため、このアドレスにはログイン情報がありません（***）。編集して完全なアドレスを入力してください。</string>
     <string name="sync_error_not_found">サーバー上に見つかりませんでした。URLを確認してください。</string>
     <string name="sync_error_server">サーバーで問題が発生しました。しばらくしてからもう一度お試しください。</string>
     <string name="sync_error_secure">安全な接続に失敗しました — サーバーの証明書が無効な可能性があります。</string>

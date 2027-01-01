@@ -1,0 +1,1885 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="settings_sort_playlist">פלייליסט</string>
+    <string name="settings_sort_alpha">א–ת</string>
+    <string name="settings_sort_rating">דירוג</string>
+    <string name="settings_sort_date_added">תאריך הוספה</string>
+    <string name="settings_mini_player">נגן מוקטן</string>
+    <string name="settings_mini_player_description">הנגן הקטן והצף שמופיע כשאתה מקטין (PiP) ערוץ בזמן גלישה. אפשר לשנות כאן, או במקום עם כפתורי שינוי הגודל וההזזה שעל הנגן המוקטן עצמו.</string>
+    <string name="settings_size">גודל</string>
+    <string name="settings_position">מיקום</string>
+    <string name="settings_home_screen">מסך הבית</string>
+    <string name="settings_sections">מדורים</string>
+    <string name="settings_hidden_sections">מדורים מוסתרים נשארים ברשימה כדי שתוכל להפעיל אותם מחדש.</string>
+    <string name="settings_keep_watching">המשך לצפות</string>
+    <string name="settings_live_keep_watching">ערוצים חיים ב\'המשך לצפות\'</string>
+    <string name="settings_live_keep_watching_description">הצג ערוצים חיים שנצפו לאחרונה בשורת התצוגה המקדימה.</string>
+    <string name="settings_movies_keep_watching">סרטים ב\'המשך לצפות\'</string>
+    <string name="settings_movies_keep_watching_description">הצג כרטיסי המשך לסרטים בשורת התצוגה המקדימה.</string>
+    <string name="settings_series_keep_watching">סדרות ב\'המשך לצפות\'</string>
+    <string name="settings_series_keep_watching_description">הצג כרטיסי המשך לפרקים בשורת התצוגה המקדימה.</string>
+    <string name="settings_hero_preview">נגן וידאו בשורת התצוגה המקדימה</string>
+    <string name="settings_hero_preview_description">הצג תצוגה מקדימה של הווידאו של הפריט המסומן אחרי רגע. כבה כדי לחסוך חשמל וזיכרון בזמן גלישה במסך הבית.</string>
+    <string name="settings_android_tv_home">מסך הבית של Android TV</string>
+    <string name="settings_android_tv_home_description">הצג \'המשך צפייה\' וערוצים חיים אחרונים במסך הבית של הטלוויזיה.</string>
+    <string name="settings_refresh_now">רענן עכשיו</string>
+    <string name="settings_refresh_description">בנה מחדש את \'המשך צפייה\' ואת הכרטיסים האחרונים במסך הבית של Android TV.</string>
+    <string name="settings_rebuilding">בונה מחדש…</string>
+    <string name="settings_done_check">בוצע ✓</string>
+    <string name="settings_mode"><xliff:g id="mode">%1$s</xliff:g></string>
+    <string name="settings_hidden">מוסתר</string>
+    <string name="settings_static">קבוע</string>
+    <string name="settings_dynamic">דינמי</string>
+    <string name="settings_use_proxy">השתמש בפרוקסי</string>
+    <string name="settings_proxy_description">העבר את כל התעבורה והניגון של OwnTV דרך פרוקסי HTTP.</string>
+    <string name="settings_host">מארח</string>
+    <string name="settings_proxy_host_hint">proxy.example.com</string>
+    <string name="settings_port">פורט</string>
+    <string name="settings_proxy_port_hint">8080</string>
+    <string name="settings_username_optional">שם משתמש (אופציונלי)</string>
+    <string name="settings_password_optional">סיסמה (אופציונלי)</string>
+    <string name="settings_test_proxy">בדיקת פרוקסי</string>
+    <string name="settings_testing">בודק…</string>
+    <string name="settings_proxy_privacy">ספק הפרוקסי שלך יכול לראות לאילו שרתים אתה מתחבר, ואת התוכן של תעבורה שאינה HTTPS.</string>
+    <string name="settings_proxy_limitations">בינתיים רק פרוקסי HTTP — SOCKS ופרוקסי לכל פלייליסט עדיין לא נתמכים.</string>
+    <string name="settings_proxy_connected"><xliff:g id="millis">%1$d</xliff:g> ms</string>
+    <string name="settings_proxy_invalid_address">הזן מארח ופורט תקינים (1–65535).</string>
+    <string name="settings_proxy_host_unreachable">לא הצלחתי להגיע למארח הפרוקסי.</string>
+    <string name="settings_proxy_timed_out">החיבור לפרוקסי עבר את הזמן המוקצב.</string>
+    <string name="settings_proxy_connection_failed">לא הצלחתי להתחבר לפרוקסי (בדוק מארח ופורט).</string>
+    <string name="settings_proxy_http">הפרוקסי החזיר HTTP <xliff:g id="code">%1$d</xliff:g></string>
+    <string name="settings_proxy_failed">בדיקת הפרוקסי נכשלה.</string>
+    <string name="settings_ch_nav_up">CH+ / דילוג אחורה (לכיוון הראשון)</string>
+    <string name="settings_ch_nav_up_description">כמה פריטים עוברת לחיצה אחת על CH+ או אחורה. לחיצה ארוכה תמיד עוברת לפריט הראשון.</string>
+    <string name="settings_ch_nav_down">CH− / דילוג קדימה (לכיוון האחרון)</string>
+    <string name="settings_ch_nav_down_description">כמה פריטים עוברת לחיצה אחת על CH− או קדימה. לחיצה ארוכה תמיד עוברת לפריט האחרון.</string>
+    <string name="settings_skip_counts">גודל הדילוגים</string>
+    <string name="settings_remote_shortcuts">קיצורי שלט</string>
+    <string name="settings_remote_shortcuts_description">הקצה כפתורי שלט פנויים לפעולות ניווט, ניגון וגלישה. כפתורי הניווט ההכרחיים נשארים מוגנים.</string>
+    <string name="settings_remote_shortcuts_enabled">השתמש בקיצורי שלט</string>
+    <string name="settings_remote_shortcuts_enabled_description">כבה את כל הקיצורים המותאמים בלי למחוק את הקצאות הכפתורים</string>
+    <string name="settings_remote_shortcuts_assignments">הקצאות כפתורים</string>
+    <string name="settings_remote_shortcuts_add">הוספת קיצור</string>
+    <string name="settings_remote_shortcuts_add_description">לחץ או החזק כפתור פנוי, ואז בחר מה הוא יעשה</string>
+    <string name="settings_remote_shortcuts_reset">שחזור קיצורי ברירת המחדל</string>
+    <string name="settings_remote_shortcuts_reset_description">החזר את CH+/CH− ואת הדפדוף קדימה ואחורה; הסר הקצאות אחרות</string>
+    <string name="settings_remote_shortcuts_capture_title">לחץ על כפתור בשלט</string>
+    <string name="settings_remote_shortcuts_capture_description">לחץ לחיצה קצרה לקיצור בלחיצה קצרה, או החזק עד השחרור לקיצור בלחיצה ארוכה. אי אפשר להקצות את כפתורי \'חזרה\', מקשי הכיוון, OK, עוצמת השמע, \'בית\' ו\'הפעלה\'.</string>
+    <string name="settings_remote_shortcuts_choose_action">בחר פעולה</string>
+    <string name="settings_remote_shortcuts_short_press">לחיצה קצרה</string>
+    <string name="settings_remote_shortcuts_long_press">לחיצה ארוכה</string>
+    <string name="settings_remote_shortcuts_unknown_button">כפתור שלט <xliff:g id="number">%1$d</xliff:g></string>
+    <string name="settings_remote_shortcuts_help">• כברירת מחדל, CH+/CH− ואחורה/קדימה מדפדפים ברשימות הגלישה; החזקה מעבירה לפריט הראשון או האחרון.\n• אפשר להקצות בנפרד לחיצה קצרה ולחיצה ארוכה.\n• \'קפיצה לאחרון\' נשארת כבויה ברשימות \"הכול\" גדולות מאוד.\n• לחיצה ארוכה על \'חזרה\' תמיד ממקדת את \'מתנגן כעת\' ואי אפשר להקצות אותה מחדש.\n• כפתורים פנויים נפוצים הם אדום/ירוק/צהוב/כחול, הספרות, CH+/CH− ואחורה/קדימה.\n• כפתורי \'חזרה\', מקשי הכיוון, OK, עוצמת השמע, \'בית\' ו\'הפעלה\' נשארים מוגנים.\n• קיצורי הספרות עובדים בזמן גלישה; הזנת מספר במסך מלא שומרת על עדיפות ניווט הערוצים.</string>
+    <string name="settings_player_buttons">כפתורי הנגן</string>
+    <string name="settings_player_hold_ok">החזקת OK בנגן</string>
+    <string name="settings_player_hold_ok_description">מה נפתח בהחזקת OK כשהפקדים מוסתרים</string>
+    <string name="settings_help_player_hold_ok">החזקת OK בנגן החי במסך מלא, כשהפקדים מוסתרים, פותחת את רשימת הערוצים, את המדריך או את פרטי התוכנית. כבוי משאיר את OK כמו שהיה תמיד. כשזה דלוק, לחיצה קצרה על OK פועלת כשאתה משחרר. סרטים ופרקים שומרים על OK הרגיל.</string>
+    <string name="settings_player_short_ok">OK כשהפקדים מוסתרים</string>
+    <string name="settings_player_short_ok_description">מה עושה לחיצה קצרה על OK בנגן במסך מלא</string>
+    <string name="settings_help_player_short_ok">לחיצה קצרה על OK בנגן במסך מלא מציגה את הפקדים. בחר \'רשימת ערוצים\' או \'מדריך\' כדי לפתוח אותם במקום זאת בערוצים חיים; כל כפתור אחר שהנגן לא משתמש בו עדיין מציג את הפקדים. סרטים ופרקים תמיד מציגים את הפקדים.</string>
+    <string name="settings_player_swap_channel_keys">החלפת ערוץ למעלה/למטה</string>
+    <string name="settings_player_swap_channel_keys_description">CH+ ולמעלה עוברים לערוץ הקודם</string>
+    <string name="settings_help_player_swap_channel_keys">בדרך כלל CH+ ולמעלה עוברים לערוץ הבא ו-CH− ולמטה לקודם. הפעל את זה כדי להחליף ביניהם בזמן צפייה, במסך מלא ובנגן המוקטן. גלישה ברשימות לא מושפעת.</string>
+    <string name="settings_player_number_keys_tune">מעבר לערוץ במקשי המספרים</string>
+    <string name="settings_player_number_keys_tune_description">הקלד מספר ערוץ בנגן החי</string>
+    <string name="settings_help_player_number_keys_tune">הקלד מספר ערוץ בשלט בנגן החי במסך מלא כדי לעבור לערוץ הזה. כבה כדי להשאיר את כפתורי המספרים פנויים לקיצורי השלט שלך. OK עובר לערוץ מיד, \'חזרה\' מבטל. זה עובד גם כשמספרי הערוצים מוסתרים.</string>
+    <string name="settings_player_dpad_up_down">מקשי הכיוון למעלה/למטה</string>
+    <string name="settings_player_dpad_up_down_description">מה עושים למעלה ולמטה בנגן החי</string>
+    <string name="settings_help_player_dpad_up_down">בנגן החי במסך מלא, למעלה ולמטה מחליפים ערוץ. בחר \'פקדים וערוצים אחרונים\' כדי להציג את הפקדים עם למטה ולפתוח את הערוצים שנצפו לאחרונה עם למעלה, או \'כבוי\' כדי ששני הכפתורים לא יעשו כלום. CH+ ו-CH− תמיד מחליפים ערוץ.</string>
+    <string name="settings_player_dpad_zap">החלפת ערוץ</string>
+    <string name="settings_player_dpad_controls_history">פקדים וערוצים אחרונים</string>
+    <string name="settings_player_ok_channel_list">רשימת ערוצים</string>
+    <string name="settings_player_ok_guide">מדריך</string>
+    <string name="settings_player_ok_programme_info">פרטי התוכנית</string>
+    <string name="settings_player_ok_show_controls">הצג פקדים</string>
+    <string name="settings_remote_button_channel_up">ערוץ +</string>
+    <string name="settings_remote_button_channel_down">ערוץ −</string>
+    <string name="settings_remote_button_rewind">אחורה</string>
+    <string name="settings_remote_button_fast_forward">קדימה</string>
+    <string name="settings_remote_button_previous">הקודם</string>
+    <string name="settings_remote_button_next">הבא</string>
+    <string name="settings_remote_button_last_channel">הערוץ האחרון</string>
+    <string name="settings_remote_button_menu">תפריט</string>
+    <string name="settings_remote_button_red">כפתור אדום</string>
+    <string name="settings_remote_button_green">כפתור ירוק</string>
+    <string name="settings_remote_button_yellow">כפתור צהוב</string>
+    <string name="settings_remote_button_blue">כפתור כחול</string>
+    <string name="settings_remote_action_continue">המשך את הנצפה האחרון</string>
+    <string name="settings_remote_action_focus_now_playing">מיקוד ב\'מתנגן כעת\'</string>
+    <string name="settings_remote_action_expand_now_playing">הרחבת \'מתנגן כעת\'</string>
+    <string name="settings_remote_action_mini_player">העברה לנגן המוקטן</string>
+    <string name="settings_remote_action_play_pause">ניגון או השהיה</string>
+    <string name="settings_remote_action_page_first">דפדוף לכיוון הפריטים הראשונים</string>
+    <string name="settings_remote_action_page_last">דפדוף לכיוון הפריטים האחרונים</string>
+    <string name="settings_remote_action_jump_first">קפיצה לפריט הראשון</string>
+    <string name="settings_remote_action_jump_last">קפיצה לפריט האחרון</string>
+    <string name="settings_remote_action_toggle_favorite">הוספה או הסרה של מועדף</string>
+    <string name="settings_remote_action_record_or_download">הקלטה או הורדה</string>
+    <string name="settings_large_skips_warning">דילוגים גדולים קופצים אל מעבר לסוף של רשימות קצרות ועלולים להרגיש קופצניים בטלוויזיות חלשות.</string>
+    <string name="settings_weather">מזג אוויר</string>
+    <string name="settings_show_weather">הצג מזג אוויר</string>
+    <string name="settings_show_weather_description">הצג את מזג האוויר הנוכחי בפס העליון.</string>
+    <string name="settings_custom_location">מיקום מותאם</string>
+    <string name="settings_custom_location_description">עקוף את העיר שמשמשת למזג האוויר. השאר ריק לזיהוי אוטומטי, או הזן עיר (למשל London) או \"lat,lon\" (למשל 51.5,-0.12). שימושי ב-VPN, ששם הזיהוי האוטומטי מחזיר את העיר של השרת.</string>
+    <string name="settings_temperature_unit">יחידת טמפרטורה</string>
+    <string name="settings_temperature_description">הצג את הטמפרטורה בצלזיוס או בפרנהייט.</string>
+    <string name="settings_auto">אוטומטי</string>
+    <string name="settings_city_latlon">עיר או lat,lon</string>
+    <string name="settings_location_hint">השאר ריק לזיהוי אוטומטי לפי ה-IP הציבורי שלך. הזן עיר (למשל London) או \"lat,lon\" (למשל 51.5,-0.12).</string>
+    <string name="settings_metadata">מטא-דאטה (TMDB)</string>
+    <string name="settings_metadata_source">מקור המטא-דאטה</string>
+    <string name="settings_metadata_source_description">בחר מאיפה מגיעים הפרטים של סרטים וסדרות.</string>
+    <string name="settings_metadata_provider_description">השתמש רק במה שהפלייליסט מספק. בלי פניות ל-TMDB.</string>
+    <string name="settings_metadata_provider_tmdb_description">המידע של הפלייליסט מקבל עדיפות; TMDB משלים את החסר ומוסיף שחקנים, ז\'אנרים ותמונות רקע.</string>
+    <string name="settings_metadata_tmdb_only_description">העדף את TMDB בכל שדה; חזור לפלייליסט רק כשאין ל-TMDB כלום.</string>
+    <string name="settings_metadata_allowance">המכסה המשותפת שלך</string>
+    <string name="settings_metadata_reset_automatic">מתאפס אוטומטית</string>
+    <string name="settings_metadata_library_details">פרטי הספרייה</string>
+    <string name="settings_metadata_test_connection">בדוק את החיבור הנוכחי</string>
+    <string name="settings_allowance_refills">מתמלא מחדש <xliff:g id="time">%1$s</xliff:g></string>
+    <string name="settings_allowance_minute">דקה</string>
+    <string name="settings_allowance_hour">שעה</string>
+    <string name="settings_allowance_day">יום</string>
+    <string name="settings_allowance_unlimited">בלי מגבלה יומית</string>
+    <plurals name="settings_allowance_value">
+        <item quantity="one">נותרו <xliff:g id="remaining">%1$d</xliff:g> מתוך <xliff:g id="limit">%2$d</xliff:g></item>
+        <item quantity="two">נותרו <xliff:g id="remaining">%1$d</xliff:g> מתוך <xliff:g id="limit">%2$d</xliff:g></item>
+        <item quantity="other">נותרו <xliff:g id="remaining">%1$d</xliff:g> מתוך <xliff:g id="limit">%2$d</xliff:g></item>
+    </plurals>
+    <string name="settings_metadata_active_source">מקור פעיל</string>
+    <string name="settings_metadata_direct_description">ישירות מ-TMDB · בלי הגדרה</string>
+    <string name="settings_metadata_worker_description">אין גישה ישירה ל-TMDB · משתמש בממסר של OwnTV</string>
+    <string name="settings_metadata_built_in">מובנה</string>
+    <string name="settings_metadata_connection">חיבור</string>
+    <string name="settings_metadata_remote_advanced">קבל מידע TMDB מתקדם</string>
+    <string name="settings_metadata_remote_advanced_description">השתמש במפתח ה-API שלך ל-TMDB או בשרת שלך במקום השירות המובנה.</string>
+    <string name="settings_open_subtitles_advanced">אפשרויות מתקדמות</string>
+    <string name="settings_open_subtitles_advanced_description">השתמש במפתח ה-API של האפליקציה שלך או ב-Worker של OpenSubtitles שאתה מארח.</string>
+    <string name="settings_open_subtitles_setup_title">הגדרת OpenSubtitles</string>
+    <string name="settings_open_subtitles_setup_description">התחבר עם חשבון OpenSubtitles שלך.</string>
+    <string name="settings_open_subtitles_setup_remote">מרחוק</string>
+    <string name="settings_open_subtitles_setup_remote_description">מלא את הפרטים בדפדפן במכשיר אחר באותה רשת Wi-Fi — טלפון, מחשב או טלוויזיה אחרת.</string>
+    <string name="settings_open_subtitles_setup_local">הזן כאן</string>
+    <string name="settings_open_subtitles_setup_local_description">הקלד את הפרטים בטלוויזיה הזו עם השלט.</string>
+    <string name="settings_open_subtitles_api_key">מפתח API של אפליקציית OpenSubtitles</string>
+    <string name="settings_worker_server_url">כתובת Worker / שרת</string>
+    <string name="settings_shared">משותף</string>
+    <string name="settings_open_subtitles_access_priority">השאר את שניהם ריקים כדי להשתמש ב-Worker המשותף של OwnTV. כתובת Worker מותאמת מקבלת עדיפות על מפתח API ישיר. ההתחברות לחשבון נשארת נפרדת לכל פרופיל.</string>
+    <string name="settings_remove_custom_access">הסרת גישה מותאמת</string>
+    <string name="settings_metadata_key_label">מפתח</string>
+    <string name="settings_metadata_server_label">שרת</string>
+    <string name="settings_metadata_clear_advanced_title">להפסיק להשתמש במפתח שלך?</string>
+    <string name="settings_metadata_clear_advanced_message">מפתח ה-API שלך ל-TMDB וכתובת השרת שאתה מארח יימחקו מהמכשיר הזה, ו-OwnTV יחזור לשירות המובנה שלו.</string>
+    <string name="settings_metadata_fair_share">אין גישה ישירה ל-TMDB ברשת הזו, ולכן משתמשים בממסר של OwnTV. כולם חולקים אותו, ולכן לכל מכשיר יש מגבלה לדקה, לשעה וליום. כשהמכסה נגמרת, פרטי TMDB מושהים עד שהיא מתמלאת מחדש; מידע הפלייליסט ממשיך לעבוד. השורות \'פופולרי\', \'המדורגים ביותר\' ו\'חדש\' במסך הבית מתעדכנות שוב כשיהיה אפשר להגיע ישירות ל-TMDB.</string>
+    <string name="settings_metadata_limit_reached">פרטי TMDB מושהים: המכסה של המכשיר הזה בממסר של OwnTV נגמרה. מידע הפלייליסט ממשיך לעבוד.</string>
+    <string name="settings_metadata_language">שפת המטא-דאטה</string>
+    <string name="settings_metadata_language_description">השפה לתקצירים, ז\'אנרים וכותרים מ-TMDB. שדות ש-TMDB לא תרגם נשארים באנגלית. הפרטים נשמרים במטמון לפי שפה, ולכן חזרה לשפה קודמת היא מיידית.</string>
+    <string name="settings_metadata_server_description">השאר את שניהם ריקים כדי להשתמש בשירות המובנה (בלי הגדרה). הזן מפתח API משלך ל-TMDB כדי לפנות ל-TMDB ישירות, או כתובת שרת שאתה מארח כדי להשתמש בפרוקסי או בשרת מראה שלך. כתובת מקבלת עדיפות על מפתח.</string>
+    <string name="settings_metadata_key_from_phone">קבל מפתח ממכשיר אחר</string>
+    <string name="settings_metadata_key_from_phone_desc">פתח את הכתובת בדפדפן בכל מכשיר — טלפון, מחשב או טלוויזיה אחרת — התחבר שם ל-TMDB, ושלח את המפתח לכאן. אין מה להקליד עם השלט.</string>
+    <string name="settings_metadata_key_received">מפתח TMDB התקבל</string>
+    <string name="settings_tmdb_api_key">מפתח API של TMDB (v3)</string>
+    <string name="settings_metadata_empty_title">הזן כותר לחיפוש.</string>
+    <string name="settings_metadata_server_unavailable">לא הצלחתי להגיע לשרת המטא-דאטה — בדוק רשת, מפתח או כתובת.</string>
+    <string name="settings_metadata_no_match">אין התאמה ב-TMDB עבור \"<xliff:g id="query">%1$s</xliff:g>\".</string>
+    <string name="settings_metadata_lookup_failed">החיפוש נכשל.</string>
+    <string name="settings_metadata_match_result"><xliff:g id="title">%1$s</xliff:g><xliff:g id="year">%2$s</xliff:g> · tmdb #<xliff:g id="id">%3$d</xliff:g></string>
+    <string name="settings_metadata_year">(<xliff:g id="year">%1$d</xliff:g>)</string>
+    <string name="settings_lookup_movie">חיפוש שם של סרט</string>
+    <string name="settings_test_lookup">בדיקת חיפוש</string>
+    <string name="settings_looking_up">מחפש…</string>
+    <string name="settings_tmdb_attribution">המוצר הזה משתמש ב-API של TMDB אבל אינו מאושר או מוסמך על ידי TMDB.</string>
+    <string name="settings_metadata_provider_only">ספק בלבד</string>
+    <string name="settings_metadata_provider_plus_tmdb">ספק + TMDB</string>
+    <string name="settings_metadata_tmdb_only">TMDB בלבד</string>
+    <string name="settings_tier_default">שירות מובנה</string>
+    <string name="settings_tier_key">מפתח TMDB שלך</string>
+    <string name="settings_tier_self_host">אירוח עצמי</string>
+    <string name="settings_title">הגדרות</string>
+    <string name="settings_quick_live_preview">תצוגה מקדימה חיה</string>
+    <string name="settings_quick_preview_sound">שמע בתצוגה מקדימה</string>
+    <string name="settings_quick_channel_numbers">מספרי ערוצים</string>
+    <string name="settings_quick_prefer_sdr">העדף SDR</string>
+    <string name="settings_quick_autoplay">ניגון אוטומטי</string>
+    <string name="settings_quick_check_update">בדיקת עדכון</string>
+    <string name="settings_row_menu_pin">הצמד ל\'מהיר\'</string>
+    <string name="settings_row_menu_unpin">הסר מ\'מהיר\'</string>
+    <string name="settings_row_menu_move_up">הזז למעלה</string>
+    <string name="settings_row_menu_move_down">הזז למטה</string>
+    <string name="settings_quick_empty_title">עוד לא הצמדת כלום</string>
+    <string name="settings_quick_empty_hint">החזק OK על הגדרה כלשהי ובחר \"הצמד ל\'מהיר\'\".</string>
+    <string name="settings_quick_empty_hint_touch">לחץ לחיצה ארוכה על הגדרה כלשהי ובחר \"הצמד ל\'מהיר\'\".</string>
+    <plurals name="settings_setting_count">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> הגדרה</item>
+        <item quantity="two"><xliff:g id="count">%1$d</xliff:g> הגדרות</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> הגדרות</item>
+    </plurals>
+    <plurals name="settings_match_count">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> התאמה</item>
+        <item quantity="two"><xliff:g id="count">%1$d</xliff:g> התאמות</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> התאמות</item>
+    </plurals>
+    <string name="settings_language">שפה</string>
+    <string name="settings_language_description">שפת התצוגה של האפליקציה</string>
+    <string name="settings_language_system_default">ברירת מחדל של המערכת</string>
+    <string name="settings_language_system_default_description">לפי שפת המכשיר</string>
+    <string name="settings_language_search_hint">חיפוש שפות…</string>
+    <string name="settings_search_keywords_language">language locale translation international i18n שפה תרגום לשון</string>
+    <string name="settings_language_coverage"><xliff:g id="percent">%1$d</xliff:g>%%</string>
+    <string name="settings_profile_group">פרופיל</string>
+    <string name="settings_playlists">פלייליסטים</string>
+    <string name="settings_playlists_description">הוסף, סנכרן מחדש או הסר פלייליסטים של M3U / Xtream</string>
+    <string name="settings_epg_sources">מקורות EPG</string>
+    <string name="settings_epg_sources_nav_description">הוסף פידי מדריך XMLTV למדריך השידורים</string>
+    <string name="settings_customize">התאמה אישית של קטגוריות ופריטים</string>
+    <string name="settings_customize_nav_description">הסתר והצג פריטים, שנה שמות וסדר של קטגוריות</string>
+    <string name="settings_ch_paging">קיצורי שלט</string>
+    <string name="settings_ch_paging_description">הקצה כפתורי שלט פנויים תוך שמירה על ניווט הכרחי מוגן</string>
+    <string name="settings_content_menus_title">תפריטי לחיצה ארוכה</string>
+    <string name="settings_content_menus_description">סדר מחדש או הסתר פעולות בתפריטים של ערוץ, סרט, סדרה ופרק</string>
+    <string name="settings_content_menus_hint">לחץ OK על פעולה כדי להציג או להסתיר אותה. החזק OK כדי להרים אותה, ואז למעלה ולמטה כדי להזיז; לחץ OK שוב כדי להניח.</string>
+    <string name="settings_content_menus_note">חלק מהפעולות מופיעות רק במקום שבו הן רלוונטיות.</string>
+    <string name="settings_browsing_lists">גלישה ורשימות</string>
+    <string name="settings_browsing_description">זכור את הקטגוריה האחרונה ואת הפריט האחרון בשידור חי, בסרטים ובסדרות</string>
+    <string name="settings_home_root">מסך הבית</string>
+    <string name="settings_home_root_description">בחר, סדר וסנן את השורות במסך הבית</string>
+    <string name="settings_metadata_root_description">פוסטרים, תקצירים, שחקנים, ז\'אנרים, דירוגים ותמונות רקע לסרטים ולסדרות.</string>
+    <string name="settings_download_folder">תיקיית הורדות</string>
+    <string name="settings_backup_restore">גיבוי ושחזור</string>
+    <string name="settings_clear_history">ניקוי היסטוריית צפייה</string>
+    <string name="settings_appearance_group">מראה</string>
+    <string name="settings_theme">ערכת נושא</string>
+    <string name="settings_theme_description">בהיר, כהה או לפי המערכת</string>
+    <string name="settings_accent">צבע הדגשה</string>
+    <string name="settings_accent_description">צבע את הממשק — פריסטים, פלטה או קוד hex</string>
+    <string name="settings_focus_highlight">הדגשת הפוקוס</string>
+    <string name="settings_focus_highlight_description">צבע ועובי הטבעת סביב הפריט בפוקוס</string>
+    <string name="settings_focus_highlight_chip"><xliff:g id="color">%1$s</xliff:g> · <xliff:g id="thickness">%2$s</xliff:g></string>
+    <string name="settings_focus_thickness">עובי</string>
+    <string name="settings_focus_width_thin">דק</string>
+    <string name="settings_focus_width_normal">רגיל</string>
+    <string name="settings_focus_width_thick">עבה</string>
+    <string name="settings_focus_width_extra">עבה מאוד</string>
+    <string name="settings_focus_highlight_sample">בפוקוס</string>
+    <string name="settings_ui_zoom">זום הממשק</string>
+    <string name="settings_ui_zoom_description">שנה את קנה המידה של כל הממשק</string>
+    <string name="settings_font_customization">התאמת גופנים</string>
+    <string name="settings_font_customization_description">גודל טקסט וגופנים לממשק הראשי ולחלונות קופצים</string>
+    <string name="settings_font_size">גודל גופן</string>
+    <string name="settings_main_interface_font">גופן הממשק הראשי</string>
+    <string name="settings_popup_font">גופן החלונות הקופצים</string>
+    <string name="settings_choose_font">בחירת גופן</string>
+    <string name="settings_font_size_range">כוונן את הטקסט של האפליקציה הראשית, לא של החלונות הקופצים, מ-<xliff:g id="min">%1$d</xliff:g>%% עד <xliff:g id="max">%2$d</xliff:g>%%. לכתוביות יש גודל משלהן.</string>
+    <string name="settings_popup_font_size">גודל גופן בחלונות קופצים</string>
+    <string name="settings_popup_font_size_description">משנה רק את הטקסט בחלונות ובתפריטים</string>
+    <string name="settings_popup_size">גודל חלונות קופצים</string>
+    <string name="settings_popup_size_description">שנה את קנה המידה של חלונות ותפריטים בלי לשנות את גודל הטקסט שלהם</string>
+    <string name="settings_popup_size_range">שנה את קנה המידה של חלונות ותפריטים (<xliff:g id="min">%1$d</xliff:g>%%–<xliff:g id="max">%2$d</xliff:g>%%).</string>
+    <string name="settings_font_preview">בידור, בפשטות.</string>
+    <string name="settings_search_keywords_fonts">font text size typeface typography popup reading accessibility גופן פונט טקסט גודל קריאה נגישות</string>
+    <string name="settings_font_system_sans">System Sans</string>
+    <string name="settings_font_monospace">Monospace</string>
+    <string name="settings_subtitle_font">גופן הכתוביות</string>
+    <string name="settings_animations">אנימציות</string>
+    <string name="settings_animations_description">הפעל או כבה תנועה בממשק — כבוי מרגיש זריז יותר בקופסאות טלוויזיה חלשות</string>
+    <string name="settings_weather_description_root">תג מזג האוויר בפס העליון: הצגה או הסתרה, מיקום מותאם, וצלזיוס / פרנהייט.</string>
+    <string name="settings_playback_group">ניגון</string>
+    <string name="settings_live_preview_description">נגן ערוץ אוטומטית כשאתה ממקד אותו</string>
+    <string name="settings_preview_audio">שמע בתצוגה מקדימה</string>
+    <string name="settings_preview_audio_description">השמע קול בתצוגה המקדימה החיה</string>
+    <string name="settings_preview_on_ok">OK מציג תצוגה מקדימה קודם</string>
+    <string name="settings_preview_on_ok_description">OK מנגן את הערוץ בתצוגה המקדימה, ו-OK שוב פותח אותו במסך מלא</string>
+    <string name="settings_mini_player_root">נגן מוקטן</string>
+    <string name="settings_mini_player_root_description">גודל ומיקום של הנגן המוקטן המעוגן</string>
+    <string name="settings_prefer_sdr_description">כששידור מציע גם תמונה SDR וגם HDR, נגן את ה-SDR: לטלוויזיה שה-HDR שלה נראה דהוי או כהה מדי. שידור עם HDR בלבד נשאר HDR. עובד עם ExoPlayer ו-mpv. חל מהערוץ או הסרט הבא.</string>
+    <string name="settings_pip_on_leave">תמונה בתוך תמונה ביציאה מהאפליקציה</string>
+    <string name="settings_pip_on_leave_description">המשך לנגן את הווידאו בחלון קטן כשתלחץ \'בית\'</string>
+    <string name="settings_auto_frame_rate_films">קצב פריימים אוטומטי לסרטים ולסדרות</string>
+    <string name="settings_auto_frame_rate_films_description">התאם את קצב הרענון של הטלוויזיה לסרט או לפרק (24/25/50/60 fps) במסך מלא, והחזר אותו ביציאה.</string>
+    <string name="settings_auto_frame_rate_live">קצב פריימים אוטומטי בשידור חי</string>
+    <string name="settings_auto_frame_rate_live_description">התאם את קצב הרענון של הטלוויזיה לערוץ (25/50/60 fps) במסך מלא, והחזר אותו ביציאה. כבה אם הטלוויזיה או המקלט מסתנכרנים מחדש ב-HDMI בצורה מפריעה בכל החלפת ערוץ.</string>
+    <string name="settings_afr_pause">השהיה בזמן החלפת מצב התצוגה</string>
+    <string name="settings_afr_pause_description">סרטים בלבד. כשהטלוויזיה צריכה להסתנכרן מחדש למצב תצוגה חדש, הסרט ממתין את משך הזמן הזה כדי שהפתיחה שלו לא תלך לאיבוד בגלל המסך השחור. החלפה חלקה לא מושהית.</string>
+    <string name="settings_afr_resolution">התאמת רזולוציה</string>
+    <string name="settings_afr_resolution_description">סרטים בלבד. כשמצב התצוגה משתנה בגלל סרט, הטלוויזיה עוברת גם לרזולוציה שלו — 1080p לסרט HD בטלוויזיה 4K — ולעולם לא מעל הרזולוציה שאיתה התחילה. כבוי משאיר את הרזולוציה כמו שהיא ונותן לטלוויזיה לבצע המרה למעלה, ובדרך כלל זו התמונה הטובה יותר.</string>
+    <string name="settings_free_frame_timing">תזמון פריימים חופשי</string>
+    <string name="settings_free_frame_timing_description">לתמונות שנראות מקוטעות ב-ExoPlayer אבל חלקות ב-mpv. בדרך כלל ExoPlayer מיישר כל פריים לקצב הרענון שאנדרואיד מדווח למסך. טלוויזיות מסוימות מציגות וידאו בקצב אחר — 50 Hz כשאנדרואיד מדווח 60 Hz — ואז הפריימים נשארים על המסך פרקי זמן לא אחידים, והתנועה מקוטעת. דלוק: ExoPlayer מציג כל פריים בזמן שלו. אם שום דבר לא משתנה, השאר כבוי. בשידור חי זה חל מיד, ובסרטים מהסרט הבא.</string>
+    <string name="settings_auto_frame_rate_warning_suffix">לא מומלץ בטלוויזיה הזו: מתחת לאנדרואיד 12 אי אפשר לשנות את הקצב באופן חלק.</string>
+    <string name="settings_auto_frame_rate_warning_title">לא מומלץ בטלוויזיה הזו</string>
+    <string name="settings_auto_frame_rate_warning_title_mobile">לא מומלץ במכשיר הזה</string>
+    <string name="settings_auto_frame_rate_warning_description">המכשיר הזה מריץ אנדרואיד <xliff:g id="android_version">%1$s</xliff:g>. מתחת לאנדרואיד 12 הטלוויזיה לא יכולה לומר ל-OwnTV לאילו קצבי רענון אפשר לעבור בצורה חלקה, ולכן שינוי הקצב עלול להשאיר את המסך שחור לשנייה או שתיים — לפעמים יותר מפעם אחת במהלך תוכנית.\n\nאנחנו ממליצים להשאיר את \'קצב פריימים אוטומטי\' כבוי כאן. אם הטלוויזיה שלך מחליפה בצורה נקייה, הפעל ותראה: אפשר לשנות בחזרה בכל רגע.</string>
+    <string name="settings_auto_frame_rate_warning_description_mobile">המכשיר הזה מריץ אנדרואיד <xliff:g id="android_version">%1$s</xliff:g>. מתחת לאנדרואיד 12 המכשיר לא יכול לומר ל-OwnTV לאילו קצבי רענון אפשר לעבור בצורה חלקה, ולכן שינוי הקצב עלול להשאיר את המסך שחור לשנייה או שתיים — לפעמים יותר מפעם אחת במהלך תוכנית.\n\nאנחנו ממליצים להשאיר את \'קצב פריימים אוטומטי\' כבוי כאן. אם המסך שלך מחליף בצורה נקייה, הפעל ותראה: אפשר לשנות בחזרה בכל רגע.</string>
+    <string name="settings_auto_frame_rate_keep_off">השאר כבוי</string>
+    <string name="settings_auto_frame_rate_turn_on_anyway">הפעל בכל זאת</string>
+    <string name="settings_surround_sound">צליל היקפי</string>
+    <string name="settings_surround_description_mobile">פענח Dolby/DTS להיקפי (5.1/7.1) עבור מקלט 5.1/7.1 אמיתי שמחובר למכשיר הזה. \'אוטומטי\' מומלץ: הוא חוזר לסטריאו כשהיקפי לא מתנגן. בחר \"סטריאו בלבד\" אם השמע מפגר אחרי התמונה ברמקול המובנה, באוזניות או בסאונדבר סטריאו. אם זה סוטה, כוונן בתפריט השמע של הנגן → סנכרון שמע-וידאו.</string>
+    <string name="settings_audio_passthrough">העברת Dolby ו-DTS כמו שהם</string>
+    <string name="settings_audio_passthrough_description">דלוק: Dolby ו-DTS עוברים ללא פענוח לטלוויזיה, לסאונדבר או למקלט כשהוא אומר שהוא יכול לנגן אותם (ExoPlayer). כבוי: האפליקציה מפענחת אותם, עדיין כהיקפי כשה\'צליל ההיקפי\' מאפשר. mpv תמיד מפענח. לא בשימוש כשמצב לילה או איזון עוצמה דלוקים.</string>
+    <string name="settings_ffmpeg_audio">שמע FFmpeg ל-ExoPlayer</string>
+    <string name="settings_ffmpeg_audio_description">דלוק: ExoPlayer יכול גם לפענח שמע שאין למכשיר מפענח עבורו, כמו DTS, TrueHD או MP2. המפענחים של המכשיר עצמו עדיין באים קודם. כבוי: ExoPlayer משתמש רק במפענחים של המכשיר. mpv תמיד מפענח עם FFmpeg. שינוי מפעיל מחדש את OwnTV.</string>
+    <string name="settings_line_ffmpeg_audio">לשמע שהמכשיר לא יכול לפענח</string>
+    <string name="settings_ffmpeg_audio_restart_message">מפענח השמע משתנה אחרי ש-OwnTV מופעל מחדש.</string>
+    <string name="settings_night_mode">מצב לילה</string>
+    <string name="settings_night_mode_description">מנמיך סצנות רועשות ומגביר דיאלוגים שקטים, לצפייה בעוצמה נמוכה.</string>
+    <string name="settings_volume_leveling">איזון עוצמה</string>
+    <string name="settings_volume_leveling_description">מביא כל ערוץ וסרט לאט לאותה עוצמה, כך שהמעבר לא קופץ בעוצמה.</string>
+    <string name="settings_max_video_quality">איכות וידאו מקסימלית</string>
+    <string name="settings_max_video_quality_description">איכות התמונה הגבוהה ביותר שמתנגנת כשערוץ או סרט מציעים כמה. חוסך רוחב פס ומקל על המפענח.</string>
+    <string name="settings_mobile_data_quality">איכות מקסימלית בנתונים סלולריים</string>
+    <string name="settings_mobile_data_quality_description">בחיבור מדוד, נגן באיכות הזו לכל היותר. כבוי: כמו ב-Wi-Fi.</string>
+    <string name="settings_tunneled_playback">ניגון במינהור (ניסיוני)</string>
+    <string name="settings_tunneled_playback_description">שידור חי ב-ExoPlayer: החומרה של הטלוויזיה עצמה שומרת על תמונה ושמע יחד, עם פחות עבודה למעבד. עובד רק בחלק מהטלוויזיות, ומכבה את עצמו אם ערוץ נכשל איתו. אי אפשר לכוונן סנכרון שמע כל עוד זה דלוק.</string>
+    <string name="settings_tunneled_playback_failed">כובה אחרי שערוץ נכשל איתו במכשיר הזה.</string>
+    <string name="settings_autoplay_next">ניגון אוטומטי של הפרק הבא</string>
+    <string name="settings_autoplay_next_description">כשפרק נגמר, התחל אוטומטית את הבא — והמשך גם לעונה הבאה. גם צפייה חוזרת ממשיכה לתוכנית הבאה.</string>
+    <string name="settings_catchup">צפייה חוזרת</string>
+    <plurals name="settings_catchup_supported">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> ערוץ תומך בצפייה חוזרת · אזור זמן ונגן לניגון מהארכיון</item>
+        <item quantity="two"><xliff:g id="count">%1$d</xliff:g> ערוצים תומכים בצפייה חוזרת · אזור זמן ונגן לניגון מהארכיון</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> ערוצים תומכים בצפייה חוזרת · אזור זמן ונגן לניגון מהארכיון</item>
+    </plurals>
+    <string name="settings_catchup_unavailable">אין ערוצים עם צפייה חוזרת בפלייליסט הזה</string>
+    <string name="settings_device">מכשיר</string>
+    <string name="settings_playback_error_log">יומן שגיאות</string>
+    <string name="settings_playback_speed">מהירות ניגון</string>
+    <string name="settings_player_zoom">זום הנגן</string>
+    <string name="settings_app_group">אפליקציה</string>
+    <string name="settings_app_startup">הפעלת האפליקציה</string>
+    <string name="settings_app_startup_description">מה OwnTV פותח כשהוא עולה</string>
+    <string name="settings_check_updates">בדיקת עדכונים</string>
+    <string name="settings_check_updates_description">קבל את הגרסה האחרונה מ-GitHub Releases</string>
+    <string name="settings_update_startup">בדיקת עדכונים בהפעלה</string>
+    <string name="settings_update_startup_description">חפש גרסה חדשה כשהאפליקציה נפתחת</string>
+    <string name="settings_auto_start_boot">הפעלה אוטומטית בעליית המערכת</string>
+    <string name="settings_auto_start_boot_description">פתח את OwnTV כשהטלוויזיה נדלקת</string>
+    <string name="settings_auto_start_wake">הפעלה אוטומטית בהתעוררות</string>
+    <string name="settings_auto_start_wake_description">פתח את OwnTV כשהטלוויזיה מתעוררת משינה</string>
+    <string name="settings_auto_start_needs_overlay">דורש \"הצגה מעל אפליקציות אחרות\"</string>
+    <string name="settings_about">אודות</string>
+    <string name="settings_live_latency">השהיית שידור חי</string>
+    <string name="settings_no_settings_match">אין הגדרות שמתאימות ל-\"<xliff:g id="query">%1$s</xliff:g>\"</string>
+    <string name="settings_search_empty_hint">הקלד את שם ההגדרה</string>
+    <string name="settings_breadcrumb"><xliff:g id="group">%1$s</xliff:g> › <xliff:g id="title">%2$s</xliff:g></string>
+    <string name="settings_startup_home">מסך הבית</string>
+    <string name="settings_startup_last_channel">הערוץ האחרון</string>
+    <string name="settings_startup_last_channel_guide">הערוץ האחרון · מדריך שידורים</string>
+    <string name="settings_startup_last_channel_live">הערוץ האחרון · שידור חי</string>
+    <string name="settings_startup_favorites">שידור חי · מועדפים</string>
+    <string name="settings_startup_specific_channel">ערוץ מסוים</string>
+    <string name="settings_startup_channel_unavailable">ערוץ הפתיחה לא זמין. נפתח מסך הבית.</string>
+    <string name="settings_all_history">כל ההיסטוריה</string>
+    <string name="settings_choose_history">בחר מה להסיר בפרופיל הזה. פלייליסטים, מועדפים והורדות לא מושפעים.</string>
+    <string name="settings_clear_history_confirm">לנקות את היסטוריית <xliff:g id="scope">%1$s</xliff:g>\?</string>
+    <string name="settings_cannot_undo">אי אפשר לבטל את זה.</string>
+    <string name="settings_no">לא</string>
+    <string name="settings_yes_clear">כן, נקה</string>
+    <string name="settings_presets">פריסטים</string>
+    <string name="settings_hex_code">קוד hex</string>
+    <string name="settings_apply">החל</string>
+    <string name="settings_hex_error">הזן 6 ספרות hex, למשל 52DBC8</string>
+    <string name="settings_color_picker">בורר צבע</string>
+    <string name="settings_use_color">השתמש בצבע הזה</string>
+    <string name="settings_about_version">גרסה <xliff:g id="version">%1$s</xliff:g></string>
+    <string name="settings_join_telegram">הצטרף אלינו ב-Telegram</string>
+    <string name="settings_telegram_qr">קוד QR של קבוצת Telegram</string>
+    <string name="settings_contributions">תרומות, דיווחי באגים וכוכבים יתקבלו בברכה ב-GitHub.</string>
+    <string name="settings_playback_error_description_full">הקריסה האחרונה וכשלי הניגון האחרונים (החדש קודם). צרף את הפרטים האלה כשאתה מדווח על בעיה.</string>
+    <string name="settings_loading">טוען…</string>
+    <string name="settings_no_playback_errors">לא נרשמו שגיאות ניגון.</string>
+    <string name="settings_live">שידור חי</string>
+    <string name="settings_vod">VOD</string>
+    <string name="settings_clear_log">ניקוי יומן</string>
+    <string name="settings_browsing_description_full">מה מוצג בשידור חי, בסרטים ובסדרות כשחוזרים אליהם.</string>
+    <string name="settings_catchup_timezone_description">איך נשלחות חותמות הזמן של הצפייה החוזרת. \'אוטומטי\' משתמש באזור הזמן ששרת הספק שלך מדווח, או של המכשיר שלך אם הוא לא מדווח. אפשר גם לבחור \'מכשיר\', או לקבוע את ההיסט בעצמך.</string>
+    <string name="settings_manual">ידני</string>
+    <string name="settings_theme_dark">כהה</string>
+    <string name="settings_theme_light">בהיר</string>
+    <string name="settings_theme_system">מערכת</string>
+    <string name="settings_accent_teal">ירוק-כחלחל</string>
+    <string name="settings_accent_blue">כחול</string>
+    <string name="settings_accent_violet">סגול</string>
+    <string name="settings_accent_green">ירוק</string>
+    <string name="settings_accent_amber">ענבר</string>
+    <string name="settings_group_profile">פרופיל</string>
+    <string name="settings_group_sources">מקורות ומדריך</string>
+    <string name="settings_group_layout">פריסה</string>
+    <string name="settings_group_content_metadata">תוכן ומטא-דאטה</string>
+    <string name="settings_group_appearance">מראה</string>
+    <string name="settings_group_network">רשת</string>
+    <string name="settings_dns">DNS</string>
+    <string name="settings_group_app">אפליקציה</string>
+    <string name="settings_group_summary_profile">פרופילים ומי יכול לצפות במה</string>
+    <string name="settings_group_summary_sources">פלייליסטים, נתוני מדריך ואזורי הזמן שלהם</string>
+    <string name="settings_group_summary_appearance">ערכת נושא, צבע הדגשה, זכוכית, תנועה וגודל טקסט</string>
+    <string name="settings_group_summary_layout">סרגל צד, פאנלים, רשימות ומסך הבית</string>
+    <string name="settings_group_summary_content_metadata">שמות, תמונות ושירותי כתוביות</string>
+    <string name="settings_vp_section_sound">שמע</string>
+    <string name="settings_vp_cat_player">נגן</string>
+    <string name="settings_vp_cat_picture">תמונה</string>
+    <string name="settings_vp_cat_frame_rate">קצב פריימים</string>
+    <string name="settings_vp_cat_frame_rate_summary">התאם את המסך לווידאו</string>
+    <string name="settings_vp_cat_streaming">הזרמה</string>
+    <string name="settings_vp_cat_live_tuning">כוונון שידור חי</string>
+    <string name="settings_vp_cat_multiview">מסך מפוצל ונגן מוקטן</string>
+    <string name="settings_vp_cat_multiview_summary_mobile">כמה ערוצים חיים בבת אחת</string>
+    <string name="settings_vp_cat_languages">שפות וכתוביות</string>
+    <string name="settings_group_summary_app">שפה, הפעלה, עדכונים ומידע על האפליקציה</string>
+    <string name="settings_group_quick">מהיר</string>
+    <string name="settings_group_summary_quick">המתגים שבהם אתה משתמש הכי הרבה</string>
+    <string name="settings_group_sound_subtitles">שמע וכתוביות</string>
+    <string name="settings_group_watching_recording">צפייה והקלטה</string>
+    <string name="settings_search_guide_logos">לוגואים של ערוצי מדריך</string>
+    <string name="settings_search_keywords_profiles">viewers kids mode pin lock account צופים פרופילים ילדים נעילה חשבון</string>
+    <string name="settings_search_keywords_playlists">m3u xtream source sync add remove מקור פלייליסט סנכרון הוספה הסרה</string>
+    <string name="settings_search_keywords_epg">xmltv guide feed program מדריך פיד תוכניות</string>
+    <string name="settings_search_keywords_logos">channel logo icon xmltv guide picon playlist לוגו ערוץ אייקון</string>
+    <string name="settings_search_keywords_customize">hide unhide rename reorder categories הסתרה הצגה שם שינוי סדר קטגוריות</string>
+    <string name="settings_search_keywords_ch">channel up down skip page list category channel ערוץ למעלה למטה דילוג עמוד רשימה קטגוריה</string>
+    <string name="settings_search_keywords_browsing">remember position scroll category last item live movies series reset top זכירת מיקום גלילה קטגוריה אחרון פריט איפוס</string>
+    <string name="settings_search_keywords_home">rows hero reorder filter שורות תצוגה מקדימה סדר סינון</string>
+    <string name="settings_search_keywords_metadata">posters plots cast ratings פוסטרים תקצירים שחקנים דירוגים</string>
+    <string name="settings_search_keywords_theme">light dark system בהיר כהה מערכת</string>
+    <string name="settings_search_keywords_glass">glass transparency blur frost translucent background wallpaper זכוכית שקיפות טשטוש רקע</string>
+    <string name="settings_search_keywords_accent">tint palette hex preset גוון פלטה פריסט</string>
+    <string name="settings_search_keywords_focus">focus ring border selection cursor outline פוקוס טבעת מסגרת בחירה</string>
+    <string name="settings_search_keywords_zoom">scale interface size קנה מידה ממשק גודל</string>
+    <string name="settings_search_keywords_animation">motion snappier performance תנועה אנימציה ביצועים</string>
+    <string name="settings_search_keywords_weather">top bar chip location celsius fahrenheit פס עליון מיקום צלזיוס פרנהייט</string>
+    <string name="settings_search_keywords_live_preview">auto play focus channel ניגון אוטומטי מיקוד ערוץ</string>
+    <string name="settings_search_keywords_sound">sound live preview שמע תצוגה מקדימה</string>
+    <string name="settings_search_keywords_audio">volume loud quiet lip sync delay audio track language עוצמה סנכרון שפתיים עיכוב רצועת שמע שפה</string>
+    <string name="settings_search_keywords_channel_numbers">channel number direct tune type digits keypad numeric zap lcn ערוץ מספר כוונון ישיר ספרות</string>
+    <string name="settings_search_keywords_mini">docked pip miniplayer size position scale percent corner move נגן מוקטן גודל מיקום פינה</string>
+    <string name="settings_search_keywords_prefer_sdr">hdr sdr standard dynamic range washed out dark picture דהוי כהה תמונה</string>
+    <string name="settings_search_keywords_afr">afr refresh rate hz judder 24fps 25fps 50hz 60hz display mode match קצב רענון מצב תצוגה</string>
+    <string name="settings_search_keywords_surround">dolby dts 5.1 7.1 receiver audio מקלט</string>
+    <string name="settings_search_keywords_autoplay">autoplay series season ניגון אוטומטי סדרה עונה</string>
+    <string name="settings_search_keywords_catchup">archive timezone offset catchup external player vlc mx ארכיון אזור זמן היסט צפייה חוזרת נגן חיצוני</string>
+    <string name="settings_search_keywords_video">decoder subtitles sync מפענח כתוביות סנכרון</string>
+    <string name="settings_search_keywords_recording">record recording recordings dvr timer schedule series save live הקלטה הקלטות תזמון סדרה שמירה</string>
+    <string name="settings_search_keywords_subtitle_appearance">subtitle size color colour position transparency background opacity כתוביות גודל צבע מיקום שקיפות רקע</string>
+    <string name="settings_search_keywords_latency">live buffer latency delay low latency seconds close to live edge חוצץ השהיה שידור חי</string>
+    <string name="settings_search_keywords_proxy">http traffic route פרוקסי תעבורה</string>
+    <string name="settings_search_keywords_dns">domain lookup resolver doh dns-over-https דומיין</string>
+    <string name="settings_search_keywords_startup">launch open landing הפעלה פתיחה</string>
+    <string name="settings_search_keywords_updates">github release version גרסה עדכון</string>
+    <string name="settings_search_keywords_update_auto">auto update new version עדכון אוטומטי גרסה חדשה</string>
+    <string name="settings_search_keywords_auto_start">boot power on wake sleep standby launch automatically הפעלה אוטומטית הדלקה שינה</string>
+    <string name="settings_language_default">ברירת מחדל (אנגלית)</string>
+    <string name="settings_language_device">שפת המכשיר</string>
+    <string name="settings_language_arabic">ערבית</string>
+    <string name="settings_language_bulgarian">בולגרית</string>
+    <string name="settings_language_chinese">סינית</string>
+    <string name="settings_language_croatian">קרואטית</string>
+    <string name="settings_language_czech">צ\'כית</string>
+    <string name="settings_language_danish">דנית</string>
+    <string name="settings_language_dutch">הולנדית</string>
+    <string name="settings_language_english">אנגלית</string>
+    <string name="settings_language_estonian">אסטונית</string>
+    <string name="settings_language_finnish">פינית</string>
+    <string name="settings_language_french">צרפתית</string>
+    <string name="settings_language_german">גרמנית</string>
+    <string name="settings_language_greek">יוונית</string>
+    <string name="settings_language_hebrew">עברית</string>
+    <string name="settings_language_hindi">הינדי</string>
+    <string name="settings_language_hungarian">הונגרית</string>
+    <string name="settings_language_indonesian">אינדונזית</string>
+    <string name="settings_language_italian">איטלקית</string>
+    <string name="settings_language_japanese">יפנית</string>
+    <string name="settings_language_korean">קוריאנית</string>
+    <string name="settings_language_latvian">לטבית</string>
+    <string name="settings_language_lithuanian">ליטאית</string>
+    <string name="settings_language_malay">מלאית</string>
+    <string name="settings_language_norwegian">נורווגית</string>
+    <string name="settings_language_persian">פרסית</string>
+    <string name="settings_language_polish">פולנית</string>
+    <string name="settings_language_portuguese_brazil">פורטוגזית (ברזיל)</string>
+    <string name="settings_language_portuguese_portugal">פורטוגזית (פורטוגל)</string>
+    <string name="settings_language_romanian">רומנית</string>
+    <string name="settings_language_russian">רוסית</string>
+    <string name="settings_language_serbian">סרבית</string>
+    <string name="settings_language_slovak">סלובקית</string>
+    <string name="settings_language_slovenian">סלובנית</string>
+    <string name="settings_language_spanish">ספרדית</string>
+    <string name="settings_language_spanish_latam">ספרדית (אמריקה הלטינית)</string>
+    <string name="settings_language_swedish">שוודית</string>
+    <string name="settings_language_thai">תאית</string>
+    <string name="settings_language_turkish">טורקית</string>
+    <string name="settings_language_original">שפת המקור</string>
+    <string name="settings_language_ukrainian">אוקראינית</string>
+    <string name="settings_language_vietnamese">וייטנאמית</string>
+    <string name="settings_hardware_decoding">פענוח חומרה</string>
+    <string name="settings_hardware_decoding_description">השתמש במפענח החומרה של הטלוויזיה. כבה אם חלק מהשידורים מקרטעים או מציגים עיוותים.</string>
+    <string name="settings_software_decode_above_1080p">פענוח תוכנה מעל 1080p</string>
+    <string name="settings_software_decode_above_1080p_description">מנגן 4K ווידאו אחר מעל 1080p בפענוח תוכנה כשמפענח החומרה של הטלוויזיה כבוי או נכשל. דורש מעבד מהיר: ברוב הטלוויזיות זה מקרטע.</string>
+    <string name="settings_movies_series_player">נגן לסרטים ולסדרות</string>
+    <string name="settings_live_tv_player">נגן לשידור חי</string>
+    <string name="settings_engine_order"><xliff:g id="first">%1$s</xliff:g>, ואז <xliff:g id="second">%2$s</xliff:g></string>
+    <string name="settings_engine_only"><xliff:g id="engine">%1$s</xliff:g> בלבד</string>
+    <string name="settings_engine_default"><xliff:g id="option">%1$s</xliff:g> (ברירת מחדל)</string>
+    <string name="settings_reset_player_choices">איפוס בחירות נגן שמורות</string>
+    <string name="settings_external_player">נגן חיצוני</string>
+    <string name="settings_default_zoom">זום ברירת מחדל</string>
+    <string name="settings_default_zoom_description">יחס תמונה וזום שמוחלים כשהניגון מתחיל.</string>
+    <string name="settings_default_volume">עוצמת שמע ברירת מחדל</string>
+    <string name="settings_default_volume_description">עוצמת השמע שמוחלת כשהניגון מתחיל. מעל 100%% שידורים שקטים מוגברים.</string>
+    <string name="settings_reset_saved_zoom">איפוס זום שמור</string>
+    <string name="settings_reset_saved_zoom_description">שינוי זום בנגן נשמר לערוץ, לסרט או לפרק הזה. איפוס מחזיר את הכול לזום ברירת המחדל.</string>
+    <string name="settings_reset_saved_zoom_confirm">לאפס את הזום השמור?</string>
+    <string name="settings_reset_saved_zoom_confirm_description">כל ערוץ, סרט ופרק חוזרים לזום ברירת המחדל. עוצמות שמע שמורות נשמרות. אפשר תמיד לקבוע זום פרטני מחדש מהנגן.</string>
+    <string name="settings_reset_saved_volume">איפוס עוצמת שמע שמורה</string>
+    <string name="settings_reset_saved_volume_description">שינוי עוצמה בנגן נשמר לערוץ, לסרט או לפרק הזה. איפוס מחזיר את הכול לעוצמת ברירת המחדל.</string>
+    <string name="settings_reset_saved_volume_confirm">לאפס את עוצמת השמע השמורה?</string>
+    <string name="settings_reset_saved_volume_confirm_description">כל ערוץ, סרט ופרק חוזרים לעוצמת ברירת המחדל. הגדרות זום שמורות נשמרות. אפשר תמיד לקבוע עוצמה פרטנית מחדש מהנגן.</string>
+    <string name="settings_reset_saved_audio_delay">איפוס סנכרון שמע שמור</string>
+    <string name="settings_reset_saved_audio_delay_description">משותף לכל הפרופילים. בחירה ב\'זכור את העיכוב הזה\' בנגן שומרת את סנכרון השמע לערוץ, לסרט או לפרק הזה. איפוס מחזיר את הכול להגדרה שלמעלה.</string>
+    <string name="settings_reset_saved_audio_delay_confirm">לאפס את סנכרון השמע השמור?</string>
+    <string name="settings_reset_saved_audio_delay_confirm_description">משותף לכל הפרופילים. כל ערוץ, סרט ופרק חוזרים לסנכרון השמע שלמעלה. הגדרות זום ועוצמה שמורות נשמרות. אפשר תמיד לקבוע סנכרון פרטני מחדש מהנגן.</string>
+    <string name="settings_reset_saved_tracks">איפוס בחירות רצועות שמורות</string>
+    <string name="settings_reset_saved_tracks_description">בחירת רצועת שמע או כתוביות בנגן שומרת את השפה הזו לערוץ, לסרט או לכל הסדרה. גם כיבוי כתוביות נשמר. איפוס מחזיר את הכול לשפות המועדפות.</string>
+    <string name="settings_reset_saved_tracks_confirm">לאפס את בחירות הרצועות השמורות?</string>
+    <string name="settings_reset_saved_tracks_confirm_description">כל ערוץ, סרט וסדרה חוזרים לשפות השמע והכתוביות המועדפות, גם במקומות שבהם כיבית כתוביות. הגדרות זום, עוצמה וסנכרון שמע שמורות נשמרות.</string>
+    <string name="settings_seek_step">גודל דילוג</string>
+    <string name="settings_seek_step_description">כמה אחורה וקדימה מדלגים בסרט או בפרק.</string>
+    <string name="settings_vod_buffer">חוצץ לסרטים</string>
+    <string name="settings_vod_buffer_description">כמה קדימה נטענים סרטים, פרקים וצפייה חוזרת. \'אוטומטי\' משתמש במה שמתאים למכשיר הזה. חוצץ ארוך יותר מתמודד טוב יותר עם חיבור גרוע; הזיכרון של המכשיר הזה עדיין קובע את הגבול, ולכן סרט בקצב סיביות גבוה עשוי להחזיק פחות ממה שנבחר. חל מהסרט או הפרק הבא.</string>
+    <string name="settings_vod_network_timeout">פסק זמן רשת</string>
+    <string name="settings_vod_network_timeout_description">כמה זמן סרטים, פרקים וצפייה חוזרת ממתינים לשרת שלא מגיב לפני שהחיבור נחשב לאבוד. \'אוטומטי\' שומר על ההמתנה של כל נגן: 60 שניות ב-mpv, 20 ב-ExoPlayer. חל מהסרט או הפרק הבא.</string>
+    <string name="settings_vod_reconnects">ניסיונות התחברות מחדש</string>
+    <string name="settings_vod_reconnects_description">כמה פעמים סרט או פרק שאיבד את החיבור נפתח מחדש במקום שבו עצר לפני שמוצגת שגיאה. דקה של ניגון רציף מחזירה את הניסיונות.</string>
+    <string name="settings_vod_network_auto">אוטומטי</string>
+    <string name="settings_live_rewind_step">גודל דילוג אחורה בשידור חי</string>
+    <string name="settings_live_rewind_step_description">כמה אחורה וקדימה זזים בערוץ חי: בארכיון הצפייה החוזרת שלו, או בעותק שנשמר על ידי \'השהיה וחזרה אחורה בשידור חי\'.</string>
+    <string name="settings_resume_playback">המשך ניגון</string>
+    <string name="settings_resume_playback_description">מה לעשות כשלסרט או לפרק יש נקודת המשך שמורה.</string>
+    <string name="settings_subtitle_appearance">מראה הכתוביות</string>
+    <string name="settings_subtitle_appearance_description">גודל, צבע טקסט, מיקום על המסך ושקיפות הרקע. כשהוא כבוי, הכתוביות שומרות על המראה המקורי שלהן — כולל העיצוב שתחנות השידור מטמיעות בכתוביות של שידור חי.</string>
+    <string name="settings_subtitle_size">גודל כתוביות</string>
+    <string name="settings_subtitle_size_description">שנה את קנה המידה של טקסט הכתוביות.</string>
+    <string name="settings_preferred_subtitle_language">שפת כתוביות מועדפת</string>
+    <string name="settings_preferred_language_description">בחר אוטומטית את רצועת הכתוביות הזו כשהיא זמינה.</string>
+    <string name="settings_preferred_audio_language_description">מנגן את רצועת השמע הזו כשהשידור כולל אותה. \'שפת המקור\' מנגן סרטים וסדרות בשפה שבה נוצרו.</string>
+    <string name="settings_open_subtitles">OpenSubtitles</string>
+    <string name="settings_open_subtitles_connected">מחובר</string>
+    <string name="settings_open_subtitles_reset_in">בעוד <xliff:g id="hours">%1$d</xliff:g>h <xliff:g id="minutes">%2$d</xliff:g>m</string>
+    <string name="settings_open_subtitles_description">התחבר כדי לחפש ולהוריד כתוביות, ולנהל כתוביות שהורדו. לפי פרופיל; נדרש חשבון חינמי ב-opensubtitles.com.</string>
+    <string name="settings_preferred_audio_language">שפת שמע מועדפת</string>
+    <string name="settings_audio_sync">סנכרון שמע</string>
+    <string name="settings_audio_sync_description">הזז את השמע מוקדם או מאוחר יותר כדי להתאים לווידאו. עובד עם שני הנגנים (mpv ו-ExoPlayer).</string>
+    <string name="settings_output_audio_delay">עיכוב ליציאה הזו</string>
+    <string name="settings_output_audio_delay_description">מתווסף על \"סנכרון שמע\" ונשמר בנפרד לכל יציאה — HDMI, סאונדבר ב-HDMI ARC, Bluetooth, הרמקולים המובנים, אוזניות. קבע אותו בזמן שאתה מאזין ביציאה שאליה הוא מיועד.</string>
+    <string name="settings_audio_output_speaker">רמקולים מובנים</string>
+    <string name="settings_audio_output_other">אוזניות או USB</string>
+    <string name="settings_live_tv">שידור חי</string>
+    <string name="settings_live_latency_description">כמה קרוב לשידור החי לנגן. נמוך יותר אומר קרוב יותר לחי אבל חוצץ קטן יותר, ולכן שידורים חלשים עלולים לקרטע או להתחבר מחדש יותר. חל מיד, גם לערוץ שמתנגן עכשיו; הערך של הפלייליסט עצמו חל מהערוץ הבא שתפתח.</string>
+    <string name="settings_live_latency_bitrate_note">בערוץ בקצב סיביות גבוה מאוד — במיוחד 4K — החוצץ עשוי להחזיק פחות זמן ממה שביקשת, כי יש גבול לכמה וידאו אפשר לשמור בזיכרון בבת אחת.</string>
+    <string name="settings_channel_numbers">מספרי ערוצים</string>
+    <string name="settings_channel_numbers_description">הצג את מספר הערוץ של הספק ליד השם ברשימת שידור חי, בשכבת רשימת הערוצים ובנגן. כבוי רק מסתיר את המספרים; הקלדה בשלט עדיין עובדת.</string>
+    <string name="settings_live_left_right_rewinds">שמאלה וימינה מחזירים אחורה בשידור חי</string>
+    <string name="settings_live_left_right_rewinds_description">כשהפקדים מוסתרים, שמאלה וימינה מחזירים אחורה ועוברים קדימה בערוצים שאפשר לחזור בהם אחורה (צפייה חוזרת, או עותק שנשמר על ידי \'השהיה וחזרה אחורה בשידור חי\'), במקום לפתוח את רשימת הערוצים וההיסטוריה.</string>
+    <string name="settings_timeshift">השהיה וחזרה אחורה בשידור חי</string>
+    <string name="settings_timeshift_description">ערוצים בלי צפייה חוזרת נשמרים במכשיר הזה בזמן שאתה צופה בהם במסך מלא, כדי שתוכל להשהות ולחזור אחורה. כותב לאחסון כל הזמן; לפחות 1 GB נשאר תמיד פנוי.</string>
+    <string name="settings_timeshift_window">אורך החזרה אחורה</string>
+    <string name="settings_timeshift_window_description">כמה אחורה אפשר לחזור בערוץ בלי צפייה חוזרת.</string>
+    <string name="settings_timeshift_resume">המשך של ערוץ שמור</string>
+    <string name="settings_timeshift_resume_description">מה קורה כשאתה חוזר לערוץ שנשמר בזמן שלא היית.</string>
+    <string name="settings_diagnostics">אבחון</string>
+    <string name="settings_measured_stats">נתוני שידור מדודים</string>
+    <string name="settings_measured_stats_description">הצג fps, קצב סיביות ופריימים שנשמטו בזמן אמת בשכבת מידע השידור (נמדד כל עוד השכבה פתוחה, לשידורים שלא מצהירים על הערכים האלה). כבה רק אם טלוויזיה חלשה מקרטעת — זה אף פעם לא משפיע על הווידאו עצמו, רק על מספרי האבחון.</string>
+    <string name="settings_none_auto">אין / אוטומטי</string>
+    <string name="settings_view_grid">רשת</string>
+    <string name="settings_view_list">רשימה</string>
+    <string name="settings_subtitle_small">קטן</string>
+    <string name="settings_subtitle_normal">רגיל</string>
+    <string name="settings_subtitle_large">גדול</string>
+    <string name="settings_subtitle_extra_large">גדול מאוד</string>
+    <string name="settings_live_latency_low">השהיה נמוכה</string>
+    <string name="settings_live_latency_balanced">מאוזן</string>
+    <string name="settings_live_latency_stable">יציב</string>
+    <string name="settings_live_latency_custom">מותאם</string>
+    <string name="settings_low_latency_warning">⚠️ השהיה נמוכה</string>
+    <string name="settings_low_latency_warning_description">ניגון קרוב יותר לשידור החי משאיר חוצץ קטן יותר. בחיבורים איטיים או בשידורים לא יציבים זה יכול לגרום ליותר טעינה, קרטוע או התחברות מחדש.\n\nבחר \'מאוזן\' אם ערוץ הופך לא אמין.</string>
+    <string name="settings_low_latency_understand">אני מבין</string>
+    <string name="settings_custom_live_buffer">חוצץ חי מותאם</string>
+    <string name="settings_live_buffer_seconds"><xliff:g id="seconds">%1$d</xliff:g>s</string>
+    <string name="settings_audio_delay"><xliff:g id="delay">%1$d</xliff:g> ms</string>
+    <string name="settings_external_player_description">בחר אילו מדורים נפתחים באפליקציה חיצונית.</string>
+    <string name="settings_audio_delay_value"><xliff:g id="delay">%1$d</xliff:g> ms</string>
+    <string name="settings_movies_player_description">ל-mpv (מומלץ) התמיכה הרחבה ביותר בפורמטים — שמע DTS/TrueHD, קבצים לא שגרתיים. ExoPlayer מנגן חלק מהשידורים ש-mpv לא מצליח בטלוויזיות מסוימות, אבל לשמע DTS/TrueHD הוא עשוי להזדקק ל\'שמע FFmpeg ל-ExoPlayer\' דלוק, או למקלט שמפענח אותו. האפשרויות המשולבות מנסות את הנגן האחר אוטומטית כשהראשון נכשל; אפשרויות הנגן הבודד לא עושות זאת אף פעם, וזה חוסך כמה שניות של מסך שחור אם הנגן השני לא עובד בטלוויזיה שלך. חל מהסרט או הפרק הבא.</string>
+    <string name="settings_movies_player_description_mobile">ל-mpv (מומלץ) התמיכה הרחבה ביותר בפורמטים — שמע DTS/TrueHD, קבצים לא שגרתיים. ExoPlayer מנגן חלק מהשידורים ש-mpv לא מצליח במכשירים מסוימים, אבל לשמע DTS/TrueHD הוא עשוי להזדקק ל\'שמע FFmpeg ל-ExoPlayer\' דלוק, או למקלט שמפענח אותו. האפשרויות המשולבות מנסות את הנגן האחר אוטומטית כשהראשון נכשל; אפשרויות הנגן הבודד לא עושות זאת אף פעם, וזה חוסך כמה שניות של מסך שחור אם הנגן השני לא עובד במכשיר שלך. חל מהסרט או הפרק הבא.</string>
+    <string name="settings_live_player_description">ExoPlayer (מומלץ) פותח ערוצים הרבה יותר מהר. mpv מנגן ערוצים ש-ExoPlayer לא מצליח, כולל כאלה עם שמע לא שגרתי. שניהם מציגים כתוביות חיות; כתוביות CC ב-mpv בדרך כלל רק עד 1080p. האפשרויות המשולבות מנסות את הנגן האחר אוטומטית כשהראשון נכשל; אפשרויות הנגן הבודד לא עושות זאת אף פעם, וזה חוסך כמה שניות של מסך שחור אם הנגן השני לא עובד בטלוויזיה שלך. ערוץ שאתה מחליף ידנית בנגן שומר על הבחירה שלך בכל מקרה. חל מהערוץ הבא שתפתח.</string>
+    <string name="settings_reset_player_choices_description">החלפת סרט או פרק בודד בין mpv ל-ExoPlayer בנגן שומרת את הבחירה לפעם הבאה. איפוס מחזיר את הכול להגדרה שלמעלה. בחירות שמורות לערוצים חיים נשמרות.</string>
+    <string name="settings_reset_player_choices_none">לא נשמרו</string>
+    <plurals name="settings_reset_player_choices_count">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> שמורה</item>
+        <item quantity="two"><xliff:g id="count">%1$d</xliff:g> שמורות</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> שמורות</item>
+    </plurals>
+    <string name="settings_reset_player_choices_confirm">לאפס את בחירות הנגן השמורות?</string>
+    <string name="settings_reset_player_choices_confirm_description">כל סרט ופרק חוזרים להגדרת \'נגן לסרטים ולסדרות\'. אפשר תמיד להחליף אחד בודד שוב מהנגן.</string>
+    <string name="settings_reset_live_player_choices">איפוס בחירות נגן שמורות לשידור חי</string>
+    <string name="settings_reset_live_player_choices_description">החלפת ערוץ בין ExoPlayer ל-mpv בנגן שומרת את הבחירה לערוץ. איפוס מחזיר כל ערוץ להגדרת \'נגן לשידור חי\'. בחירות שמורות לסרטים ולפרקים נשמרות.</string>
+    <string name="settings_reset_live_player_choices_confirm">לאפס את בחירות נגן השידור החי השמורות?</string>
+    <string name="settings_reset_live_player_choices_confirm_description">כל ערוץ חוזר להגדרת \'נגן לשידור חי\'. אפשר תמיד להחליף אחד בודד שוב מהנגן.</string>
+    <string name="settings_external_player_row_description">פתח שידורים באפליקציה חיצונית (VLC, MX Player) במקום בנגן המובנה, לפי מדור. שימושי לשידורים שהאפליקציה הזו לא מצליחה לפענח, או אם אתה מעדיף נגן אחר. נקודת ההמשך ו\'הקודם/הבא\' לא זמינים בניגון חיצוני; שידורים שדורשים User-Agent או Referer מותאם עלולים לא לנגן.</string>
+    <string name="settings_resume_always">תמיד המשך</string>
+    <string name="settings_resume_ask">שאל אם להמשיך</string>
+    <string name="settings_resume_never">אף פעם לא להמשיך</string>
+    <string name="settings_delete_subtitles">מחיקת כתוביות</string>
+    <string name="settings_delete_all">מחק הכול</string>
+    <string name="settings_movies">סרטים</string>
+    <string name="settings_series">סדרות</string>
+    <string name="settings_no_downloaded_subtitles">אין כתוביות <xliff:g id="section">%1$s</xliff:g> שהורדו.</string>
+    <string name="settings_delete_subtitle">מחיקת כתובית</string>
+    <string name="settings_delete_subtitle_message">למחוק את כתובית ה-<xliff:g id="name">%1$s</xliff:g> של \"<xliff:g id="title">%2$s</xliff:g>\"? אפשר להוריד אותה שוב מאוחר יותר.</string>
+    <string name="settings_delete_all_subtitles">מחק את כל הכתוביות</string>
+    <string name="settings_delete_all_movies">מחק את כל הסרטים</string>
+    <string name="settings_delete_all_series">מחק את כל הסדרות</string>
+    <string name="settings_section_count"><xliff:g id="section">%1$s</xliff:g> (<xliff:g id="count">%2$d</xliff:g>)</string>
+    <string name="settings_sync_guide_question">לסנכרן את מדריך השידורים עכשיו?</string>
+    <string name="settings_sync_guide_description">הורד את מדריך התוכניות (EPG) עבור \"<xliff:g id="source">%1$s</xliff:g>\". אפשר גם לעשות את זה אחר כך בהגדרות → מקורות ומדריך → מקורות EPG.</string>
+    <string name="settings_not_now">לא עכשיו</string>
+    <string name="settings_sync_now">סנכרן עכשיו</string>
+    <string name="settings_syncing_guide">מסנכרן את מדריך השידורים…</string>
+    <string name="settings_connecting">מתחבר…</string>
+    <string name="settings_run_background">המשך ברקע</string>
+    <string name="settings_guide_synced">מדריך השידורים סונכרן</string>
+    <string name="settings_guide_sync_failed">סנכרון מדריך השידורים נכשל</string>
+    <string name="settings_restore_remote_title">שחזור ממכשיר אחר</string>
+    <string name="settings_restore_remote_description">בכל מכשיר עם דפדפן באותה רשת Wi-Fi — טלפון, מחשב או טלוויזיה אחרת — סרוק את קוד ה-QR (או פתח את הכתובת), הזן את ה-PIN הזה, בחר את קובץ הגיבוי של OwnTV ושלח אותו. אחר כך תבחר כאן מה לשחזר.</string>
+    <string name="settings_try_again">נסה שוב</string>
+    <string name="settings_new_pin">התחל מחדש עם PIN חדש</string>
+    <string name="settings_download_remote_title">הורדה במכשיר אחר</string>
+    <string name="settings_download_remote_description">בכל מכשיר עם דפדפן באותה רשת Wi-Fi — טלפון, מחשב או טלוויזיה אחרת — סרוק את קוד ה-QR (או פתח את הכתובת), הזן את ה-PIN הזה, והורד את קובץ הגיבוי שלך כדי לשמור אותו.</string>
+    <string name="settings_preparing_backup">מכין גיבוי…</string>
+    <string name="settings_ui_zoom_range">שנה את קנה המידה של כל הממשק (<xliff:g id="min">%1$d</xliff:g>%%–<xliff:g id="max">%2$d</xliff:g>%%).</string>
+    <string name="settings_low_zoom_warning_title">⚠️ אזהרת זום נמוך</string>
+    <string name="settings_low_zoom_warning">זום של <xliff:g id="zoom">%1$d</xliff:g>%% מציג הרבה יותר פריטים על המסך בבת אחת. במכשירים עם זיכרון מוגבל (למשל סטיקים של 2 GB) האפליקציה עלולה להיות לא יציבה או לקרוס, במיוחד עם פלייליסטים גדולים ונתוני EPG.</string>
+    <string name="settings_low_zoom_warning_mobile">זום של <xliff:g id="zoom">%1$d</xliff:g>%% מציג הרבה יותר פריטים על המסך בבת אחת. במכשירים עם זיכרון מוגבל האפליקציה עלולה להיות לא יציבה או לקרוס, במיוחד עם פלייליסטים גדולים ונתוני EPG.\n\nבחר \'ביטול\' כדי להישאר ב-<xliff:g id="safe_zoom">%2$d</xliff:g>%%.</string>
+    <string name="settings_low_zoom_accept">אני מבין ומקבל את הסיכון</string>
+    <string name="settings_surface_transparency"><xliff:g id="percent">%1$d</xliff:g>%%</string>
+    <string name="settings_catchup_timezone_automatic">אוטומטי</string>
+    <string name="settings_catchup_timezone_device">מכשיר</string>
+    <string name="settings_catchup_player_ask">שאל בכל פעם</string>
+    <string name="settings_catchup_player_internal">נגן OwnTV</string>
+    <string name="settings_catchup_player_external">נגן חיצוני</string>
+    <string name="settings_download_folder_title">בחירת תיקיית ההורדות</string>
+    <string name="settings_pick_background_title">בחירת תמונת רקע</string>
+    <string name="settings_theme_dialog">ערכת נושא</string>
+    <string name="settings_app_startup_dialog">הפעלת האפליקציה</string>
+    <string name="settings_animations_dialog">אנימציות</string>
+    <string name="settings_close">סגירה</string>
+    <string name="settings_done">סיום</string>
+    <string name="settings_reset">איפוס</string>
+    <string name="settings_device_details"><xliff:g id="model">%1$s</xliff:g> · <xliff:g id="android">%2$s</xliff:g></string>
+    <string name="settings_history_live">שידור חי</string>
+    <string name="settings_history_movies">סרטים</string>
+    <string name="settings_history_series">סדרות</string>
+    <string name="settings_history_all">הכול</string>
+    <string name="settings_browsing_last_category">זכור קטגוריה אחרונה</string>
+    <string name="settings_browsing_last_category_description">פתח את המדור בקטגוריה שבה עזבת, לא ב\'הכול\'.</string>
+    <string name="settings_guide_follows_live">מדריך השידורים עוקב אחרי שידור חי</string>
+    <string name="settings_guide_follows_live_description">פתח את מדריך השידורים בקטגוריה של שידור חי.</string>
+    <string name="settings_help_guide_follows_live">דלוק: מדריך השידורים נפתח בקטגוריה ששידור חי זוכר, וקטגוריה שתבחר במדריך השידורים הופכת גם לשל שידור חי. כבוי: מדריך השידורים שומר קטגוריה משלו.</string>
+    <string name="settings_browsing_last_item">זכור פריט אחרון</string>
+    <string name="settings_browsing_last_item_description">כל קטגוריה שומרת את מיקום הגלילה שלה במקום להתחיל מההתחלה. שידור חי גם מחזיר את הערוץ האחרון שהיה בפוקוס.</string>
+    <string name="settings_browsing_live_categories">קטגוריות בשידור חי</string>
+    <string name="settings_browsing_live_categories_description">מוצג בשידור חי, במדריך, בנגן ובמסך המפוצל. כש\'כל הערוצים\' כבוי, שידור חי נפתח בקטגוריה הראשונה שלך, או במועדפים אם אין לך.</string>
+    <string name="settings_catchup_player">נגן לצפייה חוזרת</string>
+    <string name="settings_customize_title">התאמה אישית של קטגוריות ופריטים</string>
+    <string name="settings_customize_pin_locked">המסך הזה נעול ב-PIN.</string>
+    <string name="settings_customize_wrong_pin">PIN שגוי — נסה שוב</string>
+    <string name="settings_customize_enter_pin">הזן PIN</string>
+    <string name="settings_customize_set_pin">🔒 קביעת PIN לנעילת קטגוריות</string>
+    <string name="settings_customize_change_pin">🔒 שינוי PIN לנעילת קטגוריות</string>
+    <string name="settings_customize_remove_pin">הסרת PIN לנעילת קטגוריות</string>
+    <string name="settings_customize_remove_lock">הסרת נעילה</string>
+    <string name="settings_lock">נעילת הגדרות</string>
+    <string name="settings_lock_description">הגדרות, גיבוי ושחזור וסנכרון מקומי מבקשים PIN משלהם. כל פרופיל קובע את שלו.</string>
+    <string name="settings_line_settings_lock">PIN משל עצמו להגדרות</string>
+    <string name="settings_help_settings_lock">PIN לפרופיל הזה שהגדרות, גיבוי ושחזור וסנכרון מקומי מבקשים לפני שהם נפתחים. הוא לא ה-PIN של הפרופיל ולא ה-PIN של נעילת הקטגוריות: לכל נעילה יש PIN משלה, ואף אחד מהם לא פותח אחר. \'שינוי PIN\' ו\'כיבוי\' מבקשים את ה-PIN הנוכחי של ההגדרות.</string>
+    <string name="settings_lock_menus">גם לנעול שינויים בתפריטי לחיצה ארוכה</string>
+    <string name="settings_lock_menus_description">הסתרה, העברה, שינוי שם, נעילת קטגוריה והסרה מההיסטוריה מבקשים גם את PIN ההגדרות. מועדפים וניגון לא.</string>
+    <string name="settings_line_settings_lock_menus">שינויים בלחיצה ארוכה מבקשים את PIN ההגדרות</string>
+    <string name="settings_help_settings_lock_menus">כשזה דלוק, השינויים בלחיצה ארוכה (הסתרה, העברה, שינוי שם, נעילת קטגוריה והסרה מההיסטוריה) מבקשים קודם את PIN ההגדרות. PIN נכון אחד פותח אותם עד שתצא מהאפליקציה או תחליף פרופיל. הוספה למועדפים וניגון לא מבקשים אף פעם.</string>
+    <string name="settings_lock_change_pin">שינוי PIN</string>
+    <string name="settings_lock_turn_off">כיבוי</string>
+    <string name="settings_search_keywords_settings_lock">lock pin password parental settings נעילה סיסמה בקרת הורים הגדרות</string>
+    <string name="settings_customize_description">הסתר והצג ערוצים, סרטים וסדרות, ושנה שמות או סדר של קטגוריות בפרופיל הזה. נשמר גם אחרי סנכרון מחדש.</string>
+    <string name="settings_customize_new_category_behavior">התנהגות קטגוריה חדשה</string>
+    <string name="settings_customize_hide">הסתר</string>
+    <string name="settings_customize_show">הצג</string>
+    <string name="settings_customize_behavior_hide">הסתר</string>
+    <string name="settings_customize_behavior_show">הצג</string>
+    <string name="settings_customize_hidden_channels">ערוצים מוסתרים</string>
+    <string name="settings_customize_hidden_movies">סרטים מוסתרים</string>
+    <string name="settings_customize_hidden_series">סדרות מוסתרות</string>
+    <string name="settings_customize_unhide_description">הצג מחדש כדי להחזיר פריט לרשימות.</string>
+    <string name="settings_customize_categories">קטגוריות</string>
+    <string name="settings_customize_empty">אין עדיין קטגוריות במדור הזה — הוסף קודם מקור.</string>
+    <string name="settings_customize_range_hide_start">בחירת טווח החלה. לחץ \'הצג/הסתר\' על פריט הסיום כדי לבחור את הטווח.</string>
+    <string name="settings_customize_range_rename_start">שינוי שם לטווח החל. לחץ \'שינוי שם\' על פריט הסיום כדי לבחור את הטווח.</string>
+    <string name="settings_customize_range_move_start">העברת טווח החלה. לחץ ⤒ ↑ ↓ ⤓ על פריט הסיום כדי להעביר את כל הטווח.</string>
+    <string name="settings_customize_span_hide">בחר טווח להסתרה או להצגה</string>
+    <string name="settings_customize_span_move">בחר טווח להעברה</string>
+    <string name="settings_customize_move_top">העבר לראש</string>
+    <string name="settings_customize_move_bottom">העבר לסוף</string>
+    <string name="settings_customize_custom_category">מותאם</string>
+    <string name="settings_customize_span_rename">בחר טווח לשינוי שם</string>
+    <string name="settings_customize_range_hide_start_touch">בחירת טווח החלה. הקש על הפריט האחרון, ואז בחר \'הסתר\' או \'הצג\'.</string>
+    <string name="settings_customize_range_move_start_touch">העברת טווח החלה. הקש על הפריט האחרון, ואז השתמש בחצים כדי להעביר את כל הבלוק.</string>
+    <string name="settings_customize_range_rename_start_touch">שינוי שם לטווח החל. הקש על הפריט האחרון כדי לשנות את השם של כל מה שביניהם.</string>
+    <plurals name="settings_customize_range_selected">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> קטגוריה נבחרה. המשך ללחוץ ⤒ ↑ ↓ ⤓ כדי להעביר אותה.</item>
+        <item quantity="two"><xliff:g id="count">%1$d</xliff:g> קטגוריות נבחרו. המשך ללחוץ ⤒ ↑ ↓ ⤓ כדי להעביר אותן יחד.</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> קטגוריות נבחרו. המשך ללחוץ ⤒ ↑ ↓ ⤓ כדי להעביר אותן יחד.</item>
+    </plurals>
+    <string name="settings_customize_rename">שינוי שם</string>
+    <string name="settings_customize_rename_category">שינוי שם קטגוריה</string>
+    <string name="settings_customize_rename_or_delete_category">שינוי שם או מחיקת קטגוריה</string>
+    <string name="settings_customize_new_category">＋ קטגוריה חדשה</string>
+    <string name="settings_customize_sort_button">מיון: <xliff:g id="label">%1$s</xliff:g> ▾</string>
+    <string name="settings_customize_filter_button">סינון: <xliff:g id="label">%1$s</xliff:g> ▾</string>
+    <string name="settings_customize_filter_title">סינון הרשימה</string>
+    <string name="settings_customize_filter_all">הכול</string>
+    <string name="settings_customize_filter_visible">גלויים</string>
+    <string name="settings_customize_filter_hidden">מוסתרים</string>
+    <string name="settings_customize_new_categories_button">קטגוריות חדשות: <xliff:g id="label">%1$s</xliff:g> ▾</string>
+    <string name="settings_customize_restore_defaults">שחזור ברירת המחדל של הפלייליסט</string>
+    <string name="settings_customize_restore_defaults_title">לשחזר את <xliff:g id="section">%1$s</xliff:g> ב-<xliff:g id="playlist">%2$s</xliff:g> לברירת המחדל של הפלייליסט?</string>
+    <string name="settings_customize_restore_defaults_description">קטגוריות ופריטים מוסתרים יוצגו שוב, שמות ששונו וסדר מותאם ינוקו, ופריטים שהועברו החוצה יחזרו. קטגוריות משולבות, מועדפים והתאמות מדריך נשמרים.</string>
+    <string name="settings_customize_rename_hint">רק לפרופיל הזה. השאר ריק כדי לשחזר את \"<xliff:g id="name">%1$s</xliff:g>\".</string>
+    <string name="settings_customize_remove_pin_title">להסיר את ה-PIN של נעילת הקטגוריות?</string>
+    <string name="settings_customize_remove_pin_locks">כל קטגוריה שנעולה ב-PIN הזה תיפתח גם היא.</string>
+    <string name="settings_customize_remove">הסרה</string>
+    <string name="settings_customize_confirm_pin">אימות ה-PIN החדש</string>
+    <string name="settings_customize_pin_mismatch">ה-PIN לא תואם — הזן שוב</string>
+    <string name="settings_customize_new_pin">הזן PIN חדש</string>
+    <plurals name="settings_customize_selected_categories">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> קטגוריה נבחרה.</item>
+        <item quantity="two"><xliff:g id="count">%1$d</xliff:g> קטגוריות נבחרו.</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> קטגוריות נבחרו.</item>
+    </plurals>
+    <string name="settings_customize_hide_show_title">הסתרה או הצגה של קטגוריות</string>
+    <string name="settings_customize_was">היה \"<xliff:g id="name">%1$s</xliff:g>\"</string>
+    <string name="settings_customize_hidden">מוסתר</string>
+    <string name="settings_customize_unhide">הצג מחדש</string>
+    <string name="settings_key_actions">פעולות</string>
+    <string name="settings_span_heading">טווח / בחירה מרובה</string>
+    <string name="settings_span_help">החזק OK על \'העברה\', \'שינוי שם\' או \'הסתר\' בפריט הראשון, ואז לחץ את אותו הדבר על האחרון. כל מה שביניהם משתנה יחד.</string>
+    <string name="settings_span_ch_help">CH+ / CH− מדלגים עמוד. החזק CH+ / CH− כדי לקפוץ לפריט האחרון או הראשון.</string>
+    <string name="settings_customize_metadata_separator">"  ·  "</string>
+    <string name="settings_sources_title">מקורות</string>
+    <string name="settings_sources_empty">אין עדיין מקורות. הוסף מקור M3U או Xtream.</string>
+    <string name="settings_sources_add">הוספת מקור</string>
+    <string name="settings_sources_import_failed">הייבוא נכשל</string>
+    <string name="settings_sources_importing">מייבא את הקטלוג…</string>
+    <string name="settings_sources_preparing">מכין את הקטלוג</string>
+    <string name="settings_sources_deleting">מוחק…</string>
+    <string name="settings_sources_resync">סנכרון מחדש</string>
+    <string name="settings_sources_delete_title">למחוק את \"<xliff:g id="name">%1$s</xliff:g>\"?</string>
+    <string name="settings_sources_place">פלייליסט <xliff:g id="position">%1$d</xliff:g> מתוך <xliff:g id="total">%2$d</xliff:g>. רשימות שמציגות כמה פלייליסטים עוקבות אחרי הסדר הזה.</string>
+    <string name="settings_sources_delete_message">זה מסיר את המקור ואת כל הערוצים, הסרטים והסדרות שלו מכל הפרופילים. גם המועדפים, היסטוריית הצפייה ונקודות ההמשך שלהם נמחקים. הורדות והקלטות נשארות.</string>
+    <string name="settings_sources_type_m3u">M3U · <xliff:g id="url">%1$s</xliff:g></string>
+    <string name="settings_sources_type_xtream">Xtream · <xliff:g id="url">%1$s</xliff:g></string>
+    <string name="settings_sources_type_stalker">Stalker · <xliff:g id="url">%1$s</xliff:g></string>
+    <string name="settings_sources_expiry">פג ב-<xliff:g id="date">%1$s</xliff:g></string>
+    <string name="settings_sources_test_title">בדיקת מקור</string>
+    <string name="settings_sources_test_ok">החיבור תקין</string>
+    <string name="settings_sources_test_auth">הספק דחה את הפרטים האלה. בדוק את שם המשתמש, הסיסמה או כתובת ה-MAC.</string>
+    <string name="settings_sources_test_expired">המנוי הזה פג.</string>
+    <string name="settings_sources_test_unreachable">לא הצלחתי להגיע לשרת. בדוק את הכתובת ואת חיבור האינטרנט.</string>
+    <string name="settings_sources_test_status">סטטוס: <xliff:g id="status">%1$s</xliff:g></string>
+    <string name="settings_sources_test_connections">חיבורים: <xliff:g id="used">%1$d</xliff:g> מתוך <xliff:g id="max">%2$d</xliff:g> בשימוש</string>
+    <string name="settings_sources_test_connections_max">חיבורים: עד <xliff:g id="max">%1$d</xliff:g> בבת אחת</string>
+    <string name="settings_sources_test_trial">חשבון ניסיון</string>
+    <string name="settings_sources_test_expiry_none">לא דווח תאריך תפוגה</string>
+    <string name="settings_sources_info">מידע</string>
+    <string name="settings_sources_clean_names">שמות</string>
+    <string name="settings_sources_clean_names_title">שמות ערוצים ב-\"<xliff:g id="name">%1$s</xliff:g>\"</string>
+    <string name="settings_sources_clean_names_description">שמות ערוצים קצרים יותר בכל מסך. המדריך עדיין מותאם לשמות שהספק שולח, וערוצים ששינית להם שם ב\'התאמה אישית\' שומרים על השם שלך. שמירה מרעננת את הפלייליסט.</string>
+    <string name="settings_sources_clean_names_toggle">שמות ערוצים נקיים</string>
+    <string name="settings_sources_clean_names_example">מסיר קידומת מדינה ותגית איכות בסוף: \"UK| News One HD\" מוצג כ-\"News One\"</string>
+    <string name="settings_sources_clean_names_custom">גם להסיר</string>
+    <string name="settings_sources_clean_names_custom_hint">מילים מופרדות ב-; למשל VIP; Backup</string>
+    <string name="settings_sources_retest">בדיקה חוזרת</string>
+    <string name="settings_sources_ignore_limit">התעלם ממגבלת החיבורים</string>
+    <string name="settings_sources_ignore_limit_on">מתעלמים ממגבלת החיבורים: המסך המפוצל וההקלטות עשויים לפתוח יותר שידורים ממה שהפלייליסט הזה מדווח. שידור שהספק מסרב לו עדיין יציג הודעה על כך.</string>
+    <string name="settings_sources_probe_title">לבדוק את הפלייליסט הזה?</string>
+    <string name="settings_sources_probe_warning">ספקים רבים לא אומרים כמה ערוצים אפשר לצפות בהם בבת אחת, ולכן OwnTV מגלה את זה בכך שהוא פותח כמה ורואה אילו מהם שורדים. כל מה שמתנגן עכשיו ייעצר, וזה יכול לקחת עד שתי דקות.</string>
+    <string name="settings_sources_probe_running">בודק כמה ערוצים הספק הזה מאפשר… (<xliff:g id="current">%1$d</xliff:g> מתוך <xliff:g id="total">%2$d</xliff:g>)</string>
+    <string name="settings_sources_probe_unknown">OwnTV לא הצליח לגלות כמה ערוצים הספק הזה מאפשר.</string>
+    <string name="settings_sources_probe_skip">דלג</string>
+    <string name="settings_sources_auto_refresh">⟳ <xliff:g id="mode">%1$s</xliff:g></string>
+    <string name="settings_sources_default">ברירת מחדל</string>
+    <string name="settings_sources_backup">גיבוי</string>
+    <string name="settings_sources_details_separator">"  •  "</string>
+    <string name="settings_sources_preparing_detail">מכין את הקטלוג</string>
+    <string name="settings_sources_removing_detail">מסיר…</string>
+    <string name="settings_sources_edit">עריכה</string>
+    <string name="settings_sources_delete">מחיקה</string>
+    <string name="settings_sources_cancel">ביטול</string>
+    <string name="settings_sources_try_again">נסה שוב</string>
+    <string name="settings_sources_import_title">הייבוא הושלם</string>
+    <string name="settings_sources_resync_title_full">סנכרון מחדש של \"<xliff:g id="name">%1$s</xliff:g>\"</string>
+    <string name="settings_sources_resync_now_full">סנכרן מחדש עכשיו</string>
+    <string name="settings_sources_resync_remove_full">סנכרן מחדש והסר כותרים חסרים</string>
+    <string name="settings_sources_resync_description">\'סנכרן מחדש עכשיו\' מביא את הקטלוג העדכני ושומר כל מה שכבר נשמר.\n\n\'סנכרן מחדש והסר כותרים חסרים\' מאפשר גם להסיר כותרים שהספק כבר לא מציג. המועדפים, ההיסטוריה ונקודות ההמשך שלך לכותרים שעדיין רשומים נשמרים.</string>
+    <string name="settings_sources_refresh_off">כבוי</string>
+    <string name="settings_sources_refresh_startup">רענון בהפעלה</string>
+    <string name="settings_sources_refresh_6h">6 שעות</string>
+    <string name="settings_sources_refresh_12h">12 שעות</string>
+    <string name="settings_sources_refresh_manual">מרווח מותאם…</string>
+    <plurals name="settings_sources_refresh_days">
+        <item quantity="one">כל <xliff:g id="count">%1$d</xliff:g> יום</item>
+        <item quantity="two">כל <xliff:g id="count">%1$d</xliff:g> ימים</item>
+        <item quantity="other">כל <xliff:g id="count">%1$d</xliff:g> ימים</item>
+    </plurals>
+    <string name="settings_sources_refresh_days_title">מרווח רענון</string>
+    <string name="settings_sources_refresh_days_hint">שמאלה וימינה בוחרים כמה ימים, מ-1 עד 99.</string>
+    <string name="settings_epg_guide_days">ימי מדריך לשמור</string>
+    <string name="settings_epg_guide_days_hint">שמאלה וימינה בוחרים כמה ימים, מ-<xliff:g id="min">%1$d</xliff:g> עד <xliff:g id="max">%2$d</xliff:g>.</string>
+    <plurals name="settings_epg_guide_days_value">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> יום</item>
+        <item quantity="two"><xliff:g id="count">%1$d</xliff:g> ימים</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> ימים</item>
+    </plurals>
+    <string name="settings_epg_sources_title">מקורות EPG</string>
+    <string name="settings_epg_sources_empty">אין עדיין מקורות EPG. הוסף קישור XMLTV.</string>
+    <string name="settings_epg_sources_add">הוספת מקור EPG</string>
+    <string name="settings_epg_sources_edit">עריכת מקור EPG</string>
+    <string name="settings_epg_sources_add_sync">הוסף וסנכרן</string>
+    <string name="settings_epg_sources_save_sync">שמור וסנכרן</string>
+    <string name="settings_epg_sources_fill_playlist">מלא מהפלייליסט</string>
+    <string name="settings_epg_sources_none_playlist">אף אחד מהפלייליסטים שלך לא מספק כתובת EPG.</string>
+    <string name="settings_epg_sources_use_logos">השתמש בלוגואים של המדריך הזה</string>
+    <string name="settings_epg_sources_logos_description">הצג לוגואים מהפיד הזה של XMLTV במקום מהפלייליסט שלך. ערוצים שאין להם לוגו בפיד הזה נשארים עם הלוגו של הפלייליסט.</string>
+    <string name="settings_epg_sources_name">שם</string>
+    <string name="settings_epg_sources_url">כתובת XMLTV</string>
+    <string name="settings_epg_sources_portal_guide">מדריך מהפורטל</string>
+    <string name="settings_epg_sources_user_agent">User-Agent (אופציונלי)</string>
+    <string name="settings_epg_sources_name_hint">למשל UK Guide</string>
+    <string name="settings_epg_sources_url_hint">https://…/epg.xml(.gz)</string>
+    <string name="settings_epg_sources_user_agent_hint">השאר ריק לברירת מחדל</string>
+    <string name="settings_epg_sources_delete_title">למחוק את \"<xliff:g id="name">%1$s</xliff:g>\"?</string>
+    <string name="settings_epg_sources_delete_message">מסיר את מקור ה-EPG הזה ואת נתוני המדריך שלו. הערוצים שלך נשארים.</string>
+    <string name="settings_epg_sources_syncing_percent">מסנכרן <xliff:g id="percent">%1$d</xliff:g>%%</string>
+    <plurals name="settings_epg_sources_catchup">
+        <item quantity="one">צפייה חוזרת זמינה ב-<xliff:g id="count">%1$d</xliff:g> ערוץ.</item>
+        <item quantity="two">צפייה חוזרת זמינה ב-<xliff:g id="count">%1$d</xliff:g> ערוצים.</item>
+        <item quantity="other">צפייה חוזרת זמינה ב-<xliff:g id="count">%1$d</xliff:g> ערוצים.</item>
+    </plurals>
+    <string name="settings_epg_sources_error">⚠ <xliff:g id="error">%1$s</xliff:g></string>
+    <string name="settings_epg_sources_auto_refresh_title">רענון אוטומטי</string>
+    <string name="settings_epg_sources_auto_refresh_description">כבוי, בהפעלה, או כשהנתונים לא מעודכנים</string>
+    <string name="settings_epg_sources_not_synced">עוד לא סונכרן</string>
+    <string name="settings_epg_sources_priority">עדיפות מדריך <xliff:g id="position">%1$d</xliff:g> מתוך <xliff:g id="total">%2$d</xliff:g>. כששני מקורות מציגים את אותו ערוץ, משתמשים בזה שנמצא גבוה יותר ברשימה.</string>
+    <string name="settings_epg_refresh_1h">שעה</string>
+    <string name="settings_epg_refresh_3h">3 שעות</string>
+    <string name="settings_epg_refresh_6h">6 שעות</string>
+    <string name="settings_epg_refresh_12h">12 שעות</string>
+    <string name="settings_epg_refresh_24h">24 שעות</string>
+    <string name="settings_epg_refresh_48h">48 שעות</string>
+    <string name="settings_epg_sources_deleting">מוחק…</string>
+    <string name="settings_epg_sources_syncing_label">מסנכרן</string>
+    <string name="settings_epg_sources_connecting">מתחבר…</string>
+    <plurals name="settings_epg_sources_status_count_channels">
+        <item quantity="one">המדריך מכיל <xliff:g id="channels">%1$d</xliff:g> ערוץ.</item>
+        <item quantity="two">המדריך מכיל <xliff:g id="channels">%1$d</xliff:g> ערוצים.</item>
+        <item quantity="other">המדריך מכיל <xliff:g id="channels">%1$d</xliff:g> ערוצים.</item>
+    </plurals>
+    <plurals name="settings_epg_sources_status_count_programmes">
+        <item quantity="one">הוא מכיל <xliff:g id="programmes">%1$d</xliff:g> תוכנית.</item>
+        <item quantity="two">הוא מכיל <xliff:g id="programmes">%1$d</xliff:g> תוכניות.</item>
+        <item quantity="other">הוא מכיל <xliff:g id="programmes">%1$d</xliff:g> תוכניות.</item>
+    </plurals>
+    <string name="settings_epg_sources_status_count"><xliff:g id="channels">%1$s</xliff:g> <xliff:g id="programmes">%2$s</xliff:g></string>
+    <string name="settings_epg_sources_status_count_with_catchup"><xliff:g id="counts">%1$s</xliff:g> <xliff:g id="catchup">%2$s</xliff:g></string>
+    <string name="settings_epg_sources_status_synced">סונכרן, אבל לא נמצאו תוכניות בחלון הזמן.</string>
+    <string name="settings_epg_sources_status_synced_with_catchup"><xliff:g id="catchup">%1$s</xliff:g></string>
+    <string name="settings_backup_title">גיבוי ושחזור</string>
+    <string name="settings_backup_working">עובד…</string>
+    <string name="settings_backup_what_backup">מה לגבות</string>
+    <string name="settings_backup_what_restore">מה לשחזר</string>
+    <string name="settings_backup_encrypt_title">להצפין את הגיבוי הזה?</string>
+    <string name="settings_backup_encrypt_message">עם סיסמת גיבוי כל הקובץ מוצפן — פלייליסטים, פרופילים וסיסמאות שמורות — ואי אפשר לקרוא בו כלום בלי הסיסמה הזו. שמור אותה היטב: אם תאבד אותה, אי אפשר לפתוח את הגיבוי בכלל. בלי סיסמה הקובץ לא מוצפן. סיסמאות ו-PIN שמורים לא נכללים בו, וההתחברות שבתוך כתובת פלייליסט או מדריך מוחלפת ב-***.</string>
+    <string name="settings_backup_export_title">ייצוא גיבוי</string>
+    <string name="settings_backup_restore_title">שחזור גיבוי</string>
+    <string name="settings_backup_password">סיסמת גיבוי</string>
+    <string name="settings_backup_enter_password">הזן סיסמת גיבוי</string>
+    <string name="settings_backup_wrong_password">סיסמת גיבוי שגויה</string>
+    <string name="settings_backup_password_mismatch">הסיסמה לא התאימה. נסה שוב, או דלג כדי לשחזר הכול חוץ מהסיסמאות השמורות.</string>
+    <string name="settings_backup_password_encrypted_mismatch">הסיסמה לא התאימה. הגיבוי הזה מוצפן — אי אפשר לפתוח אותו בלי הסיסמה שאיתה נוצר.</string>
+    <string name="settings_backup_encrypted_description">הגיבוי הזה מוצפן. הזן את סיסמת הגיבוי כדי לפתוח אותו ולבחור מה לשחזר.</string>
+    <string name="settings_backup_saved_passwords_description">הסיסמאות בגיבוי הזה מוצפנות. הזן את סיסמת הגיבוי כדי לשחזר אותן, או דלג כדי לשחזר את כל השאר ולהזין סיסמאות מחדש אחר כך.</string>
+    <string name="settings_backup_choose_folder">בחירת תיקייה לשמירת הגיבוי</string>
+    <string name="settings_backup_choose_folder_action">בחר תיקייה</string>
+    <string name="settings_backup_pick_file">בחירת קובץ גיבוי לשחזור</string>
+    <string name="settings_backup_remote">מרחוק</string>
+    <string name="settings_backup_everything">הכול</string>
+    <string name="settings_backup_kids_profile">פרופיל ילדים</string>
+    <string name="settings_backup_profile_current">\"<xliff:g id="name">%1$s</xliff:g>\" (נוכחי)</string>
+    <string name="settings_backup_profile_locked">\"<xliff:g id="name">%1$s</xliff:g>\" נעול</string>
+    <string name="settings_backup_pin_incorrect">PIN שגוי.</string>
+    <string name="settings_backup_pin_locked">PIN נעול</string>
+    <string name="settings_backup_unlock">פתח</string>
+    <string name="settings_backup_continue">המשך</string>
+    <string name="settings_backup_encrypt_export">הצפן וייצא</string>
+    <string name="settings_backup_export_unencrypted">ייצוא לא מוצפן</string>
+    <string name="settings_backup_encrypt_prepare">הצפן והכן</string>
+    <string name="settings_backup_prepare_unencrypted">הכן לא מוצפן</string>
+    <string name="settings_backup_restore_action">שחזור</string>
+    <string name="settings_backup_skip_passwords">דלג (בלי סיסמאות)</string>
+    <string name="settings_backup_section_sources">מקורות</string>
+    <string name="settings_backup_section_sources_desc">פלייליסטים, פידי EPG ופרטי התחברות</string>
+    <string name="settings_backup_no_sources_warning">בלי \'מקורות\' המכשיר הזה לא מקבל פלייליסטים ואין לו מה לראות.</string>
+    <string name="settings_backup_section_customize">התאמות אישיות</string>
+    <string name="settings_backup_section_customize_desc">קטגוריות וערוצים שהוסתרו, ששמם שונה או שסודרו מחדש, התאמות EPG ושמות TMDB מותאמים</string>
+    <string name="settings_backup_section_favorites">מועדפים</string>
+    <string name="settings_backup_section_favorites_desc">ערוצים, סרטים וסדרות מסומנים</string>
+    <string name="settings_backup_section_history">היסטוריית צפייה</string>
+    <string name="settings_backup_section_history_desc">רשימות של מה שנצפה לאחרונה</string>
+    <string name="settings_backup_section_resume">נקודות המשך</string>
+    <string name="settings_backup_section_resume_desc">היכן עצרת בסרטים ובפרקים</string>
+    <string name="settings_backup_section_reorder">סדר ידני</string>
+    <string name="settings_backup_section_reorder_desc">מיקומי \'העבר למעלה/למטה\' שלך לערוצים, לסרטים ולסדרות</string>
+    <string name="settings_backup_section_settings">הגדרות האפליקציה</string>
+    <string name="settings_backup_section_settings_desc">ערכת נושא, צבע הדגשה, נגן והעדפות פריסה</string>
+    <string name="settings_backup_device_settings">הגדרות חומרה מהמכשיר האחר</string>
+    <string name="settings_backup_device_settings_desc">מנוע הנגן, פענוח חומרה, קצב פריימים, HDR, צליל היקפי, סנכרון שמע, איכות וידאו מקסימלית, חוצץ סרטים והשהיית שידור חי. קח אותן רק אם לשני המכשירים יש אותה חומרה.</string>
+    <string name="settings_backup_saved_to">נשמר ב-<xliff:g id="path">%1$s</xliff:g>.</string>
+    <string name="settings_backup_saved_to_without_passwords">נשמר ב-<xliff:g id="path">%1$s</xliff:g>. סיסמאות, PIN והתחברות בכתובות לא נכללו.</string>
+    <plurals name="settings_backup_restored">
+        <item quantity="one">שוחזר <xliff:g id="items">%1$d</xliff:g> פריט.</item>
+        <item quantity="two">שוחזרו <xliff:g id="items">%1$d</xliff:g> פריטים.</item>
+        <item quantity="other">שוחזרו <xliff:g id="items">%1$d</xliff:g> פריטים.</item>
+    </plurals>
+    <string name="settings_backup_restore_resync">סנכרן מחדש את המקורות כדי לטעון תוכן.</string>
+    <string name="settings_backup_restore_password_note">הזן מחדש סיסמאות שמורות במקורות או בפרוקסי, כל כתובת שמוצגת כ-***, וכל PIN של פרופיל.</string>
+    <plurals name="settings_backup_skipped_sources">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> מקור דולג כי סוג הפלייליסט שלו לא נתמך.</item>
+        <item quantity="two"><xliff:g id="count">%1$d</xliff:g> מקורות דולגו כי סוגי הפלייליסט שלהם לא נתמכים.</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> מקורות דולגו כי סוגי הפלייליסט שלהם לא נתמכים.</item>
+    </plurals>
+    <string name="settings_backup_skipped_profiles">חלק מהפרופילים דולגו כי אין במכשיר הזה פרופיל תואם.</string>
+    <string name="settings_backup_export_error">הייצוא נכשל.</string>
+    <string name="settings_backup_no_file_app">אין בטלפון הזה אפליקציה שיכולה לשמור את הקובץ. השתמש ב\'שיתוף\' במקום.</string>
+    <string name="settings_backup_read_error">לא הצלחתי לקרוא את קובץ הגיבוי.</string>
+    <string name="settings_backup_import_error">הייבוא נכשל.</string>
+    <string name="settings_backup_invalid_locale">הגיבוי הזה הכיל שפת אפליקציה לא נתמכת. השחזור הצליח, אבל השפה הנוכחית שלך נשמרה.</string>
+    <string name="settings_backup_which_profiles">אילו פרופילים לגבות</string>
+    <string name="settings_backup_selected_profiles">הגיבוי יכיל רק את הפרופילים שנבחרו ואת הנתונים שלהם. פרופילים נעולים דורשים את ה-PIN שלהם.</string>
+    <string name="settings_backup_profile_pin_description">זה לא הפרופיל הנוכחי שלך. הזן את ה-PIN שלו כדי לכלול אותו בגיבוי — בלי ה-PIN, הנתונים שלו לא יגובו.</string>
+    <string name="settings_backup_profile_clash_title">\"<xliff:g id="name">%1$s</xliff:g>\" כבר קיים במכשיר הזה</string>
+    <string name="settings_backup_profile_clash_body">בגיבוי יש פרופיל עם אותו שם. מה לעשות איתו?</string>
+    <string name="settings_backup_profile_merge">למזג לתוכו</string>
+    <string name="settings_backup_profile_merge_description">שומר את מה שיש לו כאן ומוסיף את מה שהגיבוי מביא.</string>
+    <string name="settings_backup_profile_replace">להחליף אותו</string>
+    <string name="settings_backup_profile_replace_description">המועדפים, היסטוריית הצפייה, נקודות ההמשך, ההתאמות והסדר הידני שלו כאן נמחקים קודם, בחלקים שמשוחזרים.</string>
+    <string name="settings_backup_profile_keep_both">להשאיר את שניהם</string>
+    <string name="settings_backup_profile_keep_both_description">הפרופיל מהגיבוי נכנס כפרופיל חדש, \"<xliff:g id="name">%1$s</xliff:g>\".</string>
+    <string name="settings_backup_profile_restored_name"><xliff:g id="name">%1$s</xliff:g> (משוחזר)</string>
+    <string name="settings_metadata_optional">אופציונלי</string>
+    <string name="settings_metadata_test_title">Oppenheimer</string>
+    <string name="settings_bulk_rename_title">שינוי שם בכמות</string>
+    <plurals name="settings_bulk_rename_selected">
+        <item quantity="one">נבחר <xliff:g id="count">%1$d</xliff:g> שם. הוסף כללים, או נקה אותו אוטומטית.</item>
+        <item quantity="two">נבחרו <xliff:g id="count">%1$d</xliff:g> שמות. הוסף כללים, או נקה אותם אוטומטית.</item>
+        <item quantity="other">נבחרו <xliff:g id="count">%1$d</xliff:g> שמות. הוסף כללים, או נקה אותם אוטומטית.</item>
+    </plurals>
+    <string name="settings_bulk_rename_add_rule">✎ הוספת כלל</string>
+    <string name="settings_bulk_rename_auto_cleanup">✨ ניקוי אוטומטי</string>
+    <string name="settings_bulk_rename_restore_original">↺ שחזור השמות המקוריים</string>
+    <string name="settings_bulk_rename_rules_title">כללי שינוי שם בכמות</string>
+    <string name="settings_bulk_rename_rules_description">הכללים רצים מלמעלה למטה. הפרד כמה ערכים ב-\";\" — \'הוספה\' מקבלת ערך אחד בדיוק.</string>
+    <string name="settings_bulk_rename_add_single_value_error">\'הוספה\' צריכה ערך אחד בדיוק — נקודה-פסיק מיועדת לכללי הסרה.</string>
+    <string name="settings_bulk_rename_rule_required">הוסף לפחות כלל אחד.</string>
+    <string name="settings_bulk_rename_rule_type">סוג הכלל</string>
+    <string name="settings_bulk_rename_action_add">הוספה</string>
+    <string name="settings_bulk_rename_action_remove">הסרה</string>
+    <string name="settings_bulk_rename_where">איפה</string>
+    <string name="settings_bulk_rename_before">לפני (תחילית)</string>
+    <string name="settings_bulk_rename_after">אחרי (סיומת)</string>
+    <string name="settings_bulk_rename_rule_value">ערך הכלל</string>
+    <string name="settings_bulk_rename_value_hint">הפרד כמה ערכים ב-\";\" — \'הוספה\' מקבלת ערך אחד בדיוק.</string>
+    <string name="settings_bulk_rename_value_example">value;value;value</string>
+    <string name="settings_bulk_rename_add_another_rule">＋ הוספת כלל נוסף</string>
+    <string name="settings_bulk_rename_trim_spaces">הסר רווחים מיותרים</string>
+    <string name="settings_bulk_rename_ignore_case">התעלם מאותיות גדולות וקטנות</string>
+    <string name="settings_bulk_rename_review">סקירת השמות החדשים</string>
+    <string name="settings_bulk_rename_review_description">שום דבר לא נכתב עד שתחיל שורה — \'סיום\' כותב את כל מה שהוחל בפעולה אחת.</string>
+    <string name="settings_bulk_rename_blank_rejected">שם ריק נדחה — המקור נשמר</string>
+    <string name="settings_bulk_rename_unchanged">ללא שינוי — שום כלל לא התאים</string>
+    <string name="settings_bulk_rename_result">→ <xliff:g id="name">%1$s</xliff:g></string>
+    <string name="settings_bulk_rename_duplicate">שם כפול — פריט אחר כבר משתמש בו</string>
+    <string name="settings_bulk_rename_apply">החל</string>
+    <string name="settings_bulk_rename_decline">דחה</string>
+    <plurals name="settings_bulk_rename_will_change">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> ישתנה</item>
+        <item quantity="two"><xliff:g id="count">%1$d</xliff:g> ישתנו</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> ישתנו</item>
+    </plurals>
+    <plurals name="settings_bulk_rename_unchanged_count">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> ללא שינוי</item>
+        <item quantity="two"><xliff:g id="count">%1$d</xliff:g> ללא שינוי</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> ללא שינוי</item>
+    </plurals>
+    <plurals name="settings_bulk_rename_duplicates_count">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> כפול</item>
+        <item quantity="two"><xliff:g id="count">%1$d</xliff:g> כפולים</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> כפולים</item>
+    </plurals>
+    <string name="settings_bulk_rename_apply_all">החל הכול</string>
+    <string name="settings_bulk_rename_decline_all">דחה הכול</string>
+    <string name="settings_bulk_rename_edit_rules">✎ עריכת כללים</string>
+    <string name="settings_bulk_rename_restore_title">לשחזר את השמות המקוריים?</string>
+    <string name="settings_bulk_rename_restore_description">כל שם שנבחר חוזר למקור של הספק. רק הבחירה הזו מושפעת.</string>
+    <string name="settings_bulk_rename_restore">שחזור</string>
+    <string name="settings_bulk_rename_too_many_title">יותר מדי פריטים</string>
+    <string name="settings_bulk_rename_too_many_description">בקטגוריה הזו יש יותר מדי פריטים לשינוי שם בבת אחת — שנה בטווחים קטנים יותר.</string>
+    <string name="settings_bulk_rename_auto_country_provider">אוטומטי: תגי מדינה וספק</string>
+    <string name="settings_bulk_rename_auto_quality_codec">אוטומטי: תגי איכות וקודק בכל מקום</string>
+    <string name="settings_bulk_rename_auto_emoji_symbols">אוטומטי: אימוג\'י וסמלים</string>
+    <string name="settings_customize_new_category_title">קטגוריה חדשה</string>
+    <string name="settings_customize_new_category_description">קטגוריה משולבת לפרופיל הזה — העבר לתוכה ערוצים, סרטים או סדרות.</string>
+    <string name="settings_customize_this_category">הקטגוריה הזו</string>
+    <string name="settings_customize_sort_categories">מיון קטגוריות</string>
+    <string name="settings_customize_delete_category">למחוק את \"<xliff:g id="name">%1$s</xliff:g>\"?</string>
+    <string name="settings_customize_delete_category_description">הקטגוריה המשולבת מוסרת. הפריטים שלה נשארים בקטגוריות המקוריות.</string>
+    <string name="settings_customize_channels_description">ערוצים בקטגוריה הזו — שינוי שם, סדר, הסתרה או הצגה.</string>
+    <string name="settings_customize_movies_description">סרטים בקטגוריה הזו — סדר, הסתרה או הצגה.</string>
+    <string name="settings_customize_series_description">סדרות בקטגוריה הזו — סדר, הסתרה או הצגה.</string>
+    <string name="settings_customize_hide_show_items">הסתרה או הצגה של פריטים</string>
+    <plurals name="settings_customize_selected_items">
+        <item quantity="one">נבחר <xliff:g id="count">%1$d</xliff:g> פריט.</item>
+        <item quantity="two">נבחרו <xliff:g id="count">%1$d</xliff:g> פריטים.</item>
+        <item quantity="other">נבחרו <xliff:g id="count">%1$d</xliff:g> פריטים.</item>
+    </plurals>
+    <plurals name="settings_customize_move_items_selected">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> פריט נבחר. המשך ללחוץ ⤒ ↑ ↓ ⤓ כדי להעביר אותו.</item>
+        <item quantity="two"><xliff:g id="count">%1$d</xliff:g> פריטים נבחרו. המשך ללחוץ ⤒ ↑ ↓ ⤓ כדי להעביר אותם יחד.</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> פריטים נבחרו. המשך ללחוץ ⤒ ↑ ↓ ⤓ כדי להעביר אותם יחד.</item>
+    </plurals>
+    <string name="settings_customize_rename_item_hint">רק לפרופיל הזה. השאר ריק כדי לשחזר את \"<xliff:g id="name">%1$s</xliff:g>\".</string>
+    <string name="settings_customize_item_was">היה \"<xliff:g id="name">%1$s</xliff:g>\"</string>
+    <string name="settings_customize_rename_items">✎ שינוי שם פריטים</string>
+    <string name="settings_customize_move_to">העבר אל…</string>
+    <string name="settings_customize_back">← חזרה</string>
+    <string name="settings_move_category_title">העברה לקטגוריה</string>
+    <string name="settings_move_category_description">הפריט עוזב את \"<xliff:g id="name">%1$s</xliff:g>\" אלא אם תשאיר אותו שם.</string>
+    <string name="settings_move_category_new">＋ קטגוריה חדשה…</string>
+    <string name="settings_move_category_keep">השאר גם ב-\"<xliff:g id="name">%1$s</xliff:g>\"</string>
+    <string name="settings_move_category_action">העבר</string>
+    <string name="settings_linked_folders">תיקיות מקושרות</string>
+    <string name="settings_linked_folders_description">כל מה שבתיקייה מסומנת מופיע גם ב-\"<xliff:g id="name">%1$s</xliff:g>\", כולל מה שהספק יוסיף אחר כך. תיקייה נעולה נשארת נעולה.</string>
+    <string name="settings_link_folder">הוסף לקטגוריה שלי</string>
+    <string name="settings_link_folder_description">\"<xliff:g id="name">%1$s</xliff:g>\" נשארת במקומה. כל מה שבה מופיע גם בקטגוריה שתבחר, כולל מה שהספק יוסיף אחר כך.</string>
+    <string name="settings_dns_description">השתמש בשרת DNS מותאם לתרגום שמות דומיין</string>
+    <string name="settings_dns_toggle_description">השתמש ב-DNS מותאם עבור OwnTV ו-ExoPlayer. mpv משתמש ב-DNS של המערכת.</string>
+    <string name="settings_dns_use_custom">השתמש ב-DNS מותאם</string>
+    <string name="settings_dns_server_missing">DNS מותאם מופעל אבל לא הוגדר שרת. הזן כתובת שרת ובחר \'שמירה\', או כבה את זה.</string>
+    <string name="settings_dns_server">שרת DNS</string>
+    <string name="settings_dns_server_hint">8.8.8.8 או https://dns.google/dns-query</string>
+    <string name="settings_dns_test">בדיקת DNS</string>
+    <string name="settings_dns_explanation">DNS מותאם יכול לעזור לעקוף חסימת דומיינים של ספק האינטרנט או לאפשר עקיפת חסימה גיאוגרפית באמצעות שירותי SmartDNS. מומלץ DNS-over-HTTPS (DoH) — הוא מצפין את השאילתות שלך.</string>
+    <string name="settings_dns_limitations">ההגדרה הזו משפיעה רק על תעבורה שמבוססת על OkHttp (סנכרון פלייליסטים, EPG, קריאות API, תמונות, שידורי ExoPlayer). mpv משתמש ב-DNS של המערכת ולא מושפע.</string>
+    <string name="settings_dns_resolved">הבדיקה עברה ✓ (<xliff:g id="millis">%1$d</xliff:g> ms)</string>
+    <string name="settings_dns_enter_server">הזן מארח של שרת DNS או כתובת DoH.</string>
+    <string name="settings_dns_not_reachable">אין גישה לשרת ה-DNS.</string>
+    <string name="settings_dns_timed_out">בקשת ה-DNS עברה את הזמן המוקצב.</string>
+    <string name="settings_dns_network_unreachable">הרשת לא זמינה — בדוק את כתובת השרת.</string>
+    <string name="settings_dns_connection_refused">החיבור נדחה — בדוק את כתובת השרת והפורט.</string>
+    <string name="settings_dns_test_failed">בדיקת ה-DNS נכשלה — בדוק את כתובת השרת.</string>
+    <string name="settings_dns_no_addresses">ה-DNS לא החזיר כתובות עבור <xliff:g id="host">%1$s</xliff:g>.</string>
+    <string name="settings_subtitle_customize">התאמה אישית של כתוביות</string>
+    <string name="settings_subtitle_customize_off">כבוי משאיר את הכתוביות בדיוק כפי שהשידור והנגן מציירים אותן.</string>
+    <string name="settings_subtitle_preview_stock">תצוגה מקדימה — מראה מקורי</string>
+    <string name="settings_subtitle_reset_all">איפוס הכול</string>
+    <string name="settings_subtitle_color">צבע הכתוביות</string>
+    <string name="settings_subtitle_color_default_description">\'ברירת מחדל\' משאיר את הצבע לשידור ולנגן.</string>
+    <string name="settings_subtitle_color_hex_hint">הזן 6 ספרות hex, למשל FFEB3B</string>
+    <string name="settings_subtitle_use_default">השתמש בברירת מחדל</string>
+    <string name="settings_subtitle_position">מיקום הכתוביות</string>
+    <string name="settings_subtitle_background_transparency">שקיפות הרקע</string>
+    <string name="settings_subtitle_preview_sample">דג סקרן שט בים מאוכזב ולפתע מצא חברה</string>
+    <string name="settings_subtitle_customize_description">הפעל את זה, ואז שנה רק את מה שאתה רוצה — כל מה שנשאר על \'ברירת מחדל\' שומר על המראה המקורי, כולל הצבעים והמיקום שתחנות השידור מטמיעות בכתוביות של שידור חי.</string>
+    <string name="settings_subtitle_default">ברירת מחדל</string>
+    <string name="settings_subtitle_color_short">צבע</string>
+    <string name="settings_subtitle_color_description">צבע הטקסט — פריסט, הבורר, או קוד hex.</string>
+    <string name="settings_subtitle_position_short">מיקום</string>
+    <string name="settings_subtitle_position_description">היכן הכתוביות יושבות על המסך.</string>
+    <string name="settings_subtitle_background_description">כמה אטומה התיבה שמאחורי הטקסט.</string>
+    <string name="settings_subtitle_hex">Hex</string>
+    <string name="settings_subtitle_position_default_description">\'ברירת מחדל\' משאיר את המיקום לשידור — כולל היכן שתחנת השידור ממקמת כתובית חיה. כל בחירה אחרת תמיד גוברת.</string>
+    <string name="settings_subtitle_background_none">אין</string>
+    <string name="settings_subtitle_background_solid">אטום</string>
+    <string name="settings_subtitle_color_white">לבן</string>
+    <string name="settings_subtitle_color_yellow">צהוב</string>
+    <string name="settings_subtitle_color_cyan">ציאן</string>
+    <string name="settings_subtitle_color_green">ירוק</string>
+    <string name="settings_subtitle_color_grey">אפור</string>
+    <string name="settings_live_preroll">חוצץ מקדים לשידורים חיים</string>
+    <string name="settings_live_preroll_description">כמות הווידאו שתיאסף לפני שערוץ חי מתחיל לנגן, ושוב אחרי קרטוע. זו כמות וידאו, לא ספירה לאחור. \'כבוי\' שומר על ההתחלה המהירה ביותר ומתאים לרוב הספקים. העלה רק אם הניגון באמת מקרטע: ספקים רבים משדרים רק כמה שניות לפני השידור החי, ובקשה ליותר וידאו ממה שהם שולחים עלולה להחמיר את הקרטוע.</string>
+    <string name="settings_live_tune_timeout">ותר על ערוץ אחרי</string>
+    <string name="settings_live_tune_timeout_description">אם ערוץ חי לא הראה תמונה עד הזמן הזה, OwnTV מפסיק לנסות ואומר לך, במקום להשאיר מסך שחור בזמן שהוא עובר על כל נגן שיש לו. \'אף פעם\' ממשיך לנסות, וזה יכול לקחת יותר מדקה בערוץ שהספק הסיר. המתנות שהספק מבקש לא נספרות.</string>
+    <string name="settings_live_preroll_per_playlist">חוצץ מקדים לפי פלייליסט</string>
+    <string name="settings_live_preroll_per_playlist_description">עקוף את ההגדרה שלמעלה עבור פלייליסט אחד, תוך שמירה על שאר הפלייליסטים שלך מהירים.</string>
+    <string name="settings_live_engine_per_playlist">נגן שידור חי לפי פלייליסט</string>
+    <string name="settings_live_engine_per_playlist_description">עקוף את ההגדרה שלמעלה עבור פלייליסט אחד, לספק שרק אחד מהנגנים מטפל היטב בערוצים שלו.</string>
+    <string name="settings_live_latency_per_playlist">השהיית שידור חי לפי פלייליסט</string>
+    <string name="settings_live_latency_per_playlist_description">עקוף את ההגדרה שלמעלה עבור פלייליסט אחד, לספק שצריך חוצץ עמוק או רדוד יותר מהאחרים.</string>
+    <string name="settings_catchup_timezone_per_playlist">אזור זמן לצפייה חוזרת לפי פלייליסט</string>
+    <string name="settings_catchup_timezone_per_playlist_description">עקוף את אזור הזמן שלמעלה עבור פלייליסט אחד, לספק שהארכיון שלו רץ על שעון אחר.</string>
+    <string name="settings_vod_engine_per_playlist">נגן לסרטים ולסדרות לפי פלייליסט</string>
+    <string name="settings_vod_engine_per_playlist_description">עקוף את ההגדרה שלמעלה עבור פלייליסט אחד, לספק שרק אחד מהנגנים מטפל היטב בסרטים ובפרקים שלו.</string>
+    <string name="settings_live_tune_timeout_per_playlist">ויתור אחרי, לפי פלייליסט</string>
+    <string name="settings_live_tune_timeout_per_playlist_description">עקוף את ההגדרה שלמעלה עבור פלייליסט אחד, לספק שהערוצים שלו איטיים להתחיל או מתים לעתים קרובות.</string>
+    <plurals name="settings_live_preroll_overrides">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> מוגדר</item>
+        <item quantity="two"><xliff:g id="count">%1$d</xliff:g> מוגדרים</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> מוגדרים</item>
+    </plurals>
+    <string name="settings_surround_stereo">סטריאו בלבד</string>
+    <string name="settings_surround_auto_description">אוטומטי — נסה צליל היקפי Dolby/DTS, ועבור חזרה לסטריאו אוטומטית אם הטלוויזיה או הסאונדבר לא מנגנים אותו. מומלץ.</string>
+    <string name="settings_surround_auto_description_mobile">אוטומטי — נסה צליל היקפי Dolby/DTS, ועבור חזרה לסטריאו אוטומטית אם הרמקול, האוזניות או המקלט המחובר לא מנגנים אותו. מומלץ.</string>
+    <string name="settings_surround_stereo_description">סטריאו בלבד — פענח תמיד באפליקציה ושלח צליל 2.0 רגיל. השתמש בזה ברמקולים של הטלוויזיה או בסאונדבר סטריאו, או אם השמע מפגר אחרי התמונה.</string>
+    <string name="settings_surround_stereo_description_mobile">סטריאו בלבד — פענח תמיד באפליקציה ושלח צליל 2.0 רגיל. השתמש בזה ברמקול המובנה, באוזניות או בסאונדבר סטריאו, או אם השמע מפגר אחרי התמונה.</string>
+    <string name="settings_surround_forced_description">היקפי — שלח Dolby/DTS למקלט 5.1/7.1 אמיתי. אם הוא נשתתק או מקרטע, OwnTV עדיין חוזר לסטריאו ואומר לך.</string>
+    <string name="settings_panel_width">רוחב פאנלים</string>
+    <string name="settings_panel_width_description">שנה את גודל פאנלי הקטגוריה, הרשימה והתצוגה המקדימה בשידור חי, בסרטים ובסדרות.</string>
+    <string name="settings_vod_layout">פריסת סרטים וסדרות</string>
+    <string name="settings_vod_layout_description">פאנלים נפרדים, או תצוגה קולנועית אחת עם התמונה מאחור</string>
+    <string name="settings_vod_layout_screen_description">בחר איך מסודרים סרטים וסדרות. שידור חי ורשימת הפרקים לא משתנים.</string>
+    <string name="settings_vod_layout_separate">פאנלים נפרדים</string>
+    <string name="settings_vod_layout_separate_description">קטגוריות, רשימת הכותרים ותצוגה מקדימה זה לצד זה. כולל תצוגות רשימה ורשת.</string>
+    <string name="settings_vod_layout_cinematic">קולנועי</string>
+    <string name="settings_vod_layout_cinematic_description">התמונה של הכותר בפוקוס ממלאת את המסך, עם הפרטים שלו מעל רשת פוסטרים. רשת בלבד.</string>
+    <string name="settings_search_keywords_vod_layout">layout cinematic backdrop artwork panels movies series poster view grid פריסה קולנועי פאנלים סרטים סדרות פוסטר רשת</string>
+    <string name="settings_panel_width_details_height">גובה הפרטים</string>
+    <string name="settings_panel_width_details_hint">הנמך את גובה הפרטים כדי לקבל שורת פוסטרים נוספת; העלה אותו לתקציר ולשחקנים.</string>
+    <string name="settings_panel_width_content_area">אזור התוכן</string>
+    <string name="settings_guide_width">רוחב עמודות המדריך</string>
+    <string name="settings_guide_width_description">שנה את גודל רשימת הערוצים וציר הזמן של ה-EPG במדריך השידורים.</string>
+    <string name="settings_search_keywords_guide_width">guide epg channel list timeline column panel width size resize layout מדריך ערוצים ציר זמן עמודה רוחב</string>
+    <string name="settings_guide_width_summary">רשימת ערוצים <xliff:g id="channels">%1$d</xliff:g>%% · ציר זמן EPG <xliff:g id="epg">%2$d</xliff:g>%%</string>
+    <string name="settings_guide_width_help">• רשימת הערוצים וציר הזמן של ה-EPG חולקים שורה אחת, ולכן האחוזים שלהם חייבים להסתכם ל-100%%.\n• הרחבת רשימת הערוצים מציגה פחות מציר הזמן בבת אחת; אורכי התוכניות וקנה הזמן לא משתנים.\n• שתי העמודות נשארות ב-10%% לפחות.\n• איפוס מחזיר ל-10%% רשימת ערוצים ו-90%% ציר זמן EPG.\n• כיבוי ההתאמה האישית מחזיר את פריסת המדריך הסטנדרטית בלי לאבד את הערכים שלך.</string>
+    <string name="settings_guide_width_channels">רשימת ערוצים</string>
+    <string name="settings_search_keywords_epg_offset">epg guide time offset shift timezone east west hours מדריך היסט זמן אזור זמן</string>
+    <string name="settings_search_keywords_panel_width">panel width size resize category list preview poster column layout live movies series פאנל רוחב קטגוריה רשימה תצוגה מקדימה עמודה</string>
+    <string name="settings_search_keywords_live_preroll">prebuffer preroll pre-roll buffering buffer before playing rebuffer stutter freeze per playlist חוצץ מקדים טעינה קרטוע</string>
+    <string name="settings_detailed_playback_logging">תיעוד ניגון מפורט</string>
+    <string name="settings_search_keywords_detailed_logging">diagnostics verbose trace logcat debug report bug live engine אבחון יומן דיווח באג</string>
+    <string name="settings_playback_kind_error">שגיאה</string>
+    <string name="settings_playback_kind_event">אירוע</string>
+    <string name="settings_playback_kind_report">דוח</string>
+    <string name="settings_export">ייצוא</string>
+    <string name="settings_detailed_playback_logging_description">שמור מעקב מלא של מה שמנוע השידור החי עושה — כל מעבר ערוץ, מעבר לגיבוי והתחברות מחדש — ב-Logcat ובדוח המיוצא. השאר כבוי אלא אם אתה מחפש תקלה; זה אף פעם לא משנה את הניגון, רק את כמות מה שנרשם.</string>
+    <string name="settings_live_preroll_playlist_picker">איזה פלייליסט?</string>
+    <string name="settings_live_preroll_follow">לפי ההגדרה</string>
+    <string name="settings_video_seconds"><xliff:g id="seconds">%1$d</xliff:g>s של וידאו</string>
+    <string name="settings_epg_offset_root_description">הזז את כל המדריך כשהזמנים של הפיד לא מתאימים למה שמשודר בפועל. אפשר להזיז ערוץ בודד בנפרד מהתפריט שלו בלחיצה ארוכה (שידור חי או מדריך) — זה המתאים לגרסאות מזרח/מערב שחולקות מדריך.</string>
+    <string name="settings_epg_offset_dialog_description">מזיז כל תוכנית במדריך. השתמש בזה כשכל הפיד על שעון שגוי; לערוץ בודד (גרסת מזרח/מערב שחולקת מדריך אחד), לחץ לחיצה ארוכה על הערוץ בשידור חי או במדריך וקבע לו היסט משלו.</string>
+    <string name="settings_panel_width_summary">קטגוריה <xliff:g id="category">%1$d</xliff:g>%% · רשימה <xliff:g id="list">%2$d</xliff:g>%% · <xliff:g id="preview_label">%3$s</xliff:g> <xliff:g id="preview">%4$d</xliff:g>%%</string>
+    <string name="settings_panel_width_help">• הפאנלים חולקים שורה אחת, ולכן האחוזים שלהם חייבים להסתכם ל-100%%.\n• קבע את פאנל התצוגה המקדימה או הפוסטר ל-0%% כדי להסתיר אותו; קטגוריה ורשימה נשארים ב-10%% לפחות.\n• הרחבת פאנל אחד מחייבת לקחת את אותה כמות מאחר לפני השמירה.\n• איפוס מחזיר מדור לרוחבים הסטנדרטיים שאיתם המסך הזה התחיל.\n• כיבוי מדור מחזיר את הפריסה הסטנדרטית שלו בלי לאבד את הערכים שלך.\n• פוסטרים של סרטים וסדרות מסתדרים מחדש אוטומטית, ולכן רשימה צרה יותר פשוט מציגה פחות בכל שורה.</string>
+    <string name="settings_panel_width_preview">תצוגה מקדימה</string>
+    <string name="settings_panel_width_poster">פוסטר</string>
+    <string name="settings_panel_width_dialog_title">רוחב הפאנלים של <xliff:g id="section">%1$s</xliff:g></string>
+    <string name="settings_panel_width_customize">התאמת הפאנל</string>
+    <string name="settings_panel_width_category">פאנל הקטגוריה</string>
+    <string name="settings_panel_width_list">פאנל הרשימה</string>
+    <string name="settings_panel_width_preview_panel">פאנל <xliff:g id="label">%1$s</xliff:g></string>
+    <string name="settings_panel_width_total">גודל כולל</string>
+    <string name="settings_panel_width_invalid_total">הגודל הכולל הוא <xliff:g id="total">%1$d</xliff:g>%%. הוא חייב להיות 100%% — אנא כוונן.</string>
+    <string name="settings_panel_width_disable_preview_title">לכבות את וידאו התצוגה המקדימה החיה?</string>
+    <string name="settings_panel_width_disable_preview_description">וידאו התצוגה המקדימה החיה דלוק כרגע. הסתרת פאנל התצוגה המקדימה תכבה את הווידאו, ואי אפשר להדליק אותו שוב עד שתיתן לפאנל התצוגה המקדימה רוחב בהתאמת רוחב הפאנלים.</string>
+    <string name="settings_live_preview_panel_hidden_title">וידאו התצוגה המקדימה החיה לא זמין</string>
+    <string name="settings_live_preview_panel_hidden_description">פאנל התצוגה המקדימה של שידור חי מוסתר. תן לו רוחב מעל 0%% בהתאמת רוחב הפאנלים לפני הפעלת וידאו התצוגה המקדימה.</string>
+    <string name="settings_language_help_translate">עזור לתרגם את OwnTV לשפה שלך</string>
+    <string name="settings_language_contribution_description">סרוק את קוד ה-QR או פתח את הקישור כדי לבחור כל שפה זמינה ולתרום בכל ששת רכיבי התרגום של OwnTV.</string>
+    <string name="settings_language_request_workflow">רוצה להוסיף שפה שלא רשומה? פתח קודם בקשת שפה. אחד מהמתחזקים ירשום אותה ויכין את קבצי התרגום הבסיסיים; ברגע שהיא תופיע ב-Hosted Weblate, אפשר להתחיל לתרום.</string>
+    <string name="settings_language_request_new">בקשת שפה חדשה</string>
+    <string name="settings_language_contribution_qr_description">קוד QR לסקירת פרויקט התרגום של OwnTV</string>
+    <string name="settings_language_contribution_qr_failed">לא הצלחתי ליצור את קוד ה-QR. השתמש בקישור שמופיע למטה.</string>
+    <string name="settings_language_contribution_copy">העתקת קישור</string>
+    <string name="settings_language_contribution_copied">הקישור הועתק</string>
+    <string name="settings_language_contribution_open_failed">לא הצלחתי לפתוח את הקישור. העתק אותו במקום.</string>
+    <string name="settings_language_contribution_copy_failed">לא הצלחתי להעתיק את הקישור. קרא או הקלד את הכתובת שמופיעה למעלה.</string>
+    <string name="settings_ambient_glow">הילה סביבתית</string>
+    <string name="settings_ambient_glow_description">מוסיף זוהר בסגנון מסך ההגדרה לממשק האטום</string>
+    <string name="settings_ambient_glow_dialog_description">מוסיף הילת הדגשה עדינה לממשק שאינו זכוכית. פעימה איטית נושמת בעדינות כשאנימציות מופעלות.</string>
+    <string name="settings_ambient_glow_effect">זוהר</string>
+    <string name="settings_ambient_glow_pulse">פעימה איטית</string>
+    <string name="settings_glass_live_preview">תצוגה מקדימה חיה</string>
+    <string name="settings_selection_highlight">הדגשת בחירה</string>
+    <string name="settings_selection_highlight_description">צבע ועובי הטבעת סביב הפריט הנבחר</string>
+    <string name="settings_background_playback">ניגון ברקע</string>
+    <string name="settings_background_playback_description">המשך להשמיע קול אחרי שיצאת מהאפליקציה</string>
+    <string name="settings_pip">תמונה בתוך תמונה</string>
+    <string name="settings_data_saver">חוסך נתונים</string>
+    <string name="settings_data_saver_description">לא להזרים וידאו בגלישה סלולרית</string>
+    <string name="settings_gesture_sensitivity">רגישות מחוות</string>
+    <string name="settings_swipe_sideways_live">החלקה שמאלה או ימינה בשידור חי</string>
+    <string name="settings_swipe_sideways_live_description">חזרה אחורה בצפייה חוזרת, או מעבר לערוץ הקודם או הבא</string>
+    <string name="settings_swipe_sideways_seek">חזרה אחורה וקדימה</string>
+    <string name="settings_swipe_sideways_channel">הערוץ הקודם או הבא</string>
+    <string name="settings_swipe_seek_vod">החלקה שמאלה או ימינה בסרטים ובסדרות</string>
+    <string name="settings_swipe_seek_vod_description">חזרה אחורה וקדימה בסרטים, בפרקים ובצפייה חוזרת באמצעות החלקה</string>
+    <string name="settings_swipe_down">החלקה למטה</string>
+    <string name="settings_swipe_down_description">הקטן את הנגן, או פתח את רשימת הערוצים בשידור חי</string>
+    <string name="settings_swipe_down_mini_player">נגן מוקטן</string>
+    <string name="settings_swipe_down_channels">רשימת ערוצים</string>
+    <string name="settings_swipe_levels">החלקות בהירות ועוצמה</string>
+    <string name="settings_swipe_levels_description">החלקה בקצה השמאלי לבהירות ובקצה הימני לעוצמת השמע</string>
+    <string name="settings_downloads_wifi_only">הורדה רק ב-Wi-Fi</string>
+    <string name="settings_downloads_wifi_only_description">המתן ל-Wi-Fi במקום להשתמש בנתונים סלולריים</string>
+    <string name="settings_mini_player_style_description">איך הניגון מלווה אותך בזמן גלישה</string>
+    <string name="settings_mini_player_style_floating">חלון צף</string>
+    <string name="settings_mini_player_style_docked">פס מעוגן</string>
+    <string name="settings_pip_size">גודל החלון</string>
+    <string name="settings_pip_size_small">קטן</string>
+    <string name="settings_pip_size_medium">בינוני</string>
+    <string name="settings_pip_size_large">גדול</string>
+    <string name="settings_pip_snap">הצמדה לקצוות</string>
+    <string name="settings_audio_on_screen_off">שמע בלבד כשהמסך נכבה</string>
+    <string name="settings_audio_on_mobile_data">שמע בלבד בנתונים סלולריים</string>
+    <string name="settings_audio_on_mobile_data_description">התחל בלי תמונה כשאין Wi-Fi</string>
+    <string name="settings_audio_per_channel">זכור שמע בלבד לפי ערוץ</string>
+    <string name="local_sync_title">סנכרון מקומי</string>
+    <string name="local_sync_host_hint">במכשיר האחר שלך, הפעל גם מצב סנכרון, ואז הקש \'התחבר\' ובחר את המכשיר הזה.</string>
+    <string name="local_sync_qr_description">קוד QR עם הכתובת של המכשיר הזה</string>
+    <string name="local_sync_pin_is">PIN: <xliff:g id="pin">%1$s</xliff:g></string>
+    <string name="local_sync_add_device">מצא מכשיר</string>
+    <string name="local_sync_paired_devices">מכשירים מצומדים</string>
+    <string name="local_sync_working">עובד…</string>
+    <string name="local_sync_find_hint">שני המכשירים חייבים להיות באותה רשת Wi-Fi, ובשני חייב להיות מצב סנכרון דלוק.</string>
+    <string name="local_sync_searching">מחפש ברשת…</string>
+    <string name="local_sync_found">נמצא ברשת שלך</string>
+    <string name="local_sync_scan_qr">סרוק את הקוד</string>
+    <string name="local_sync_scan_qr_description">כוון את המצלמה לקוד שבמכשיר האחר שלך</string>
+    <string name="local_sync_camera_denied">בלי המצלמה אפשר עדיין לבחור את המכשיר מהרשימה, או להקליד את הכתובת שלו.</string>
+    <string name="local_sync_manual_address">או הקלד את הכתובת</string>
+    <string name="local_sync_manual_address_label">כתובת</string>
+    <string name="local_sync_enter_pin">הזן את ה-PIN</string>
+    <string name="local_sync_enter_pin_description">הקלד את שש הספרות שמופיעות במכשיר האחר שלך. צריך לעשות את זה פעם אחת בלבד.</string>
+    <string name="local_sync_pin_label">PIN</string>
+    <string name="local_sync_pair">צימוד</string>
+    <string name="local_sync_send_to">שלח אל <xliff:g id="device">%1$s</xliff:g></string>
+    <string name="local_sync_send_description">הנתונים שלך עוברים לשם. כאן שום דבר לא משתנה.</string>
+    <string name="local_sync_receive_from">קבל מ-<xliff:g id="device">%1$s</xliff:g></string>
+    <string name="local_sync_receive_description">הנתונים שלו מגיעים לכאן. שם שום דבר לא משתנה.</string>
+    <string name="local_sync_merge_with">מזג עם <xliff:g id="device">%1$s</xliff:g></string>
+    <string name="local_sync_merge_description">בסוף הכול יהיה בשני המכשירים</string>
+    <string name="local_sync_unpair">שכח את המכשיר הזה</string>
+    <string name="local_sync_unpair_description">בפעם הבאה תצטרך שוב את ה-PIN</string>
+    <string name="local_sync_what_to_send">מה לשלוח</string>
+    <string name="local_sync_what_to_receive">מה לקבל</string>
+    <string name="local_sync_what_to_merge">מה למזג</string>
+    <string name="local_sync_sections_hint">אותם דברים שגיבוי מכיל. בטל סימון של כל מה שאתה מעדיף להשאיר בחוץ.</string>
+    <string name="local_sync_everything">הכול</string>
+    <string name="local_sync_confirm_title">מה ישתנה</string>
+    <string name="local_sync_confirm_hint">שום דבר עוד לא השתנה. זה מה שההחלה תעשה במכשיר הזה.</string>
+    <string name="local_sync_nothing_to_change">שני המכשירים כבר מחזיקים את אותו הדבר. אין מה להחיל.</string>
+    <string name="local_sync_merge_note">הנתונים שלך נשלחים חזרה אחר כך, כך ששני המכשירים בסוף זהים.</string>
+    <string name="local_sync_change_profiles">פרופילים חדשים: <xliff:g id="count">%1$d</xliff:g></string>
+    <string name="local_sync_change_sources">פלייליסטים חדשים: <xliff:g id="count">%1$d</xliff:g></string>
+    <string name="local_sync_change_favorites">מועדפים חדשים: <xliff:g id="count">%1$d</xliff:g></string>
+    <string name="local_sync_change_history">רשומות היסטוריה חדשות: <xliff:g id="count">%1$d</xliff:g></string>
+    <string name="local_sync_change_resume">נקודות המשך חדשות: <xliff:g id="count">%1$d</xliff:g></string>
+    <string name="local_sync_change_reorder">שינויי סדר: <xliff:g id="count">%1$d</xliff:g></string>
+    <string name="local_sync_change_settings">הגדרות ששונות: <xliff:g id="count">%1$d</xliff:g></string>
+    <string name="local_sync_change_deletions">פריטים להסרה: <xliff:g id="count">%1$d</xliff:g></string>
+    <string name="local_sync_change_customize">גם ההתאמות האישיות שלך עוברות</string>
+    <string name="local_sync_apply">החל</string>
+    <string name="local_sync_done">הסנכרון הסתיים</string>
+    <string name="local_sync_received_items">פריטים שהתקבלו: <xliff:g id="count">%1$d</xliff:g></string>
+    <string name="local_sync_sent">הנתונים שלך נשלחו</string>
+    <string name="local_sync_failed">הסנכרון נכשל</string>
+    <string name="local_sync_error_unreachable">לא הצלחתי להגיע למכשיר הזה. בו, פתח OwnTV → עוד → סנכרון מקומי והפעל מצב סנכרון. שני המכשירים חייבים להיות באותה רשת Wi-Fi.</string>
+    <string name="local_sync_error_unauthorized">המכשיר האחר סירב. ייתכן שה-PIN שגוי, או שהוא שכח את המכשיר הזה.</string>
+    <string name="local_sync_error_bad_payload">לא הצלחתי לקרוא את מה שהגיע. אם השתמשת בסיסמה, בדוק שהיא זהה בשני המכשירים.</string>
+    <string name="local_sync_error_unknown">משהו השתבש. נסה שוב.</string>
+    <string name="local_sync_mode">מצב סנכרון</string>
+    <string name="local_sync_connect">התחברות</string>
+    <string name="local_sync_connect_description">מצא מכשיר אחר שמצב סנכרון דלוק בו</string>
+    <string name="local_sync_last_synced">סונכרן לאחרונה: <xliff:g id="when">%1$s</xliff:g></string>
+    <string name="local_sync_already_paired">כבר מצומד</string>
+    <string name="local_sync_device_with_code"><xliff:g id="name">%1$s</xliff:g> (<xliff:g id="code">%2$s</xliff:g>)</string>
+    <string name="local_sync_profile_note">רק הפרופיל שבשימוש מסונכרן: <xliff:g id="profile">%1$s</xliff:g> כאן, עם הפרופיל שבשימוש במכשיר האחר.</string>
+    <string name="local_auto_sync_title">סנכרון אוטומטי</string>
+    <string name="local_auto_sync_for_device">מה המכשיר הזה מסנכרן עם <xliff:g id="device">%1$s</xliff:g> בעצמו, ובאיזו תדירות.</string>
+    <string name="local_auto_sync_enable">סנכרון אוטומטי עם המכשיר הזה</string>
+    <string name="local_auto_sync_enable_hint">פתח גם במכשיר האחר \'סנכרון מקומי\': הוא יתבקש לאשר.</string>
+    <string name="local_auto_sync_waiting">ממתין ש-<xliff:g id="device">%1$s</xliff:g> יאשר…</string>
+    <string name="local_auto_sync_declined"><xliff:g id="device">%1$s</xliff:g> לא אישר סנכרון אוטומטי.</string>
+    <string name="local_auto_sync_accept_title">לאשר סנכרון אוטומטי?</string>
+    <string name="local_auto_sync_accept_body"><xliff:g id="device">%1$s</xliff:g> רוצה להסתנכרן עם המכשיר הזה בעצמו בכל פעם ש-OwnTV פתוח בשניהם. רק מה שאתה מאשר במכשיר הזה נכנס, וכל אחד מהמכשירים יכול לכבות את זה.</string>
+    <string name="local_auto_sync_accept">אשר</string>
+    <string name="local_auto_sync_decline">אל תאשר</string>
+    <string name="local_auto_sync_what_to_sync">מה המכשיר הזה מסנכרן</string>
+    <string name="local_auto_sync_when">באיזו תדירות</string>
+    <string name="local_auto_sync_timing_immediately">בכל פעם שאחת האפליקציות נפתחת או נסגרת</string>
+    <string name="local_auto_sync_timing_daily">יומי</string>
+    <string name="local_auto_sync_timing_weekly">שבועי</string>
+    <string name="local_auto_sync_note">הסנכרון האוטומטי ממזג לשני הכיוונים, ומחיקות נשארות מחוקות. כל מכשיר מחליט מה הוא מעביר: פלייליסטים עם פרטי ההתחברות שלהם והגדרות עוברים רק במקום שמסומן.</string>
+    <string name="local_auto_sync_last_run">סנכרון אוטומטי אחרון: <xliff:g id="when">%1$s</xliff:g></string>
+    <string name="local_auto_sync_their_sections"><xliff:g id="device">%1$s</xliff:g> מסנכרן: <xliff:g id="sections">%2$s</xliff:g></string>
+    <string name="local_auto_sync_profiles">פרופילים: <xliff:g id="here">%1$s</xliff:g> ↔ <xliff:g id="there">%2$s</xliff:g></string>
+    <string name="local_auto_sync_profile_hint">מתאים את הפרופיל הזה, <xliff:g id="profile">%1$s</xliff:g>, לפרופיל שבשימוש ב-<xliff:g id="device">%2$s</xliff:g>.</string>
+    <string name="local_auto_sync_turned_off">הסנכרון האוטומטי כובה ב-<xliff:g id="device">%1$s</xliff:g></string>
+    <string name="local_auto_sync_unreachable">לא הצלחתי להגיע ל-<xliff:g id="device">%1$s</xliff:g>, אנסה שוב</string>
+    <string name="local_auto_sync_listen">השאר את הסנכרון האוטומטי מאזין</string>
+    <string name="local_auto_sync_listen_description">דלוק: מכשירים מצומדים יכולים להסתנכרן אוטומטית עם המכשיר הזה בכל פעם ש-OwnTV פתוח כאן. כבוי: רק כשמצב סנכרון דלוק.</string>
+    <string name="local_auto_sync_listening">מאזין</string>
+    <string name="more_pane_last_backup">גיבוי אחרון</string>
+    <string name="more_pane_encrypted">מוצפן</string>
+    <string name="more_group_your_things">הדברים שלך</string>
+    <string name="more_group_keep_safe">שמור על זה</string>
+    <string name="more_profile_switch">החלפה</string>
+    <string name="more_fav_movies_series">סרטים וסדרות</string>
+    <string name="more_fav_empty_title">אין עדיין מועדפים</string>
+    <string name="more_fav_empty_body">החזק OK על ערוץ, סרט או סדרה ובחר \'הוסף למועדפים\'.</string>
+    <string name="more_fav_empty_body_mobile">לחץ לחיצה ארוכה על ערוץ, סרט או סדרה ובחר \'הוסף למועדפים\'.</string>
+    <string name="more_history_empty">עוד לא נצפה כלום</string>
+    <string name="more_backup_never_title">עוד לא בוצע גיבוי</string>
+    <string name="more_backup_never_body"><xliff:g id="playlists">%1$s</xliff:g>, <xliff:g id="favorites">%2$s</xliff:g>, <xliff:g id="history">%3$s</xliff:g> וכל התאמה אישית קיימים רק בטלוויזיה הזו.</string>
+    <string name="more_backup_never_body_mobile"><xliff:g id="playlists">%1$s</xliff:g>, <xliff:g id="favorites">%2$s</xliff:g>, <xliff:g id="history">%3$s</xliff:g> וכל התאמה אישית קיימים רק בטלפון הזה.</string>
+    <string name="more_backup_now">גבה עכשיו</string>
+    <string name="more_backup_now_body">שמור קובץ בטלוויזיה הזו, או שלח אותו ב\'מרחוק\' למכשיר אחר</string>
+    <string name="more_backup_now_body_mobile">שמור קובץ בטלפון הזה, או שלח אותו למכשיר אחר</string>
+    <string name="more_backup_file_tv">קובץ בטלוויזיה הזו</string>
+    <string name="more_backup_file_tv_mobile">קובץ בטלפון הזה</string>
+    <string name="more_restore_body">מקובץ בטלוויזיה הזו, או ב\'מרחוק\' ממכשיר אחר</string>
+    <string name="more_restore_body_mobile">מקובץ בטלפון הזה, או ב\'מרחוק\' ממכשיר אחר</string>
+    <string name="more_backup_included">מה נכלל</string>
+    <string name="more_about_up_to_date">מעודכן</string>
+    <string name="more_about_checked">נבדק <xliff:g id="value">%1$s</xliff:g></string>
+    <string name="more_settings_pin_hint">החזק OK על שורה כדי להצמיד אותה ל\'מהיר\'</string>
+    <string name="more_settings_search">חיפוש בכל ההגדרות</string>
+    <string name="settings_card_profile">צופים, מצב ילדים, נעילות PIN</string>
+    <string name="settings_card_sources">פלייליסטים, EPG, תזכורות, צפייה חוזרת</string>
+    <string name="settings_card_appearance">ערכת נושא, צבע הדגשה, זכוכית, טקסט</string>
+    <string name="settings_card_layout">ניווט, פאנלים, מסך הבית, תפריטים</string>
+    <string name="settings_card_content">קטגוריות, TMDB, כתוביות</string>
+    <string name="settings_card_player">איזה נגן, הזרמה</string>
+    <string name="settings_card_picture">מפענח, HDR, זום, קצב פריימים</string>
+    <string name="settings_card_sound">עוצמה, היקפי, שפות</string>
+    <string name="settings_card_live">תצוגה מקדימה, חזרה אחורה, השהיה, הפעלה</string>
+    <string name="settings_card_watching">דילוג, המשך, מסך מפוצל, הקלטה</string>
+    <string name="settings_card_app">שפה, עדכונים, רשת, אבחון</string>
+    <string name="more_sync_description">שתף את הנתונים שלך עם המכשיר האחר שלך דרך Wi-Fi. שום דבר לא יוצא מהרשת הביתית שלך.</string>
+    <string name="more_sync_mode_description">מאפשר למכשירים האחרים שלך למצוא את המכשיר הזה. נשאר דלוק כל עוד העמוד הזה פתוח.</string>
+    <string name="more_sync_unpair">ביטול צימוד</string>
+    <string name="more_about_license">GPLv3 · חינמי וקוד פתוח</string>
+    <string name="more_about_description">נגן ה-IPTV שלך ל-Android TV. הוא לא מספק ערוצים או תוכן; אתה מביא את המקורות שלך, שיש לך גישה חוקית אליהם.</string>
+    <string name="more_about_description_mobile">נגן ה-IPTV שלך לאנדרואיד. הוא לא מספק ערוצים או תוכן; אתה מביא את המקורות שלך, שיש לך גישה חוקית אליהם.</string>
+    <string name="more_about_scan">סרוק עם הטלפון שלך.</string>
+    <string name="more_about_scan_mobile">סרוק, או הקש כדי לפתוח</string>
+    <plurals name="more_playlist_count">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> פלייליסט</item>
+        <item quantity="two"><xliff:g id="count">%1$d</xliff:g> פלייליסטים</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> פלייליסטים</item>
+    </plurals>
+    <plurals name="more_count_favorites">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> מועדף</item>
+        <item quantity="two"><xliff:g id="count">%1$d</xliff:g> מועדפים</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> מועדפים</item>
+    </plurals>
+    <plurals name="more_count_history">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> רשומת היסטוריה</item>
+        <item quantity="two"><xliff:g id="count">%1$d</xliff:g> רשומות היסטוריה</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> רשומות היסטוריה</item>
+    </plurals>
+    <plurals name="more_about_languages">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> שפה</item>
+        <item quantity="two"><xliff:g id="count">%1$d</xliff:g> שפות</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> שפות</item>
+    </plurals>
+    <plurals name="more_settings_pinned_count">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> מוצמד</item>
+        <item quantity="two"><xliff:g id="count">%1$d</xliff:g> מוצמדים</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> מוצמדים</item>
+    </plurals>
+    <plurals name="more_downloads_running_count">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> פעיל</item>
+        <item quantity="two"><xliff:g id="count">%1$d</xliff:g> פעילים</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> פעילים</item>
+    </plurals>
+    <string name="settings_backup_location">מיקום</string>
+    <string name="settings_multiview">מסך מפוצל</string>
+    <string name="settings_multiview_description">צפה בכמה ערוצים חיים בבת אחת. אתה בוחר כמה בכל פעם, עד המגבלה הזו — כל אריח משתמש באחד מהחיבורים של הספק שלך.</string>
+    <string name="settings_multiview_tiles_max">מקסימום אריחים</string>
+    <string name="settings_multiview_tiles_max_value">מקסימום <xliff:g id="count">%1$d</xliff:g></string>
+    <string name="settings_multiview_warning_title">יותר משני אריחים</string>
+    <string name="settings_multiview_warning_description">שלושה או ארבעה אריחים צריכים שלושה או ארבעה חיבורים מהספק שלך, וקופסת טלוויזיה יכולה לפענח מספר מוגבל של ערוצים בבת אחת. אם אריח לא מצליח להתחיל הוא אומר למה, והאריחים האחרים ממשיכים לנגן.</string>
+    <string name="settings_multiview_keep_two">השאר 2</string>
+    <string name="settings_multiview_use_anyway">השתמש בכל זאת</string>
+    <string name="settings_app_icon">אייקון האפליקציה</string>
+    <string name="settings_app_icon_summary">צבע האייקון והלוגו של OwnTV</string>
+    <string name="settings_app_icon_sheet_mobile">איך OwnTV מופיע במסך הבית שלך. האפליקציה מופעלת מחדש פעם אחת.</string>
+    <string name="settings_brand_accent">לוגו בצבע ההדגשה</string>
+    <string name="app_icon_petrol">כחול-ירוק כהה</string>
+    <string name="app_icon_sunflower">חמנייה</string>
+    <string name="app_icon_cobalt">קובלט</string>
+    <string name="app_icon_tomato">עגבנייה</string>
+    <string name="app_icon_board">לוח רכבות</string>
+    <string name="app_icon_eggshell">קליפת ביצה</string>
+    <string name="app_icon_olive">זית</string>
+    <string name="app_icon_olive_cream">זית על שמנת</string>
+    <string name="app_icon_pixel">פיקסל</string>
+    <string name="app_icon_restart_title">להפעיל את OwnTV מחדש?</string>
+    <string name="app_icon_restart_message">בחרת אייקון ולוגו חדשים. הם ייכנסו לתוקף אחרי ש-OwnTV יופעל מחדש.</string>
+    <string name="app_icon_restart_now">הפעל מחדש עכשיו</string>
+    <string name="settings_navigation">ניווט</string>
+    <string name="settings_navigation_description">איך מתנהג התפריט הצדדי</string>
+    <string name="settings_nav_floating">צף</string>
+    <string name="settings_nav_floating_desc">מעל התוכן; מסתתר בזמן גלישה, ▶ בקצה מחזיר אותו</string>
+    <string name="settings_nav_docked">מעוגן</string>
+    <string name="settings_nav_docked_desc">תמיד על המסך; התוכן מפנה לו מקום</string>
+    <string name="settings_nav_hide_after">הסתר אחרי</string>
+    <string name="settings_nav_hide_after_desc">רק במצב צף: כמה זמן הפס ממתין אחרי שהפוקוס יוצא ממנו</string>
+    <string name="settings_nav_widen">הרחבה בפוקוס</string>
+    <string name="settings_nav_widen_desc">במעוגן ובקומפקטי: מציג את השמות מעל התוכן כשהפס בפוקוס</string>
+    <string name="settings_nav_menu_labels">תוויות התפריט</string>
+    <string name="settings_nav_menu_labels_desc">שמות המדורים ליד האייקונים: כבוי, כשהפס בפוקוס, או כל הזמן</string>
+    <string name="settings_nav_menu_labels_focused">כשבפוקוס</string>
+    <string name="settings_nav_menu_labels_always">תמיד</string>
+    <string name="settings_nav_menu_labels_summary">תוויות: <xliff:g id="choice">%1$s</xliff:g></string>
+    <string name="settings_search_keywords_menu_labels">labels, names, text, icons only, rail, sidebar, menu, widen, wide תוויות שמות טקסט אייקונים תפריט סרגל צד</string>
+    <string name="settings_nav_menu_items">פריטי התפריט</string>
+    <string name="settings_nav_menu_items_desc">דינמי: לפי מה שיש בפלייליסט · קבוע: אתה בוחר אותם</string>
+    <string name="settings_nav_bar">פס</string>
+    <string name="settings_nav_labels">תוויות</string>
+    <string name="settings_nav_icons_only">אייקונים בלבד</string>
+    <string name="settings_nav_hide_scrolling">הסתר בזמן גלילה</string>
+    <string name="settings_nav_hide_scrolling_desc">הפס מחליק הצידה כשגוללים למטה, וחוזר בדרך למעלה</string>
+    <string name="settings_sheet_counts">הצג ספירות</string>
+    <string name="settings_sheet_counts_desc">ספירת ערוצים וכותרים בגיליונות</string>
+    <string name="settings_search_keywords_navigation">rail, sidebar, menu, navigation, hide, floating, docked, size, compact, wide, length, full height סרגל תפריט ניווט הסתרה צף מעוגן גודל קומפקטי רוחב</string>
+    <string name="settings_breadcrumb_eyebrow"><xliff:g id="section">%1$s</xliff:g> · <xliff:g id="group">%2$s</xliff:g></string>
+    <string name="settings_nav_size_desc">קומפקטי: אייקונים · רגיל: שמות · רחב: שמות וספירות · רחב מאוד: עם פרטים</string>
+    <string name="settings_nav_size_compact">קומפקטי</string>
+    <string name="settings_nav_size_normal">רגיל</string>
+    <string name="settings_nav_size_wide">רחב</string>
+    <string name="settings_nav_size_extra_wide">רחב מאוד</string>
+    <string name="settings_nav_length">אורך</string>
+    <string name="settings_nav_length_desc">לפי הפריטים שלו, או גובה מלא של המסך</string>
+    <string name="settings_nav_length_fit">לפי הפריטים</string>
+    <string name="settings_nav_length_full">גובה מלא</string>
+    <string name="settings_nav_hide_after_half">0.5 שניות</string>
+    <plurals name="settings_nav_hide_after_seconds">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> שנייה</item>
+        <item quantity="two"><xliff:g id="count">%1$d</xliff:g> שניות</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> שניות</item>
+    </plurals>
+    <string name="settings_live_layout">פריסת שידור חי</string>
+    <string name="settings_live_layout_description">קטגוריות כגיליון, או תמיד על המסך</string>
+    <string name="settings_live_layout_stage">במה</string>
+    <string name="settings_live_layout_stage_description">לחץ ימינה כדי לפתוח את הקטגוריות. רשימת הערוצים והתצוגה המקדימה מקבלות את כל הרוחב.</string>
+    <string name="settings_live_layout_separate_description">קטגוריות, רשימת הערוצים והתצוגה המקדימה זה לצד זה.</string>
+    <string name="settings_search_keywords_live_layout">layout live tv channels categories sheet panels stage פריסה שידור חי ערוצים קטגוריות גיליון פאנלים</string>
+    <string name="settings_panel_width_live_sheet">גיליון הקטגוריות</string>
+    <string name="settings_panel_width_live_sheet_hint">כמה רחב נפתחות הקטגוריות מעל הרשימה בלחיצה ימינה. לא חלק מה-100%%.</string>
+    <string name="settings_panel_width_summary_stage">גיליון קטגוריות <xliff:g id="sheet">%1$d</xliff:g>%% · רשימה <xliff:g id="list">%2$d</xliff:g>%% · תצוגה מקדימה <xliff:g id="preview">%3$d</xliff:g>%%</string>
+    <string name="settings_live_opens_in">תצוגת פתיחה לשידור חי</string>
+    <string name="settings_live_opens_in_description">פתח את שידור חי ברשימת הערוצים או ברשת המדריך. כפתור \'תצוגת מדריך\' בשידור חי מחליף גם הוא.</string>
+    <string name="settings_reminders">תזכורות לתוכניות</string>
+    <string name="settings_reminders_description">מה קורה כשהתוכנית שקבעת לה תזכורת עומדת להתחיל.</string>
+    <string name="settings_reminder_ask">שאל אם להחליף</string>
+    <string name="settings_reminder_switch">החלף</string>
+    <string name="settings_reminder_notify">הודעה בלבד</string>
+    <string name="settings_reminder_lead">זמן התזכורת</string>
+    <string name="settings_reminder_lead_description">כמה זמן לפני שהתוכנית מתחילה מגיעה התזכורת.</string>
+    <string name="settings_reminder_at_start">בהתחלה</string>
+    <string name="settings_search_keywords_reminders">reminder remind alert notify program programme start switch תזכורת התראה תוכנית התחלה החלפה</string>
+    <string name="settings_search_keywords_live_opens_in">live tv opens start list guide grid view שידור חי פתיחה רשימה מדריך רשת</string>
+    <string name="settings_panel_width_summary_cinematic">גיליון קטגוריות <xliff:g id="sheet">%1$d</xliff:g>%% · גובה פרטים <xliff:g id="height">%2$d</xliff:g>%%</string>
+    <string name="settings_panel_width_cinematic_sheet_hint">כמה רחב נפתחות הקטגוריות מעל הכותרים בלחיצה ימינה.</string>
+    <string name="settings_key_change">שינוי</string>
+    <string name="settings_key_switch">החלפה</string>
+    <string name="settings_key_open">פתח</string>
+    <string name="settings_key_unpin">הסר הצמדה</string>
+    <string name="settings_panel_choices">אפשרויות</string>
+    <string name="settings_panel_recommended">מומלץ</string>
+    <string name="settings_part_guide_catchup">מדריך וצפייה חוזרת</string>
+    <string name="settings_vp_cat_controls_resume">פקדים והמשך</string>
+    <string name="settings_pinned_from">הוצמד מ-<xliff:g id="group">%1$s</xliff:g></string>
+    <string name="settings_check_now">בדוק עכשיו</string>
+    <string name="settings_line_epg_offset">הזז את כל המדריך כשהזמנים של הפיד לא מדויקים</string>
+    <string name="settings_line_reminders">מה קורה כשמגיע זמן התזכורת</string>
+    <string name="settings_line_reminder_lead">כמה מוקדם מגיעה התזכורת</string>
+    <string name="settings_line_guide_days">כמה ימים קדימה המדריך שומר</string>
+    <string name="settings_line_catchup">אזור הזמן שעליו רצים ארכיוני הצפייה החוזרת</string>
+    <string name="settings_line_catchup_sources">עקוף את אזור הזמן עבור פלייליסט אחד</string>
+    <string name="settings_line_override_playlist">עקיפה לפלייליסט אחד</string>
+    <string name="settings_line_accent">צובע כפתורים, פוקוס והדגשות בכל מקום</string>
+    <string name="settings_line_fonts">משפחת גופנים אחת לממשק הראשי ולחלונות קופצים</string>
+    <string name="settings_line_popup_size">שנה את קנה המידה של חלונות ותפריטים בלי לשנות את הטקסט</string>
+    <string name="settings_line_animations">כבוי מרגיש זריז יותר בקופסאות טלוויזיה חלשות</string>
+    <string name="settings_line_weather">מזג אוויר למעלה משמאל: מיקום ו-°C / °F</string>
+    <string name="settings_line_live_opens_in">רשימת הערוצים, או רשת המדריך</string>
+    <string name="settings_line_vod_layout">פאנלים נפרדים, או תצוגה קולנועית אחת</string>
+    <string name="settings_line_panel_width">רוחבי הקטגוריה, הרשימה והתצוגה המקדימה</string>
+    <string name="settings_line_guide_width">רשימת הערוצים וציר הזמן</string>
+    <string name="settings_line_browsing">זכור את הקטגוריה ואת הפריט האחרונים</string>
+    <string name="settings_line_home">בחר, סדר וסנן את השורות</string>
+    <string name="settings_line_content_menus">סדר מחדש או הסתר פעולות בכל תפריט</string>
+    <string name="settings_line_remote_shortcuts">הקצה כפתורי שלט פנויים</string>
+    <string name="settings_line_customize">הסתרה והצגה, שמות וסדר</string>
+    <string name="settings_line_metadata">פוסטרים, תקצירים, שחקנים ודירוגים לסרטים ולסדרות</string>
+    <string name="settings_line_open_subtitles">חיפוש והורדה של כתוביות</string>
+    <string name="settings_line_app_icon">אייקון המשגר</string>
+    <string name="settings_line_brand_accent">משולש הניגון בלוגו בצבע ההדגשה שלך</string>
+    <string name="settings_line_check_updates">קבל את הגרסה האחרונה מ-GitHub</string>
+    <string name="settings_line_when_app_opens">כשהאפליקציה נפתחת</string>
+    <string name="settings_line_proxy">כל התעבורה דרך פרוקסי HTTP</string>
+    <string name="settings_line_dns">שרת DNS מותאם</string>
+    <string name="settings_line_quick_live_preview">נגן את הערוץ בפוקוס בשידור חי</string>
+    <string name="settings_line_preview_sound">שמע בתצוגה המקדימה החיה</string>
+    <string name="settings_line_preview_on_ok">קודם תצוגה מקדימה, אחר כך מסך מלא</string>
+    <string name="settings_line_prefer_sdr">SDR כשהשידור מציע את שניהם</string>
+    <string name="settings_line_prefer_sdr_mobile">SDR כשהשידור מציע את שניהם. חל מהערוץ או הסרט הבא.</string>
+    <string name="settings_line_quick_autoplay">התחל את הפרק הבא לבד</string>
+    <string name="settings_line_live_engine">איזה מנוע פותח ערוצים, ומה הגיבוי</string>
+    <string name="settings_line_saved_live_choices">ערוצים שהחלפת ידנית</string>
+    <string name="settings_line_vod_engine">איזה מנוע פותח סרטים ופרקים</string>
+    <string name="settings_line_saved_choices">סרטים ופרקים שהחלפת ידנית</string>
+    <string name="settings_line_external">VLC, MX Player… לפי מדור</string>
+    <string name="settings_line_vod_buffer">כמה קדימה נטענים סרטים</string>
+    <string name="settings_line_vod_timeout">המתנה לשרת שלא מגיב</string>
+    <string name="settings_line_vod_reconnects">פתח מחדש במקום שעצר</string>
+    <string name="settings_line_hw">השתמש במפענח של הטלוויזיה עצמה</string>
+    <string name="settings_line_max_quality">איכות התמונה הגבוהה ביותר כשיש כמה</string>
+    <string name="settings_line_tunneled">ניסיוני · שידור חי ב-ExoPlayer</string>
+    <string name="settings_line_zoom">יחס תמונה וזום כשהניגון מתחיל</string>
+    <string name="settings_line_saved_zoom">זום ששינית בנגן</string>
+    <string name="settings_line_films_only">סרטים בלבד</string>
+    <string name="settings_line_free_frame_timing">אם ExoPlayer מקרטע ו-mpv חלק</string>
+    <string name="settings_line_volume">מעל 100%% שידורים שקטים מוגברים</string>
+    <string name="settings_line_saved_volume">עוצמה ששינית בנגן</string>
+    <string name="settings_line_surround">5.1 ו-7.1 כמו שהטלוויזיה מקבלת</string>
+    <string name="settings_line_passthrough">ללא פענוח לטלוויזיה או לסאונדבר</string>
+    <string name="settings_line_night_mode">סצנות רועשות למטה, דיאלוגים למעלה</string>
+    <string name="settings_line_leveling">כל ערוץ באותה עוצמה</string>
+    <string name="settings_line_audio_sync">הזז את השמע מוקדם או מאוחר</string>
+    <string name="settings_line_output_audio_delay">עיכוב נוסף ליציאה שמתנגנת עכשיו</string>
+    <string name="settings_line_saved_audio_sync">משותף לכל הפרופילים</string>
+    <string name="settings_line_saved_tracks">שמע וכתוביות שבחרת בנגן</string>
+    <string name="settings_line_audio_lang">מנגן את הרצועה הזו כשהשידור כולל אותה</string>
+    <string name="settings_line_sub_lang">הפעל כתוביות בשפה הזו</string>
+    <string name="settings_line_sub_style">גודל, צבע, מיקום, רקע</string>
+    <string name="settings_title_fonts">גופנים וגודל טקסט</string>
+    <string name="settings_title_saved_live_choices">בחירות נגן שמורות לשידור חי</string>
+    <string name="settings_title_saved_choices">בחירות נגן שמורות</string>
+    <string name="settings_title_tunneled">ניגון במינהור</string>
+    <string name="settings_title_saved_zoom">זום שמור</string>
+    <string name="settings_title_saved_volume">עוצמה שמורה</string>
+    <string name="settings_title_saved_audio_sync">סנכרון שמע שמור</string>
+    <string name="settings_title_saved_tracks">בחירות רצועות שמורות</string>
+    <string name="settings_line_channel_numbers">המספר של הספק ליד השם</string>
+    <string name="settings_line_live_preview">נגן את הערוץ בפוקוס</string>
+    <string name="settings_line_timeshift">ערוצים בלי צפייה חוזרת, נשמרים בזמן שאתה צופה</string>
+    <string name="settings_line_timeshift_window">כמה אחורה אפשר לחזור</string>
+    <string name="settings_line_left_right">כשהפקדים מוסתרים</string>
+    <string name="settings_line_latency">כמה קרוב לשידור החי לנגן</string>
+    <string name="settings_line_preroll">וידאו שנאסף לפני שערוץ מתחיל</string>
+    <string name="settings_line_tune_timeout">להפסיק לנסות ולהודיע על כך</string>
+    <string name="settings_line_seek_step">כמה אחורה וקדימה מדלגים בסרט</string>
+    <string name="settings_line_rewind_step">כמה הם מדלגים בערוץ חי</string>
+    <string name="settings_line_resume">כשלסרט יש נקודת המשך שמורה</string>
+    <string name="settings_line_autoplay">וגם לעונה הבאה</string>
+    <string name="settings_line_tiles">כל אריח הוא שידור נוסף</string>
+    <string name="settings_line_mini">גודל ומיקום</string>
+    <string name="settings_line_pip">המשך לצפות בחלון קטן</string>
+    <string name="settings_line_rec_reserve">אף פעם לא להקליט בכל החיבורים</string>
+    <string name="settings_line_rec_watching">לא שידור שני</string>
+    <string name="settings_line_rec_pre_roll">לפני שהתוכנית מתחילה</string>
+    <string name="settings_line_rec_post_roll">לתוכניות שמתארכות</string>
+    <string name="settings_line_measured_stats">fps, קצב סיביות ופריימים שנשמטו בזמן אמת</string>
+    <string name="settings_line_logging">מעקב מלא לדיווחי באגים</string>
+    <string name="settings_help_profiles">לכל צופה המועדפים, היסטוריית הצפייה, נקודות ההמשך ושורות מסך הבית שלו. מצב ילדים מציג רק את הקטגוריות שאתה מתיר; PIN מונע מאחרים לפתוח את הפרופיל.</string>
+    <string name="settings_help_playlists">הוסף פלייליסט מקישור, מהתחברות Xtream, מפורטל Stalker, משרת Jellyfin או מקובץ, סנכרן אחד מחדש, או הסר אותו.</string>
+    <string name="settings_help_epg_sources">הוסף פיד מדריך XMLTV לפי הקישור שלו, רענן אותו, או הסר אותו. פידים ממלאים את מדריך השידורים ואת שורות התוכניות בשידור חי.</string>
+    <string name="settings_help_guide_days">כמה ימים של תוכניות המדריך שומר קדימה. פחות ימים הופכים את רענון המדריך למהיר יותר ואת מסד הנתונים לקטן יותר.</string>
+    <string name="settings_help_catchup_timezone">צפייה חוזרת מנגנת תוכניות מהארכיון של הספק שלך. \'אוטומטי\' משתמש באזור הזמן שהספק מדווח, או בשעון של הטלוויזיה שלך אם הוא לא מדווח; בחר היסט UTC קבוע אם הצפייה החוזרת עדיין מתחילה בשעה הלא נכונה. כאן גם בוחרים איזה נגן משמשת הצפייה החוזרת.</string>
+    <string name="settings_help_theme">כהה הוא מה ש-OwnTV תוכנן לו. \'מערכת\' עוקב אחרי ההגדרה של הטלוויזיה עצמה כשיש לה כזו; בהיר מתאים לחדר מואר.</string>
+    <string name="settings_help_accent">צובע כפתורים, הילת הפוקוס, פסי התקדמות והדגשות בכל מקום. בחר פריסט, או לחץ OK לפלטה ולכל קוד hex.</string>
+    <string name="settings_help_focus">הטבעת שמצוירת סביב מה שבפוקוס. בחר את הצבע והעובי שלה כדי שיהיה קל לעקוב אחריה מהספה.</string>
+    <string name="settings_help_fonts">הגופן שבו משתמשת כל OwnTV, וכמה גדול נכתב הטקסט. החלונות הקופצים משתמשים באותו גופן.</string>
+    <string name="settings_help_popup_size">מגדיל או מקטין חלונות קופצים, תפריטים ודיאלוגים כשלם. השתמש בזה כשהחלונות מרגישים צפופים או מכסים יותר מדי מהמסך.</string>
+    <string name="settings_help_zoom">משנה את קנה המידה של כל מה שעל המסך. גדול יותר קל לקרוא מרחוק; קטן יותר מכניס יותר על המסך. מתחת ל-85%% קופסאות טלוויזיה עם זיכרון קטן עלולות לגמור זיכרון.</string>
+    <string name="settings_help_animations">גיליונות, תפריטים ופוקוס נעים בצורה חלקה כשזה דלוק. כבוי הופך כל שינוי למיידי.</string>
+    <string name="settings_help_weather">מציג את הטמפרטורה ואת העיר שלך ליד השעון. קבע מיקום ידנית כשהמיקום האוטומטי שגוי — מאחורי VPN, למשל — ובחר צלזיוס או פרנהייט.</string>
+    <string name="settings_help_navigation">צף: התפריט נח כקפסולה קטנה מעל התוכן ונפתח בהחלקה כשזזים ימינה. מעוגן: הוא תמיד תופס מקום משלו. \'גודל\' קובע כמה הוא מציג, מאייקונים בלבד ועד ספירות ופרטים.</string>
+    <string name="settings_help_live_layout">\'במה\' מציג את הקטגוריות כגיליון שנפתח עם ▶, כך שרשימת הערוצים והתצוגה המקדימה מקבלות את המקום. \'נפרד\' משאיר את הקטגוריות על המסך לצד הרשימה.</string>
+    <string name="settings_help_vod_layout">\'קולנועי\' מציג את התמונה של הכותר בפוקוס מאחורי רשת פוסטרים. \'נפרד\' מציג קטגוריות, כותרים ופרטים זה לצד זה.</string>
+    <string name="settings_help_home">בחר אילו שורות מסך הבית מציג ובאיזה סדר, ואיך נראית שורת \'עכשיו בטרנד\'.</string>
+    <string name="settings_help_customize">הסתר קטגוריות ופריטים שאתה אף פעם לא צופה בהם, תן לקטגוריות שמות משלך וקבע את הסדר שלך. דברים מוסתרים חוזרים לכאן, אף פעם לא הולכים לאיבוד.</string>
+    <string name="settings_help_app_icon">אייקון OwnTV במסך הבית של הטלוויזיה. ייתכן שהמשגר ייקח רגע להציג את השינוי.</string>
+    <string name="settings_help_brand_accent">הלוגו של OwnTV בתפריט, ב\'אודות\' ובהגדרה הראשונית מציג את משולש הניגון בצבע ההדגשה שלך. האייקון במסך הבית שומר על הצבעים שלו.</string>
+    <string name="settings_help_startup">מה OwnTV מציג כשהוא עולה: מסך הבית, הערוץ שצפית בו לאחרונה, המועדפים שלך, או ערוץ שתבחר.</string>
+    <string name="settings_help_check_updates">מחפש ב-GitHub גרסה חדשה יותר של OwnTV עכשיו ומציע להתקין אותה. הפלייליסטים, המועדפים וההגדרות שלך נשארים כמו שהם.</string>
+    <string name="settings_help_update_startup">מחפש גרסה חדשה בכל פעם ש-OwnTV עולה ואומר לך כשיש כזו. שום דבר לא מותקן בלי לשאול.</string>
+    <string name="settings_help_auto_start_boot">פותח את OwnTV לבד ברגע שהטלוויזיה עלתה, במסך שנבחר ב\'הפעלת האפליקציה\'. אנדרואיד מאפשר לאפליקציה לפתוח את עצמה רק כשהיא רשאית להציג מעל אפליקציות אחרות, ולכן הפעלת זה פותחת את מסך ההרשאה הזה. טלוויזיות מסוימות לא מציעות אותו, ואז הפעלה אוטומטית לא יכולה לעבוד שם.</string>
+    <string name="settings_help_auto_start_wake">פותח את OwnTV בכל פעם שהטלוויזיה מתעוררת משינה, גם כשהערת אותה בשביל אפליקציה אחרת. אם \'הפעלת האפליקציה\' פותחת ערוץ, כל התעוררות מתחילה את השידור הזה. כל עוד זה דלוק, OwnTV מחזיק שירות רקע קטן עם התראה שקטה. כמו הפעלה אוטומטית בעליית המערכת, זה דורש הרשאה להציג מעל אפליקציות אחרות.</string>
+    <string name="settings_help_dns">מחפש את הכתובות של הספק שלך עם שרת DNS שתבחר במקום זה של הרשת שלך — שימושי כשהרשת שלך חוסמת או מפנה אותן מחדש.</string>
+    <string name="settings_help_live_engine">ExoPlayer פותח ערוצים הרבה יותר מהר. mpv מנגן ערוצים ש-ExoPlayer לא מצליח, כולל שמע לא שגרתי. שניהם מציגים כתוביות חיות; כתוביות CC ב-mpv בדרך כלל רק עד 1080p. האפשרויות המשולבות מנסות את הנגן האחר כשהראשון נכשל. חל מהערוץ הבא שתפתח.</string>
+    <string name="settings_help_hw">משתמש במפענח החומרה של הטלוויזיה: 4K חלק ופחות חום. כבה רק אם חלק מהשידורים מקרטעים או מציגים ריבועים; אז מפענח התוכנה עושה את העבודה.</string>
+    <string name="settings_help_volume">העוצמה שבה כל ערוץ, סרט ופרק מתחילים. מעל 100%% שידורים שקטים מוגברים. עוצמה ששינית בנגן נשמרת לכותר הזה עד שתאפס אותה.</string>
+    <string name="settings_help_channel_numbers">מציג את מספר הערוץ של הספק ליד השם ברשימת שידור חי, בשכבת רשימת הערוצים ובנגן. הקלדת מספר בשלט היא מתג בפני עצמו: \'קיצורי שלט\', \'מעבר לערוץ במקשי המספרים\'.</string>
+    <string name="settings_help_seek_step">כמה אחורה וקדימה מדלגים בסרט או בפרק בלחיצה אחת. החזקת המקש ממשיכה לדלג.</string>
+    <string name="settings_help_zoom_mode">איך התמונה ממלאת את המסך כשהניגון מתחיל. \'התאמה\' מציגה את כל התמונה; שאר האפשרויות ממלאות, מותחות או כופות צורה. זום ששינית בנגן נשמר לכותר הזה.</string>
+    <string name="settings_help_sub_lang">כתוביות בשפה הזו נדלקות מעצמן כשהשידור כולל אותן. אחרת הכתוביות נשארות כבויות עד שתבחר רצועה בנגן.</string>
+    <string name="settings_help_live_preview">הערוץ בפוקוס מתנגן בתצוגה המקדימה שליד רשימת שידור חי, כך שאתה רואה מה משודר לפני שאתה פותח. דורש פריסה שיש בה מקום לתצוגה המקדימה.</string>
+    <string name="settings_help_preview_audio">משמיע גם את השמע של התצוגה המקדימה, לא רק את התמונה. כבוי משאיר את הגלישה שקטה.</string>
+    <string name="settings_help_preview_on_ok">קבע ש-OK על ערוץ מנגן אותו קודם בתצוגה המקדימה, ו-OK שוב על אותו ערוץ פותח אותו במסך מלא. בשידור חי התצוגה המקדימה נשארת אז על הערוץ הזה בזמן שאתה גולש. כשזה כבוי, OK פותח את הערוץ מיד במסך מלא והתצוגה המקדימה עוקבת אחרי ההדגשה.</string>
+    <string name="settings_help_timeshift_window">כמה אחורה יכולים \'השהיה וחזרה אחורה בשידור חי\' לחזור בערוץ בלי צפייה חוזרת. ארוך יותר מחזיק יותר מהערוץ באחסון של המכשיר הזה.</string>
+    <string name="settings_help_resume">\'שאל אם להמשיך\' מציע \'המשך\' או \'מההתחלה\' כשלסרט או לפרק יש נקודת המשך שמורה. \'תמיד המשך\' ממשיך מהמקום שעצרת; \'אף פעם לא להמשיך\' מתחיל מההתחלה.</string>
+    <string name="settings_help_mini">הנגן הקטן שממשיך ערוץ בפינה בזמן שאתה גולש. בחר את הגודל שלו ואת הפינה שבה הוא יושב.</string>
+    <string name="settings_help_pip">לחץ \'בית\' או פתח אפליקציה אחרת בזמן שווידאו מתנגן במסך מלא או בנגן המוקטן, והוא ימשיך לנגן בחלון קטן מעל שאר הטלוויזיה. פתח שוב את OwnTV כדי להחזיר אותו למסך מלא; סגור את החלון כדי לעצור את הניגון. המסך המפוצל נשאר בתוך OwnTV.</string>
+    <string name="settings_key_palette">פלטה</string>
+    <string name="settings_live_preview_note">השינויים מוצגים כאן תוך כדי תנועה, לפני שאתה יוצא מהשורה.</string>
+    <string name="settings_synced_at">סונכרן <xliff:g id="when">%1$s</xliff:g></string>
+    <string name="settings_profile_in_use">בשימוש</string>
+    <string name="settings_profile_kids">מצב ילדים</string>
+    <string name="settings_profile_pin_lock">נעילת PIN</string>
+    <string name="settings_profile_no_lock">בלי נעילה</string>
+    <string name="settings_profile_add">הוספת פרופיל</string>
+    <string name="settings_profile_add_line">צופה עם מועדפים, היסטוריה והגדרות משלו</string>
+    <plurals name="settings_help_language">
+        <item quantity="one">השפה של כל תפריט והודעה ב-OwnTV. <xliff:g id="count">%1$d</xliff:g> שפה; עוקבת אחרי שפת הטלוויזיה עד שתבחר אחת.</item>
+        <item quantity="two">השפה של כל תפריט והודעה ב-OwnTV. <xliff:g id="count">%1$d</xliff:g> שפות; עוקבת אחרי שפת הטלוויזיה עד שתבחר אחת.</item>
+        <item quantity="other">השפה של כל תפריט והודעה ב-OwnTV. <xliff:g id="count">%1$d</xliff:g> שפות; עוקבת אחרי שפת הטלוויזיה עד שתבחר אחת.</item>
+    </plurals>
+    <plurals name="settings_profile_count">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> פרופיל</item>
+        <item quantity="two"><xliff:g id="count">%1$d</xliff:g> פרופילים</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> פרופילים</item>
+    </plurals>
+    <string name="settings_seg_separate">נפרד</string>
+    <string name="settings_seg_guide">מדריך</string>
+    <string name="settings_accent_yours">שלך</string>
+    <string name="settings_accent_picker_hint">OK על השדה או על פס הגוון, ואז החצים מזיזים; OK או \'חזרה\' לסיום.</string>
+    <string name="settings_signed_out">לא מחובר</string>
+    <plurals name="settings_epg_feed_count">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> פיד</item>
+        <item quantity="two"><xliff:g id="count">%1$d</xliff:g> פידים</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> פידים</item>
+    </plurals>
+    <string name="settings_title_date_time_weather">תאריך, שעה ומזג אוויר</string>
+    <string name="settings_line_show_weather">מזג האוויר הנוכחי בפס העליון</string>
+    <string name="settings_line_custom_location">ריק = זיהוי אוטומטי</string>
+    <string name="settings_line_temperature_unit">צלזיוס או פרנהייט</string>
+    <string name="settings_clock_colors">צבעים</string>
+    <string name="settings_clock_time_color">צבע השעה</string>
+    <string name="settings_line_clock_time">השעון</string>
+    <string name="settings_clock_date_color">צבע התאריך</string>
+    <string name="settings_line_clock_date">התאריך מתחת לשעון</string>
+    <string name="settings_clock_weather_color">צבע מזג האוויר</string>
+    <string name="settings_line_clock_weather">טמפרטורה ועיר</string>
+    <string name="settings_clock_color_white">לבן</string>
+    <string name="settings_clock_color_grey">אפור</string>
+    <string name="settings_clock_color_accent">הדגשה</string>
+    <string name="settings_clock_color_help">OK פותח את בורר הצבע (פריסטים, פלטה או קוד hex), אותו אחד כמו \'צבע הדגשה\'. התצוגה המקדימה מתעדכנת תוך כדי תנועה.</string>
+    <string name="settings_key_pick_color">בחר צבע</string>
+    <string name="settings_line_trending_layout">איך נראית שורת הטרנדים</string>
+    <string name="settings_home_shown">מוצג</string>
+    <string name="settings_home_hide_row">הסתר את השורה הזו</string>
+    <string name="settings_home_show_row">הצג את השורה הזו</string>
+    <string name="settings_home_move_row">העבר (▲ ▼, ואז OK)</string>
+    <string name="settings_line_remote_shortcuts_on">כבוי שומר על ההקצאות שלך</string>
+    <string name="settings_language_system_help">OwnTV עוקב אחרי שפת הטלוויזיה (כרגע <xliff:g id="language">%1$s</xliff:g>). בחר שפה למטה כדי להשתמש בה רק ב-OwnTV.</string>
+    <string name="settings_language_pick_help">השתמש ב-<xliff:g id="language">%1$s</xliff:g> ב-OwnTV, בכל שפה שהטלוויזיה מוגדרת אליה.</string>
+    <string name="settings_key_use">השתמש</string>
+    <string name="settings_line_metadata_source">מאיפה מגיעים הפרטים של סרטים וסדרות</string>
+    <string name="settings_line_metadata_language">תקצירים, ז\'אנרים וכותרים מ-TMDB</string>
+    <string name="settings_line_metadata_advanced">מפתח משלך או Worker שאתה מארח</string>
+    <string name="settings_line_os_advanced">מפתח API משלך או Worker</string>
+    <string name="settings_line_os_filter">רק השפה שבחרת</string>
+    <string name="settings_line_os_search_language">מוצג בתוצאות החיפוש</string>
+    <string name="settings_subtitle_delete_help">המחיקה משחררת מקום; אפשר להוריד שוב מהנגן.</string>
+    <plurals name="settings_home_row_count">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> שורה</item>
+        <item quantity="two"><xliff:g id="count">%1$d</xliff:g> שורות</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> שורות</item>
+    </plurals>
+    <plurals name="settings_subtitles_downloaded_count">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> הורדה</item>
+        <item quantity="two"><xliff:g id="count">%1$d</xliff:g> הורדות</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> הורדות</item>
+    </plurals>
+    <plurals name="settings_subtitle_file_count">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> קובץ</item>
+        <item quantity="two"><xliff:g id="count">%1$d</xliff:g> קבצים</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> קבצים</item>
+    </plurals>
+    <string name="settings_line_add_from_phone">מלא את הטופס בדפדפן במכשיר אחר</string>
+    <string name="settings_add_type_here">הקלד כאן</string>
+    <string name="settings_line_add_type_here">Xtream, M3U, Stalker או Jellyfin עם השלט</string>
+    <string name="settings_help_add_from_phone">פתח את הכתובת או סרוק את הקוד בדפדפן בכל מכשיר באותה רשת Wi-Fi — טלפון, מחשב או טלוויזיה אחרת — מלא שם את הפלייליסט ושלח לכאן. הרבה יותר מהיר מלהקליד כתובת עם השלט.</string>
+    <string name="settings_remote_waiting">ממתין למכשיר האחר</string>
+    <string name="settings_remote_nothing_yet">עוד לא התקבל כלום</string>
+    <string name="settings_remote_new_pin">PIN חדש</string>
+    <string name="settings_line_remote_new_pin">אם מישהו אחר ראה את הקוד הזה</string>
+    <string name="settings_remote_scan">סרוק או פתח בדפדפן</string>
+    <string name="settings_remote_or_open">או פתח</string>
+    <string name="settings_remote_details_note">הפרטים יופיעו כאן; אתה לוחץ \'התחל ייבוא\' בשלט.</string>
+    <string name="settings_remote_edit_note">השינויים ממלאים את מסך העריכה; אתה לוחץ \'שמירה\' בשלט.</string>
+    <string name="settings_help_edit_from_phone">פותח את הפלייליסט הזה בדפדפן בטלפון, בטאבלט או במחשב באותה רשת Wi-Fi. סיסמאות, כתובות MAC וכתובות פלייליסט M3U לא מוצגות שם אף פעם: השאר אותן ריקות כדי לשמור עליהן. מה שתשלח ממלא את המסך הזה, ושום דבר לא משתנה עד שתלחץ \'שמירה\'.</string>
+    <string name="settings_key_stop_back">עצור וחזור</string>
+    <string name="settings_source_type">סוג</string>
+    <string name="settings_line_source_type">Xtream, M3U, פורטל Stalker, Jellyfin, WebDAV או SMB</string>
+    <string name="settings_choose_local_file">בחירת קובץ מקומי…</string>
+    <string name="settings_line_local_file">.m3u או .m3u8 בטלוויזיה הזו</string>
+    <string name="settings_form_optional">אופציונלי</string>
+    <string name="settings_form_field_help">OK פותח את המקלדת; ▼ עובר לשדה הבא.</string>
+    <string name="settings_help_playlist_url">הכתובת של רשימת ה-.m3u או .m3u8 שלך.</string>
+    <string name="settings_line_fill_from_playlist">השתמש בכתובת המדריך שהפלייליסט נותן</string>
+    <string name="settings_line_epg_auto_refresh">שמור את המדריך מעודכן</string>
+    <string name="settings_line_epg_logos">במקום אלה של הפלייליסט</string>
+    <string name="settings_help_epg_name">מוצג ברשימת המדריכים וב\'בחירת EPG ידנית\'.</string>
+    <string name="settings_glass_bg_title">זכוכית ורקע</string>
+    <string name="settings_line_glass_bg">רקע, מראה התמונה, זכוכית</string>
+    <string name="settings_bg_background">רקע</string>
+    <string name="settings_line_bg_background">מה עומד מאחורי כל מסך</string>
+    <string name="settings_help_bg_background">\'במה\' מצייר את הצבעים הרכים של OwnTV עצמה. \'תמונה\' מציג תמונה שלך מאחורי כל מסך. \'פשוט\' הוא מילוי כהה אחיד.</string>
+    <string name="settings_bg_stage">במה</string>
+    <string name="settings_bg_picture">תמונה</string>
+    <string name="settings_bg_plain">פשוט</string>
+    <string name="settings_line_bg_picture_none">בחר תמונה מהטלוויזיה הזו או ב\'מרחוק\'</string>
+    <string name="settings_line_bg_picture_none_mobile">בחר תמונה מהטלפון הזה</string>
+    <string name="settings_bg_picture_from_phone"><xliff:g id="file" example="sunset.jpg">%1$s</xliff:g> · מהטלפון הזה</string>
+    <string name="settings_bg_change">שינוי</string>
+    <string name="settings_bg_none">אין</string>
+    <string name="settings_bg_look">מראה התמונה</string>
+    <string name="settings_line_bg_look">חד, רך או כהה</string>
+    <string name="settings_bg_sharp">חד</string>
+    <string name="settings_bg_soft">רך</string>
+    <string name="settings_bg_dark">כהה</string>
+    <string name="settings_bg_sharp_desc">התמונה כמו שהיא, רק מעט מוחשכת</string>
+    <string name="settings_bg_soft_desc">מטושטשת ומוחשכת; הטקסט תמיד קריא</string>
+    <string name="settings_bg_dark_desc">כמעט שחור עם רמז לתמונה</string>
+    <string name="settings_help_bg_look">איך התמונה שלך יושבת מאחורי המסכים. שורות וטקסט מצוירים ישירות עליה, ולכן תמונה בהירה צריכה \'רך\' או \'כהה\'.</string>
+    <string name="settings_bg_picture_only">תמונה בלבד</string>
+    <string name="settings_bg_darken">החשכה</string>
+    <string name="settings_line_bg_darken">כמה התמונה מוחשכת</string>
+    <string name="settings_bg_blur">טשטוש</string>
+    <string name="settings_line_bg_blur">כמה התמונה רכה</string>
+    <string name="settings_bg_accent_light">אור הדגשה</string>
+    <string name="settings_line_bg_accent_light">צבע ההדגשה שלך זוהר בפינה</string>
+    <string name="settings_glass_section">זכוכית</string>
+    <string name="settings_line_glass_switch">הפס, הגיליונות, התפריטים והחלונות מטושטשים</string>
+    <string name="settings_line_glass_switch_mobile">הפסים, הגיליונות, התפריטים והחלונות מטושטשים</string>
+    <string name="settings_help_glass_chrome">מטשטש את החלקים הצפים: הפס, גיליונות הקטגוריות, תפריטים, חלונות והתוויות למעלה. רשימות ופוסטרים נשארים שטוחים.</string>
+    <string name="settings_glass_opacity">אטימות הזכוכית</string>
+    <string name="settings_line_glass_opacity">נמוך יותר מציג יותר מהרקע</string>
+    <string name="settings_line_glass_reset">צבעי במה, זכוכית דלוקה, <xliff:g id="percent" example="56%">%1$s</xliff:g></string>
+    <string name="settings_bg_preview_note">שידור חי עם הרקע הזה. השינויים מוצגים תוך כדי תנועה.</string>
+    <string name="settings_root_hint_mobile">החזק שורה כדי להצמיד אותה ל\'מהיר\'</string>
+    <string name="settings_card_layout_mobile">ניווט, מסך הבית, רשימות, תפריטים</string>
+    <string name="settings_card_watching_mobile">דילוג, המשך, נגן מוקטן, הקלטה</string>
+    <string name="settings_line_live_preview_mobile">נגן את הערוץ הנבחר בראש שידור חי</string>
+    <string name="settings_line_hw_mobile">השתמש במפענח של הטלפון עצמו</string>
+    <string name="settings_line_surround_mobile">5.1 ו-7.1 כמו שהטלפון מקבל</string>
+    <string name="settings_line_passthrough_mobile">ללא פענוח למקלט מחובר</string>
+    <string name="settings_line_navigation_mobile">הפס בתחתית: תוויות, הסתרה בזמן גלילה, פריטים</string>
+    <string name="settings_vod_view_mobile">תצוגת סרטים וסדרות</string>
+    <string name="settings_line_vod_view_mobile">איך נפתחת קטגוריה</string>
+    <string name="settings_guide_size_mobile">גודל מדריך השידורים</string>
+    <string name="settings_line_guide_size_mobile">כמה זמן הרשת מציגה בבת אחת</string>
+    <string name="settings_line_download_folder_mobile">לאן הולכים סרטים, פרקים והקלטות</string>
+    <string name="settings_help_add_from_phone_mobile">פתח את הכתובת או סרוק את הקוד בדפדפן בכל מכשיר באותה רשת Wi-Fi — מחשב, טאבלט או טלוויזיה — מלא שם את הפלייליסט ושלח לכאן. הרבה יותר מהיר מלהקליד כתובת בטלפון.</string>
+    <string name="settings_line_add_type_here_mobile">Xtream, M3U, Stalker או Jellyfin</string>
+    <string name="setup_local_file_hint_mobile">.m3u או .m3u8 בטלפון הזה</string>
+    <plurals name="settings_sources_count">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> מקור</item>
+        <item quantity="two"><xliff:g id="count">%1$d</xliff:g> מקורות</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> מקורות</item>
+    </plurals>
+    <string name="settings_sources_status_default">ברירת מחדל</string>
+    <string name="settings_epg_sources_addresses_note">הכתובות מוצגות בלי שם המשתמש והסיסמה.</string>
+    <plurals name="settings_customize_categories_count">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> קטגוריה</item>
+        <item quantity="two"><xliff:g id="count">%1$d</xliff:g> קטגוריות</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> קטגוריות</item>
+    </plurals>
+    <string name="settings_customize_hold_note_mobile">החזק שורה: שינוי שם · העברה · הסתרה · או התחלת טווח כדי לשנות הרבה בבת אחת.</string>
+    <string name="settings_catchup_timezone_label">אזור זמן</string>
+    <string name="settings_browsing_value_both">שניהם</string>
+    <plurals name="settings_home_rows_count">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> שורה</item>
+        <item quantity="two"><xliff:g id="count">%1$d</xliff:g> שורות</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> שורות</item>
+    </plurals>
+    <plurals name="settings_customize_hidden_count">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> מוסתר</item>
+        <item quantity="two"><xliff:g id="count">%1$d</xliff:g> מוסתרים</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> מוסתרים</item>
+    </plurals>
+    <string name="settings_line_playlists_mobile">הוסף, סנכרן מחדש או הסר M3U / Xtream / Stalker / Jellyfin</string>
+    <string name="settings_line_accent_mobile">צובע כפתורים, הדגשות ופסים בכל מקום</string>
+    <string name="settings_line_glass_bg_mobile">פסים וגיליונות מטושטשים, תמונת רקע</string>
+    <string name="settings_line_popup_size_mobile">שנה את קנה המידה של גיליונות ותפריטים בלי לשנות את הטקסט</string>
+    <string name="settings_line_animations_mobile">כבוי מרגיש זריז יותר בטלפונים ישנים</string>
+    <string name="settings_line_vod_buffer_mobile">כמה קדימה נטענים סרטים וצפייה חוזרת</string>
+    <string name="settings_line_vod_timeout_mobile">כמה זמן להמתין לשרת שלא מגיב</string>
+    <string name="settings_line_vod_reconnects_mobile">כמה פעמים שידור שאבד נפתח מחדש</string>
+    <string name="settings_line_sw_decode_mobile">מעל 1080p בפענוח תוכנה כשמפענח החומרה נכשל</string>
+    <string name="settings_line_rec_mobile_data_mobile">כבוי: הקלטה שיוצאת בזמן גלישה סלולרית לא תתבצע</string>
+    <string name="settings_line_pip_mobile">הקטן את הווידאו לחלון כשיוצאים מהאפליקציה</string>
+    <string name="settings_line_pip_size_mobile">כמה גדול מתחיל החלון הצף</string>
+    <string name="settings_line_pip_snap_mobile">החלון מתייצב על הקצה הקרוב</string>
+    <string name="settings_line_audio_screen_off_mobile">הפסק לפענח וידאו שאין מי שרואה</string>
+    <string name="settings_line_audio_per_channel_mobile">ייפתח כך בפעם הבאה</string>
+    <string name="settings_line_seek_step_mobile">כמה אחורה או קדימה מדלגת נגיעה אחת</string>
+    <string name="settings_line_rewind_step_mobile">כמה מדלגת נגיעה אחת בערוץ חי</string>
+    <string name="settings_line_gesture_mobile">עד כמה החלקה משנה עוצמה, בהירות או מיקום</string>
+    <string name="settings_line_rec_watching_mobile">כפתור הקלטה בנגן</string>
+    <string name="settings_line_rec_pre_roll_mobile">התחל לפני שעת ההתחלה הרשומה</string>
+    <string name="settings_line_rec_post_roll_mobile">המשך אחרי שעת הסיום הרשומה</string>
+    <string name="settings_line_sub_lang_mobile">בחר אוטומטית את רצועת הכתוביות הזו</string>
+    <string name="settings_line_sub_style_mobile">גודל, גופן, צבע, מיקום, רקע</string>
+    <string name="settings_customize_short_mobile">התאמה אישית</string>
+    <plurals name="settings_epg_line_programmes">
+        <item quantity="one"><xliff:g id="count">%1$s</xliff:g> תוכנית</item>
+        <item quantity="two"><xliff:g id="count">%1$s</xliff:g> תוכניות</item>
+        <item quantity="other"><xliff:g id="count">%1$s</xliff:g> תוכניות</item>
+    </plurals>
+    <plurals name="settings_epg_line_catchup">
+        <item quantity="one">צפייה חוזרת ב-<xliff:g id="count">%1$s</xliff:g></item>
+        <item quantity="two">צפייה חוזרת ב-<xliff:g id="count">%1$s</xliff:g></item>
+        <item quantity="other">צפייה חוזרת ב-<xliff:g id="count">%1$s</xliff:g></item>
+    </plurals>
+    <string name="settings_skip_group">דילוג על פתיח וקרדיטים</string>
+    <string name="settings_skip_intro">פתיח</string>
+    <string name="settings_skip_recap">תקציר</string>
+    <string name="settings_skip_credits">קרדיטים בסוף</string>
+    <string name="settings_skip_preview">תצוגה מקדימה</string>
+    <string name="settings_line_skip_part">כבוי, כפתור, או דילוג אוטומטי</string>
+    <string name="settings_skip_part_description">מה קורה כשהחלק הזה מתנגן. זמני הדילוג מגיעים מ-TheIntroDB, משותפים על ידי צופים, לסרטים ולפרקים שמותאמים לפרטי סרט וסדרה.</string>
+    <string name="settings_skip_mode_button">הצג כפתור</string>
+    <string name="settings_skip_mode_auto">דלג אוטומטית</string>
+    <string name="settings_skip_button_show">כפתור הדילוג</string>
+    <string name="settings_line_skip_button_show">כמה זמן הכפתור נשאר על המסך</string>
+    <string name="settings_skip_button_start">10 השניות הראשונות</string>
+    <string name="settings_skip_button_start_30">30 השניות הראשונות</string>
+    <string name="settings_skip_button_whole">כל החלק</string>
+    <string name="settings_theintrodb_account">חשבון TheIntroDB</string>
+    <string name="settings_line_theintrodb">מפתח אופציונלי ליותר חיפושים</string>
+    <string name="settings_theintrodb_api_key">מפתח API של TheIntroDB</string>
+    <string name="settings_theintrodb_key_steps">לא נדרש: זמני הדילוג עובדים בלי מפתח. כדי להשתמש במפתח שלך, התחבר ב-theintrodb.org, פתח Docs והעתק \"Your API Key\".</string>
+    <string name="settings_theintrodb_check">בדיקת מפתח</string>
+    <string name="settings_theintrodb_connected">מחובר · שליחות: <xliff:g id="count">%1$d</xliff:g></string>
+    <string name="settings_theintrodb_no_key">בלי מפתח · המכסה החינמית של הרשת הזו</string>
+    <string name="settings_theintrodb_invalid">המפתח לא התקבל</string>
+    <string name="settings_theintrodb_unreachable">לא הצלחתי להגיע ל-TheIntroDB</string>
+    <string name="settings_theintrodb_key_received">מפתח TheIntroDB התקבל</string>
+    <string name="settings_theintrodb_attribution">זמני הדילוג מסופקים על ידי TheIntroDB והקהילה שלה. המוצר הזה אינו מאושר על ידי TheIntroDB.</string>
+    <string name="settings_heading_metadata">מטא-דאטה</string>
+    <string name="settings_tmdb">TMDB</string>
+    <string name="settings_theintrodb">TheIntroDB</string>
+    <string name="settings_theintrodb_root_description">דילוג על פתיח, תקציר וקרדיטים</string>
+    <string name="settings_theintrodb_contribute">ל-TheIntroDB אין כל סרט וסדרה: הזמנים מתווספים על ידי צופים. אם חסר אחד, אפשר להוסיף אותו בעצמך — התחבר ב-theintrodb.org ושלוח את הזמנים, וכל מי שצופה בו יקבל את כפתור הדילוג.</string>
+    <string name="settings_verify_mpv_certificates">בדיקת תעודות ב-mpv</string>
+    <string name="settings_verify_mpv_certificates_description">חל מהשידור הבא. כשזה דלוק, ספק עם תעודה משלו (self-signed) מפסיק לנגן ב-mpv.</string>
+    <string name="settings_line_verify_mpv_certificates">מסרב לשרתים בלי תעודה מהימנה</string>
+</resources>

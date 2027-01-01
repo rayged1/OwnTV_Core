@@ -336,6 +336,10 @@
     <string name="content_storage_folder_lost">That folder is no longer available. Choose it again, or pick another.</string>
     <!-- Translators: Shown on the Downloads screen while the folder the user chose for downloads is missing (a USB stick removed, or its permission withdrawn). Downloads go to the app's own folder until it is back; the choice itself is kept. -->
     <string name="content_storage_folder_fallback">Your download folder isn\'t available right now, so downloads are being saved to OwnTV\'s own folder until it\'s back.</string>
+    <!-- Translators: Shown right after the user picks a USB drive or SD card as the download folder on an older Android version, where an app may write only to its own folder on such a drive. That folder is used instead; its path follows on the next line. -->
+    <string name="content_storage_app_folder_used">On this Android version, OwnTV can only save to its own folder on this drive. Uninstalling OwnTV deletes that folder and everything in it.</string>
+    <!-- Translators: Shown right after the user picks a download folder in which no file can be written, e.g. on a write-protected drive. The previous folder stays in use. -->
+    <string name="content_storage_folder_not_writable">OwnTV cannot save files in this folder. Choose another one.</string>
     <!-- Translators: Status text for a download that is queued and waiting to start. -->
     <string name="content_downloads_queued">Queued\u2026</string>
     <!-- Translators: Tab or filter label for failed downloads. -->

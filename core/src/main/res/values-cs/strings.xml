@@ -136,6 +136,7 @@
     <string name="sync_error_portal">Portál se nepodařilo kontaktovat. Zkontrolujte URL portálu — obvykle končí na /c/.</string>
     <string name="sync_error_session">Relace portálu vypršela. Zkuste to znovu.</string>
     <string name="sync_error_auth">Server odmítl vaše přihlašovací údaje. Zkontrolujte uživatelské jméno a heslo.</string>
+    <string name="sync_error_address_incomplete">V této adrese chybí přihlašovací údaje (***), protože záloha neměla heslo. Upravte ji a zadejte celou adresu.</string>
     <string name="sync_error_not_found">Požadovaný obsah nebyl na serveru nalezen. Zkontrolujte URL.</string>
     <string name="sync_error_server">Na serveru došlo k problému. Zkuste to znovu později.</string>
     <string name="sync_error_secure">Zabezpečené připojení se nezdařilo — certifikát serveru může být neplatný.</string>

@@ -24,8 +24,6 @@ import tv.own.owntv.core.model.MediaType
         ),
     ],
     indices = [
-        Index("sourceId"),
-        Index(value = ["sourceId", "mediaType"]),
         Index(value = ["sourceId", "mediaType", "remoteId"], unique = true),
     ],
 )
@@ -306,7 +304,6 @@ data class SeasonEntity(
         ForeignKey(entity = SeasonEntity::class, parentColumns = ["id"], childColumns = ["seasonId"], onDelete = ForeignKey.CASCADE),
     ],
     indices = [
-        Index("seriesId"),
         Index("seasonId"),
         Index("name"),
         Index(value = ["seriesId", "remoteId"], unique = true),

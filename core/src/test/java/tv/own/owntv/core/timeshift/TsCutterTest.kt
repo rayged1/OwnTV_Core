@@ -23,12 +23,19 @@ class TsCutterTest {
     private val pat = packet(pid = 0, pusi = true, payload = patPayload())
     private val pmt = packet(pid = PMT_PID, pusi = true, payload = pmtPayload())
 
-    /** PAT, PMT, then video every 500 ms of PCR with a keyframe every [keyEvery] packets. */
-    private fun stream(frames: Int, keyEvery: Int = 4, rai: Boolean = true): ByteArray {
+    /** PAT, PMT, then video every 500 ms of PCR with a keyframe every [keyEvery] packets (and an optional picture start every [pusiEvery]). */
+    private fun stream(frames: Int, keyEvery: Int = 4, rai: Boolean = true, pusiEvery: Int = 1): ByteArray {
         val out = ByteArrayOutputStream()
         out.write(pat); out.write(pmt)
         for (i in 0 until frames) {
-            out.write(packet(pid = VIDEO_PID, pusi = true, rai = rai && i % keyEvery == 0, pcrMs = i * 500L))
+            out.write(
+                packet(
+                    pid = VIDEO_PID,
+                    pusi = i % pusiEvery == 0,
+                    rai = rai && i % keyEvery == 0,
+                    pcrMs = i * 500L,
+                ),
+            )
         }
         return out.toByteArray()
     }
@@ -90,6 +97,67 @@ class TsCutterTest {
         cutter.feed(bytes, 0, bytes.size, sink)
         val first = sink.pieces.first().toByteArray()
         assertEquals("starts on the first keyframe past the saved 15 s", 16_000L, pcrOf(first, 376))
+    }
+
+    @Test
+    fun `joining a copy of a stream that never flags keyframes starts on a picture start`() {
+        val sink = Pieces()
+        // The saved copy stopped at 1 s; the connection starts at 0 and has no random-access flags
+        // (some HLS/TS encoders omit it). Start on a picture start instead of waiting for a flag that
+        // never comes, without starting on a packet that is not a picture start.
+        val cutter = TsCutter(
+            targetMs = 2_000L,
+            wallClock = { 0L },
+            resumeAfterPcrMs = 1_000L,
+            savedStreamFlaggedRandomAccess = false,
+        )
+        val bytes = stream(20, rai = false, pusiEvery = 2)
+        cutter.feed(bytes, 0, bytes.size, sink)
+        val first = sink.pieces.first().toByteArray()
+        assertArrayEquals(pat, first.copyOfRange(0, 188))
+        assertArrayEquals(pmt, first.copyOfRange(188, 376))
+        // 0, 0.5, 1.0 s are the replay; 1.5 s is not a picture start; 2.0 s is the first one.
+        assertEquals(2_000L, pcrOf(first, 376))
+        // No keyframe flags: the 6 s fallback cut still works after resuming.
+        assertEquals(listOf(6_000L), sink.durations)
+    }
+
+    @Test
+    fun `a saved stream that flags random access waits for the next keyframe, not a picture start`() {
+        val sink = Pieces()
+        // The saved stream sets random-access flags, but the replay ends mid-GOP with no flag seen yet.
+        // It must wait for the real keyframe at 2 s instead of starting on the 1.5 s picture start.
+        val cutter = TsCutter(
+            targetMs = 2_000L,
+            wallClock = { 0L },
+            resumeAfterPcrMs = 1_200L,
+            savedStreamFlaggedRandomAccess = true,
+        )
+        val out = ByteArrayOutputStream()
+        out.write(pat); out.write(pmt)
+        out.write(packet(pid = VIDEO_PID, pusi = true, rai = false, pcrMs = 1_000L))
+        out.write(packet(pid = VIDEO_PID, pusi = true, rai = false, pcrMs = 1_500L))
+        out.write(packet(pid = VIDEO_PID, pusi = true, rai = true, pcrMs = 2_000L))
+        out.write(packet(pid = VIDEO_PID, pusi = true, rai = false, pcrMs = 2_500L))
+        val bytes = out.toByteArray()
+        cutter.feed(bytes, 0, bytes.size, sink)
+        val first = sink.pieces.first().toByteArray()
+        assertArrayEquals(pat, first.copyOfRange(0, 188))
+        assertArrayEquals(pmt, first.copyOfRange(188, 376))
+        assertEquals(2_000L, pcrOf(first, 376))
+    }
+
+    @Test
+    fun `a connection records whether it flagged random access`() {
+        val flagged = TsCutter(2_000L) { 0L }
+        val bytes = stream(4, keyEvery = 1, rai = true)
+        flagged.feed(bytes, 0, bytes.size, Pieces())
+        assertTrue(flagged.flaggedRandomAccess)
+
+        val unflagged = TsCutter(2_000L) { 0L }
+        val noFlags = stream(4, keyEvery = 1, rai = false)
+        unflagged.feed(noFlags, 0, noFlags.size, Pieces())
+        assertFalse(unflagged.flaggedRandomAccess)
     }
 
     @Test

@@ -87,13 +87,6 @@ class ExternalPlayerLauncher(private val context: Context) {
         return false
     }
 
-    // Whether any installed app can handle a video URL.
-    fun isAvailable(): Boolean {
-        val probe = Intent(Intent.ACTION_VIEW)
-            .setDataAndType("https://example.com/video.mp4".toUri(), "video/mp4")
-        return context.packageManager.queryIntentActivities(probe, 0).isNotEmpty()
-    }
-
     private fun startActivity(intent: Intent): Boolean =
         runCatching { context.startActivity(intent) }
             .onFailure { toast(localizedContext().getString(tv.own.owntv.core.R.string.player_external_not_found)) }

@@ -118,6 +118,7 @@
     <string name="sync_error_portal">Portalen kunne ikke nås. Kontrollér portalens URL — den slutter som regel med /c/.</string>
     <string name="sync_error_session">Portalsessionen er udløbet. Prøv igen.</string>
     <string name="sync_error_auth">Serveren afviste dit login. Kontrollér dit brugernavn og din adgangskode.</string>
+    <string name="sync_error_address_incomplete">Login mangler i denne adresse (***), fordi sikkerhedskopien ikke havde nogen adgangskode. Rediger den, og indtast hele adressen.</string>
     <string name="sync_error_not_found">Blev ikke fundet på serveren. Kontrollér URL\'en.</string>
     <string name="sync_error_server">Der opstod et problem på serveren. Prøv igen senere.</string>
     <string name="sync_error_secure">Den sikre forbindelse mislykkedes — serverens certifikat kan være ugyldigt.</string>

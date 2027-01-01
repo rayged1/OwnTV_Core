@@ -171,6 +171,8 @@
     <string name="content_storage_chosen_folder">選択したフォルダー</string>
     <string name="content_storage_folder_lost">そのフォルダーは利用できなくなりました。もう一度選択するか、別のフォルダーを選んでください。</string>
     <string name="content_storage_folder_fallback">ダウンロードフォルダーは現在利用できません。戻るまで、ダウンロードは OwnTV 専用のフォルダーに保存されます。</string>
+    <string name="content_storage_app_folder_used">この Android バージョンでは、OwnTV はこのドライブ上の専用フォルダーにのみ保存できます。OwnTV をアンインストールすると、そのフォルダーと中身がすべて削除されます。</string>
+    <string name="content_storage_folder_not_writable">OwnTV はこのフォルダーにファイルを保存できません。別のフォルダーを選んでください。</string>
     <string name="content_downloads_queued">キュー待ち…</string>
     <string name="content_downloads_failed_group">失敗</string>
     <string name="content_downloads_play">再生</string>

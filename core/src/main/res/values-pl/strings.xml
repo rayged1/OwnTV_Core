@@ -136,6 +136,7 @@
     <string name="sync_error_portal">Nie udało się uzyskać dostępu do portalu. Sprawdź adres URL portalu — zwykle kończy się na /c/.</string>
     <string name="sync_error_session">Sesja portalu wygasła. Spróbuj ponownie.</string>
     <string name="sync_error_auth">Serwer odrzucił dane logowania. Sprawdź nazwę użytkownika i hasło.</string>
+    <string name="sync_error_address_incomplete">W tym adresie brakuje danych logowania (***), ponieważ kopia zapasowa nie miała hasła. Edytuj go i wpisz pełny adres.</string>
     <string name="sync_error_not_found">Nie znaleziono na serwerze. Sprawdź adres URL.</string>
     <string name="sync_error_server">Wystąpił problem z serwerem. Spróbuj ponownie później.</string>
     <string name="sync_error_secure">Nie udało się nawiązać bezpiecznego połączenia — certyfikat serwera może być nieprawidłowy.</string>

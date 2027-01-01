@@ -15,7 +15,7 @@ class LiveStartRungsTest {
         identityRefusal = false, activeIsHls = false, activeIsDash = false, responseWasHls = false,
         responseWasDash = false, hlsFromHostLesson = false, redirectedHlsRetryDone = false,
         redirectedDashRetryDone = false, sessionLimitSeen = false, sessionLimitRetryDone = false,
-        fallbackUserAgentAvailable = true, decoderRebuildsDone = 0, altFormatRetryDone = false,
+        fallbackUserAgentAvailable = true, decoderRebuildsDone = 0, altFormatAvailable = true,
         directSourceUseful = false,
     )
 
@@ -51,7 +51,7 @@ class LiveStartRungsTest {
         assertEquals(Rung.DECODER_EXHAUSTED, LiveStartRungs.after(none.copy(decoderExhausted = true, decoderFailure = true)))
         assertEquals(Rung.REBUILD_DECODER, LiveStartRungs.after(none.copy(decoderFailure = true, formatFailure = true)))
         assertEquals(Rung.ALT_FORMAT, LiveStartRungs.after(none.copy(decoderFailure = true, decoderRebuildsDone = 3, formatFailure = true)))
-        assertEquals(Rung.DIRECT_SOURCE, LiveStartRungs.after(none.copy(formatFailure = true, altFormatRetryDone = true, directSourceUseful = true)))
+        assertEquals(Rung.DIRECT_SOURCE, LiveStartRungs.after(none.copy(formatFailure = true, altFormatAvailable = false, directSourceUseful = true)))
         assertEquals(Rung.FAIL, LiveStartRungs.after(none))
     }
 
@@ -78,6 +78,12 @@ class LiveStartRungsTest {
         assertFalse(LiveStartRungs.stalledOpenIsDecoder(decoderFailedThisLoad = false, videoReady = false))
         assertFalse(LiveStartRungs.stalledOpenIsDecoder(decoderFailedThisLoad = true, videoReady = true))
         assertFalse(LiveStartRungs.stalledOpenIsDecoder(decoderFailedThisLoad = true, videoReady = null))
+    }
+
+    @Test
+    fun `a rejected format with no other form to ask for fails at once`() {
+        // The rung used to be taken and then do nothing: no error, and the other engine 12 s later.
+        assertEquals(Rung.FAIL, LiveStartRungs.after(none.copy(formatFailure = true, altFormatAvailable = false)))
     }
 
     @Test

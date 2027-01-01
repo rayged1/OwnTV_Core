@@ -12,6 +12,11 @@ plugins {
 group = "tv.own.owntv"
 version = rootProject.extra["coreVersion"] as String
 
+// Kotlin 2.5 reports every unused runCatching result; here dropping it is always meant.
+kotlin {
+    compilerOptions { freeCompilerArgs.add("-Xreturn-value-checker=disable") }
+}
+
 android {
     namespace = "tv.own.owntv.playercore"
     compileSdk {

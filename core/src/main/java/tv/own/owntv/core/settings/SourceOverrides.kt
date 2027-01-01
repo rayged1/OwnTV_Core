@@ -1,5 +1,6 @@
 package tv.own.owntv.core.settings
 
+import tv.own.owntv.core.backup.AddressSecrets
 import tv.own.owntv.core.database.entity.SourceEntity
 import tv.own.owntv.core.network.StreamHeaders
 import tv.own.owntv.core.player.EnginePreference
@@ -40,10 +41,11 @@ object SourceOverrides {
 
     /**
      * [itemHeaders] (a stream's own `Key: Value` block) with [source]'s Referer added. A Referer the
-     * stream declares itself wins — the playlist entry is the more specific statement.
+     * stream declares itself wins — the playlist entry is the more specific statement. One restored without
+     * its login is left out: a server that checks it would refuse the stars.
      */
     fun headersWithReferer(itemHeaders: String?, source: SourceEntity?): String? {
-        val referer = source?.httpReferer?.trim()?.takeIf { it.isNotEmpty() } ?: return itemHeaders
+        val referer = source?.httpReferer?.trim()?.takeIf { it.isNotEmpty() && !AddressSecrets.isMasked(it) } ?: return itemHeaders
         val headers = StreamHeaders.decode(itemHeaders)
         if (headers.keys.any { it.equals("Referer", ignoreCase = true) }) return itemHeaders
         return StreamHeaders.encode(headers + ("Referer" to referer))

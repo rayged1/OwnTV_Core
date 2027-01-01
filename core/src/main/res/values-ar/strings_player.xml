@@ -66,6 +66,7 @@
     <string name="player_subtitle_folder_auto_description">الفيلم أو الحلقة التي ليس لها ترجمة خاصة بها تحصل على الملف الوحيد هنا الذي يطابق اسمها. إذا تطابق أكثر من ملف، فلن يُحمَّل أي منها.</string>
     <string name="player_no_tracks">لا توجد مسارات متاحة.</string>
     <string name="player_image_track"><xliff:g id="label">%1$s</xliff:g> · صورية</string>
+    <string name="player_teletext_track"><xliff:g id="label">%1$s</xliff:g> · تلتكست</string>
     <string name="player_av_sync">مزامنة الصوت/الفيديو</string>
     <string name="player_av_sync_remember">تذكّر هذا التأخير</string>
     <string name="player_av_sync_tunneled">لا يُطبَّق تأخير الصوت <xliff:g id="delay">%1$s</xliff:g> أثناء تشغيل النفق.</string>
@@ -100,7 +101,9 @@
     <string name="player_smoothness_hint">هذه القناة تفقد إطارات. قد يؤدي التبديل إلى مشغّل mpv إلى تشغيلها بسلاسة أكبر.</string>
     <string name="player_error_image_subtitle_audio">الترجمات الصورية غير متاحة مع تنسيق صوت هذا الفيديو.</string>
     <string name="player_error_both_engines_exo_first">فشل التشغيل على كلا محرّكي الفيديو (ExoPlayer، ثم mpv). قد يكون الملف تالفًا أو يستخدم تنسيقًا لا يستطيع هذا التلفزيون تشغيله.</string>
+    <string name="player_error_both_engines_exo_first_mobile">فشل التشغيل على كلا محرّكي الفيديو (ExoPlayer، ثم mpv). قد يكون الملف تالفًا أو يستخدم تنسيقًا لا يستطيع هذا الجهاز تشغيله.</string>
     <string name="player_error_both_engines_mpv_first">فشل التشغيل على كلا محرّكي الفيديو (mpv وExoPlayer). قد يكون الملف تالفًا أو يستخدم تنسيقًا لا يستطيع هذا التلفزيون تشغيله. (<xliff:g id="error">%1$s</xliff:g>)</string>
+    <string name="player_error_both_engines_mpv_first_mobile">فشل التشغيل على كلا محرّكي الفيديو (mpv وExoPlayer). قد يكون الملف تالفًا أو يستخدم تنسيقًا لا يستطيع هذا الجهاز تشغيله. (<xliff:g id="error">%1$s</xliff:g>)</string>
     <string name="player_error_stream_link">تعذّر الحصول على رابط بث من البوابة. تحقّق من الاتصال وحاول مجددًا.</string>
     <string name="player_error_not_streaming">هذا الفيديو غير مهيأ للبث. اطلب من المزوّد إعادة ترميزه مع تمكين البدء السريع، أو نزّله أولًا.</string>
     <string name="player_error_lost_connection">انقطع الاتصال بهذه القناة.</string>
@@ -115,6 +118,7 @@
     <string name="player_error_file_corrupt">ملف هذا الفيديو غير صالح أو تالف ولا يمكن تشغيله.</string>
     <string name="player_error_multiple_videos">فشل تشغيل عدة فيديوهات. قد لا يكون المصدر متاحًا أو قد تكون الملفات تالفة.</string>
     <string name="player_error_decoder_busy">وحدة فك ترميز الفيديو في هذا التلفزيون مشغولة. حاول مجددًا بعد قليل.</string>
+    <string name="player_error_decoder_busy_mobile">وحدة فك ترميز الفيديو في هذا الجهاز مشغولة. حاول مجددًا بعد قليل.</string>
     <string name="player_error_no_internet">لا يوجد اتصال بالإنترنت. تحقّق من شبكتك وحاول مجددًا.</string>
     <string name="player_error_stream_unavailable">تعذّر تشغيل هذا البث. قد يكون المصدر غير متصل أو يستخدم تنسيقًا غير مدعوم. <xliff:g id="hint">%1$s</xliff:g></string>
     <string name="player_error_account_in_use">هذا الحساب قيد التشغيل بالفعل على جهاز أو تطبيق آخر. أوقفه هناك، ثم اضغط على إعادة المحاولة.</string>
@@ -123,6 +127,7 @@
     <string name="player_error_fairplay">هذا البث محمي بتقنية Apple FairPlay التي لا تستطيع أجهزة Android تشغيلها. قائمة التشغيل هذه مخصّصة لأجهزة Apple.</string>
     <string name="player_error_surround">لا يدعم مخرج الصوت هذا الصوت المحيطي — تم التبديل إلى صوت ستيريو.</string>
     <string name="player_error_hardware_fallback">تعذّر فك ترميز تنسيق هذا البث بالأجهزة على هذا التلفزيون، لذا تم الرجوع إلى فك الترميز بالبرامج — الذي لا يستطيع الحفاظ على تشغيل <xliff:g id="resolution">%1$s</xliff:g> دون تحميل التلفزيون فوق طاقته. قد يظل التلفزيون قادرًا على تشغيل محتوى 4K آخر دون مشكلة؛ تنسيق هذا البث تحديدًا هو السبب.</string>
+    <string name="player_error_hardware_fallback_mobile">تعذّر فك ترميز تنسيق هذا البث بالأجهزة على هذا الجهاز، لذا تم الرجوع إلى فك الترميز بالبرامج — الذي لا يستطيع الحفاظ على تشغيل <xliff:g id="resolution">%1$s</xliff:g> دون تحميل الجهاز فوق طاقته. قد يظل الجهاز قادرًا على تشغيل محتوى 4K آخر دون مشكلة؛ تنسيق هذا البث تحديدًا هو السبب.</string>
     <string name="player_error_hardware_disabled">فك الترميز بالأجهزة متوقف — ولا يستطيع فك الترميز بالبرامج معالجة فيديو بدقة <xliff:g id="resolution">%1$s</xliff:g>. فعّله من الإعدادات ← مشغّل الفيديو.</string>
     <string name="player_error_custom_user_agent">قد يتطلب هذا المزوّد User-Agent مخصّصًا في إعدادات المصدر.</string>
     <string name="player_reason_decoder_busy">وحدة فك ترميز الفيديو بالأجهزة مشغولة أو لا تستطيع معالجة هذا البث</string>
@@ -302,6 +307,7 @@
     <string name="player_stream_readahead">القراءة المسبقة <xliff:g id="seconds">%1$s</xliff:g> ثانية</string>
     <string name="player_stream_playlist_override">تجاوز قائمة التشغيل</string>
     <string name="player_error_hardware_format">عتاد الفيديو في هذا التلفزيون لا يستطيع فك ترميز <xliff:g id="resolution">%1$s</xliff:g> بدقة <xliff:g id="codec">%2$s</xliff:g>. الملف سليم، لكن التلفزيون لا يستطيع تشغيل هذا التنسيق بهذه الدقة.</string>
+    <string name="player_error_hardware_format_mobile">عتاد الفيديو في هذا الجهاز لا يستطيع فك ترميز <xliff:g id="resolution">%1$s</xliff:g> بدقة <xliff:g id="codec">%2$s</xliff:g>. الملف سليم، لكن الجهاز لا يستطيع تشغيل هذا التنسيق بهذه الدقة.</string>
     <string name="player_report_saved">تم حفظ تقرير البث في سجل التشغيل</string>
     <string name="player_subtitles_filter_title">التصفية حسب اللغة</string>
     <string name="player_subtitles_filter_description">عند الإيقاف، تظهر جميع اللغات التي يوفرها OpenSubtitles للعنوان، لتختار من القائمة الكاملة. عند التشغيل، تظهر لغتك المختارة فقط.</string>

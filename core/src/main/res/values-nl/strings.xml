@@ -118,6 +118,7 @@
     <string name="sync_error_portal">Het portaal is niet bereikbaar. Controleer de portaal-URL — deze eindigt meestal op /c/.</string>
     <string name="sync_error_session">De portaalsessie is verlopen. Probeer het opnieuw.</string>
     <string name="sync_error_auth">De server heeft je aanmelding geweigerd. Controleer je gebruikersnaam en wachtwoord.</string>
+    <string name="sync_error_address_incomplete">De aanmeldgegevens ontbreken in dit adres (***) omdat de back-up geen wachtwoord had. Bewerk het en voer het volledige adres in.</string>
     <string name="sync_error_not_found">Niet gevonden op de server. Controleer de URL.</string>
     <string name="sync_error_server">Er is een probleem met de server. Probeer het later opnieuw.</string>
     <string name="sync_error_secure">Beveiligde verbinding mislukt — het certificaat van de server is mogelijk ongeldig.</string>

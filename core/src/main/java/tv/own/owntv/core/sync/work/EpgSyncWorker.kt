@@ -9,6 +9,7 @@ import androidx.work.workDataOf
 import androidx.work.ForegroundInfo
 import kotlinx.coroutines.CancellationException
 import tv.own.owntv.core.epg.EpgSourceStore
+import tv.own.owntv.core.epg.downloadGuide
 import tv.own.owntv.core.i18n.LocaleStore
 import tv.own.owntv.core.network.ConnectivityObserver
 import tv.own.owntv.core.repository.EpgRepository
@@ -55,7 +56,9 @@ class EpgSyncWorker(
         // (WorkManager restarts it later if the wait outlives the job's time limit).
         if (reason == tv.own.owntv.core.sync.AutoRefresh.REASON && watchSession.watching.value.isNotEmpty()) {
             Log.i(TAG, "auto refresh waiting for playback to stop sourceId=$sourceId")
+            setProgress(workDataOf(KEY_HELD_BACK to true))
             watchSession.awaitIdle()
+            setProgress(workDataOf(KEY_BASE_PROGRAMMES to inputData.getInt(KEY_BASE_PROGRAMMES, 0)))
         }
         val baseProgrammes = inputData.getInt(KEY_BASE_PROGRAMMES, 0)
         val progress = ProgressPublisher(baseProgrammes, source.id, source.name) { channels, programmes ->
@@ -71,8 +74,16 @@ class EpgSyncWorker(
             .onFailure { Log.i(TAG, "EPG sync stays in the background: ${it.message}") }
 
         try {
-            val programmes = epgRepository.refreshUrl(source.id, source.url, source.userAgent) { channels, count ->
-                progress.publish(channels, count)
+            val programmes = try {
+                downloadGuide(source.url, store, retryCutFeed = false) {
+                    epgRepository.refreshUrl(source.id, source.url, source.userAgent) { channels, count ->
+                        progress.publish(channels, count)
+                    }
+                }
+            } catch (e: EpgRepository.IncompleteGuideException) {
+                if (!acceptIncompleteGuide(e, runAttemptCount)) throw e
+                Log.i(TAG, "EPG feed never closes its root element, taken as it is sourceId=${source.id}")
+                e.programmes
             }
             progress.flush()
             store.setSynced(source.id, System.currentTimeMillis(), null)
@@ -91,6 +102,11 @@ class EpgSyncWorker(
             Log.i(TAG, "EPG sync cancelled sourceId=${source.id} reason=$reason")
             throw c
         } catch (e: Exception) {
+            // What did arrive is stored, so the rules can already be applied to it.
+            if (e is EpgRepository.IncompleteGuideException) {
+                runCatching { recordings.applyRules() }
+                    .onFailure { Log.w(TAG, "series rules not applied after a partial EPG sync: ${it.message}") }
+            }
             val online = connectivity.isOnlineNow()
             // Persist the original exception text. Classification belongs to the EPG Compose renderer;
             // storing a translated sentence would freeze the language active during the background run.
@@ -199,10 +215,21 @@ class EpgSyncWorker(
         const val KEY_PROGRESS_CHANNELS = "channels"
         const val KEY_PROGRESS_PROGRAMMES = "programmes"
         const val KEY_BASE_PROGRAMMES = "baseProgrammes"
+
+        /** Progress flag: the job runs but waits for playback to stop. */
+        const val KEY_HELD_BACK = "heldBack"
     }
 }
 
 internal const val MAX_EPG_RETRY_ATTEMPTS = 3
+
+/**
+ * Whether a feed that arrived without its closing tag is taken as it is. The first time it may be a server
+ * that gave up halfway, so it is fetched again; ending that way on a retry too is how the feed is written,
+ * and it must count as synced or it would be downloaded over and over. A broken download never counts.
+ */
+internal fun acceptIncompleteGuide(error: EpgRepository.IncompleteGuideException, runAttemptCount: Int): Boolean =
+    error.unclosed && error.programmes > 0 && runAttemptCount > 0
 
 /**
  * Whether a failed EPG sync is worth another attempt.
@@ -223,7 +250,8 @@ internal const val MAX_EPG_RETRY_ATTEMPTS = 3
 internal fun shouldRetryEpgSync(error: Throwable, online: Boolean, runAttemptCount: Int): Boolean {
     val definitive = error is tv.own.owntv.core.stalker.StalkerEpgLoader.PortalHasNoGuideException ||
         error is tv.own.owntv.core.repository.EpgRepository.NoProgrammesInWindowException ||
-        error is tv.own.owntv.core.repository.EpgRepository.PortalGuideSourceGoneException
+        error is tv.own.owntv.core.repository.EpgRepository.PortalGuideSourceGoneException ||
+        error.message == tv.own.owntv.core.backup.AddressSecrets.INCOMPLETE
     if (definitive) return false
     val transient = error is java.io.IOException || isTransientSyncError(error.message, online)
     return transient && runAttemptCount < MAX_EPG_RETRY_ATTEMPTS

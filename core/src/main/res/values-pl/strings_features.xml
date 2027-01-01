@@ -116,6 +116,12 @@
     <string name="home_row_on_now">Teraz</string>
     <string name="home_row_hero_description">Duży wiersz podglądu u góry</string>
     <string name="home_row_continue_movies_description">Filmy z zapisaną pozycją</string>
+    <string name="home_row_popular">Popularne</string>
+    <string name="home_row_popular_description">Najchętniej oglądane według TMDB tytuły z Twoich list odtwarzania</string>
+    <string name="home_row_top_rated">Najwyżej oceniane</string>
+    <string name="home_row_top_rated_description">Filmy i seriale z Twoich list odtwarzania z najwyższymi ocenami w TMDB</string>
+    <string name="home_row_new">Nowości w kinach i TV</string>
+    <string name="home_row_new_description">Filmy grane teraz w kinach i seriale z nowymi odcinkami z Twoich list odtwarzania</string>
     <string name="home_row_continue_series_description">Odcinki do wznowienia lub odtworzenia jako następne</string>
     <string name="home_row_recent_description">Ostatnio oglądane kanały na żywo</string>
     <string name="home_row_favorite_description">Twoje ulubione kanały na żywo</string>
@@ -144,6 +150,20 @@
     <string name="update_damaged_download">Aktualizacja nie pobrała się w całości. Sprawdź połączenie i spróbuj ponownie.</string>
     <string name="update_install_rejected">Instalator systemu odrzucił aktualizację: <xliff:g id="reason">%1$s</xliff:g></string>
     <string name="update_ready">OwnTV v<xliff:g id="available">%1$s</xliff:g> jest gotowa (masz v<xliff:g id="current">%2$s</xliff:g>).</string>
+    <string name="goback_title">Wróć do poprzedniej wersji</string>
+    <string name="goback_button">Wróć do poprzedniej</string>
+    <string name="goback_looking">Szukanie poprzedniej wersji…</string>
+    <string name="goback_not_offered">Dla tego wydania nie ma wcześniejszej wersji, do której można wrócić.</string>
+    <string name="goback_no_room">Powrót nie jest możliwy. Aktualizacja zmieniła bazę danych, a wolnego miejsca było za mało, aby zachować kopię starej.</string>
+    <string name="goback_body">OwnTV wróci do wersji <xliff:g id="version">%1$s</xliff:g>. Twoje playlisty, ulubione, historia i ustawienia zostaną zachowane, także zmiany wprowadzone po aktualizacji. Po zakończeniu pobierania system poprosi o zainstalowanie tej wersji.</string>
+    <string name="goback_downloading">Pobieranie poprzedniej wersji… <xliff:g id="percent">%1$d</xliff:g>%%</string>
+    <string name="goback_saving">Zapisywanie Twoich danych…</string>
+    <string name="goback_not_saved">Nie udało się zapisać Twoich danych, więc OwnTV nie wróciła do poprzedniej wersji. Nic nie zostało zmienione.</string>
+    <string name="goback_failed">Nie udało się pobrać lub zainstalować poprzedniej wersji. Sprawdź połączenie i wolne miejsce, a potem spróbuj ponownie.</string>
+    <string name="goback_rescue_title">OwnTV nie uruchamia się</string>
+    <string name="goback_rescue_body">OwnTV zamknęła się trzy razy z rzędu podczas uruchamiania. Możesz wrócić do poprzedniej wersji lub spróbować ponownie.</string>
+    <string name="goback_rescue_not_saved">Nie udało się zapisać Twoich danych. Jeśli mimo to wrócisz, playlisty, ulubione, historia i ustawienia będą takie jak przed aktualizacją. Zmiany wprowadzone od tego czasu zostaną utracone.</string>
+    <string name="goback_anyway">Wróć mimo to</string>
     <string name="recovery_title">OwnTV nie mogła otworzyć swojej bazy danych</string>
     <string name="recovery_data_safe_full">Dane Twoich profili, listy odtwarzania, ulubione i historia NIE zostały usunięte — aktualizacja bazy danych nie powiodła się, a dane nadal znajdują się na tym urządzeniu.\n\nZgłoś ten problem, aby można go było naprawić, i dołącz poniższy komunikat.</string>
     <string name="recovery_retry">Spróbuj ponownie</string>
@@ -260,6 +280,7 @@
     </plurals>
     <string name="recording_failed_encrypted">Ten kanał jest szyfrowany i nie można go nagrać</string>
     <string name="recording_failed_drm">Ten kanał jest chroniony przez DRM, więc można go oglądać, ale nie nagrywać. Ochronę stosuje Twój dostawca, a nie OwnTV.</string>
+    <string name="recording_failed_separate_sound">Ten kanał przesyła dźwięk osobno, w formie, której nie można nagrać</string>
     <string name="recording_failed_metered">Nie nagrano przez dane komórkowe</string>
     <string name="recording_card_empty_title">Nic jeszcze nie nagrano</string>
     <string name="recording_card_body">Wybierz program w przewodniku TV i wybierz Nagraj albo przytrzymaj kanał i zaplanuj czas. Nagranie trafi tutaj, nawet gdy oglądasz coś innego.</string>
@@ -583,6 +604,7 @@
     <string name="sports_auto_rebuild_app_start">Przy każdym uruchomieniu aplikacji</string>
     <string name="sports_calendar_refresh">Odświeżanie kalendarza</string>
     <string name="sports_calendar_refresh_description">Jak często zapisane miesiące są pobierane ponownie</string>
+    <string name="sports_watch_on">Oglądaj na <xliff:g id="channel">%1$s</xliff:g></string>
     <plurals name="sports_calendar_refresh_days">
         <item quantity="one">Co <xliff:g id="count">%1$d</xliff:g> dzień</item>
         <item quantity="few">Co <xliff:g id="count">%1$d</xliff:g> dni</item>
@@ -598,7 +620,22 @@
     <string name="sports_rebuild_failed">Nie udało się zaktualizować danych sportowych</string>
     <string name="sports_refresh_data_now">Odśwież teraz dane sportowe</string>
     <string name="sports_last_updated">Ostatnia aktualizacja: <xliff:g id="time">%1$s</xliff:g></string>
-    <string name="sports_find_channels_from">Kanały można wyszukać od <xliff:g id="time">%1$s</xliff:g>, 30 minut przed rozpoczęciem meczu.</string>
+    <string name="sports_find_channels_from">Kanały można wyszukać od <xliff:g id="time">%1$s</xliff:g>.</string>
+    <string name="sports_find_channels_time">Szukanie kanałów przed meczem</string>
+    <string name="sports_find_channels_time_description">Jak wcześnie możesz szukać kanałów pokazujących mecz. Długo przed rozpoczęciem może go jeszcze nie być w programie.</string>
+    <plurals name="sports_find_channels_hours">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> godzina</item>
+        <item quantity="few"><xliff:g id="count">%1$d</xliff:g> godziny</item>
+        <item quantity="many"><xliff:g id="count">%1$d</xliff:g> godzin</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> godzin</item>
+    </plurals>
+    <string name="sports_add_league">Dodaj ligę</string>
+    <string name="sports_add_league_description">Wyszukaj w ESPN ligę, której brakuje na liście</string>
+    <string name="sports_add_league_search">Nazwa ligi, na przykład EPL</string>
+    <string name="sports_add_league_none">ESPN nie ma ligi o tej nazwie.</string>
+    <string name="sports_add_league_empty">ESPN nie ma aktualnych meczów ani tabeli dla <xliff:g id="league">%1$s</xliff:g>, więc liga nie została dodana.</string>
+    <string name="sports_add_league_failed">Nie można połączyć się z ESPN. Spróbuj ponownie za chwilę.</string>
+    <string name="sports_added_leagues">Dodane ligi</string>
     <string name="sports_find_channels_ended">Ten mecz się skończył, więc nie ma kanałów do znalezienia.</string>
     <string name="sports_tab_broadcasts">Transmisje</string>
     <string name="sports_broadcasts_guide">W Twoim przewodniku</string>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="setup_jellyfin">Jellyfin</string>
-    <string name="jellyfin_quick_connect">Quick Connect</string>
+    <string name="jellyfin_quick_connect">پەیوەندیی خێرا</string>
     <string name="jellyfin_quick_connect_help">ئەم کۆدە لە Quick Connect ـدا بنووسە لەسەر ئامێرێک کە پێشتر چوویتەتە ناو Jellyfin.</string>
     <string name="jellyfin_libraries">کتێبخانەکان</string>
     <string name="jellyfin_no_libraries">ئەم هەژمارە هیچ کتێبخانەیەکی نییە.</string>

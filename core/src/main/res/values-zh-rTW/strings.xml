@@ -109,6 +109,7 @@
     <string name="sync_error_portal">無法連上入口網站。請檢查入口網站網址——通常以 /c/ 結尾。</string>
     <string name="sync_error_session">入口網站工作階段已到期。請再試一次。</string>
     <string name="sync_error_auth">伺服器拒絕您的登入。請檢查使用者名稱和密碼。</string>
+    <string name="sync_error_address_incomplete">由於備份沒有設定密碼，此位址中缺少登入資訊（***）。請編輯並輸入完整位址。</string>
     <string name="sync_error_not_found">在伺服器上找不到此項目。請檢查網址。</string>
     <string name="sync_error_server">伺服器發生問題。請稍後再試。</string>
     <string name="sync_error_secure">安全連線失敗——伺服器的憑證可能無效。</string>

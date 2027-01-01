@@ -14,7 +14,25 @@ class LiveRoutingTest {
         pin: Boolean? = null,
         drm: Boolean = false,
         refuses: Boolean = false,
-    ) = LiveRouting.decide(setting, pin, drm, refuses)
+        onlyMpv: Boolean = false,
+    ) = LiveRouting.decide(setting, pin, drm, refuses, onlyMpvOpens = onlyMpv)
+
+    @Test
+    fun `an address ExoPlayer cannot read goes to mpv whatever is set`() {
+        for (r in listOf(decide(EnginePreference.EXO_ONLY, onlyMpv = true), decide(pin = false, onlyMpv = true))) {
+            assertTrue(r.onMpv)
+            assertEquals(EnginePreference.MPV_ONLY, r.preference)
+        }
+        assertFalse("a licence still needs ExoPlayer", decide(drm = true, onlyMpv = true).onMpv)
+    }
+
+    @Test
+    fun `only streaming addresses other than http are mpv's alone`() {
+        for (url in listOf("rtsp://h/1", "RTSPS://h/1", "rtmp://h/a", "rtmps://h/a", "udp://@239.0.0.1:1", "rtp://h:1"))
+            assertTrue(url, LiveRouting.onlyMpvOpens(url))
+        for (url in listOf("http://h/rtsp://x", "https://h/1.m3u8", "content://a/b", "/a/b.ts", ""))
+            assertFalse(url, LiveRouting.onlyMpvOpens(url))
+    }
 
     @Test
     fun `the setting decides an unpinned channel`() {

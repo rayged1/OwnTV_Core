@@ -134,6 +134,7 @@ class SportsCalendarTest {
         override suspend fun scoreboard(league: League, day: LocalDate?): List<Match> = call("${league.key}@$day") { emptyList() }
         override suspend fun summary(match: Match) = MatchSummary(match, emptyList(), emptyList(), emptyList())
         override suspend fun standings(league: League) = StandingsTable(league.key, emptyList())
+        override suspend fun leagues(sport: tv.own.owntv.core.sports.model.Sport): List<League> = emptyList()
         override suspend fun teams(league: League): List<Team> = emptyList()
         override suspend fun rankings(league: League) = Ranking(league.key, emptyList())
         override suspend fun teamSchedule(league: League, teamId: String, fixtures: Boolean): List<Match> = emptyList()

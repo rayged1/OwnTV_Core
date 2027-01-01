@@ -16,9 +16,19 @@ enum class HomeRow {
     FAVORITE_MOVIES,
     FAVORITE_SERIES,
     CONTINUE_MOVIES,
-    CONTINUE_SERIES;
+    CONTINUE_SERIES,
+
+    /** Titles of TMDB's own lists that the user's playlists have ([tmdbLists]). */
+    TMDB_POPULAR,
+    TMDB_TOP_RATED,
+    TMDB_NEW;
 
     val implemented: Boolean get() = true
+
+    companion object {
+        /** The rows filled from a TMDB list other than Trending. */
+        val tmdbLists: Set<HomeRow> = setOf(TMDB_POPULAR, TMDB_TOP_RATED, TMDB_NEW)
+    }
 }
 
 enum class HomeLiveRowMode {
@@ -65,6 +75,12 @@ data class HomeConfig(
 
     val settingsRows: List<HomeRow>
         get() = order.filter { it != HomeRow.TRENDING && it.implemented }
+
+    /** The TMDB lists this Home shows, Trending not included. */
+    val visibleTmdbLists: Set<HomeRow> get() = HomeRow.tmdbLists - hidden
+
+    /** Whether any row of this Home is matched from TMDB, so a refresh has something to build. */
+    val showsTmdbRows: Boolean get() = HomeRow.TRENDING !in hidden || visibleTmdbLists.isNotEmpty()
 
     fun toJson(): JSONObject = JSONObject().apply {
         put("order", JSONArray(order.map { it.name }))

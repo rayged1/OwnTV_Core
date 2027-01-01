@@ -1,0 +1,429 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <plurals name="content_downloading_items">
+        <item quantity="one">מוריד <xliff:g id="count">%1$d</xliff:g> פריט</item>
+        <item quantity="two">מוריד <xliff:g id="count">%1$d</xliff:g> פריטים</item>
+        <item quantity="other">מוריד <xliff:g id="count">%1$d</xliff:g> פריטים</item>
+    </plurals>
+    <plurals name="content_queued_items">
+        <item quantity="one">בתור: <xliff:g id="count">%1$d</xliff:g> פריט</item>
+        <item quantity="two">בתור: <xliff:g id="count">%1$d</xliff:g> פריטים</item>
+        <item quantity="other">בתור: <xliff:g id="count">%1$d</xliff:g> פריטים</item>
+    </plurals>
+    <plurals name="content_paused_items">
+        <item quantity="one">מושהה: <xliff:g id="count">%1$d</xliff:g> פריט</item>
+        <item quantity="two">מושהה: <xliff:g id="count">%1$d</xliff:g> פריטים</item>
+        <item quantity="other">מושהה: <xliff:g id="count">%1$d</xliff:g> פריטים</item>
+    </plurals>
+    <string name="content_genre_action">אקשן</string>
+    <string name="content_genre_adult">למבוגרים</string>
+    <string name="content_genre_anime">אנימה</string>
+    <string name="content_genre_comedy">קומדיה</string>
+    <string name="content_genre_documentary">דוקומנטרי</string>
+    <string name="content_genre_drama">דרמה</string>
+    <string name="content_genre_entertainment">בידור</string>
+    <string name="content_genre_horror">אימה</string>
+    <string name="content_genre_kids">ילדים</string>
+    <string name="content_genre_movies">סרטים</string>
+    <string name="content_genre_music">מוזיקה</string>
+    <string name="content_genre_news">חדשות</string>
+    <string name="content_genre_other">אחר</string>
+    <string name="content_genre_religious">דתי</string>
+    <string name="content_genre_romance">רומנטיקה</string>
+    <string name="content_genre_scifi">מדע בדיוני</string>
+    <string name="content_genre_series">סדרות</string>
+    <string name="content_genre_sport">ספורט</string>
+    <string name="content_exit_owntv">לצאת מ-OwnTV?</string>
+    <string name="content_exit_confirmation">בטוח שברצונך לסגור את האפליקציה?</string>
+    <string name="content_restore_incomplete_title">שחזור לא הושלם</string>
+    <string name="content_restore_incomplete_message">האפליקציה נסגרה בזמן שחזור <xliff:g id="description">%1$s</xliff:g>, וייתכן שחסר ממנו. שום דבר לא נמחק — הרץ את אותו שחזור שוב מהגדרות → גיבוי ושחזור כדי להשלים את השאר.</string>
+    <string name="content_playlist_picker_title">הצג פלייליסט</string>
+    <string name="content_avatar_picker_title">בחירת אווטאר</string>
+    <string name="content_category_browser_title">קטגוריות</string>
+    <string name="content_channel_overlay_title">ערוצים</string>
+    <string name="content_live_now">עכשיו בשידור</string>
+    <string name="content_live_next">הבא בשידור</string>
+    <string name="content_archive_playing">מתנגן</string>
+    <string name="content_archive_then">אחר כך</string>
+    <string name="content_clock_programme">שעת התוכנית</string>
+    <string name="content_clock_current">השעה כעת</string>
+    <string name="content_media_overview">תקציר</string>
+    <string name="content_media_cast">שחקנים</string>
+    <string name="content_media_press_back">לחץ \'חזרה\' לסגירה</string>
+    <string name="content_add_favourite">הוסף למועדפים</string>
+    <string name="content_remove_favourite">הסר מהמועדפים</string>
+    <string name="content_favourite_added_named">נוסף למועדפים: <xliff:g id="title">%1$s</xliff:g></string>
+    <string name="content_favourite_removed_named">הוסר מהמועדפים: <xliff:g id="title">%1$s</xliff:g></string>
+    <string name="content_mark_watched">סמן כנצפה</string>
+    <string name="content_mark_unwatched">סמן כלא נצפה</string>
+    <string name="content_move">העברה</string>
+    <string name="content_category_restore_playlist">שחזור לברירת המחדל של הפלייליסט</string>
+    <string name="content_category_restore_custom">שחזור לברירת מחדל</string>
+    <string name="content_category_restore_question">מה יקרה:</string>
+    <plurals name="content_category_restore_hidden">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> פריט מוסתר יוצג שוב</item>
+        <item quantity="two"><xliff:g id="count">%1$d</xliff:g> פריטים מוסתרים יוצגו שוב</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> פריטים מוסתרים יוצגו שוב</item>
+    </plurals>
+    <plurals name="content_category_restore_moved">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> פריט שהועבר יחזור</item>
+        <item quantity="two"><xliff:g id="count">%1$d</xliff:g> פריטים שהועברו יחזרו</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> פריטים שהועברו יחזרו</item>
+    </plurals>
+    <string name="content_category_restore_order">הסדר המותאם אישית יימחק</string>
+    <string name="content_category_restore_nothing">הקטגוריה כבר בברירת המחדל של הפלייליסט</string>
+    <string name="content_category_lock">נעל עם PIN</string>
+    <string name="content_category_locked_placeholder">הקטגוריה הזו נעולה</string>
+    <plurals name="content_category_pin_wait">
+        <item quantity="one">יותר מדי ניסיונות PIN שגויים. נסה שוב בעוד <xliff:g id="count">%1$d</xliff:g> שנייה</item>
+        <item quantity="two">יותר מדי ניסיונות PIN שגויים. נסה שוב בעוד <xliff:g id="count">%1$d</xliff:g> שניות</item>
+        <item quantity="other">יותר מדי ניסיונות PIN שגויים. נסה שוב בעוד <xliff:g id="count">%1$d</xliff:g> שניות</item>
+    </plurals>
+    <string name="content_move_to_category">העבר לקטגוריה…</string>
+    <string name="content_remove_from_category">הסר מהקטגוריה הזו</string>
+    <string name="content_download">הורדה</string>
+    <string name="content_download_all_episodes">הורד את כל הפרקים</string>
+    <plurals name="content_download_episodes_confirm">
+        <item quantity="one">להוריד <xliff:g id="count">%1$d</xliff:g> פרק?</item>
+        <item quantity="two">להוריד <xliff:g id="count">%1$d</xliff:g> פרקים?</item>
+        <item quantity="other">להוריד <xliff:g id="count">%1$d</xliff:g> פרקים?</item>
+    </plurals>
+    <string name="content_download_episodes_confirm_message">הם נשמרים במכשיר הזה ותופסים מקום אחסון.</string>
+    <string name="content_play">ניגון</string>
+    <string name="content_favorited">במועדפים</string>
+    <string name="content_favorite">מועדף</string>
+    <string name="content_seasons">עונות</string>
+    <string name="content_episodes">פרקים</string>
+    <string name="content_oldest_first">הישן קודם</string>
+    <string name="content_newest_first">החדש קודם</string>
+    <string name="content_delete_subtitles">מחק כתוביות OpenSubtitles</string>
+    <string name="content_play_trailer">נגן קדימון</string>
+    <string name="content_refetch_tmdb">עדכן פרטים</string>
+    <string name="content_set_tmdb_name">הגדר שם TMDB</string>
+    <string name="content_close">סגירה</string>
+    <string name="content_rename_hint">רק לפרופיל הזה. השאר ריק כדי לשחזר את השם המקורי.</string>
+    <string name="content_no_movies_here">אין כאן סרטים.</string>
+    <string name="content_no_series_here">אין כאן סדרות.</string>
+    <string name="content_no_episodes">אין פרקים זמינים.</string>
+    <string name="content_episodes_load_failed">לא הצלחתי לטעון את הפרקים מהספק (<xliff:g id="reason">%1$s</xliff:g>).</string>
+    <string name="content_no_movies_found">לא נמצאו סרטים עבור \"<xliff:g id="query">%1$s</xliff:g>\"</string>
+    <plurals name="content_count_movies">
+        <item quantity="one"><xliff:g id="category">%1$s</xliff:g> (<xliff:g id="count">%2$d</xliff:g> סרט)</item>
+        <item quantity="two"><xliff:g id="category">%1$s</xliff:g> (<xliff:g id="count">%2$d</xliff:g> סרטים)</item>
+        <item quantity="other"><xliff:g id="category">%1$s</xliff:g> (<xliff:g id="count">%2$d</xliff:g> סרטים)</item>
+    </plurals>
+    <string name="content_provider">ספק</string>
+    <string name="content_provider_name">ספק: <xliff:g id="provider">%1$s</xliff:g></string>
+    <string name="content_no_series_found">לא נמצאו סדרות עבור \"<xliff:g id="query">%1$s</xliff:g>\"</string>
+    <string name="content_reorder_movie">שינוי סדר הסרט</string>
+    <string name="content_reorder_series">שינוי סדר הסדרה</string>
+    <string name="content_already_downloaded">כבר הורד — בדוק בתפריט ההורדות.</string>
+    <string name="content_refetching_tmdb">מביא שוב פרטים מ-TMDB…</string>
+    <string name="content_researching_tmdb">מחפש שוב ב-TMDB…</string>
+    <string name="content_duration_hours"><xliff:g id="hours">%1$d</xliff:g>h <xliff:g id="minutes">%2$d</xliff:g>m</string>
+    <string name="content_duration_minutes"><xliff:g id="minutes">%1$d</xliff:g>m</string>
+    <string name="content_rating">★ <xliff:g id="rating">%1$.1f</xliff:g></string>
+    <string name="content_metadata_separator">"  •  "</string>
+    <string name="content_season_episode">S<xliff:g id="season">%1$d</xliff:g> · E<xliff:g id="episode">%2$d</xliff:g></string>
+    <string name="content_season_episode_title">S<xliff:g id="season">%1$d</xliff:g> · E<xliff:g id="episode">%2$d</xliff:g> <xliff:g id="title">%3$s</xliff:g></string>
+    <string name="content_season">עונה <xliff:g id="season">%1$d</xliff:g></string>
+    <string name="content_no_epg">אין EPG</string>
+    <string name="content_live_day_time_range"><xliff:g id="day">%1$s</xliff:g> <xliff:g id="start">%2$s</xliff:g> – <xliff:g id="stop">%3$s</xliff:g></string>
+    <string name="content_catchup">צפייה חוזרת</string>
+    <string name="content_channel_archive">ארכיון</string>
+    <string name="content_play_external_short">נגן בנגן חיצוני</string>
+    <string name="content_rename">שינוי שם</string>
+    <string name="content_rename_channel">שינוי שם הערוץ</string>
+    <string name="content_reorder_channel">שינוי סדר הערוץ</string>
+    <string name="content_hide_channel">הסתרת הערוץ</string>
+    <string name="content_remove_history">הסר מההיסטוריה</string>
+    <string name="content_no_channels_here">אין כאן ערוצים.</string>
+    <string name="content_no_channels_found">לא נמצאו ערוצים עבור \"<xliff:g id="query">%1$s</xliff:g>\"</string>
+    <string name="content_match_epg">התאמת EPG</string>
+    <string name="content_catchup_title">צפייה חוזרת · <xliff:g id="channel">%1$s</xliff:g></string>
+    <string name="content_rewind_at">אחורה · <xliff:g id="time">%1$s</xliff:g></string>
+    <string name="content_catchup_prompt">בחר תוכנית מהזמן האחרון כדי לנגן אותה מההתחלה.</string>
+    <string name="content_catchup_empty">אין עדיין נתוני מדריך מהזמן האחרון לערוץ הזה — ודא שה-EPG שלו מותאם (לחיצה ארוכה על הערוץ, או שימוש ב\'התאמת EPG\').</string>
+    <string name="content_catchup_jump">חזרה אל…</string>
+    <string name="content_catchup_jump_prompt">בחר זמן שממנו להתחיל לצפות. לא צריך מדריך.</string>
+    <string name="content_catchup_jump_exact">בחירת זמן מדויק…</string>
+    <string name="content_catchup_jump_hint">לחץ OK על היום, השעה או הדקה, שנה עם למעלה ולמטה, ולחץ OK שוב.</string>
+    <string name="content_catchup_jump_programme_start">התחלת \"<xliff:g id="title">%1$s</xliff:g>\"</string>
+    <string name="content_catchup_jump_programme_start_untitled">התחלת התוכנית</string>
+    <string name="content_catchup_jump_programme_start_at">התחילה ב-<xliff:g id="time">%1$s</xliff:g></string>
+    <string name="content_epg_match_prompt">בחר את ערוץ המדריך עבור \"<xliff:g id="channel">%1$s</xliff:g>\".</string>
+    <string name="content_epg_match_prompt_current">בחר את ערוץ המדריך עבור \"<xliff:g id="channel">%1$s</xliff:g>\". הנוכחי: <xliff:g id="match">%2$s</xliff:g></string>
+    <string name="content_search_guide_channels">חיפוש ערוצי מדריך…</string>
+    <string name="content_no_epg_data">אין עדיין נתוני EPG — הוסף מקור EPG בהגדרות.</string>
+    <string name="content_no_guide_channels">אין ערוצי מדריך שמתאימים ל-\"<xliff:g id="query">%1$s</xliff:g>\".</string>
+    <string name="content_clear_match">ניקוי ההתאמה</string>
+    <string name="content_live_time_range_plain"><xliff:g id="start">%1$s</xliff:g> – <xliff:g id="stop">%2$s</xliff:g></string>
+    <string name="content_category_favorites">מועדפים</string>
+    <string name="content_category_history">היסטוריה</string>
+    <string name="content_category_all_channels">כל הערוצים</string>
+    <string name="content_category_all_movies">כל הסרטים</string>
+    <string name="content_category_all_series">כל הסדרות</string>
+    <string name="content_add_source">הוספת מקור</string>
+    <string name="content_preview_select_channel">בחר ערוץ כדי לראות תצוגה מקדימה כאן.</string>
+    <string name="content_offline_banner">אתה לא מחובר לרשת — ניגון ועדכונים לא יעבדו עד שתחזור להיות מחובר.</string>
+    <string name="content_subtitle_select_file">בחירת קובץ כתוביות מקומי</string>
+    <string name="content_subtitle_load_failed">לא הצלחתי לטעון את קובץ הכתוביות.</string>
+    <string name="content_all_playlists">כל הפלייליסטים</string>
+    <string name="content_search_categories">חיפוש קטגוריות…</string>
+    <string name="content_action_resume">המשך</string>
+    <string name="content_action_play">ניגון</string>
+    <string name="content_action_last_channel">הערוץ האחרון</string>
+    <string name="content_progress_percent"><xliff:g id="percent">%1$d</xliff:g>%%</string>
+    <string name="content_live_time_range"><xliff:g id="start">%1$s</xliff:g> – <xliff:g id="end">%2$s</xliff:g></string>
+    <string name="content_live_time_remaining"><xliff:g id="end">%1$s</xliff:g> · נותרו <xliff:g id="minutes">%2$d</xliff:g> דק\'</string>
+    <string name="content_downloads_title">הורדות</string>
+    <string name="content_downloads_empty">אין עדיין הורדות. פתח סרט או פרק ולחץ \'הורדה\'.</string>
+    <string name="content_downloads_options">אפשרויות הורדה</string>
+    <string name="content_downloads_storage_free"><xliff:g id="free">%1$s</xliff:g> GB פנויים מתוך <xliff:g id="total">%2$s</xliff:g> GB</string>
+    <string name="content_storage_internal">אחסון פנימי</string>
+    <string name="content_storage_removable">אחסון חיצוני</string>
+    <string name="content_storage_app">אחסון האפליקציה (לא נדרשת הרשאה)</string>
+    <string name="content_storage_choose_folder">בחירת תיקייה אחרת…</string>
+    <string name="content_storage_chosen_folder">התיקייה שנבחרה</string>
+    <string name="content_storage_folder_lost">התיקייה הזו כבר לא זמינה. בחר אותה שוב, או בחר אחרת.</string>
+    <string name="content_storage_folder_fallback">תיקיית ההורדות שלך לא זמינה כרגע, ולכן ההורדות נשמרות בתיקייה של OwnTV עד שהיא תחזור.</string>
+    <string name="content_storage_app_folder_used">בגרסת האנדרואיד הזו OwnTV יכול לשמור רק בתיקייה שלו בכונן הזה. הסרת OwnTV תמחק את התיקייה הזו ואת כל מה שבה.</string>
+    <string name="content_storage_folder_not_writable">OwnTV לא יכול לשמור קבצים בתיקייה הזו. בחר תיקייה אחרת.</string>
+    <string name="content_downloads_queued">בתור…</string>
+    <string name="content_downloads_failed_group">נכשלו</string>
+    <string name="content_downloads_play">ניגון</string>
+    <string name="content_downloads_external">חיצוני</string>
+    <string name="content_downloads_pause">השהיה</string>
+    <string name="content_downloads_group_downloading">בהורדה</string>
+    <string name="content_downloads_group_on_tv">בטלוויזיה הזו</string>
+    <string name="content_downloads_group_on_phone">בטלפון הזה</string>
+    <string name="content_downloads_ready_short">מוכן</string>
+    <string name="content_downloads_ready">מוכן לצפייה</string>
+    <string name="content_downloads_paused">מושהה</string>
+    <string name="content_downloads_file_missing">הקובץ חסר: הוא כבר לא בכונן</string>
+    <string name="content_downloads_delete_title">למחוק את \"<xliff:g id="name">%1$s</xliff:g>\"?</string>
+    <string name="content_downloads_delete_message">מסיר את הקובץ מהמכשיר הזה. אפשר להוריד אותו שוב מאוחר יותר.</string>
+    <string name="content_downloads_delete_message_server">מסיר אותו מההורדות שלך. הקובץ נשאר בשרת.</string>
+    <string name="content_downloads_reason_account_busy">החשבון תפוס: שידור אחר משתמש בחיבור</string>
+    <string name="content_downloads_reason_refused">השרת סירב לקישור</string>
+    <string name="content_downloads_reason_not_found">הקובץ הזה כבר לא קיים בשרת</string>
+    <string name="content_downloads_reason_server_error">שגיאת שרת</string>
+    <string name="content_downloads_reason_http">השרת לא שלח את הקובץ</string>
+    <string name="content_downloads_reason_connection_lost">החיבור נותק</string>
+    <string name="content_downloads_reason_folder">תיקיית ההורדות לא זמינה</string>
+    <string name="content_downloads_reason_no_space">אין מספיק מקום</string>
+    <string name="content_downloads_reason_too_large">גדול מדי לכונן הזה: הוא לא יכול לשמור קבצים מעל 4 GB. בחר תיקיית הורדות אחרת, או פרמט את הכונן ל-exFAT</string>
+    <string name="content_downloads_reason_waiting_watching">ממתין: יתחיל כשתפסיק לצפות</string>
+    <string name="content_downloads_reason_paused_watching">מושהה בזמן שאתה צופה</string>
+    <string name="content_downloads_reason_with_code"><xliff:g id="reason">%1$s</xliff:g> (HTTP <xliff:g id="code">%2$d</xliff:g>)</string>
+    <string name="content_download_watch_title">הפלייליסט הזה מאפשר שידור אחד בלבד</string>
+    <string name="content_download_watch_body">הורדה מ-<xliff:g id="playlist">%1$s</xliff:g> השתמשה בו, ולכן היא מושהית בינתיים. לצפות, או לסגור את הנגן ולהמשיך להוריד?</string>
+    <string name="content_download_watch_watch">השהה הורדה וצפה</string>
+    <string name="content_download_watch_keep">המשך להוריד</string>
+    <string name="content_download_watch_remember">אל תשאל שוב</string>
+    <string name="content_download_watch_setting">צפייה בזמן הורדה</string>
+    <string name="content_download_watch_setting_description">לפלייליסטים שמאפשרים שידור אחד בלבד: מה קורה להורדה כשאתה מתחיל לנגן.</string>
+    <string name="content_download_watch_ask">שאל בכל פעם</string>
+    <string name="content_download_watch_pause">השהה הורדה</string>
+    <string name="content_downloads_starts_after">בתור · יתחיל אחרי <xliff:g id="title">%1$s</xliff:g></string>
+    <string name="content_downloads_speed"><xliff:g id="size">%1$s</xliff:g> MB/s</string>
+    <string name="content_epg_create_profile">צור פרופיל כדי לראות את המדריך.</string>
+    <string name="content_epg_filter_hides_all">כל הערוצים מוסתרים על ידי הסינון הנוכחי. שנה את המיון כדי לראות את המדריך.</string>
+    <string name="content_epg_add_playlist">הוסף פלייליסט כדי לראות את המדריך.</string>
+    <string name="content_epg_no_channels_query">לא נמצאו ערוצי מדריך עבור \"<xliff:g id="query">%1$s</xliff:g>\".</string>
+    <string name="content_epg_mismatched_ids">נתוני המדריך שמורים, אבל מזהי הערוצים בו לא תואמים למזהי ה-EPG של הערוצים שלך. השתמש ב\'התאמת EPG\' האוטומטית, ואז התאם ידנית כל ערוץ שעדיין בלי מדריך באמצעות \'התאמת EPG\' בתפריט שלו.</string>
+    <string name="content_epg_catchup_unavailable">צפייה חוזרת לא זמינה לערוץ הזה.</string>
+    <string name="content_epg_matched_no_programmes">הותאם — אבל לערוץ המדריך הזה אין עדיין תוכניות נוכחיות בפיד ה-EPG.</string>
+    <string name="content_epg_add_playlist_first">הוסף קודם פלייליסט.</string>
+    <string name="content_epg_no_match_data">אין עדיין נתוני EPG להתאים מולם.</string>
+    <string name="content_epg_all_matched">הכול כבר מותאם.</string>
+    <string name="content_epg_no_match">לא נמצאה התאמת EPG עבור \"<xliff:g id="channel">%1$s</xliff:g>\" — נסה לבחור ידנית.</string>
+    <plurals name="content_epg_auto_matched_applied">
+        <item quantity="one">הותאם אוטומטית <xliff:g id="applied">%1$d</xliff:g> ערוץ.</item>
+        <item quantity="two">הותאמו אוטומטית <xliff:g id="applied">%1$d</xliff:g> ערוצים.</item>
+        <item quantity="other">הותאמו אוטומטית <xliff:g id="applied">%1$d</xliff:g> ערוצים.</item>
+    </plurals>
+    <plurals name="content_epg_auto_matched_review">
+        <item quantity="one"><xliff:g id="review">%1$d</xliff:g> ערוץ דורש בדיקה.</item>
+        <item quantity="two"><xliff:g id="review">%1$d</xliff:g> ערוצים דורשים בדיקה.</item>
+        <item quantity="other"><xliff:g id="review">%1$d</xliff:g> ערוצים דורשים בדיקה.</item>
+    </plurals>
+    <string name="content_epg_auto_matched"><xliff:g id="applied">%1$s</xliff:g> <xliff:g id="review">%2$s</xliff:g></string>
+    <plurals name="content_epg_auto_matched_no_review">
+        <item quantity="one">הותאם אוטומטית <xliff:g id="applied">%1$d</xliff:g> ערוץ.</item>
+        <item quantity="two">הותאמו אוטומטית <xliff:g id="applied">%1$d</xliff:g> ערוצים.</item>
+        <item quantity="other">הותאמו אוטומטית <xliff:g id="applied">%1$d</xliff:g> ערוצים.</item>
+    </plurals>
+    <string name="content_epg_title">מדריך שידורים</string>
+    <string name="content_epg_matching">מתאים…</string>
+    <string name="content_epg_empty">לא נוסף EPG.</string>
+    <string name="content_epg_no_guide">אין מדריך.</string>
+    <string name="content_epg_no_programme">אין תוכנית בשעה הזו.</string>
+    <string name="content_epg_add_description">הוסף מקור EPG (XMLTV) כדי למלא את המדריך בתוכניות.</string>
+    <string name="content_epg_guide_category">קטגוריית מדריך</string>
+    <string name="content_epg_search_hint">חיפוש ערוצי מדריך…</string>
+    <string name="content_epg_add">הוספת EPG</string>
+    <string name="content_epg_add_favourite">הוסף למועדפים</string>
+    <string name="content_epg_remove_favourite">הסר מהמועדפים</string>
+    <string name="content_epg_jump_now">קפיצה לעכשיו</string>
+    <string name="content_epg_include_logos">כלול לוגואים של המדריך</string>
+    <string name="content_epg_review_description">הערוצים האלה הותאמו לפי שם אבל לא בהתאמה בטוחה. אשר את הנכונים; דלג על השאר.</string>
+    <string name="content_epg_accept">אשר</string>
+    <string name="content_epg_accept_all">אשר הכול</string>
+    <string name="content_epg_skip">דלג</string>
+    <string name="content_epg_skip_all">דלג על הכול</string>
+    <string name="content_epg_pick_manually">בחירת EPG ידנית</string>
+    <string name="content_epg_time_range"><xliff:g id="start">%1$s</xliff:g> – <xliff:g id="end">%2$s</xliff:g></string>
+    <string name="content_epg_all">הכול</string>
+    <string name="content_epg_sort_alpha">א–ת</string>
+    <string name="content_epg_sort_provider">ספק</string>
+    <string name="content_epg_sort_catchup">צפייה חוזרת</string>
+    <string name="content_epg_sort_favorites">מועדפים</string>
+    <string name="content_epg_sort_button">מיון: <xliff:g id="label">%1$s</xliff:g></string>
+    <string name="content_epg_match_button">התאמת EPG אוטומטית</string>
+    <string name="content_epg_channel_score">→ <xliff:g id="name">%1$s</xliff:g> · <xliff:g id="percent">%2$d</xliff:g>%%</string>
+    <string name="content_epg_bits_separator">" · "</string>
+    <string name="content_epg_watch_start">צפה מההתחלה</string>
+    <string name="content_epg_watch_channel">צפה בערוץ</string>
+    <string name="content_epg_favourite">הוסף למועדפים</string>
+    <string name="content_epg_unfavourite">הסר מהמועדפים</string>
+    <string name="content_epg_player_choice_description">קבע בחירה קבועה בהגדרות › צפייה חוזרת.</string>
+    <string name="content_epg_own_player">נגן OwnTV</string>
+    <string name="content_epg_external_player">נגן חיצוני</string>
+    <string name="content_epg_time_offset">היסט זמן EPG</string>
+    <string name="content_epg_shift_minutes"><xliff:g id="sign">%1$s</xliff:g><xliff:g id="minutes">%2$s</xliff:g>m</string>
+    <string name="content_epg_shift_hours"><xliff:g id="sign">%1$s</xliff:g><xliff:g id="hours">%2$s</xliff:g>h</string>
+    <string name="content_epg_shift_hours_minutes"><xliff:g id="sign">%1$s</xliff:g><xliff:g id="hours">%2$s</xliff:g>h <xliff:g id="minutes">%3$s</xliff:g>m</string>
+    <string name="content_epg_offset_channel_description">מזיז את המדריך עבור \"<xliff:g id="channel">%1$s</xliff:g>\". השתמש בזה כשפיד מזרח/מערב חולק מדריך עם הגרסה השנייה — היסט שלילי מקדים את המדריך.</string>
+    <string name="content_epg_offset_following_global">לפי ההיסט הגלובלי (<xliff:g id="offset">%1$s</xliff:g>)</string>
+    <string name="content_epg_offset_channel_only">רק הערוץ הזה · הגלובלי הוא <xliff:g id="offset">%1$s</xliff:g></string>
+    <string name="content_epg_offset_use_global">השתמש בגלובלי</string>
+    <string name="content_preview_single_stream">תצוגה מקדימה כבויה — הספק שלך מאפשר שידור אחד בכל פעם</string>
+    <string name="content_playlist_picker_subtitle">חל בכל מקום ונשמר</string>
+    <string name="content_playlist_marks_note">כש\'כל הפלייליסטים\' דלוק, כל שורה מציגה את הסימן של הפלייליסט שממנו היא באה.</string>
+    <string name="content_action_next_episode">הפרק הבא</string>
+    <string name="content_search_in">חיפוש ב-<xliff:g id="name">%1$s</xliff:g></string>
+    <string name="content_live_guide_view">תצוגת מדריך</string>
+    <string name="content_key_watch">צפייה</string>
+    <string name="content_key_options">אפשרויות</string>
+    <string name="content_live_groups">קבוצות</string>
+    <string name="content_menu_group_watch">צפייה</string>
+    <string name="content_menu_group_channel">ערוץ</string>
+    <string name="content_menu_group_guide_data">נתוני מדריך</string>
+    <string name="content_menu_group_organise">סידור</string>
+    <string name="content_epg_offset_global_short">גלובלי</string>
+    <string name="content_live_groups_country">קבוצות · <xliff:g id="country">%1$s</xliff:g></string>
+    <plurals name="content_live_channel_count">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> ערוץ</item>
+        <item quantity="two"><xliff:g id="count">%1$d</xliff:g> ערוצים</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> ערוצים</item>
+    </plurals>
+    <string name="content_category_recently_watched">נצפו לאחרונה</string>
+    <string name="content_remind_me">הזכר לי</string>
+    <string name="content_remind_before"><xliff:g id="duration">%1$s</xliff:g> מראש</string>
+    <string name="content_key_hold_ok">החזק OK</string>
+    <string name="content_epg_starts_in">מתחיל בעוד <xliff:g id="duration">%1$s</xliff:g></string>
+    <string name="content_epg_today">היום</string>
+    <string name="content_epg_tomorrow">מחר</string>
+    <string name="content_epg_yesterday">אתמול</string>
+    <string name="content_epg_now_short">עכשיו</string>
+    <string name="content_epg_sort_catchup_first">צפייה חוזרת קודם</string>
+    <string name="content_epg_sort_favorites_first">מועדפים קודם</string>
+    <string name="content_epg_order_title">סדר הערוצים לפי</string>
+    <string name="content_epg_order_hint">ייפתח כך בפעם הבאה</string>
+    <string name="content_epg_category_hint">אותה רשימה כמו בשידור חי</string>
+    <string name="content_menu_group_new">חדש</string>
+    <string name="content_menu_group_record">הקלטה</string>
+    <string name="content_epg_after_time">אחרי <xliff:g id="time">%1$s</xliff:g></string>
+    <string name="content_reminder_set">התזכורת נקבעה</string>
+    <string name="content_live_list_view">תצוגת רשימה</string>
+    <plurals name="content_epg_channels_matched">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> ערוץ הותאם</item>
+        <item quantity="two"><xliff:g id="count">%1$d</xliff:g> ערוצים הותאמו</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> ערוצים הותאמו</item>
+    </plurals>
+    <plurals name="content_epg_review_count">
+        <item quantity="one">בדוק <xliff:g id="count">%1$d</xliff:g> התאמה</item>
+        <item quantity="two">בדוק <xliff:g id="count">%1$d</xliff:g> התאמות</item>
+        <item quantity="other">בדוק <xliff:g id="count">%1$d</xliff:g> התאמות</item>
+    </plurals>
+    <string name="content_key_browse">עיון</string>
+    <string name="content_key_channels">ערוצים</string>
+    <string name="content_key_programmes">תוכניות</string>
+    <string name="content_key_menu">תפריט</string>
+    <string name="content_key_enter">כניסה</string>
+    <string name="content_key_select">בחירה</string>
+    <string name="content_key_unselect">ביטול בחירה</string>
+    <string name="content_key_page">עמוד</string>
+    <string name="content_history_overlay_hint">הערוצים שצפית בהם לאחרונה, החדש קודם</string>
+    <string name="content_watched_duration"><xliff:g id="value">%1$s</xliff:g> נצפו</string>
+    <string name="content_menu_group_show">הצגה</string>
+    <string name="content_epg_show_empty">ערוצים בלי מדריך</string>
+    <string name="content_epg_show_preview">תצוגת וידאו מקדימה</string>
+    <string name="content_epg_view_timeline">ציר זמן</string>
+    <string name="content_menu_group_view">תצוגה</string>
+    <string name="content_vod_providers">ספקים</string>
+    <string name="content_sort_movies_title">מיון סרטים</string>
+    <string name="content_sort_series_title">מיון סדרות</string>
+    <string name="content_sort_applies_hint">חל על כל קטגוריה במדור הזה</string>
+    <string name="content_sort_provider_order">סדר הספק</string>
+    <string name="content_sort_provider_order_hint">הסדר שבו משתמש הפלייליסט שלך</string>
+    <string name="content_sort_rating_hint">הגבוה קודם</string>
+    <string name="content_sort_date_added_hint">החדש קודם</string>
+    <string name="content_menu_group_library">ספרייה</string>
+    <string name="content_menu_group_details">פרטים</string>
+    <string name="content_programme_details">פרטי התוכנית</string>
+    <string name="content_programmes_earlier">מוקדם יותר</string>
+    <string name="content_programmes_later">מאוחר יותר</string>
+    <string name="content_movie_details">פרטי הסרט</string>
+    <string name="content_series_details">פרטי הסדרה</string>
+    <plurals name="content_vod_title_count">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> כותר</item>
+        <item quantity="two"><xliff:g id="count">%1$d</xliff:g> כותרים</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> כותרים</item>
+    </plurals>
+    <plurals name="content_vod_series_count">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> סדרה</item>
+        <item quantity="two"><xliff:g id="count">%1$d</xliff:g> סדרות</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> סדרות</item>
+    </plurals>
+    <string name="content_resume_episode">המשך <xliff:g id="episode">%1$s</xliff:g></string>
+    <string name="content_play_episode">נגן <xliff:g id="episode">%1$s</xliff:g></string>
+    <string name="content_download_season">הורדת עונה</string>
+    <string name="content_episode_order">סדר הפרקים</string>
+    <string name="content_episode_order_hint">נשמר לסדרה הזו</string>
+    <string name="content_hide_watched_episodes">הסתר פרקים שנצפו</string>
+    <string name="content_episode_watched">נצפה</string>
+    <string name="content_play_from_start">נגן מההתחלה</string>
+    <string name="content_episode_details">פרטי הפרק</string>
+    <string name="content_season_specials">ספיישלים</string>
+    <string name="content_poster_size">גודל פוסטר</string>
+    <string name="content_vod_more_in">עוד ב-<xliff:g id="category">%1$s</xliff:g></string>
+    <string name="content_check_theintrodb">בדוק ב-TheIntroDB</string>
+    <string name="theintrodb_check_found">ל-TheIntroDB יש זמני דילוג עבור: <xliff:g id="parts">%1$s</xliff:g></string>
+    <string name="theintrodb_check_none">TheIntroDB מכיר את הכותר הזה אבל אין לו עדיין זמני דילוג עבורו.</string>
+    <string name="theintrodb_check_unlisted">TheIntroDB עדיין לא מציג את הכותר הזה.</string>
+    <string name="theintrodb_check_no_tmdb">הכותר הזה לא מותאם ל-TMDB, ולכן אי אפשר לבדוק ב-TheIntroDB. \'הגדר שם TMDB\' יכול לתקן את ההתאמה.</string>
+    <string name="theintrodb_check_tmdb_id">מזהה TMDB <xliff:g id="id">%1$d</xliff:g></string>
+    <string name="files_title">קבצים</string>
+    <string name="files_empty">אין קבצי וידאו או שמע בתיקייה הזו.</string>
+    <string name="files_folder_unavailable">לא הצלחתי לפתוח את התיקייה הזו.</string>
+    <string name="files_modified">תאריך שינוי</string>
+    <string name="files_sort_ascending">בסדר עולה</string>
+    <string name="files_sort_descending">בסדר יורד</string>
+    <string name="files_delete_failed">לא הצלחתי למחוק את הקובץ הזה.</string>
+    <string name="files_manage">ניהול תיקיות</string>
+    <string name="files_places_none">לא נוספו תיקיות עדיין. \'קבצים\' מציג את האחסון של המכשיר הזה ואת ראש כל שרת.</string>
+    <string name="files_add_folder">הוספת תיקייה</string>
+    <string name="files_add_this_folder">הוסף את התיקייה הזו</string>
+    <string name="files_folder_added">נוסף</string>
+    <string name="files_add_jellyfin">הוסף שרת Jellyfin</string>
+    <string name="files_no_subfolders">אין כאן תיקיות.</string>
+    <string name="files_select_all">בחר הכול</string>
+    <string name="files_select_none">נקה בחירה</string>
+    <plurals name="files_add_selected">
+        <item quantity="one">הוסף <xliff:g id="count">%1$d</xliff:g> תיקייה</item>
+        <item quantity="two">הוסף <xliff:g id="count">%1$d</xliff:g> תיקיות</item>
+        <item quantity="other">הוסף <xliff:g id="count">%1$d</xliff:g> תיקיות</item>
+    </plurals>
+</resources>

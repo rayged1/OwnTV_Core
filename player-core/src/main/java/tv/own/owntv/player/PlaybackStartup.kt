@@ -42,6 +42,8 @@ object PlaybackStartup {
             }
         }
         scope.launch { settings.runOneTimeMigrations() }
+        // The first start after going back one version: what the user did since the update comes in.
+        scope.launch { tv.own.owntv.core.goback.GoBack.merge(context, { GlobalContext.get().get() }, { GlobalContext.get().get() }) }
         // Once: list orders saved by older versions held every item of the list, so the sort chip could not
         // sort it. They are dropped (Favorites kept); the lists start again from the playlist's order.
         scope.launch {

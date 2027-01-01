@@ -3,6 +3,7 @@ package tv.own.owntv.core.repository
 import android.os.SystemClock
 import android.util.Log
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import tv.own.owntv.core.database.dao.SourceDao
@@ -28,10 +29,21 @@ class SourceRepository(
     private val categoryDao: tv.own.owntv.core.database.dao.CategoryDao,
     private val playbackQuirkDao: tv.own.owntv.core.database.dao.PlaybackQuirkDao,
     private val playbackPrefsDao: tv.own.owntv.core.database.dao.PlaybackPrefsDao,
+    private val customize: tv.own.owntv.core.customize.CustomizationStore,
 ) {
     fun observeSources(profileId: Long): Flow<List<SourceEntity>> = sourceDao.observeForProfile(profileId)
 
     suspend fun getById(id: Long): SourceEntity? = sourceDao.getById(id)
+
+    /**
+     * Moves a playlist one place up or down in [profileId]'s list, among the playlists or among the media
+     * servers, as both apps list them in two groups. The order is one for all profiles.
+     */
+    suspend fun move(profileId: Long, id: Long, up: Boolean) {
+        val all = sourceDao.observeForProfile(profileId).first()
+        val server = (all.firstOrNull { it.id == id } ?: return).type == SourceType.JELLYFIN
+        sourceDao.move(id, up, among = all.filter { (it.type == SourceType.JELLYFIN) == server }.map { it.id })
+    }
 
     suspend fun addXtreamSource(
         profileId: Long, name: String, serverUrl: String, username: String, password: String,
@@ -96,20 +108,24 @@ class SourceRepository(
     )
 
     private suspend fun addAndLink(profileId: Long, source: SourceEntity): SourceEntity {
-        val id = sourceDao.insert(source)
+        val last = source.copy(sortOrder = sourceDao.nextSortOrder())
+        val id = sourceDao.insert(last)
         sourceDao.link(ProfileSourceCrossRef(profileId = profileId, sourceId = id))
-        return source.copy(id = id)
+        return last.copy(id = id)
     }
 
     /**
      * Deletes the playlist and everything remembered for its items: engine pins,
-     * sound-only marks, audio delays, and every profile's zoom, volume and track choices. Those rows
-     * are keyed by content, not by a foreign key, so without this they outlived the playlist forever.
+     * sound-only marks, audio delays, and every profile's favourites, history, positions, manual order,
+     * custom-category places and linked folders, reminders, zoom, volume and track choices. Those rows are keyed by content,
+     * not by a foreign key, so without this they outlived the playlist forever.
      */
     suspend fun deleteSource(source: SourceEntity) {
-        sourceDao.delete(source)
+        sourceDao.deleteWithUserData(source)
+        runCatching { userData.dropPending(source.id) }
         runCatching { playbackQuirkDao.deleteBySource(source.id) }
         runCatching { playbackPrefsDao.deleteBySource(source.id) }
+        runCatching { customize.unlinkSource(source.id) }
     }
 
     /**

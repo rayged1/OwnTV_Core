@@ -1,6 +1,6 @@
 package tv.own.owntv.core.epg
 
-import tv.own.owntv.core.live.DEFAULT_CATCHUP_DAYS
+import tv.own.owntv.core.live.CatchupWindow
 import tv.own.owntv.core.parser.XtEpgEntry
 
 /**
@@ -42,11 +42,10 @@ internal object ArchiveGuidePlan {
 
     /**
      * The oldest instant worth storing: the channel's archive depth (the shared default when the
-     * playlist does not say), at least one day and never beyond [maxBackMs], the guide's retention.
+     * playlist does not say), never beyond [maxBackMs], the guide's retention.
      */
     fun windowStart(nowMs: Long, catchupDays: Int, maxBackMs: Long): Long {
-        val days = (catchupDays.takeIf { it > 0 } ?: DEFAULT_CATCHUP_DAYS).coerceAtLeast(1)
-        return nowMs - (days * DAY_MS).coerceAtMost(maxBackMs)
+        return nowMs - (CatchupWindow.days(catchupDays) * DAY_MS).coerceAtMost(maxBackMs)
     }
 
     /**

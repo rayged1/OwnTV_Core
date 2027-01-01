@@ -23,6 +23,17 @@ object TrackLanguages {
         "bos", "cat", "kur", "mkd", "pan", "sqi", "tam", "tel", "tgl", "urd",
     )
 
+    /**
+     * ISO 639-2/B ("bibliographic") codes and their 639-2/T equivalents. Broadcast and Matroska tracks
+     * often carry the B form (`ger`, `fre`), which [Locale] does not know, so `ger` never matched `de`.
+     */
+    val BIBLIOGRAPHIC_TO_TERMINOLOGY: Map<String, String> = mapOf(
+        "alb" to "sqi", "arm" to "hye", "baq" to "eus", "bur" to "mya", "chi" to "zho", "cze" to "ces",
+        "dut" to "nld", "fre" to "fra", "geo" to "kat", "ger" to "deu", "gre" to "ell", "ice" to "isl",
+        "mac" to "mkd", "mao" to "mri", "may" to "msa", "per" to "fas", "rum" to "ron", "slo" to "slk",
+        "tib" to "bod", "wel" to "cym",
+    )
+
     /** [CODES] sorted by their name in [display], for a picker. */
     fun sortedFor(display: Locale): List<String> = CODES.sortedBy { displayName(it, display).lowercase(display) }
 

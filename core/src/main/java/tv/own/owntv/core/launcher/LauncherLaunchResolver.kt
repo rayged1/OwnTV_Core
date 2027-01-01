@@ -83,9 +83,8 @@ class LauncherLaunchResolver(
         if (episodes.isEmpty()) return LauncherLaunch.Series(show)
 
         val target = resolveEpisodeTarget(profileId, show.id, deepLink, episodes) ?: return LauncherLaunch.Series(show)
-        val queue = episodes.filter { it.seasonNumber == target.seasonNumber }.sortedBy { it.episodeNumber }
         val startPosition = progressDao.get(profileId, MediaType.EPISODE, target.id)?.positionMs ?: 0L
-        return LauncherLaunch.Episode(show, target, queue.ifEmpty { listOf(target) }, startPosition)
+        return LauncherLaunch.Episode(show, target, episodes, startPosition)
     }
 
     private suspend fun resolveSeries(deepLink: LauncherDeepLink.Episode, sourceIds: Set<Long>): SeriesEntity? {

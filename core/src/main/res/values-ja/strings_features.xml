@@ -98,6 +98,12 @@
     <string name="home_row_on_now">放送中</string>
     <string name="home_row_hero_description">上部に表示される大きなプレビュー行</string>
     <string name="home_row_continue_movies_description">再生位置が保存されている映画</string>
+    <string name="home_row_popular">人気作品</string>
+    <string name="home_row_popular_description">プレイリストの中で、TMDBの集計で最もよく視聴されている作品</string>
+    <string name="home_row_top_rated">高評価の作品</string>
+    <string name="home_row_top_rated_description">プレイリストの中でTMDBの評価が最も高い映画やシリーズ</string>
+    <string name="home_row_new">映画館とテレビの新作</string>
+    <string name="home_row_new_description">プレイリストにある公開中の映画や新着エピソードのあるシリーズ</string>
     <string name="home_row_continue_series_description">再生を再開する、または次に再生するエピソード</string>
     <string name="home_row_recent_description">最近視聴したライブチャンネル</string>
     <string name="home_row_favorite_description">お気に入りに追加したライブチャンネル</string>
@@ -126,6 +132,20 @@
     <string name="update_damaged_download">更新のダウンロードが完了しませんでした。接続を確認してもう一度お試しください。</string>
     <string name="update_install_rejected">システムインストーラーが更新を拒否しました: <xliff:g id="reason">%1$s</xliff:g></string>
     <string name="update_ready">OwnTV v<xliff:g id="available">%1$s</xliff:g>のインストール準備ができました（現在のバージョン：v<xliff:g id="current">%2$s</xliff:g>）。</string>
+    <string name="goback_title">前のバージョンに戻す</string>
+    <string name="goback_button">元に戻す</string>
+    <string name="goback_looking">前のバージョンを確認しています…</string>
+    <string name="goback_not_offered">このリリースには、戻せる以前のバージョンがありません。</string>
+    <string name="goback_no_room">前のバージョンに戻すことはできません。更新でデータベースが変更されましたが、古いデータベースのコピーを保存できる空き容量がありませんでした。</string>
+    <string name="goback_body">OwnTVをバージョン<xliff:g id="version">%1$s</xliff:g>に戻します。更新後に変更した内容も含め、プレイリスト、お気に入り、履歴、設定はそのまま残ります。ダウンロードが完了すると、そのバージョンのインストールを求める画面がシステムから表示されます。</string>
+    <string name="goback_downloading">前のバージョンをダウンロードしています… <xliff:g id="percent">%1$d</xliff:g>%%</string>
+    <string name="goback_saving">データを保存しています…</string>
+    <string name="goback_not_saved">データを保存できなかったため、OwnTVは前のバージョンに戻しませんでした。何も変更されていません。</string>
+    <string name="goback_failed">前のバージョンをダウンロードまたはインストールできませんでした。接続と空き容量を確認して、もう一度お試しください。</string>
+    <string name="goback_rescue_title">OwnTVが起動しません</string>
+    <string name="goback_rescue_body">OwnTVが起動中に3回続けて終了しました。前のバージョンに戻すか、再試行できます。</string>
+    <string name="goback_rescue_not_saved">データを保存できませんでした。それでも戻すと、プレイリスト、お気に入り、履歴、設定は更新前の状態になります。それ以降に変更した内容は失われます。</string>
+    <string name="goback_anyway">それでも戻す</string>
     <string name="recovery_title">OwnTVはデータベースを開けませんでした</string>
     <string name="recovery_data_safe_full">プロフィール、プレイリスト、お気に入り、視聴履歴は削除されていません — これはデータベースのアップグレード失敗によるもので、データはこのデバイスに残っています。\n\n修正できるよう、この問題を報告し、以下のメッセージを添えてください。</string>
     <string name="recovery_retry">再試行</string>
@@ -227,6 +247,7 @@
     </plurals>
     <string name="recording_failed_encrypted">このチャンネルは暗号化されており録画できません</string>
     <string name="recording_failed_drm">このチャンネルはDRMで保護されているため、視聴はできますが録画はできません。この保護はプロバイダーによるもので、OwnTVによるものではありません。</string>
+    <string name="recording_failed_separate_sound">このチャンネルは音声を録画できない形式で別に送信しています</string>
     <string name="recording_failed_metered">モバイルデータでは録画しませんでした</string>
     <string name="recording_card_empty_title">まだ録画はありません</string>
     <string name="recording_card_body">番組表で番組を選んで録画を選ぶか、チャンネルを長押しして時刻を予約します。ほかのものを見ている間もここに保存されます。</string>
@@ -514,6 +535,7 @@
     <string name="sports_auto_rebuild_app_start">アプリの起動ごと</string>
     <string name="sports_calendar_refresh">カレンダーの更新</string>
     <string name="sports_calendar_refresh_description">保存した月を取得し直す頻度</string>
+    <string name="sports_watch_on"><xliff:g id="channel">%1$s</xliff:g>で視聴</string>
     <plurals name="sports_calendar_refresh_days">
         <item quantity="other"><xliff:g id="count">%1$d</xliff:g> 日ごと</item>
     </plurals>
@@ -526,7 +548,19 @@
     <string name="sports_rebuild_failed">スポーツデータを更新できませんでした</string>
     <string name="sports_refresh_data_now">スポーツデータを今すぐ更新</string>
     <string name="sports_last_updated">最終更新：<xliff:g id="time">%1$s</xliff:g></string>
-    <string name="sports_find_channels_from">チャンネルは <xliff:g id="time">%1$s</xliff:g>（試合開始 30 分前）から探せます。</string>
+    <string name="sports_find_channels_from">チャンネルは <xliff:g id="time">%1$s</xliff:g> から探せます。</string>
+    <string name="sports_find_channels_time">試合開始前のチャンネル検索</string>
+    <string name="sports_find_channels_time_description">試合を放送するチャンネルをどのくらい前から探せるかを設定します。試合開始のかなり前は、まだ番組表に載っていないことがあります。</string>
+    <plurals name="sports_find_channels_hours">
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> 時間</item>
+    </plurals>
+    <string name="sports_add_league">リーグを追加</string>
+    <string name="sports_add_league_description">一覧にないリーグを ESPN で検索します</string>
+    <string name="sports_add_league_search">リーグ名（例: EPL）</string>
+    <string name="sports_add_league_none">ESPN にこの名前のリーグはありません。</string>
+    <string name="sports_add_league_empty">ESPN に <xliff:g id="league">%1$s</xliff:g> の現在の試合や順位表がないため、追加しませんでした。</string>
+    <string name="sports_add_league_failed">ESPN に接続できませんでした。しばらくしてからもう一度お試しください。</string>
+    <string name="sports_added_leagues">追加したリーグ</string>
     <string name="sports_find_channels_ended">この試合は終了したため、探すチャンネルはありません。</string>
     <string name="sports_tab_broadcasts">放送</string>
     <string name="sports_broadcasts_guide">あなたの番組表</string>

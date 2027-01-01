@@ -98,6 +98,12 @@
     <string name="home_row_on_now">現正播出</string>
     <string name="home_row_hero_description">頂端的大型預覽列</string>
     <string name="home_row_continue_movies_description">有已儲存播放進度的電影</string>
+    <string name="home_row_popular">熱門</string>
+    <string name="home_row_popular_description">您的播放清單中，根據 TMDB 統計最多人觀看的作品</string>
+    <string name="home_row_top_rated">高分推薦</string>
+    <string name="home_row_top_rated_description">您的播放清單中在 TMDB 評分最高的電影和影集</string>
+    <string name="home_row_new">電影院與電視新作</string>
+    <string name="home_row_new_description">您的播放清單中正在上映的電影和推出新集數的影集</string>
     <string name="home_row_continue_series_description">可繼續播放或播放下一集的內容</string>
     <string name="home_row_recent_description">您最近收看的直播頻道</string>
     <string name="home_row_favorite_description">已加入我的最愛的直播頻道</string>
@@ -126,6 +132,20 @@
     <string name="update_damaged_download">更新未完整下載。請檢查網路連線後再試一次。</string>
     <string name="update_install_rejected">系統安裝程式拒絕了此更新：<xliff:g id="reason">%1$s</xliff:g></string>
     <string name="update_ready">OwnTV v<xliff:g id="available">%1$s</xliff:g> 已準備就緒（目前為 v<xliff:g id="current">%2$s</xliff:g>）。</string>
+    <string name="goback_title">返回上一個版本</string>
+    <string name="goback_button">返回舊版</string>
+    <string name="goback_looking">正在尋找上一個版本…</string>
+    <string name="goback_not_offered">此版本沒有可返回的更早版本。</string>
+    <string name="goback_no_room">無法返回。此更新變更了資料庫，而當時沒有足夠的可用儲存空間來保留舊資料庫的副本。</string>
+    <string name="goback_body">OwnTV 將返回版本 <xliff:g id="version">%1$s</xliff:g>。您的播放清單、我的最愛、觀看記錄和設定都會保留，包括更新後所做的變更。下載完成後，系統會要求您安裝該版本。</string>
+    <string name="goback_downloading">正在下載上一個版本… <xliff:g id="percent">%1$d</xliff:g>%%</string>
+    <string name="goback_saving">正在儲存您的資料…</string>
+    <string name="goback_not_saved">無法儲存您的資料，因此 OwnTV 沒有返回舊版。未做任何變更。</string>
+    <string name="goback_failed">無法下載或安裝上一個版本。請檢查連線和可用儲存空間，然後再試一次。</string>
+    <string name="goback_rescue_title">OwnTV 無法啟動</string>
+    <string name="goback_rescue_body">OwnTV 啟動時連續關閉了三次。您可以返回上一個版本或再試一次。</string>
+    <string name="goback_rescue_not_saved">無法儲存您的資料。如果仍要返回，您的播放清單、我的最愛、觀看記錄和設定會回到更新前的狀態。之後所做的變更將會遺失。</string>
+    <string name="goback_anyway">仍要返回</string>
     <string name="recovery_title">OwnTV 無法開啟其資料庫</string>
     <string name="recovery_data_safe_full">您的使用者檔案、播放清單、我的最愛和觀看記錄並未遭到刪除——這是資料庫升級失敗，資料仍保存在此裝置上。\n\n請回報此問題以便修正，並附上以下訊息。</string>
     <string name="recovery_retry">再試一次</string>
@@ -227,6 +247,7 @@
     </plurals>
     <string name="recording_failed_encrypted">該頻道已加密，無法錄製</string>
     <string name="recording_failed_drm">此頻道受 DRM 保護，可以觀看但無法錄製。此保護來自你的服務供應商，而非 OwnTV。</string>
+    <string name="recording_failed_separate_sound">此頻道單獨傳送聲音，其格式無法錄製</string>
     <string name="recording_failed_metered">未透過行動數據錄影</string>
     <string name="recording_card_empty_title">尚無錄影</string>
     <string name="recording_card_body">在電視節目表中選擇節目並選擇錄影，或長按頻道並預約時間。即使你在看其他內容，錄影也會出現在這裡。</string>
@@ -514,6 +535,7 @@
     <string name="sports_auto_rebuild_app_start">每次啟動應用程式時</string>
     <string name="sports_calendar_refresh">行事曆重新整理</string>
     <string name="sports_calendar_refresh_description">已儲存月份的重新取得頻率</string>
+    <string name="sports_watch_on">在 <xliff:g id="channel">%1$s</xliff:g> 觀看</string>
     <plurals name="sports_calendar_refresh_days">
         <item quantity="other">每 <xliff:g id="count">%1$d</xliff:g> 天</item>
     </plurals>
@@ -526,7 +548,19 @@
     <string name="sports_rebuild_failed">無法更新體育資料</string>
     <string name="sports_refresh_data_now">立即重新整理體育資料</string>
     <string name="sports_last_updated">上次更新：<xliff:g id="time">%1$s</xliff:g></string>
-    <string name="sports_find_channels_from">可從 <xliff:g id="time">%1$s</xliff:g> 起尋找頻道，即開賽前 30 分鐘。</string>
+    <string name="sports_find_channels_from">可從 <xliff:g id="time">%1$s</xliff:g> 起尋找頻道。</string>
+    <string name="sports_find_channels_time">開賽前尋找頻道</string>
+    <string name="sports_find_channels_time_description">可以提前多久尋找轉播比賽的頻道。離開賽還早時，節目表中可能還沒有該比賽。</string>
+    <plurals name="sports_find_channels_hours">
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> 小時</item>
+    </plurals>
+    <string name="sports_add_league">新增聯賽</string>
+    <string name="sports_add_league_description">在 ESPN 上搜尋清單中沒有的聯賽</string>
+    <string name="sports_add_league_search">聯賽名稱，例如 EPL</string>
+    <string name="sports_add_league_none">ESPN 上沒有這個名稱的聯賽。</string>
+    <string name="sports_add_league_empty">ESPN 上沒有 <xliff:g id="league">%1$s</xliff:g> 的近期比賽或積分榜，因此未新增。</string>
+    <string name="sports_add_league_failed">無法連線至 ESPN。請稍後再試。</string>
+    <string name="sports_added_leagues">已新增的聯賽</string>
     <string name="sports_find_channels_ended">這場比賽已結束，無需尋找頻道。</string>
     <string name="sports_tab_broadcasts">轉播</string>
     <string name="sports_broadcasts_guide">你的節目表中</string>

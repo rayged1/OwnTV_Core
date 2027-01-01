@@ -81,8 +81,8 @@
         <item quantity="many"><xliff:g id="items">%1$d</xliff:g> éléments restaurés. Resynchronisez vos sources pour charger le contenu.</item>
         <item quantity="other"><xliff:g id="items">%1$d</xliff:g> éléments restaurés. Resynchronisez vos sources pour charger le contenu.</item>
     </plurals>
-    <string name="setup_passwords_omitted">Ressaisissez ensuite tous les mots de passe enregistrés.</string>
-    <string name="setup_need_password">Aucun mot de passe enregistré, donc pas encore chargé : <xliff:g id="names">%1$s</xliff:g>. Ouvrez la liste de lecture dans les Paramètres et saisissez son mot de passe.</string>
+    <string name="setup_passwords_omitted">Ressaisissez ensuite tous les mots de passe enregistrés et les adresses qui affichent ***.</string>
+    <string name="setup_need_password">Identifiants manquants, donc pas encore chargé : <xliff:g id="names">%1$s</xliff:g>. Ouvrez la liste de lecture dans les Paramètres et saisissez son mot de passe, ou son adresse complète si elle affiche ***.</string>
     <string name="setup_name_numbered"><xliff:g id="name">%1$s</xliff:g> <xliff:g id="number">%2$d</xliff:g></string>
     <plurals name="setup_skipped_sources">
         <item quantity="one"><xliff:g id="count">%1$d</xliff:g> source a été ignorée, car cette version ne prend pas en charge son type de liste de lecture.</item>

@@ -66,6 +66,7 @@
     <string name="player_subtitle_folder_auto_description">Una película o un episodio sin subtítulos propios recibe el único archivo de aquí que coincide con su nombre. Si coinciden varios, no se carga ninguno.</string>
     <string name="player_no_tracks">No hay pistas disponibles.</string>
     <string name="player_image_track"><xliff:g id="label">%1$s</xliff:g> · imagen</string>
+    <string name="player_teletext_track"><xliff:g id="label">%1$s</xliff:g> · teletexto</string>
     <string name="player_av_sync">Sincronización A/V</string>
     <string name="player_av_sync_remember">Recordar este desfase</string>
     <string name="player_av_sync_tunneled">El retardo de audio de <xliff:g id="delay">%1$s</xliff:g> no se aplica en modo túnel.</string>
@@ -100,7 +101,9 @@
     <string name="player_smoothness_hint">Este canal está perdiendo fotogramas. Cambiar el reproductor a MPV puede hacer que se vea con más fluidez.</string>
     <string name="player_error_image_subtitle_audio">Los subtítulos de imagen no están disponibles para el formato de audio de este vídeo.</string>
     <string name="player_error_both_engines_exo_first">La reproducción ha fallado en ambos motores de vídeo (primero ExoPlayer y después mpv). Puede que el archivo esté dañado o utilice un formato que este televisor no puede reproducir.</string>
+    <string name="player_error_both_engines_exo_first_mobile">La reproducción ha fallado en ambos motores de vídeo (primero ExoPlayer y después mpv). Puede que el archivo esté dañado o utilice un formato que este dispositivo no puede reproducir.</string>
     <string name="player_error_both_engines_mpv_first">La reproducción ha fallado en ambos motores de vídeo (mpv y ExoPlayer). Puede que el archivo esté dañado o utilice un formato que este televisor no puede reproducir. (<xliff:g id="error">%1$s</xliff:g>)</string>
+    <string name="player_error_both_engines_mpv_first_mobile">La reproducción ha fallado en ambos motores de vídeo (mpv y ExoPlayer). Puede que el archivo esté dañado o utilice un formato que este dispositivo no puede reproducir. (<xliff:g id="error">%1$s</xliff:g>)</string>
     <string name="player_error_stream_link">No se ha podido obtener un enlace de transmisión del portal. Comprueba la conexión e inténtalo de nuevo.</string>
     <string name="player_error_not_streaming">Este vídeo no tiene un formato adecuado para la transmisión. Pide al proveedor que vuelva a codificarlo con inicio rápido o descárgalo primero.</string>
     <string name="player_error_lost_connection">Se ha perdido la conexión con este canal.</string>
@@ -115,6 +118,7 @@
     <string name="player_error_file_corrupt">El archivo de este vídeo está dañado o tiene un formato incorrecto y no se puede reproducir.</string>
     <string name="player_error_multiple_videos">No se han podido reproducir varios vídeos. Puede que la fuente no esté disponible o que los archivos estén dañados.</string>
     <string name="player_error_decoder_busy">El descodificador de vídeo de este televisor está ocupado. Vuelve a intentarlo dentro de un momento.</string>
+    <string name="player_error_decoder_busy_mobile">El descodificador de vídeo de este dispositivo está ocupado. Vuelve a intentarlo dentro de un momento.</string>
     <string name="player_error_no_internet">No hay conexión a Internet. Comprueba la red e inténtalo de nuevo.</string>
     <string name="player_error_stream_unavailable">No se ha podido reproducir esta transmisión. Puede que la fuente esté sin conexión o utilice un formato no compatible. <xliff:g id="hint">%1$s</xliff:g></string>
     <string name="player_error_account_in_use">Esta cuenta ya se está reproduciendo en otro dispositivo o aplicación. Detenla allí y pulsa Reintentar.</string>
@@ -123,6 +127,7 @@
     <string name="player_error_fairplay">Esta transmisión está protegida con Apple FairPlay, que los dispositivos Android no pueden reproducir. La lista está pensada para dispositivos Apple.</string>
     <string name="player_error_surround">Esta salida de audio no admite sonido envolvente; se ha cambiado a estéreo.</string>
     <string name="player_error_hardware_fallback">El formato de esta transmisión no se ha podido descodificar por hardware en este televisor, por lo que se ha utilizado la descodificación por software, que no puede mantener <xliff:g id="resolution">%1$s</xliff:g> sin sobrecargar el televisor. Es posible que el televisor pueda reproducir otro contenido 4K sin problemas; el problema es el formato de esta transmisión concreta.</string>
+    <string name="player_error_hardware_fallback_mobile">El formato de esta transmisión no se ha podido descodificar por hardware en este dispositivo, por lo que se ha utilizado la descodificación por software, que no puede mantener <xliff:g id="resolution">%1$s</xliff:g> sin sobrecargar el dispositivo. Es posible que el dispositivo pueda reproducir otro contenido 4K sin problemas; el problema es el formato de esta transmisión concreta.</string>
     <string name="player_error_hardware_disabled">La descodificación por hardware está desactivada y la descodificación por software no puede procesar vídeo en <xliff:g id="resolution">%1$s</xliff:g>. Actívala en Ajustes → Reproductor de vídeo.</string>
     <string name="player_error_custom_user_agent">Puede que este proveedor requiera un User-Agent personalizado en los ajustes de la fuente.</string>
     <string name="player_reason_decoder_busy">El descodificador de vídeo por hardware está ocupado o no puede procesar esta transmisión</string>
@@ -281,6 +286,7 @@
     <string name="player_stream_readahead">lectura anticipada <xliff:g id="seconds">%1$s</xliff:g>s</string>
     <string name="player_stream_playlist_override">anulación de lista de reproducción</string>
     <string name="player_error_hardware_format">El hardware de vídeo de esta TV no puede descodificar <xliff:g id="resolution">%1$s</xliff:g> <xliff:g id="codec">%2$s</xliff:g>. El archivo está bien, pero la TV no puede reproducir este formato a esta resolución.</string>
+    <string name="player_error_hardware_format_mobile">El hardware de vídeo de este dispositivo no puede descodificar <xliff:g id="resolution">%1$s</xliff:g> <xliff:g id="codec">%2$s</xliff:g>. El archivo está bien, pero el dispositivo no puede reproducir este formato a esta resolución.</string>
     <string name="player_report_saved">Informe de transmisión guardado en el registro de reproducción</string>
     <string name="player_subtitles_filter_title">Filtrar por idioma</string>
     <string name="player_subtitles_filter_description">Al desactivarlo se muestran todos los idiomas que OpenSubtitles tiene para un título, para que puedas elegir de la lista completa. Al activarlo se muestra solo el idioma que hayas elegido.</string>

@@ -96,9 +96,12 @@ class HeroPreviewEngine(
 
         override fun onPlayerError(error: PlaybackException) {
             android.util.Log.w(TAG, "Hero preview error: ${error.errorCodeName}", error)
-            // HTTP 458 = "account session in use": the provider allows one stream at a time. Remember it
-            // so every engine (Live preview included) stops competing for that single session.
-            currentUrl?.let { url -> if (httpStatusOf(error) == 458) LiveStreamQuirks.rememberSessionLimit(url) }
+            // "Account session in use": the provider allows one stream at a time. Remember it so every
+            // engine (Live preview included) stops competing for that single session.
+            val status = httpStatusOf(error)
+            currentUrl?.let { url ->
+                if (status != null && LiveStreamQuirks.isSessionLimit(status)) LiveStreamQuirks.rememberSessionLimit(url)
+            }
             noFrameWatchdog.disarm()
             hasStarted = false
             currentUrl = null

@@ -17,7 +17,7 @@ class DashRecordingPlanTest {
         id: String,
         kind: DashTrackKind,
         bandwidth: Int,
-        segments: DashSegments = DashSegments.Numbered("$id-\$Number\$.m4s", startNumber = 1, durationMs = 2_000),
+        segments: DashSegments = DashSegments.Numbered("$id-\$Number\$.m4s", startNumber = 1, duration = 2_000),
     ) = DashRepresentation(
         id = id,
         kind = kind,
@@ -231,6 +231,87 @@ class DashRecordingPlanTest {
     fun `a static number template with no duration is unschedulable`() {
         val mpd = manifest(listOf(numbered), dynamic = false, mediaPresentationDurationMs = null)
         assertTrue(DashRecordingPlan.nextSegments(mpd, numbered, lastNumber = -1, nowMs = 0).unschedulable)
+    }
+
+    private fun parsed(mpd: String, template: String, attributes: String = "", period: String = ""): Pair<DashManifest, DashRepresentation> {
+        val manifest = assertNotNull(
+            DashManifest.parse(
+                "<MPD $mpd>$attributes<Period $period><AdaptationSet mimeType=\"video/mp4\">$template" +
+                    "<Representation id=\"v\" bandwidth=\"1\"/></AdaptationSet></Period></MPD>",
+            ),
+        )
+        return manifest to manifest.representations.single()
+    }
+
+    private val from1970 = "type=\"dynamic\" availabilityStartTime=\"1970-01-01T00:00:00Z\""
+
+    /** Cut to whole milliseconds, a length of 2.00208333 s is hours off by now. */
+    @Test
+    fun `segment lengths that are no whole milliseconds are counted exactly since 1970`() {
+        val (mpd, rep) = parsed(from1970, "<SegmentTemplate media=\"${'$'}Number${'$'}\" timescale=\"48000\" duration=\"96100\" startNumber=\"0\"/>")
+        val number = 850_000_000L
+        // Complete at (number + 1) * 96100 / 48000 seconds.
+        val complete = (number + 1) * 96_100 / 48
+        assertEquals(number - 1, DashRecordingPlan.nextSegments(mpd, rep, -1, complete - 1).segments.single().number)
+        assertEquals(number, DashRecordingPlan.nextSegments(mpd, rep, -1, complete + 1).segments.single().number)
+    }
+
+    /** Each is 2002.08 ms: the lengths handed on add up to what passed, not to 24 times 2002. */
+    @Test
+    fun `the lengths of many segments add up`() {
+        val (mpd, rep) = parsed(from1970, "<SegmentTemplate media=\"${'$'}Number${'$'}\" timescale=\"48000\" duration=\"96100\" startNumber=\"0\"/>")
+        val due = DashRecordingPlan.nextSegments(mpd, rep, 0, 25 * 96_100L / 48 + 1).segments
+        assertEquals((1L..24L).toList(), due.map { it.number })
+        assertEquals(24 * 96_100L / 48, due.sumOf { it.durationMs })
+    }
+
+    @Test
+    fun `a numbered list is counted from the start of its Period to its end`() {
+        val template = "<SegmentTemplate media=\"${'$'}Number${'$'}\" duration=\"2\" startNumber=\"70\"/>"
+        val (mpd, rep) = parsed(from1970, template, period = "start=\"PT1H\" duration=\"PT21S\"")
+        assertTrue(DashRecordingPlan.nextSegments(mpd, rep, -1, 3_601_000).segments.isEmpty())
+        assertEquals(74L, DashRecordingPlan.nextSegments(mpd, rep, -1, 3_610_000).segments.single().number)
+        assertEquals("the last one is a short one", 80L, DashRecordingPlan.nextSegments(mpd, rep, -1, 9_000_000).segments.single().number)
+    }
+
+    @Test
+    fun `a segment may be asked for as early as the provider says`() {
+        val base = "<BaseURL availabilityTimeOffset=\"0.5\">x/</BaseURL>"
+        val template = "<SegmentTemplate media=\"${'$'}Number${'$'}\" duration=\"2\" availabilityTimeOffset=\"1\"/>"
+        val (mpd, rep) = parsed(from1970, template, base)
+        assertEquals(4L, DashRecordingPlan.nextSegments(mpd, rep, -1, 8_499).segments.single().number)
+        assertEquals(5L, DashRecordingPlan.nextSegments(mpd, rep, -1, 8_500).segments.single().number)
+        val (endless, all) = parsed(from1970, template.replace("\"1\"", "\"INF\""))
+        assertEquals(4L, DashRecordingPlan.nextSegments(endless, all, -1, 8_500).segments.single().number)
+    }
+
+    // ---- scheduling: a timeline entry that repeats without an end ----
+
+    private fun timeline(entries: String, attributes: String = "") =
+        "<SegmentTemplate media=\"${'$'}Time${'$'}\" timescale=\"1000\" $attributes><SegmentTimeline>$entries</SegmentTimeline></SegmentTemplate>"
+
+    private fun times(plan: DashFetchPlan) = plan.segments.map { it.time }
+
+    @Test
+    fun `an open entry goes on to the one behind it`() {
+        val (mpd, rep) = parsed("type=\"static\"", timeline("<S t=\"0\" d=\"2000\" r=\"-1\"/><S t=\"6000\" d=\"1000\"/>"))
+        assertEquals(listOf(0L, 2_000L, 4_000L, 6_000L), times(DashRecordingPlan.nextSegments(mpd, rep, -1, 0)))
+    }
+
+    @Test
+    fun `an open entry at the end goes on to the end of the Period`() {
+        val (mpd, rep) = parsed("type=\"static\" mediaPresentationDuration=\"PT9S\"", timeline("<S t=\"500\" d=\"2000\" r=\"-1\"/>", "presentationTimeOffset=\"500\""))
+        assertEquals(listOf(500L, 2_500L, 4_500L, 6_500L, 8_500L), times(DashRecordingPlan.nextSegments(mpd, rep, -1, 0)))
+    }
+
+    @Test
+    fun `an open entry of a live channel goes on to the live edge`() {
+        val (mpd, rep) = parsed(from1970, timeline("<S t=\"5000\" d=\"1000\"/><S d=\"2000\" r=\"-1\"/>", "presentationTimeOffset=\"5000\""), period = "start=\"PT10S\"")
+        assertEquals("only the listed one", listOf(5_000L), times(DashRecordingPlan.nextSegments(mpd, rep, -1, 12_000)))
+        // The Period began at 10 s, one second is listed, and three of two seconds are complete at 17.
+        assertEquals(listOf(10_000L), times(DashRecordingPlan.nextSegments(mpd, rep, -1, 17_500)))
+        assertEquals(listOf(8_000L, 10_000L, 12_000L), times(DashRecordingPlan.nextSegments(mpd, rep, 6_000, 19_000)))
+        assertTrue(DashRecordingPlan.nextSegments(mpd, rep, 12_000, 20_900).segments.isEmpty())
     }
 
     // ---- scheduling: enumerated segments ----

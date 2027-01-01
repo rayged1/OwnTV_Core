@@ -73,4 +73,20 @@ class ErrorMessagesTest {
             classifySyncFailure("Expected URL scheme 'http' or 'https' but was 'htts'", online = true),
         )
     }
+
+    @Test
+    fun `an address restored without its login says so and is not tried again`() {
+        assertEquals(FriendlySyncFailure.AddressIncomplete, classifySyncFailure(tv.own.owntv.core.backup.AddressSecrets.INCOMPLETE, online = true))
+        assertEquals(false, isTransientSyncError(tv.own.owntv.core.backup.AddressSecrets.INCOMPLETE, online = true))
+    }
+
+    @Test
+    fun `an answer that is no guide and one that stopped halfway have messages of their own`() {
+        assertEquals(FriendlySyncFailure.MalformedGuide, classifySyncFailure(EpgRepository.NotAGuideException().message, online = true))
+        assertEquals(
+            FriendlySyncFailure.StreamInterrupted,
+            classifySyncFailure(EpgRepository.IncompleteGuideException(5, null).message, online = true),
+        )
+        assertEquals(FriendlySyncFailure.StreamInterrupted, classifySyncFailure("unexpected end of stream", online = true))
+    }
 }

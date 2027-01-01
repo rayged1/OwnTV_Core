@@ -66,6 +66,7 @@
     <string name="player_subtitle_folder_auto_description">Film lub odcinek bez własnych napisów otrzymuje jedyny plik z tego folderu pasujący do jego nazwy. Jeśli pasuje kilka, żaden nie jest wczytywany.</string>
     <string name="player_no_tracks">Brak dostępnych ścieżek.</string>
     <string name="player_image_track"><xliff:g id="label">%1$s</xliff:g> · graficzne</string>
+    <string name="player_teletext_track"><xliff:g id="label">%1$s</xliff:g> · telegazeta</string>
     <string name="player_av_sync">Synchronizacja A/V</string>
     <string name="player_av_sync_remember">Zapamiętaj to opóźnienie</string>
     <string name="player_av_sync_tunneled">Opóźnienie dźwięku <xliff:g id="delay">%1$s</xliff:g> nie działa przy włączonym tunelowaniu.</string>
@@ -100,7 +101,9 @@
     <string name="player_smoothness_hint">Ten kanał gubi klatki. Przełączenie odtwarzacza na mpv może poprawić płynność.</string>
     <string name="player_error_image_subtitle_audio">Napisy graficzne nie są dostępne dla formatu dźwięku tego materiału wideo.</string>
     <string name="player_error_both_engines_exo_first">Odtwarzanie nie powiodło się w obu silnikach wideo (najpierw ExoPlayer, potem mpv). Plik może być uszkodzony lub używać formatu, którego ten telewizor nie obsługuje.</string>
+    <string name="player_error_both_engines_exo_first_mobile">Odtwarzanie nie powiodło się w obu silnikach wideo (najpierw ExoPlayer, potem mpv). Plik może być uszkodzony lub używać formatu, którego to urządzenie nie obsługuje.</string>
     <string name="player_error_both_engines_mpv_first">Odtwarzanie nie powiodło się w obu silnikach wideo (mpv i ExoPlayer). Plik może być uszkodzony lub używać formatu, którego ten telewizor nie obsługuje. (<xliff:g id="error">%1$s</xliff:g>)</string>
+    <string name="player_error_both_engines_mpv_first_mobile">Odtwarzanie nie powiodło się w obu silnikach wideo (mpv i ExoPlayer). Plik może być uszkodzony lub używać formatu, którego to urządzenie nie obsługuje. (<xliff:g id="error">%1$s</xliff:g>)</string>
     <string name="player_error_stream_link">Nie udało się pobrać łącza do strumienia z portalu. Sprawdź połączenie i spróbuj ponownie.</string>
     <string name="player_error_not_streaming">Ten materiał wideo nie jest sformatowany do przesyłania strumieniowego. Poproś dostawcę o ponowne zakodowanie z funkcją szybkiego startu albo najpierw go pobierz.</string>
     <string name="player_error_lost_connection">Utracono połączenie z tym kanałem.</string>
@@ -115,6 +118,7 @@
     <string name="player_error_file_corrupt">Plik tego materiału wideo jest nieprawidłowy lub uszkodzony i nie można go odtworzyć.</string>
     <string name="player_error_multiple_videos">Nie udało się odtworzyć wielu materiałów wideo. Źródło może być niedostępne lub pliki są uszkodzone.</string>
     <string name="player_error_decoder_busy">Dekoder wideo tego telewizora jest zajęty. Spróbuj ponownie za chwilę.</string>
+    <string name="player_error_decoder_busy_mobile">Dekoder wideo tego urządzenia jest zajęty. Spróbuj ponownie za chwilę.</string>
     <string name="player_error_no_internet">Brak połączenia z internetem. Sprawdź sieć i spróbuj ponownie.</string>
     <string name="player_error_stream_unavailable">Nie udało się odtworzyć tego strumienia. Źródło może być bez połączenia lub używać nieobsługiwanego formatu. <xliff:g id="hint">%1$s</xliff:g></string>
     <string name="player_error_account_in_use">To konto już odtwarza na innym urządzeniu lub w innej aplikacji. Zatrzymaj odtwarzanie tam, a potem naciśnij Spróbuj ponownie.</string>
@@ -123,6 +127,7 @@
     <string name="player_error_fairplay">Ten strumień jest chroniony przez Apple FairPlay, którego urządzenia z Androidem nie potrafią odtworzyć. Lista jest przeznaczona dla urządzeń Apple.</string>
     <string name="player_error_surround">To wyjście audio nie obsługuje dźwięku przestrzennego — przełączono na stereo.</string>
     <string name="player_error_hardware_fallback">Formatu tego strumienia nie udało się zdekodować sprzętowo na tym telewizorze, dlatego użyto dekodowania programowego — które nie może płynnie obsłużyć <xliff:g id="resolution">%1$s</xliff:g> bez przeciążenia telewizora. Telewizor może nadal bez problemu odtwarzać inne treści 4K; problem dotyczy formatu tego konkretnego strumienia.</string>
+    <string name="player_error_hardware_fallback_mobile">Formatu tego strumienia nie udało się zdekodować sprzętowo na tym urządzeniu, dlatego użyto dekodowania programowego — które nie może płynnie obsłużyć <xliff:g id="resolution">%1$s</xliff:g> bez przeciążenia urządzenia. Urządzenie może nadal bez problemu odtwarzać inne treści 4K; problem dotyczy formatu tego konkretnego strumienia.</string>
     <string name="player_error_hardware_disabled">Dekodowanie sprzętowe jest wyłączone — dekodowanie programowe nie obsłuży materiału wideo <xliff:g id="resolution">%1$s</xliff:g>. Włącz je w Ustawienia → Odtwarzacz wideo.</string>
     <string name="player_error_custom_user_agent">Ten dostawca może wymagać niestandardowego nagłówka User-Agent w ustawieniach źródła.</string>
     <string name="player_reason_decoder_busy">Dekoder sprzętowy wideo jest zajęty lub nie obsługuje tego strumienia</string>
@@ -288,6 +293,7 @@
     <string name="player_stream_readahead">odczyt z wyprzedzeniem <xliff:g id="seconds">%1$s</xliff:g> s</string>
     <string name="player_stream_playlist_override">nadpisanie playlisty</string>
     <string name="player_error_hardware_format">Sprzęt wideo tego telewizora nie może zdekodować <xliff:g id="resolution">%1$s</xliff:g> <xliff:g id="codec">%2$s</xliff:g>. Plik jest w porządku, ale telewizor nie może odtworzyć tego formatu w tej rozdzielczości.</string>
+    <string name="player_error_hardware_format_mobile">Sprzęt wideo tego urządzenia nie może zdekodować <xliff:g id="resolution">%1$s</xliff:g> <xliff:g id="codec">%2$s</xliff:g>. Plik jest w porządku, ale urządzenie nie może odtworzyć tego formatu w tej rozdzielczości.</string>
     <string name="player_report_saved">Raport strumienia zapisano w dzienniku odtwarzania</string>
     <string name="player_subtitles_filter_title">Filtruj według języka</string>
     <string name="player_subtitles_filter_description">Wyłączone pokazuje wszystkie języki, jakie OpenSubtitles ma dla danego tytułu, więc możesz wybierać z pełnej listy. Włączone pokazuje tylko wybrany język.</string>

@@ -54,7 +54,8 @@ data class PlayerRemoteOptions(
     val shortOk: PlayerShortOkAction = PlayerShortOkAction.SHOW_CONTROLS,
     /** CH+ / CH− and D-pad Up / Down change channel the other way round. */
     val swapChannelKeys: Boolean = false,
-    /** Number keys type a channel number in the live player; off leaves them to remote shortcuts. */
+    /** Number keys type a channel number in the live player, whether or not channel numbers are shown;
+     *  off leaves them to remote shortcuts. */
     val numberKeysTune: Boolean = true,
     val dpadUpDown: PlayerDpadUpDownAction = PlayerDpadUpDownAction.ZAP,
 )

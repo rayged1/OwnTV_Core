@@ -34,29 +34,14 @@ interface EpgDao {
     @Query("DELETE FROM epg_programmes WHERE id IN (:ids)")
     suspend fun deleteProgrammesByIds(ids: List<Long>)
 
-    @Query("DELETE FROM epg_programmes WHERE sourceId = :sourceId AND epgChannelId IN (:epgChannelIds)")
-    suspend fun deleteProgrammesForChannels(sourceId: Long, epgChannelIds: List<String>)
-
-    /** Drop programmes that have already finished, to bound storage. */
-    @Query("DELETE FROM epg_programmes WHERE stopMs < :before")
-    suspend fun prune(before: Long)
-
-    /** Drop programmes beyond the stored horizon — what lowering "Guide days to keep" frees. */
-    @Query("DELETE FROM epg_programmes WHERE startMs > :after")
-    suspend fun pruneFuture(after: Long)
+    /** Drop what is not over yet for these channels of one source; finished programmes are the retention's to drop. */
+    @Query("DELETE FROM epg_programmes WHERE sourceId = :sourceId AND epgChannelId IN (:epgChannelIds) AND stopMs > :now")
+    suspend fun deleteUnfinishedForChannels(sourceId: Long, epgChannelIds: List<String>, now: Long)
 
     /** Rows of one store outside the window a full re-crawl just served — i.e. ones it did not replace.
      *  Used by the Stalker portal guide, where the portal's answer is the whole truth for that store. */
     @Query("DELETE FROM epg_programmes WHERE sourceId = :sourceId AND (stopMs <= :from OR startMs >= :to)")
     suspend fun pruneOutsideWindow(sourceId: Long, from: Long, to: Long)
-
-    /**
-     * Drop programmes for one EPG channel id only within the given sources. Used by the cache re-fill so
-     * we delete only what we're about to repopulate — a source whose cache isn't fresh keeps its data
-     * instead of being wiped and left empty (which would drop the channel out of the guide).
-     */
-    @Query("DELETE FROM epg_programmes WHERE epgChannelId = :epgChannelId AND sourceId IN (:sourceIds)")
-    suspend fun clearChannelForSources(epgChannelId: String, sourceIds: List<Long>)
 
     /** The most recently FINISHED programme on a channel (the "Before" slot in the player overlay). */
     @Query("SELECT * FROM epg_programmes WHERE epgChannelId = :epgChannelId AND stopMs <= :now ORDER BY stopMs DESC LIMIT 1")

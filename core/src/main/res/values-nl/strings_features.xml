@@ -104,6 +104,12 @@
     <string name="home_row_on_now">Nu te zien</string>
     <string name="home_row_hero_description">De grote voorbeeldrij bovenaan</string>
     <string name="home_row_continue_movies_description">Films met een opgeslagen afspeelpositie</string>
+    <string name="home_row_popular">Populair</string>
+    <string name="home_row_popular_description">De titels uit je afspeellijsten die volgens TMDB het meest worden bekeken</string>
+    <string name="home_row_top_rated">Best beoordeeld</string>
+    <string name="home_row_top_rated_description">De films en series uit je afspeellijsten met de hoogste beoordeling op TMDB</string>
+    <string name="home_row_new">Nieuw in de bioscoop en op tv</string>
+    <string name="home_row_new_description">Films die nu in de bioscoop draaien en series met nieuwe afleveringen uit je afspeellijsten</string>
     <string name="home_row_continue_series_description">Afleveringen om te hervatten of als volgende af te spelen</string>
     <string name="home_row_recent_description">Livezenders waarop je onlangs hebt afgestemd</string>
     <string name="home_row_favorite_description">Je favoriete livezenders</string>
@@ -132,6 +138,20 @@
     <string name="update_damaged_download">De update is niet volledig gedownload. Controleer je verbinding en probeer het opnieuw.</string>
     <string name="update_install_rejected">Het installatieprogramma van het systeem heeft de update geweigerd: <xliff:g id="reason">%1$s</xliff:g></string>
     <string name="update_ready">OwnTV v<xliff:g id="available">%1$s</xliff:g> staat klaar (je hebt v<xliff:g id="current">%2$s</xliff:g>).</string>
+    <string name="goback_title">Teruggaan naar de vorige versie</string>
+    <string name="goback_button">Teruggaan</string>
+    <string name="goback_looking">Vorige versie zoeken…</string>
+    <string name="goback_not_offered">Voor deze release is er geen eerdere versie om naar terug te gaan.</string>
+    <string name="goback_no_room">Teruggaan is niet mogelijk. De update heeft de database gewijzigd en er was niet genoeg vrije opslag om een kopie van de oude te bewaren.</string>
+    <string name="goback_body">OwnTV gaat terug naar versie <xliff:g id="version">%1$s</xliff:g>. Je playlists, favorieten, geschiedenis en instellingen blijven behouden, ook wat je sinds de update hebt gewijzigd. Wanneer het downloaden klaar is, vraagt het systeem je die versie te installeren.</string>
+    <string name="goback_downloading">Vorige versie downloaden… <xliff:g id="percent">%1$d</xliff:g>%%</string>
+    <string name="goback_saving">Je gegevens opslaan…</string>
+    <string name="goback_not_saved">Je gegevens konden niet worden opgeslagen, dus OwnTV is niet teruggegaan. Er is niets gewijzigd.</string>
+    <string name="goback_failed">De vorige versie kon niet worden gedownload of geïnstalleerd. Controleer je verbinding en de vrije opslag en probeer het opnieuw.</string>
+    <string name="goback_rescue_title">OwnTV start niet</string>
+    <string name="goback_rescue_body">OwnTV is drie keer achter elkaar gesloten tijdens het starten. Je kunt teruggaan naar de vorige versie of het opnieuw proberen.</string>
+    <string name="goback_rescue_not_saved">Je gegevens konden niet worden opgeslagen. Als je toch teruggaat, zijn je playlists, favorieten, geschiedenis en instellingen weer zoals vóór de update. Wat je sindsdien hebt gewijzigd, gaat verloren.</string>
+    <string name="goback_anyway">Toch teruggaan</string>
     <string name="recovery_title">OwnTV kon de database niet openen</string>
     <string name="recovery_data_safe_full">Je profielen, afspeellijsten, favorieten en kijkgeschiedenis zijn NIET verwijderd — dit is een mislukte database-upgrade en de gegevens staan nog steeds op dit apparaat.\n\nMeld dit zodat het kan worden opgelost en voeg het onderstaande bericht toe.</string>
     <string name="recovery_retry">Opnieuw proberen</string>
@@ -238,6 +258,7 @@
     </plurals>
     <string name="recording_failed_encrypted">Dit kanaal is versleuteld en kan niet worden opgenomen</string>
     <string name="recording_failed_drm">Dit kanaal is DRM-beveiligd en kan daarom wel worden bekeken, maar niet opgenomen. De beveiliging komt van je provider, niet van OwnTV.</string>
+    <string name="recording_failed_separate_sound">Dit kanaal verzendt het geluid apart, in een vorm die niet kan worden opgenomen</string>
     <string name="recording_failed_metered">Niet opgenomen via mobiele data</string>
     <string name="recording_card_empty_title">Nog niets opgenomen</string>
     <string name="recording_card_body">Kies een programma in de tv-gids en kies Opnemen, of houd een zender ingedrukt en plan een tijd. Het komt hier terecht, ook terwijl je iets anders kijkt.</string>
@@ -537,6 +558,7 @@
     <string name="sports_auto_rebuild_app_start">Bij elke start van de app</string>
     <string name="sports_calendar_refresh">Kalender verversen</string>
     <string name="sports_calendar_refresh_description">Hoe vaak opgeslagen maanden opnieuw worden opgehaald</string>
+    <string name="sports_watch_on">Kijken op <xliff:g id="channel">%1$s</xliff:g></string>
     <plurals name="sports_calendar_refresh_days">
         <item quantity="one">Elke <xliff:g id="count">%1$d</xliff:g> dag</item>
         <item quantity="other">Elke <xliff:g id="count">%1$d</xliff:g> dagen</item>
@@ -550,7 +572,20 @@
     <string name="sports_rebuild_failed">Sportgegevens konden niet worden bijgewerkt</string>
     <string name="sports_refresh_data_now">Sportgegevens nu vernieuwen</string>
     <string name="sports_last_updated">Laatst bijgewerkt <xliff:g id="time">%1$s</xliff:g></string>
-    <string name="sports_find_channels_from">Zenders zijn te zoeken vanaf <xliff:g id="time">%1$s</xliff:g>, 30 minuten voor de aftrap.</string>
+    <string name="sports_find_channels_from">Zenders zijn te zoeken vanaf <xliff:g id="time">%1$s</xliff:g>.</string>
+    <string name="sports_find_channels_time">Zenders zoeken voor de aftrap</string>
+    <string name="sports_find_channels_time_description">Hoe vroeg je kunt zoeken naar zenders die een wedstrijd uitzenden. Lang voor de aftrap staat die misschien nog niet in de gids.</string>
+    <plurals name="sports_find_channels_hours">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> uur</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> uur</item>
+    </plurals>
+    <string name="sports_add_league">Competitie toevoegen</string>
+    <string name="sports_add_league_description">Zoek op ESPN naar een competitie die in de lijst ontbreekt</string>
+    <string name="sports_add_league_search">Naam van de competitie, bijvoorbeeld EPL</string>
+    <string name="sports_add_league_none">ESPN heeft geen competitie met deze naam.</string>
+    <string name="sports_add_league_empty">ESPN heeft geen actuele wedstrijden of stand voor <xliff:g id="league">%1$s</xliff:g>, dus die is niet toegevoegd.</string>
+    <string name="sports_add_league_failed">ESPN is niet bereikbaar. Probeer het zo opnieuw.</string>
+    <string name="sports_added_leagues">Toegevoegde competities</string>
     <string name="sports_find_channels_ended">Deze wedstrijd is voorbij, dus er zijn geen zenders te zoeken.</string>
     <string name="sports_tab_broadcasts">Uitzendingen</string>
     <string name="sports_broadcasts_guide">In je gids</string>

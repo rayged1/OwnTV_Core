@@ -82,7 +82,7 @@
     <string name="settings_help_player_swap_channel_keys">Normalmente CH+ e Cima vão para o canal seguinte, e CH− e Baixo para o anterior. Ative para os inverter enquanto vê, em ecrã inteiro e no minileitor. As listas de navegação não mudam.</string>
     <string name="settings_player_number_keys_tune">Números mudam de canal</string>
     <string name="settings_player_number_keys_tune_description">Escrever um número de canal no leitor em direto</string>
-    <string name="settings_help_player_number_keys_tune">Escreva um número de canal no comando no leitor em direto em ecrã inteiro para ir para esse canal. Desative para deixar os botões numéricos livres para os seus atalhos do comando. Escrever um número também exige Números dos canais ativado nas definições de TV em direto.</string>
+    <string name="settings_help_player_number_keys_tune">Escreva um número de canal no comando no leitor em direto em ecrã inteiro para ir para esse canal. Desative para deixar os botões numéricos livres para os seus atalhos do comando. OK sintoniza de imediato e Voltar cancela. Também funciona com os números dos canais ocultos.</string>
     <string name="settings_player_dpad_up_down">Cima/Baixo do direcional</string>
     <string name="settings_player_dpad_up_down_description">O que Cima e Baixo fazem no leitor em direto</string>
     <string name="settings_help_player_dpad_up_down">No leitor em direto em ecrã inteiro, Cima e Baixo mudam de canal. Escolha Controlos e vistos recentemente para mostrar os controlos com Baixo e abrir os canais vistos recentemente com Cima, ou Desativado para que nenhum dos botões faça nada. CH+ e CH− mudam sempre de canal.</string>
@@ -147,19 +147,21 @@
         <item quantity="other"><xliff:g id="remaining">%1$d</xliff:g> / <xliff:g id="limit">%2$d</xliff:g> restantes</item>
     </plurals>
     <string name="settings_metadata_active_source">Fonte ativa</string>
-    <string name="settings_metadata_shared_worker_description">OwnTV Worker · sem configuração</string>
+    <string name="settings_metadata_direct_description">Diretamente do TMDB · sem configuração</string>
+    <string name="settings_metadata_worker_description">Sem acesso direto ao TMDB · a utilizar o servidor do OwnTV</string>
+    <string name="settings_metadata_built_in">Incorporado</string>
     <string name="settings_metadata_connection">Ligação</string>
     <string name="settings_metadata_remote_advanced">Obter dados avançados do TMDB</string>
-    <string name="settings_metadata_remote_advanced_description">Use a sua própria chave de API do TMDB ou um Worker alojado por si em vez do serviço partilhado predefinido.</string>
+    <string name="settings_metadata_remote_advanced_description">Utilize a sua própria chave da API do TMDB ou o seu próprio servidor em vez do serviço incorporado.</string>
     <string name="settings_metadata_key_label">Chave</string>
     <string name="settings_metadata_server_label">Servidor</string>
     <string name="settings_metadata_clear_advanced_title">Parar de utilizar a sua chave?</string>
-    <string name="settings_metadata_clear_advanced_message">A sua chave da API do TMDB e o endereço do seu servidor serão eliminados deste dispositivo, e o OwnTV voltará ao serviço partilhado integrado com a sua parte diária.</string>
-    <string name="settings_metadata_fair_share">O serviço de metadados integrado é partilhado por todos os utilizadores do OwnTV, pelo que cada dispositivo recebe a sua própria parte por dia. Se esgotar a sua parte, os cartazes e as descrições ficam em pausa até ser renovada — a informação da sua própria playlist continua a funcionar normalmente. Adicionar a sua própria chave da API do TMDB ou o seu servidor remove o limite: é gratuito e uma chave pessoal praticamente não tem limite.</string>
-    <string name="settings_metadata_limit_reached">A sua parte diária de metadados esgotou — adicione a sua própria chave do TMDB em Definições → Metadados para remover este limite.</string>
+    <string name="settings_metadata_clear_advanced_message">A sua chave da API do TMDB e o endereço do seu servidor serão eliminados deste dispositivo. O OwnTV voltará a utilizar o serviço incorporado.</string>
+    <string name="settings_metadata_fair_share">Não é possível aceder diretamente ao TMDB nesta rede, pelo que os pedidos passam pelo servidor do OwnTV. Como todos partilham este servidor, cada dispositivo tem um limite por minuto, hora e dia. Ao atingir um limite, a consulta de detalhes do TMDB fica suspensa até a quota ser reposta. As informações das listas de reprodução continuam disponíveis. As linhas «Populares», «Mais bem classificados» e «Novidades no cinema e na TV» do ecrã principal voltarão a ser atualizadas assim que o acesso direto ao TMDB for restabelecido.</string>
+    <string name="settings_metadata_limit_reached">A consulta de detalhes do TMDB está suspensa. Este dispositivo esgotou a sua quota no servidor do OwnTV. As informações das listas de reprodução continuam disponíveis.</string>
     <string name="settings_metadata_language">Idioma dos metadados</string>
     <string name="settings_metadata_language_description">Idioma das sinopses, géneros e títulos do TMDB. Os campos que o TMDB não traduziu permanecem em inglês. Os detalhes ficam em cache por idioma, pelo que voltar atrás é instantâneo.</string>
-    <string name="settings_metadata_server_description">Deixe ambos os campos em branco para utilizar o servidor partilhado incorporado (sem configuração). Introduza a sua própria chave da API do TMDB para aceder diretamente ao TMDB ou o URL de um servidor autoalojado para utilizar o seu próprio proxy/espelho. Um URL tem prioridade sobre uma chave.</string>
+    <string name="settings_metadata_server_description">Deixe ambos os campos em branco para utilizar o serviço incorporado (sem configuração). Introduza a sua própria chave da API do TMDB para aceder diretamente ao TMDB ou o URL de um servidor autoalojado para utilizar o seu próprio proxy/espelho. Um URL tem prioridade sobre uma chave.</string>
     <string name="settings_metadata_key_from_phone">Obter a chave a partir de outro dispositivo</string>
     <string name="settings_metadata_key_from_phone_desc">Abra o endereço no navegador de qualquer dispositivo — telemóvel, computador ou outra TV —, inicie sessão no TMDB e envie a chave. Nada para escrever com o comando.</string>
     <string name="settings_metadata_key_received">Chave do TMDB recebida</string>
@@ -177,7 +179,7 @@
     <string name="settings_metadata_provider_only">Apenas fornecedor</string>
     <string name="settings_metadata_provider_plus_tmdb">Fornecedor + TMDB</string>
     <string name="settings_metadata_tmdb_only">Apenas TMDB</string>
-    <string name="settings_tier_default">Predefinição (partilhada)</string>
+    <string name="settings_tier_default">Serviço incorporado</string>
     <string name="settings_tier_key">A sua chave do TMDB</string>
     <string name="settings_tier_self_host">Autoalojado</string>
     <string name="settings_title">Definições</string>
@@ -244,7 +246,7 @@
     <string name="settings_mini_player_root_description">Tamanho e posição do minileitor encaixado</string>
     <string name="settings_pip_on_leave">Picture-in-picture ao sair da app</string>
     <string name="settings_pip_on_leave_description">O vídeo continua numa janela pequena quando prime Início</string>
-    <string name="settings_prefer_sdr_description">Quando uma emissão oferece imagem SDR e HDR, é reproduzida a SDR: para televisores em que o HDR parece desbotado ou demasiado escuro. Uma emissão só com HDR mantém-se em HDR. Funciona com o ExoPlayer e o mpv.</string>
+    <string name="settings_prefer_sdr_description">Quando uma emissão oferece imagem SDR e HDR, é reproduzida a SDR: para televisores em que o HDR parece desbotado ou demasiado escuro. Uma emissão só com HDR mantém-se em HDR. Funciona com o ExoPlayer e o mpv. Aplica-se a partir do próximo canal ou filme.</string>
     <string name="settings_auto_frame_rate_films">Taxa de fotogramas automática para filmes e séries</string>
     <string name="settings_auto_frame_rate_films_description">Ajustar a frequência de atualização da TV ao filme ou episódio (24/25/50/60 fps) em ecrã inteiro e restaurá-la ao sair.</string>
     <string name="settings_auto_frame_rate_live">Taxa de fotogramas automática para TV em direto</string>
@@ -254,9 +256,9 @@
     <string name="settings_afr_resolution">Ajustar a resolução</string>
     <string name="settings_afr_resolution_description">Apenas filmes. Quando o modo de ecrã muda para um filme, o televisor muda também para a resolução dele — 1080p para um filme HD num televisor 4K —, nunca acima da resolução inicial. Desativado mantém a resolução e deixa o televisor ampliar a imagem, normalmente com melhor resultado.</string>
     <string name="settings_free_frame_timing">Tempo de fotogramas livre</string>
-    <string name="settings_free_frame_timing_description">Para imagens que soluçam no ExoPlayer, mas são fluidas no mpv. O ExoPlayer normalmente alinha cada fotograma com a taxa de atualização que o Android indica para o ecrã. Alguns televisores mostram vídeo a outra taxa — 50 Hz enquanto o Android indica 60 Hz — e aí os fotogramas ficam no ecrã durante tempos desiguais, pelo que o movimento soluça. Ativado: o ExoPlayer mostra cada fotograma no seu próprio momento. Se nada mudar, deixe desativado. Aplica-se a partir do próximo canal ou filme.</string>
+    <string name="settings_free_frame_timing_description">Para imagens que soluçam no ExoPlayer, mas são fluidas no mpv. O ExoPlayer normalmente alinha cada fotograma com a taxa de atualização que o Android indica para o ecrã. Alguns televisores mostram vídeo a outra taxa — 50 Hz enquanto o Android indica 60 Hz — e aí os fotogramas ficam no ecrã durante tempos desiguais, pelo que o movimento soluça. Ativado: o ExoPlayer mostra cada fotograma no seu próprio momento. Se nada mudar, deixe desativado. Na TV em direto aplica-se de imediato; nos filmes, a partir do próximo.</string>
     <string name="settings_surround_sound">Som surround</string>
-    <string name="settings_surround_description_mobile">Descodificar Dolby/DTS para som surround (5.1/7.1) num verdadeiro recetor 5.1/7.1 ligado a este dispositivo. Deixe DESATIVADO para o altifalante integrado, auscultadores ou uma barra de som estéreo — o áudio multicanal pode ficar atrasado em relação ao vídeo. Se perder a sincronização, ajuste ligeiramente no menu Áudio do leitor → Sincronização A/V.</string>
+    <string name="settings_surround_description_mobile">Descodificar Dolby/DTS para som surround (5.1/7.1) num verdadeiro recetor 5.1/7.1 ligado a este dispositivo. Recomenda-se Automático: volta ao estéreo quando o surround não é reproduzido. Escolha “Apenas estéreo” apenas se o som se atrasar em relação à imagem no altifalante integrado, nos auscultadores ou numa barra de som estéreo. Se perder a sincronização, ajuste ligeiramente no menu Áudio do leitor → Sincronização A/V.</string>
     <string name="settings_audio_passthrough">Passthrough de Dolby e DTS</string>
     <string name="settings_audio_passthrough_description">Ativado: o Dolby e o DTS seguem sem descodificação para o televisor, a barra de som ou o recetor quando este indica que os consegue reproduzir (ExoPlayer). Desativado: a aplicação descodifica-os, ainda em surround onde Som surround o permitir. O mpv descodifica sempre. Não é usado enquanto Modo noturno ou Nivelamento do volume estiver ativado.</string>
     <string name="settings_ffmpeg_audio">Áudio FFmpeg para o ExoPlayer</string>
@@ -479,12 +481,16 @@
     <string name="settings_reset_saved_audio_delay_description">Partilhado por todos os perfis. Escolher “Memorizar este atraso” no leitor guarda a sincronização de áudio para esse canal, filme ou episódio. Repor faz com que tudo volte a seguir a definição acima.</string>
     <string name="settings_reset_saved_audio_delay_confirm">Repor a sincronização A/V guardada?</string>
     <string name="settings_reset_saved_audio_delay_confirm_description">Partilhado por todos os perfis. Cada canal, filme e episódio volta à sincronização de áudio acima. O zoom e o volume guardados são mantidos. Pode sempre definir um individual novamente a partir do leitor.</string>
+    <string name="settings_reset_saved_tracks">Repor as faixas guardadas</string>
+    <string name="settings_reset_saved_tracks_description">Escolher uma faixa de áudio ou legendas no leitor guarda esse idioma para o canal, o filme ou a série inteira. Desativar as legendas também fica guardado. Repor faz com que tudo volte a seguir os idiomas preferidos.</string>
+    <string name="settings_reset_saved_tracks_confirm">Repor as faixas guardadas?</string>
+    <string name="settings_reset_saved_tracks_confirm_description">Todos os canais, filmes e séries voltam aos idiomas preferidos de áudio e legendas, mesmo onde desativou as legendas. O zoom, o volume e a sincronização do áudio guardados são mantidos.</string>
     <string name="settings_seek_step">Salto de avanço</string>
     <string name="settings_seek_step_description">Quanto avançam e recuam os comandos num filme ou episódio.</string>
     <string name="settings_vod_buffer">Memória intermédia de filmes</string>
-    <string name="settings_vod_buffer_description">Quanto de filmes, episódios e catch-up é carregado antecipadamente. Automático usa o que convém a este dispositivo. Uma memória intermédia maior aguenta melhor uma má ligação; a memória do dispositivo continua a ser o limite, por isso um filme de débito elevado pode guardar menos do que o escolhido.</string>
+    <string name="settings_vod_buffer_description">Quanto de filmes, episódios e catch-up é carregado antecipadamente. Automático usa o que convém a este dispositivo. Uma memória intermédia maior aguenta melhor uma má ligação; a memória do dispositivo continua a ser o limite, por isso um filme de débito elevado pode guardar menos do que o escolhido. Aplica-se a partir do próximo filme ou episódio.</string>
     <string name="settings_vod_network_timeout">Tempo limite de rede</string>
-    <string name="settings_vod_network_timeout_description">Quanto tempo filmes, episódios e catch-up esperam por um servidor que não responde antes de considerar a ligação perdida. Automático mantém a espera de cada leitor: 60 segundos no mpv, 20 no ExoPlayer.</string>
+    <string name="settings_vod_network_timeout_description">Quanto tempo filmes, episódios e catch-up esperam por um servidor que não responde antes de considerar a ligação perdida. Automático mantém a espera de cada leitor: 60 segundos no mpv, 20 no ExoPlayer. Aplica-se a partir do próximo filme ou episódio.</string>
     <string name="settings_vod_reconnects">Tentativas de religação</string>
     <string name="settings_vod_reconnects_description">Quantas vezes um filme ou episódio que perde a ligação é reaberto onde parou antes de mostrar um erro. Um minuto de reprodução estável devolve as tentativas.</string>
     <string name="settings_vod_network_auto">Automático</string>
@@ -524,10 +530,10 @@
     <string name="settings_audio_output_speaker">Altifalantes integrados</string>
     <string name="settings_audio_output_other">Auscultadores ou USB</string>
     <string name="settings_live_tv">TV em direto</string>
-    <string name="settings_live_latency_description">Define a proximidade da reprodução à emissão em direto. Um valor mais baixo aproxima-a do direto, mas reduz o buffer, pelo que transmissões fracas poderão apresentar interrupções ou voltar a ligar-se mais vezes. Aplica-se ao próximo canal que abrir.</string>
+    <string name="settings_live_latency_description">Define a proximidade da reprodução à emissão em direto. Um valor mais baixo aproxima-a do direto, mas reduz o buffer, pelo que transmissões fracas poderão apresentar interrupções ou voltar a ligar-se mais vezes. Aplica-se de imediato, também ao canal em reprodução; o valor próprio de uma lista de reprodução aplica-se a partir do próximo canal que abrir.</string>
     <string name="settings_live_latency_bitrate_note">Num canal com taxa de bits muito elevada — sobretudo em 4K — o buffer pode conter menos tempo do que pediste, porque há um limite para a quantidade de vídeo que pode ficar em memória de uma só vez.</string>
     <string name="settings_channel_numbers">Números dos canais</string>
-    <string name="settings_channel_numbers_description">Mostrar o número de canal do fornecedor junto ao nome na lista da TV em direto, na sobreposição da lista de canais e no leitor — e introduzir um número no comando durante a reprodução em ecrã inteiro para ir diretamente para esse canal (OK sintoniza-o de imediato; Voltar cancela). Se desativar, todos os números ficam ocultos e as teclas numéricas são ignoradas; nada se perde e, ao reativar, os números são repostos.</string>
+    <string name="settings_channel_numbers_description">Mostrar o número de canal do fornecedor junto ao nome na lista da TV em direto, na sobreposição da lista de canais e no leitor. Desativar apenas oculta os números; escrever um no comando continua a funcionar.</string>
     <string name="settings_live_left_right_rewinds">Esquerda e direita recuam a TV em direto</string>
     <string name="settings_live_left_right_rewinds_description">Com os controlos ocultos, esquerda e direita recuam e avançam nos canais que podem ser recuados (catch-up, ou guardados por Pausar e recuar a TV em direto), em vez de abrir a lista de canais e o histórico.</string>
     <string name="settings_timeshift">Pausar e recuar a TV em direto</string>
@@ -558,9 +564,9 @@
     <string name="settings_audio_delay"><xliff:g id="delay">%1$d</xliff:g> ms</string>
     <string name="settings_external_player_description">Escolha as secções que devem abrir numa aplicação externa.</string>
     <string name="settings_audio_delay_value"><xliff:g id="delay">%1$d</xliff:g> ms</string>
-    <string name="settings_movies_player_description">O mpv (recomendado) tem o suporte mais amplo a formatos — áudio DTS/TrueHD, ficheiros invulgares. Em certos televisores o ExoPlayer reproduz emissões que o mpv não consegue, mas não descodifica áudio DTS/TrueHD. As opções combinadas experimentam o outro leitor automaticamente quando o primeiro falha; as opções de um único leitor nunca o fazem, o que poupa alguns segundos de ecrã preto se o segundo leitor não funcionar mesmo no seu televisor.</string>
-    <string name="settings_movies_player_description_mobile">O mpv (recomendado) tem o suporte mais amplo a formatos — áudio DTS/TrueHD, ficheiros invulgares. Em certos dispositivos o ExoPlayer reproduz emissões que o mpv não consegue, mas não descodifica áudio DTS/TrueHD. As opções combinadas experimentam o outro leitor automaticamente quando o primeiro falha; as opções de um único leitor nunca o fazem, o que poupa alguns segundos de ecrã preto se o segundo leitor não funcionar mesmo no seu dispositivo.</string>
-    <string name="settings_live_player_description">O ExoPlayer (recomendado) abre os canais muito mais depressa e é o único com legendas em direto. O mpv reproduz canais que o ExoPlayer não consegue, incluindo alguns com áudio invulgar. As opções combinadas experimentam o outro leitor automaticamente quando o primeiro falha; as opções de um único leitor nunca o fazem, o que poupa alguns segundos de ecrã preto se o segundo leitor não funcionar mesmo no seu televisor. Num canal que mude à mão no leitor, a sua escolha é mantida em qualquer dos casos.</string>
+    <string name="settings_movies_player_description">O mpv (recomendado) tem o suporte mais amplo a formatos — áudio DTS/TrueHD, ficheiros invulgares. Em certos televisores o ExoPlayer reproduz emissões que o mpv não consegue, mas para áudio DTS/TrueHD pode precisar de “Áudio FFmpeg para o ExoPlayer” ativado ou de um recetor que o descodifique. As opções combinadas experimentam o outro leitor automaticamente quando o primeiro falha; as opções de um único leitor nunca o fazem, o que poupa alguns segundos de ecrã preto se o segundo leitor não funcionar mesmo no seu televisor. Aplica-se a partir do próximo filme ou episódio.</string>
+    <string name="settings_movies_player_description_mobile">O mpv (recomendado) tem o suporte mais amplo a formatos — áudio DTS/TrueHD, ficheiros invulgares. Em certos dispositivos o ExoPlayer reproduz emissões que o mpv não consegue, mas para áudio DTS/TrueHD pode precisar de “Áudio FFmpeg para o ExoPlayer” ativado ou de um recetor que o descodifique. As opções combinadas experimentam o outro leitor automaticamente quando o primeiro falha; as opções de um único leitor nunca o fazem, o que poupa alguns segundos de ecrã preto se o segundo leitor não funcionar mesmo no seu dispositivo. Aplica-se a partir do próximo filme ou episódio.</string>
+    <string name="settings_live_player_description">O ExoPlayer (recomendado) abre os canais muito mais depressa. O mpv reproduz canais que o ExoPlayer não consegue, incluindo alguns com áudio invulgar. Ambos mostram legendas em direto; as legendas ocultas (CC), no mpv, normalmente apenas até 1080p. As opções combinadas experimentam o outro leitor automaticamente quando o primeiro falha; as opções de um único leitor nunca o fazem, o que poupa alguns segundos de ecrã preto se o segundo leitor não funcionar mesmo no seu televisor. Num canal que mude à mão no leitor, a sua escolha é mantida em qualquer dos casos. Aplica-se ao próximo canal que abrir.</string>
     <string name="settings_reset_player_choices_description">Mudar um filme ou episódio específico entre o mpv e o ExoPlayer no leitor guarda essa opção para a próxima vez. Repor faz com que tudo volte a seguir a definição acima. As opções guardadas dos canais em direto são mantidas.</string>
     <string name="settings_reset_player_choices_none">Nenhuma guardada</string>
     <plurals name="settings_reset_player_choices_count">
@@ -607,7 +613,7 @@
     <string name="settings_preparing_backup">A preparar a cópia de segurança…</string>
     <string name="settings_ui_zoom_range">Dimensionar toda a interface (<xliff:g id="min">%1$d</xliff:g>%%–<xliff:g id="max">%2$d</xliff:g>%%).</string>
     <string name="settings_low_zoom_warning_title">⚠️ Aviso de zoom reduzido</string>
-    <string name="settings_low_zoom_warning">Um zoom de <xliff:g id="zoom">%1$d</xliff:g>%% mostra muitos mais itens no ecrã em simultâneo. Em dispositivos com pouca memória (por exemplo, sticks de TV com 2 GB), isto pode tornar a aplicação instável ou fazê-la falhar, sobretudo com listas de reprodução grandes e dados de EPG.\n\nPrima OK para continuar ou Voltar para manter <xliff:g id="safe_zoom">%2$d</xliff:g>%%.</string>
+    <string name="settings_low_zoom_warning">Um zoom de <xliff:g id="zoom">%1$d</xliff:g>%% mostra muitos mais itens no ecrã em simultâneo. Em dispositivos com pouca memória (por exemplo, sticks de TV com 2 GB), isto pode tornar a aplicação instável ou fazê-la falhar, sobretudo com listas de reprodução grandes e dados de EPG.</string>
     <string name="settings_low_zoom_warning_mobile">Um zoom de <xliff:g id="zoom">%1$d</xliff:g>%% mostra muitos mais itens no ecrã em simultâneo. Em dispositivos com pouca memória, isto pode tornar a aplicação instável ou fazê-la falhar, sobretudo com listas de reprodução grandes e dados de EPG.\n\nEscolha Cancelar para manter <xliff:g id="safe_zoom">%2$d</xliff:g>%%.</string>
     <string name="settings_low_zoom_accept">Compreendo e aceito o risco</string>
     <string name="settings_surface_transparency"><xliff:g id="percent">%1$d</xliff:g>%%</string>
@@ -731,7 +737,8 @@
     <string name="settings_sources_deleting">A ELIMINAR…</string>
     <string name="settings_sources_resync">Voltar a sincronizar</string>
     <string name="settings_sources_delete_title">Eliminar “<xliff:g id="name">%1$s</xliff:g>”?</string>
-    <string name="settings_sources_delete_message">Isto remove a origem e todos os respetivos canais, filmes e séries de todos os perfis.</string>
+    <string name="settings_sources_place">Lista de reprodução <xliff:g id="position">%1$d</xliff:g> de <xliff:g id="total">%2$d</xliff:g>. Quando se apresentam várias listas de reprodução em conjunto, seguem esta ordem.</string>
+    <string name="settings_sources_delete_message">Isto remove a origem e todos os respetivos canais, filmes e séries de todos os perfis. Os respetivos favoritos, histórico de visualização e pontos de retoma também são eliminados. As transferências e gravações mantêm-se.</string>
     <string name="settings_sources_type_m3u">M3U · <xliff:g id="url">%1$s</xliff:g></string>
     <string name="settings_sources_type_xtream">Xtream · <xliff:g id="url">%1$s</xliff:g></string>
     <string name="settings_sources_type_stalker">Stalker · <xliff:g id="url">%1$s</xliff:g></string>
@@ -854,7 +861,7 @@
     <string name="settings_backup_what_backup">Conteúdo da cópia de segurança</string>
     <string name="settings_backup_what_restore">O que restaurar</string>
     <string name="settings_backup_encrypt_title">Encriptar esta cópia de segurança?</string>
-    <string name="settings_backup_encrypt_message">Com uma palavra-passe da cópia de segurança, todo o ficheiro é encriptado — incluindo listas de reprodução, perfis e palavras-passe guardadas — e nada nele poderá ser lido sem essa palavra-passe. Guarde-a em segurança: se a perder, será completamente impossível abrir a cópia de segurança. Sem uma palavra-passe, o ficheiro não é encriptado e as palavras-passe e os PIN guardados não são incluídos.</string>
+    <string name="settings_backup_encrypt_message">Com uma palavra-passe da cópia de segurança, todo o ficheiro é encriptado — incluindo listas de reprodução, perfis e palavras-passe guardadas — e nada nele poderá ser lido sem essa palavra-passe. Guarde-a em segurança: se a perder, será completamente impossível abrir a cópia de segurança. Sem uma palavra-passe, o ficheiro não é encriptado. As palavras-passe e os PIN guardados não são incluídos, e os dados de início de sessão no endereço de uma lista de reprodução ou de um guia são substituídos por ***.</string>
     <string name="settings_backup_export_title">Exportar uma cópia de segurança</string>
     <string name="settings_backup_restore_title">Restaurar uma cópia de segurança</string>
     <string name="settings_backup_password">Palavra-passe da cópia de segurança</string>
@@ -898,21 +905,22 @@
     <string name="settings_backup_section_settings">Definições da aplicação</string>
     <string name="settings_backup_section_settings_desc">Preferências de tema, cor de destaque, leitor e esquema</string>
     <string name="settings_backup_device_settings">Definições de hardware do outro dispositivo</string>
-    <string name="settings_backup_device_settings_desc">Motor do leitor, descodificação por hardware, taxa de fotogramas, HDR e som surround. Restaure apenas se os dois dispositivos tiverem o mesmo hardware.</string>
+    <string name="settings_backup_device_settings_desc">Motor do leitor, descodificação por hardware, taxa de fotogramas, HDR, som surround, sincronização do áudio, qualidade máxima de vídeo, memória intermédia de filmes e pausa da TV em direto. Restaure apenas se os dois dispositivos tiverem o mesmo hardware.</string>
     <string name="settings_backup_saved_to">Guardada em <xliff:g id="path">%1$s</xliff:g>.</string>
-    <string name="settings_backup_saved_to_without_passwords">Guardada em <xliff:g id="path">%1$s</xliff:g>. As palavras-passe e os PIN não foram incluídos.</string>
+    <string name="settings_backup_saved_to_without_passwords">Guardada em <xliff:g id="path">%1$s</xliff:g>. As palavras-passe, os PIN e os dados de início de sessão nos endereços não foram incluídos.</string>
     <plurals name="settings_backup_restored">
         <item quantity="one"><xliff:g id="items">%1$d</xliff:g> item restaurado.</item>
         <item quantity="many"><xliff:g id="items">%1$d</xliff:g> itens restaurados.</item>
         <item quantity="other"><xliff:g id="items">%1$d</xliff:g> itens restaurados.</item>
     </plurals>
     <string name="settings_backup_restore_resync">Volte a sincronizar as suas origens para carregar os conteúdos.</string>
-    <string name="settings_backup_restore_password_note">Volte a introduzir todas as palavras-passe guardadas em Origens/Proxy e os PIN dos perfis.</string>
+    <string name="settings_backup_restore_password_note">Volte a introduzir todas as palavras-passe guardadas em Origens/Proxy, os endereços que mostram *** e os PIN dos perfis.</string>
     <plurals name="settings_backup_skipped_sources">
         <item quantity="one"><xliff:g id="count">%1$d</xliff:g> origem foi ignorada porque o respetivo tipo de lista de reprodução não é suportado.</item>
         <item quantity="many"><xliff:g id="count">%1$d</xliff:g> origens foram ignoradas porque os respetivos tipos de lista de reprodução não são suportados.</item>
         <item quantity="other"><xliff:g id="count">%1$d</xliff:g> origens foram ignoradas porque os respetivos tipos de lista de reprodução não são suportados.</item>
     </plurals>
+    <string name="settings_backup_skipped_profiles">Alguns perfis foram ignorados porque este dispositivo não tem um perfil correspondente.</string>
     <string name="settings_backup_export_error">Falha na exportação.</string>
     <string name="settings_backup_no_file_app">Nenhuma app neste telemóvel consegue guardar o ficheiro. Utilize Partilhar.</string>
     <string name="settings_backup_read_error">Não foi possível ler o ficheiro da cópia de segurança.</string>
@@ -1021,6 +1029,10 @@
     <string name="settings_move_category_new">＋ Nova categoria…</string>
     <string name="settings_move_category_keep">Manter também em “<xliff:g id="name">%1$s</xliff:g>”</string>
     <string name="settings_move_category_action">Mover</string>
+    <string name="settings_linked_folders">Pastas associadas</string>
+    <string name="settings_linked_folders_description">Todo o conteúdo das pastas assinaladas também aparece em “<xliff:g id="name">%1$s</xliff:g>”, incluindo o que o fornecedor acrescentar mais tarde. As pastas bloqueadas continuam bloqueadas.</string>
+    <string name="settings_link_folder">Adicionar a uma categoria minha</string>
+    <string name="settings_link_folder_description">“<xliff:g id="name">%1$s</xliff:g>” mantém-se no mesmo sítio. Todo o conteúdo da pasta também aparece na categoria que escolher, incluindo o que o fornecedor acrescentar mais tarde.</string>
     <string name="settings_dns_description">Utilizar um servidor DNS personalizado para resolver domínios</string>
     <string name="settings_dns_toggle_description">Usar DNS personalizado no OwnTV e no ExoPlayer. O mpv usa o DNS do sistema.</string>
     <string name="settings_dns_use_custom">Utilizar DNS personalizado</string>
@@ -1210,6 +1222,8 @@
     <string name="settings_swipe_sideways_live_description">Recuar nos programas em diferido ou mudar para o canal anterior ou seguinte</string>
     <string name="settings_swipe_sideways_seek">Recuar e avançar</string>
     <string name="settings_swipe_sideways_channel">Canal anterior ou seguinte</string>
+    <string name="settings_swipe_seek_vod">Deslizar para a esquerda ou direita em filmes e séries</string>
+    <string name="settings_swipe_seek_vod_description">Recuar e avançar em filmes, episódios e programas em diferido ao deslizar</string>
     <string name="settings_swipe_down">Deslizar para baixo</string>
     <string name="settings_swipe_down_description">Reduzir o leitor ou abrir a lista de canais na TV em direto</string>
     <string name="settings_swipe_down_mini_player">Minileitor</string>
@@ -1522,8 +1536,8 @@
     <string name="settings_line_quick_live_preview">Reproduz o canal em foco na TV em direto</string>
     <string name="settings_line_preview_sound">Som na pré-visualização em direto</string>
     <string name="settings_line_preview_on_ok">Primeiro a pré-visualização, depois ecrã inteiro</string>
-    <string name="settings_line_quick_channel_numbers">Escreva um número no comando para sintonizar</string>
     <string name="settings_line_prefer_sdr">SDR quando a emissão oferece ambos</string>
+    <string name="settings_line_prefer_sdr_mobile">SDR quando a emissão oferece ambos. Aplica-se a partir do próximo canal ou filme.</string>
     <string name="settings_line_quick_autoplay">Inicia o episódio seguinte sozinho</string>
     <string name="settings_line_live_engine">Que motor abre os canais e o de recurso</string>
     <string name="settings_line_saved_live_choices">Canais que mudou manualmente</string>
@@ -1549,6 +1563,7 @@
     <string name="settings_line_audio_sync">Adianta ou atrasa o áudio</string>
     <string name="settings_line_output_audio_delay">Atraso extra para a saída atual</string>
     <string name="settings_line_saved_audio_sync">Partilhado por todos os perfis</string>
+    <string name="settings_line_saved_tracks">Áudio e legendas que escolheu no leitor</string>
     <string name="settings_line_audio_lang">Reproduz esta faixa quando a emissão a tem</string>
     <string name="settings_line_sub_lang">Ativa legendas neste idioma</string>
     <string name="settings_line_sub_style">Tamanho, cor, posição, fundo</string>
@@ -1559,6 +1574,7 @@
     <string name="settings_title_saved_zoom">Zoom guardado</string>
     <string name="settings_title_saved_volume">Volume guardado</string>
     <string name="settings_title_saved_audio_sync">Sincronização de áudio guardada</string>
+    <string name="settings_title_saved_tracks">Faixas guardadas</string>
     <string name="settings_line_channel_numbers">O número do fornecedor ao lado do nome</string>
     <string name="settings_line_live_preview">Reproduz o canal em foco</string>
     <string name="settings_line_timeshift">Canais sem catch-up, guardados enquanto vê</string>
@@ -1606,10 +1622,10 @@
     <string name="settings_help_auto_start_boot">Abre o OwnTV sozinho quando a TV termina de arrancar, no ecrã escolhido em Arranque da aplicação. O Android só deixa uma app abrir-se sozinha se puder sobrepor-se a outras apps, por isso ativar esta opção abre o ecrã dessa permissão. Algumas TVs não a oferecem e, nelas, o início automático não funciona.</string>
     <string name="settings_help_auto_start_wake">Abre o OwnTV sempre que a TV sai do modo de espera, mesmo que a tenha despertado para outra app. Se Arranque da aplicação abrir um canal, cada despertar inicia essa transmissão. Enquanto estiver ativo, o OwnTV mantém um pequeno serviço em segundo plano com uma notificação silenciosa. Tal como o início ao ligar, precisa da permissão para se sobrepor a outras apps.</string>
     <string name="settings_help_dns">Consulta os endereços do seu fornecedor com um servidor DNS à sua escolha em vez do da sua rede — útil quando a rede os bloqueia ou redireciona.</string>
-    <string name="settings_help_live_engine">O ExoPlayer abre os canais muito mais depressa e é o único com legendas em direto. O mpv reproduz canais que o ExoPlayer não consegue, incluindo algum áudio invulgar. As opções combinadas tentam o outro leitor quando o primeiro falha.</string>
+    <string name="settings_help_live_engine">O ExoPlayer abre os canais muito mais depressa. O mpv reproduz canais que o ExoPlayer não consegue, incluindo algum áudio invulgar. Ambos mostram legendas em direto; as legendas ocultas (CC), no mpv, normalmente apenas até 1080p. As opções combinadas tentam o outro leitor quando o primeiro falha. Aplica-se ao próximo canal que abrir.</string>
     <string name="settings_help_hw">Usa o descodificador de hardware da TV: 4K fluido e menos calor. Desligue só se algumas emissões soluçarem ou mostrarem blocos; aí é o descodificador de software que trabalha.</string>
     <string name="settings_help_volume">O volume com que cada canal, filme e episódio começa. Acima de 100%% as emissões baixas são amplificadas. Um volume que altere no leitor fica guardado para esse título até o repor.</string>
-    <string name="settings_help_channel_numbers">Mostra o número do canal do fornecedor ao lado do nome na lista da TV em direto, na lista sobreposta e no leitor, e permite escrever um número no comando em ecrã inteiro para ir para esse canal.</string>
+    <string name="settings_help_channel_numbers">Mostra o número do canal do fornecedor ao lado do nome na lista da TV em direto, na lista sobreposta e no leitor. Escrever um número no comando tem uma opção própria: Atalhos do comando, “Números mudam de canal”.</string>
     <string name="settings_help_seek_step">Quanto recuar e avançar saltam num filme ou episódio a cada toque. Manter a tecla premida continua a saltar.</string>
     <string name="settings_help_zoom_mode">Como a imagem preenche o ecrã ao iniciar. Ajustar mostra a imagem toda; as outras opções preenchem, esticam ou forçam um formato. Um zoom alterado no leitor fica guardado para esse título.</string>
     <string name="settings_help_sub_lang">As legendas neste idioma ativam-se sozinhas quando a emissão as tem. Caso contrário, ficam desligadas até escolher uma faixa no leitor.</string>
@@ -1799,7 +1815,6 @@
         <item quantity="other"><xliff:g id="count">%1$d</xliff:g> categorias</item>
     </plurals>
     <string name="settings_customize_hold_note_mobile">Mantenha premida uma linha: Mudar nome · Mover · Ocultar · ou inicie um intervalo para alterar várias de uma vez.</string>
-    <string name="settings_line_quick_channel_numbers_mobile">Escreva um número para mudar de canal</string>
     <string name="settings_line_playlists_mobile">Adicionar, ressincronizar ou remover M3U / Xtream / Stalker / Jellyfin</string>
     <string name="settings_line_accent_mobile">Colore botões, destaques e barras em todo o lado</string>
     <string name="settings_line_glass_bg_mobile">Barras e painéis foscos, imagem de fundo</string>
@@ -1865,4 +1880,6 @@
     <string name="settings_theintrodb_root_description">Saltar genérico, resumo e créditos</string>
     <string name="settings_theintrodb_contribute">O TheIntroDB não tem todos os filmes e séries: os tempos são adicionados por espectadores. Se faltar algum, pode adicioná-lo: inicie sessão em theintrodb.org e envie os tempos, e todos terão o botão Saltar.</string>
     <string name="settings_verify_mpv_certificates">Verificar certificados no mpv</string>
+    <string name="settings_verify_mpv_certificates_description">Aplica-se a partir da próxima emissão. Quando ativado, um fornecedor com certificado próprio (autoassinado) deixa de ser reproduzido no mpv.</string>
+    <string name="settings_line_verify_mpv_certificates">Recusa servidores sem certificado fidedigno</string>
 </resources>

@@ -50,6 +50,7 @@ class SportOnChannels(private val data: WatchData, private val now: () -> Long =
         val t = now()
         val keys = matches.map { WatchMatcher.Keys(it) }
         val candidates = data.programmes(t - LOOKBACK_MS, t + SOON_MS, minStop = t).mapNotNull { p ->
+            if (isShowOrPlaceholder(p.title)) return@mapNotNull null
             val tokens = TeamNames.tokens(p.title).toSet()
             val words = CompetitionNames.words(p.title)
             if (keys.any { WatchMatcher.hit(it, tokens, words) == WatchMatcher.Hit.CONFIRMED }) return@mapNotNull null
@@ -114,6 +115,7 @@ class SportOnChannels(private val data: WatchData, private val now: () -> Long =
 
         // "American football" is not football; "Formel 1" is not "1"; these phrases decide first.
         private val PHRASES: List<Pair<GuideSport, List<String>>> = listOf(
+            GuideSport.CYCLING to listOf("tour de france"),
             GuideSport.AMERICAN_FOOTBALL to listOf("american football", "football americain", "futbol americano"),
             GuideSport.WINTER to listOf("ski alpin", "alpine skiing", "ski jumping"),
             GuideSport.ICE_HOCKEY to listOf("ice hockey"),
@@ -127,7 +129,34 @@ class SportOnChannels(private val data: WatchData, private val now: () -> Long =
         private val WEAK = setOf("grand", "prix", "super", "lig", "liga", "serie", "premier", "league", "europa", "champions", "formula", "basket", "del", "odi", "ski")
 
         private val NON_WORD = Regex("[^\\p{L}\\p{N}]+")
-        private val FIXTURE =Regex("\\S\\s+(?:[-–—:]|v|vs\\.?|gegen|contre|x)\\s+\\S", RegexOption.IGNORE_CASE)
+        private val FIXTURE = Regex("""(?<=\S)\s+(?:[-–—:]|v|vs\.?|gegen|contre|contra|x)\s+(?=\S)""", RegexOption.IGNORE_CASE)
+        private val SHOW_WORDS = setOf(
+            "talk", "talkshow", "news", "studio", "highlights", "magazine", "magazin", "nachrichten",
+            "actualites", "noticias", "resumen", "notizie", "haberler",
+        )
+        private val PLACEHOLDERS = setOf(
+            "live", "match", "game", "sport", "sports", "football", "soccer", "fussball", "fußball",
+            "futbol", "fútbol", "calcio", "footy", "basketball", "tennis", "handball", "hockey",
+        )
+
+        private fun isShowOrPlaceholder(title: String): Boolean {
+            val words = title.lowercase().split(NON_WORD).filter { it.isNotEmpty() }
+            if (words.all { it in PLACEHOLDERS }) return true
+            if (words.none { it in SHOW_WORDS }) {
+                if ("morning" !in words) return false
+                val text = " ${words.joinToString(" ")} "
+                if (" good morning football " !in text && " morning footy " !in text) return false
+            }
+            // A team or competition can contain a show word. A divider alone, as in
+            // "Football - Highlights", does not identify two sides.
+            return FIXTURE.findAll(title).none { separator ->
+                fun named(side: String) = side.lowercase().split(NON_WORD).any {
+                    it.isNotEmpty() && it !in SHOW_WORDS && it !in PLACEHOLDERS
+                }
+                named(title.take(separator.range.first)) && named(title.drop(separator.range.last + 1))
+            }
+        }
+
         private val SPORTS_CHANNEL = Regex(
             "sport|dazn|eurosport|bein|espn|tsn|arena|eleven|setanta|tnt ?sport|premier ?sports|canal\\+ ?(?:sport|foot)|movistar ?(?:deportes|liga)|dyn|magenta ?sport|sky ?sport|laliga ?tv|nba ?tv|nfl|mlb|nhl",
             RegexOption.IGNORE_CASE,

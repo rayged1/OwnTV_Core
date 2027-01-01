@@ -77,8 +77,8 @@
     <plurals name="setup_restored_items">
         <item quantity="other">已還原 <xliff:g id="items">%1$d</xliff:g> 個項目。請重新同步您的來源以載入內容。</item>
     </plurals>
-    <string name="setup_passwords_omitted">請在之後重新輸入所有已儲存的密碼。</string>
-    <string name="setup_need_password">未儲存密碼，因此尚未載入：<xliff:g id="names">%1$s</xliff:g>。請在設定中開啟該播放清單並輸入其密碼。</string>
+    <string name="setup_passwords_omitted">請在之後重新輸入所有已儲存的密碼，以及所有顯示 *** 的位址。</string>
+    <string name="setup_need_password">缺少登入資訊，因此尚未載入：<xliff:g id="names">%1$s</xliff:g>。請在設定中開啟該播放清單並輸入其密碼；如果位址顯示 ***，請輸入完整位址。</string>
     <string name="setup_name_numbered"><xliff:g id="name">%1$s</xliff:g> <xliff:g id="number">%2$d</xliff:g></string>
     <plurals name="setup_skipped_sources">
         <item quantity="other">已略過 <xliff:g id="count">%1$d</xliff:g> 個來源，因為此版本不支援其播放清單類型。</item>

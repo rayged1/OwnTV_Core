@@ -104,6 +104,12 @@
     <string name="home_row_on_now">ഇപ്പോൾ സംപ്രേഷണം ചെയ്യുന്നത്</string>
     <string name="home_row_hero_description">മുകളിലുള്ള വലിയ പ്രിവ്യൂ നിര</string>
     <string name="home_row_continue_movies_description">പ്ലേബാക്ക് സ്ഥാനം സംരക്ഷിച്ച സിനിമകൾ</string>
+    <string name="home_row_popular">ജനപ്രിയം</string>
+    <string name="home_row_popular_description">TMDB പ്രകാരം ഏറ്റവും കൂടുതൽ പേർ കാണുന്ന നിങ്ങളുടെ പ്ലേലിസ്റ്റുകളിലെ ചിത്രങ്ങളും സീരീസുകളും</string>
+    <string name="home_row_top_rated">മികച്ച റേറ്റിങ്</string>
+    <string name="home_row_top_rated_description">നിങ്ങളുടെ പ്ലേലിസ്റ്റുകളിൽ TMDB റേറ്റിങ് ഏറ്റവും കൂടുതലുള്ള സിനിമകളും സീരീസുകളും</string>
+    <string name="home_row_new">തിയേറ്ററിലും ടിവിയിലും പുതിയത്</string>
+    <string name="home_row_new_description">നിങ്ങളുടെ പ്ലേലിസ്റ്റുകളിൽ ഇപ്പോൾ തിയേറ്ററുകളിൽ പ്രദർശിപ്പിക്കുന്ന സിനിമകളും പുതിയ എപ്പിസോഡുകൾ വന്ന സീരീസുകളും</string>
     <string name="home_row_continue_series_description">തുടരാനോ അടുത്തതായി പ്ലേ ചെയ്യാനോ ഉള്ള എപ്പിസോഡുകൾ</string>
     <string name="home_row_recent_description">അടുത്തിടെ നിങ്ങൾ ട്യൂൺ ചെയ്ത തത്സമയ ചാനലുകൾ</string>
     <string name="home_row_favorite_description">നിങ്ങൾ പ്രിയപ്പെട്ടവയാക്കിയ തത്സമയ ചാനലുകൾ</string>
@@ -132,6 +138,20 @@
     <string name="update_damaged_download">അപ്ഡേറ്റ് പൂർണ്ണമായി ഡൗൺലോഡ് ആയില്ല. കണക്ഷൻ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.</string>
     <string name="update_install_rejected">സിസ്റ്റം ഇൻസ്റ്റാളർ അപ്ഡേറ്റ് നിരസിച്ചു: <xliff:g id="reason">%1$s</xliff:g></string>
     <string name="update_ready">OwnTV v<xliff:g id="available">%1$s</xliff:g> തയ്യാറാണ് (നിങ്ങളുടെ പക്കലുള്ളത് v<xliff:g id="current">%2$s</xliff:g> ആണ്).</string>
+    <string name="goback_title">മുമ്പത്തെ പതിപ്പിലേക്ക് മടങ്ങുക</string>
+    <string name="goback_button">മടങ്ങുക</string>
+    <string name="goback_looking">മുമ്പത്തെ പതിപ്പ് തിരയുന്നു…</string>
+    <string name="goback_not_offered">ഈ റിലീസിന് മടങ്ങിപ്പോകാൻ പഴയ പതിപ്പൊന്നുമില്ല.</string>
+    <string name="goback_no_room">മടങ്ങിപ്പോകാൻ കഴിയില്ല. അപ്‌ഡേറ്റ് ഡാറ്റാബേസ് മാറ്റി, പഴയതിന്റെ ഒരു പകർപ്പ് സൂക്ഷിക്കാൻ ആവശ്യമായ സ്റ്റോറേജ് ഉണ്ടായിരുന്നില്ല.</string>
+    <string name="goback_body">OwnTV പതിപ്പ് <xliff:g id="version">%1$s</xliff:g>-ലേക്ക് മടങ്ങും. അപ്‌ഡേറ്റിന് ശേഷം നിങ്ങൾ വരുത്തിയ മാറ്റങ്ങൾ ഉൾപ്പെടെ നിങ്ങളുടെ പ്ലേലിസ്റ്റുകൾ, പ്രിയപ്പെട്ടവ, ചരിത്രം, ക്രമീകരണങ്ങൾ എന്നിവ നിലനിൽക്കും. ഡൗൺലോഡ് പൂർത്തിയാകുമ്പോൾ, ആ പതിപ്പ് ഇൻസ്റ്റാൾ ചെയ്യാൻ സിസ്റ്റം ആവശ്യപ്പെടും.</string>
+    <string name="goback_downloading">മുമ്പത്തെ പതിപ്പ് ഡൗൺലോഡ് ചെയ്യുന്നു… <xliff:g id="percent">%1$d</xliff:g>%%</string>
+    <string name="goback_saving">നിങ്ങളുടെ ഡാറ്റ സേവ് ചെയ്യുന്നു…</string>
+    <string name="goback_not_saved">നിങ്ങളുടെ ഡാറ്റ സേവ് ചെയ്യാനായില്ല, അതിനാൽ OwnTV മടങ്ങിപ്പോയില്ല. ഒന്നും മാറ്റിയിട്ടില്ല.</string>
+    <string name="goback_failed">മുമ്പത്തെ പതിപ്പ് ഡൗൺലോഡ് ചെയ്യാനോ ഇൻസ്റ്റാൾ ചെയ്യാനോ കഴിഞ്ഞില്ല. കണക്ഷനും ഒഴിവുള്ള സ്റ്റോറേജും പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="goback_rescue_title">OwnTV ആരംഭിക്കുന്നില്ല</string>
+    <string name="goback_rescue_body">ആരംഭിക്കുന്നതിനിടെ OwnTV തുടർച്ചയായി മൂന്ന് തവണ അടഞ്ഞു. നിങ്ങൾക്ക് മുമ്പത്തെ പതിപ്പിലേക്ക് മടങ്ങുകയോ വീണ്ടും ശ്രമിക്കുകയോ ചെയ്യാം.</string>
+    <string name="goback_rescue_not_saved">നിങ്ങളുടെ ഡാറ്റ സേവ് ചെയ്യാനായില്ല. എന്നാലും മടങ്ങിയാൽ, നിങ്ങളുടെ പ്ലേലിസ്റ്റുകൾ, പ്രിയപ്പെട്ടവ, ചരിത്രം, ക്രമീകരണങ്ങൾ എന്നിവ അപ്‌ഡേറ്റിന് മുമ്പുള്ളതുപോലെയാകും. അതിനുശേഷം നിങ്ങൾ മാറ്റിയവ നഷ്ടപ്പെടും.</string>
+    <string name="goback_anyway">എന്നാലും മടങ്ങുക</string>
     <string name="recovery_title">OwnTV-യ്ക്ക് അതിന്റെ ഡാറ്റാബേസ് തുറക്കാനായില്ല</string>
     <string name="recovery_data_safe_full">നിങ്ങളുടെ പ്രൊഫൈലുകൾ, പ്ലേലിസ്റ്റുകൾ, പ്രിയപ്പെട്ടവ, ചരിത്രം എന്നിവ നീക്കം ചെയ്തിട്ടില്ല — ഇത് ഡാറ്റാബേസ് അപ്‌ഗ്രേഡ് പരാജയപ്പെട്ടതാണ്, ഡാറ്റ ഇപ്പോഴും ഈ ഉപകരണത്തിലുണ്ട്.\n\nഇത് പരിഹരിക്കാൻ കഴിയുന്നതിനായി ദയവായി റിപ്പോർട്ട് ചെയ്യുകയും ചുവടെയുള്ള സന്ദേശം ഉൾപ്പെടുത്തുകയും ചെയ്യുക.</string>
     <string name="recovery_retry">വീണ്ടും ശ്രമിക്കുക</string>
@@ -238,6 +258,7 @@
     </plurals>
     <string name="recording_failed_encrypted">ഈ ചാനൽ എൻക്രിപ്റ്റ് ചെയ്തതിനാൽ റെക്കോർഡ് ചെയ്യാനാകില്ല</string>
     <string name="recording_failed_drm">ഈ ചാനൽ DRM പരിരക്ഷിതമാണ്, അതിനാൽ കാണാൻ കഴിയും പക്ഷേ റെക്കോർഡ് ചെയ്യാൻ കഴിയില്ല. ഈ പരിരക്ഷ നൽകുന്നത് നിങ്ങളുടെ സേവനദാതാവാണ്, OwnTV അല്ല.</string>
+    <string name="recording_failed_separate_sound">ഈ ചാനൽ ശബ്ദം വേറിട്ടാണ് അയയ്ക്കുന്നത്, റെക്കോർഡ് ചെയ്യാനാകാത്ത രൂപത്തിൽ</string>
     <string name="recording_failed_metered">മൊബൈൽ ഡാറ്റയിൽ റെക്കോർഡ് ചെയ്തില്ല</string>
     <string name="recording_card_empty_title">ഇതുവരെ ഒന്നും റെക്കോർഡ് ചെയ്തിട്ടില്ല</string>
     <string name="recording_card_body">ടിവി ഗൈഡിൽ ഒരു പരിപാടി തിരഞ്ഞെടുത്ത് റെക്കോർഡ് തിരഞ്ഞെടുക്കുക, അല്ലെങ്കിൽ ഒരു ചാനൽ ദീർഘനേരം അമർത്തി സമയം ഷെഡ്യൂൾ ചെയ്യുക. നിങ്ങൾ മറ്റെന്തെങ്കിലും കാണുമ്പോഴും അത് ഇവിടെ എത്തും.</string>
@@ -537,6 +558,7 @@
     <string name="sports_auto_rebuild_app_start">ആപ്പ് തുറക്കുമ്പോഴെല്ലാം</string>
     <string name="sports_calendar_refresh">കലണ്ടർ പുതുക്കൽ</string>
     <string name="sports_calendar_refresh_description">സംരക്ഷിച്ച മാസങ്ങൾ വീണ്ടും എടുക്കുന്നതിന്റെ ഇടവേള</string>
+    <string name="sports_watch_on"><xliff:g id="channel">%1$s</xliff:g> ചാനലിൽ കാണുക</string>
     <plurals name="sports_calendar_refresh_days">
         <item quantity="one">ഓരോ <xliff:g id="count">%1$d</xliff:g> ദിവസത്തിലും</item>
         <item quantity="other">ഓരോ <xliff:g id="count">%1$d</xliff:g> ദിവസത്തിലും</item>
@@ -550,7 +572,20 @@
     <string name="sports_rebuild_failed">സ്പോർട്സ് ഡാറ്റ അപ്ഡേറ്റ് ചെയ്യാനായില്ല</string>
     <string name="sports_refresh_data_now">സ്പോർട്സ് ഡാറ്റ ഇപ്പോൾ പുതുക്കുക</string>
     <string name="sports_last_updated">അവസാനം അപ്ഡേറ്റ് ചെയ്തത്: <xliff:g id="time">%1$s</xliff:g></string>
-    <string name="sports_find_channels_from"><xliff:g id="time">%1$s</xliff:g> മുതൽ, കിക്കോഫിന് 30 മിനിറ്റ് മുമ്പ്, ചാനലുകൾ തിരയാം.</string>
+    <string name="sports_find_channels_from"><xliff:g id="time">%1$s</xliff:g> മുതൽ ചാനലുകൾ തിരയാം.</string>
+    <string name="sports_find_channels_time">കിക്കോഫിന് മുമ്പ് ചാനലുകൾ കണ്ടെത്തുക</string>
+    <string name="sports_find_channels_time_description">മത്സരം കാണിക്കുന്ന ചാനലുകൾ എത്ര നേരത്തെ തിരയാം എന്നത്. കിക്കോഫിന് ഏറെ മുമ്പ് അത് ഗൈഡിൽ ഉണ്ടാകണമെന്നില്ല.</string>
+    <plurals name="sports_find_channels_hours">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> മണിക്കൂർ</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> മണിക്കൂർ</item>
+    </plurals>
+    <string name="sports_add_league">ലീഗ് ചേർക്കുക</string>
+    <string name="sports_add_league_description">പട്ടികയിൽ ഇല്ലാത്ത ലീഗ് ESPN-ൽ തിരയുക</string>
+    <string name="sports_add_league_search">ലീഗിന്റെ പേര്, ഉദാഹരണത്തിന് EPL</string>
+    <string name="sports_add_league_none">ഈ പേരിൽ ESPN-ൽ ലീഗ് ഇല്ല.</string>
+    <string name="sports_add_league_empty"><xliff:g id="league">%1$s</xliff:g> എന്നതിന് ESPN-ൽ നിലവിലെ മത്സരങ്ങളോ പോയിന്റ് പട്ടികയോ ഇല്ല, അതിനാൽ ചേർത്തില്ല.</string>
+    <string name="sports_add_league_failed">ESPN-ലേക്ക് കണക്റ്റ് ചെയ്യാനായില്ല. അൽപ്പസമയം കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="sports_added_leagues">ചേർത്ത ലീഗുകൾ</string>
     <string name="sports_find_channels_ended">ഈ മത്സരം കഴിഞ്ഞു, അതിനാൽ കണ്ടെത്താൻ ചാനലുകളില്ല.</string>
     <string name="sports_tab_broadcasts">സംപ്രേഷണം</string>
     <string name="sports_broadcasts_guide">നിങ്ങളുടെ ഗൈഡിൽ</string>

@@ -8,6 +8,7 @@ import java.io.File
 import java.util.UUID
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -96,9 +97,14 @@ class LocalSyncManager(
     private val autoServer: LocalAutoSyncServer,
     private val settings: tv.own.owntv.core.settings.SettingsRepository,
     private val profileDao: tv.own.owntv.core.database.dao.ProfileDao,
+    /** Fetches every playlist that holds nothing yet. */
+    private val fetchPlaylists: suspend () -> Unit,
 ) {
     /** The profile in use here: a sync is between it and the one in use on the other device. */
     private suspend fun activeProfile(): Long = settings.activeProfileId.first()
+
+    /** Where the other device's data goes, or null on a device with no profile yet: it takes over theirs. */
+    private suspend fun receivingProfile(): Long? = activeProfile().takeIf { profileDao.getById(it) != null }
 
     private val appContext = context.applicationContext
 
@@ -354,8 +360,7 @@ class LocalSyncManager(
                 .mapCatching { file ->
                     // The user's chosen sections, not all of them: a summary that counts favorites
                     // the user just unticked promises a change that the apply will not make.
-                    val preview = backups.previewImport(file, sections, password, intoProfile = activeProfile()).getOrThrow()
-                    paired.touch(device.id, device.address, device.port)
+                    val preview = backups.previewImport(file, sections, password, intoProfile = receivingProfile()).getOrThrow()
                     _progress.value = SyncProgress.Idle
                     SyncPayload(file, preview, password)
                 }
@@ -379,7 +384,7 @@ class LocalSyncManager(
         // and quietly drop the playlist logins this change exists to carry.
         val candidates = (acceptedSecrets.keys + paired.secrets()).toList() + listOf(null)
         for (candidate in candidates) {
-            val preview = backups.previewImport(file, sections, candidate, intoProfile = activeProfile()).getOrNull() ?: continue
+            val preview = backups.previewImport(file, sections, candidate, intoProfile = receivingProfile()).getOrNull() ?: continue
             return@withContext Result.success(SyncPayload(file, preview, candidate))
         }
         Result.failure(LocalSyncHttpException(HTTP_BAD_PAYLOAD))
@@ -392,6 +397,9 @@ class LocalSyncManager(
      * the user restoring their own snapshot, so a deletion made here still beats an older record from
      * there. Every direction lands on this one call: RECEIVE and MERGE run it locally, and SEND runs
      * it on the far device, which reaches it the same way.
+     *
+     * Not cancellable: on a new device the profile it brings opens the app and closes the setup screen
+     * that called this, and a half-applied merge is worse than a finished one in any case.
      */
     suspend fun apply(
         file: File,
@@ -399,11 +407,21 @@ class LocalSyncManager(
         password: String? = null,
         /** The user ticked the other device's hardware settings on the confirm step. */
         deviceSettings: Boolean = false,
-    ): Result<BackupManager.ImportSummary> {
+        /** The device [file] was fetched from. Null for one pushed here: its pairing secret says who sent it. */
+        from: PairedDevice? = null,
+    ): Result<BackupManager.ImportSummary> = withContext(NonCancellable) {
         _progress.value = SyncProgress.Applying
         // Into the profile in use here, whatever the other device calls its own.
-        return backups.import(file, sections, password, BackupManager.ImportMode.MERGE, deviceSettings, intoProfile = activeProfile())
-            .onSuccess { _progress.value = SyncProgress.Done(received = it, sent = false) }
+        val into = receivingProfile()
+        backups.import(file, sections, password, BackupManager.ImportMode.MERGE, deviceSettings, intoProfile = into)
+            .onSuccess {
+                // Only now, not at the preview: a sync looked at and cancelled is not a sync.
+                (from ?: paired.current().firstOrNull { it.secret == password })
+                    ?.let { paired.touch(it.id, it.address, it.port) }
+                // The playlists arrive without their channels, and a new device has nothing else to show.
+                if (into == null && BackupManager.Section.SOURCES in sections) fetchPlaylists()
+                _progress.value = SyncProgress.Done(received = it, sent = false)
+            }
             .onFailure { _progress.value = SyncProgress.Failed(failureFor(it)) }
     }
 

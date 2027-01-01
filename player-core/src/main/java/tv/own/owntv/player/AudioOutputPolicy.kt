@@ -2,6 +2,7 @@ package tv.own.owntv.player
 
 import android.content.Context
 import android.content.ContextWrapper
+import android.media.MediaCrypto
 import android.os.Handler
 import androidx.media3.common.Format
 import androidx.media3.common.MimeTypes
@@ -17,6 +18,8 @@ import androidx.media3.exoplayer.audio.AudioRendererEventListener
 import androidx.media3.exoplayer.audio.AudioSink
 import androidx.media3.exoplayer.audio.DefaultAudioSink
 import androidx.media3.exoplayer.audio.ForwardingAudioSink
+import androidx.media3.exoplayer.audio.MediaCodecAudioRenderer
+import androidx.media3.exoplayer.mediacodec.MediaCodecAdapter
 import androidx.media3.exoplayer.mediacodec.MediaCodecInfo
 import androidx.media3.exoplayer.mediacodec.MediaCodecSelector
 import androidx.media3.exoplayer.video.MediaCodecVideoRenderer
@@ -86,6 +89,46 @@ object AudioOutputPolicy {
 }
 
 /**
+ * What to do when an [AudioWatchdog] calls the output dead: **one** rebuild per channel or film, then
+ * the picture is kept. An output that never starts (an HDMI or ARC fault) fails the rebuilt player the
+ * same way, and without this limit the item was opened again every 8 to 12 seconds for ever.
+ *
+ * Held by whoever rebuilds the player and outside anything a rebuild resets; [reset] on another item.
+ */
+class AudioRescue {
+    enum class Step {
+        /** Rebuild as it is: the output is stereo already, so there is nothing to fall back to. */
+        REBUILD,
+        /** Force stereo for the session, tell the user, rebuild. */
+        STEREO_REBUILD,
+        /** The rebuild is spent and did not help: leave the picture running. */
+        KEEP_PICTURE,
+    }
+
+    private var spent = false
+
+    /** Another channel or film. */
+    fun reset() { spent = false }
+
+    /**
+     * The step for a failure now. [alreadyStereo]: the output was stereo PCM, or multichannel is not
+     * allowed (setting or latch). [soundedForMs]: how long this player's sound had been running
+     * ([AudioWatchdog.soundedForMs]) — after [SOUND_HELD_MS] the last rebuild did help, and this is a new
+     * fault. Not at the first sound: an output that keeps underrunning does sound in between.
+     */
+    fun next(alreadyStereo: Boolean, soundedForMs: Long): Step {
+        if (soundedForMs >= SOUND_HELD_MS) spent = false
+        if (spent) return Step.KEEP_PICTURE
+        spent = true
+        return if (alreadyStereo) Step.REBUILD else Step.STEREO_REBUILD
+    }
+
+    companion object {
+        const val SOUND_HELD_MS = 60_000L
+    }
+}
+
+/**
  * A [DefaultRenderersFactory] that can be pinned to plain stereo PCM.
  *
  * When [forceStereo] is set the audio sink is built with [AudioCapabilities.DEFAULT_AUDIO_CAPABILITIES]
@@ -143,7 +186,6 @@ class OwnTVRenderersFactory(
             context, extensionRendererMode, mediaCodecSelector, enableDecoderFallback,
             eventHandler, eventListener, allowedVideoJoiningTimeMs, out,
         )
-        if (!onSurfaceOnly && !freeFrameTiming) return
         val i = out.indexOfFirst { it is MediaCodecVideoRenderer }
         if (i < 0) return
         val timing = if (freeFrameTiming) DisplayHidingContext(context.applicationContext) else null
@@ -158,6 +200,7 @@ class OwnTVRenderersFactory(
                 .setEventHandler(eventHandler)
                 .setEventListener(eventListener)
                 .setMaxDroppedFramesToNotify(MAX_DROPPED_VIDEO_FRAME_COUNT_TO_NOTIFY),
+            context.applicationContext,
         )
     }
 
@@ -165,7 +208,38 @@ class OwnTVRenderersFactory(
         private val onSurfaceOnly: Boolean,
         private val timing: DisplayHidingContext?,
         builder: MediaCodecVideoRenderer.Builder,
+        private val context: Context,
     ) : MediaCodecVideoRenderer(builder) {
+        override fun supportsFormat(mediaCodecSelector: MediaCodecSelector, format: Format): Int =
+            super.supportsFormat(mediaCodecSelector, decodable(mediaCodecSelector, format))
+
+        override fun getDecoderInfos(
+            mediaCodecSelector: MediaCodecSelector,
+            format: Format,
+            requiresSecureDecoder: Boolean,
+        ): List<MediaCodecInfo> =
+            super.getDecoderInfos(mediaCodecSelector, decodable(mediaCodecSelector, format), requiresSecureDecoder)
+
+        override fun getMediaCodecConfiguration(
+            codecInfo: MediaCodecInfo,
+            format: Format,
+            crypto: MediaCrypto?,
+            codecOperatingRate: Float,
+        ): MediaCodecAdapter.Configuration = super.getMediaCodecConfiguration(
+            codecInfo,
+            if (codecInfo.mimeType == MimeTypes.VIDEO_H265) DolbyVisionBaseLayer.of(format) ?: format else format,
+            crypto,
+            codecOperatingRate,
+        )
+
+        /** [format], or its base layer when only that can be decoded here — see [DolbyVisionBaseLayer]. */
+        private fun decodable(selector: MediaCodecSelector, format: Format): Format {
+            val base = DolbyVisionBaseLayer.of(format) ?: return format
+            val fits = selector.getDecoderInfos(MimeTypes.VIDEO_DOLBY_VISION, false, false)
+                .any { it.isFormatSupported(context, format) }
+            return if (fits) format else base
+        }
+
         // Only a codec still to be started is refused the stand-in: a running one keeps being moved, because
         // releasing it instead costs a black screen until the next keyframe (up to 2 s measured on the TCL).
         override fun shouldUsePlaceholderSurface(codecInfo: MediaCodecInfo): Boolean =
@@ -234,6 +308,13 @@ class OwnTVRenderersFactory(
             context, extensionRendererMode, mediaCodecSelector, enableDecoderFallback,
             audioSink, eventHandler, eventListener, out,
         )
+        val i = out.indexOfFirst { it is MediaCodecAudioRenderer }
+        // Built as DefaultRenderersFactory builds its own.
+        if (i >= 0) {
+            out[i] = OwnTVAudioRenderer(
+                context, codecAdapterFactory, mediaCodecSelector, enableDecoderFallback, eventHandler, eventListener, audioSink,
+            )
+        }
         if (FfmpegAudio.available) out.add(FfmpegAudioRenderer(eventHandler, eventListener, audioSink))
     }
 
@@ -263,6 +344,23 @@ class OwnTVRenderersFactory(
             android.util.Log.w("AudioOutputPolicy", "stereo-only sink unavailable, using device capabilities", it)
             deviceSink()
         }
+    }
+}
+
+/**
+ * Dolby Vision profile 7 (UHD Blu-ray) is an ordinary HDR10 HEVC picture with an enhancement layer that
+ * hardly any TV chip decodes. Media3 falls back to the HEVC decoder for profiles 4 and 8 only, so for 7 it
+ * took the chip's Dolby Vision decoder although none lists that profile, and no picture ever came. An HEVC
+ * decoder skips the enhancement data and shows the HDR10 picture.
+ */
+@UnstableApi
+internal object DolbyVisionBaseLayer {
+    /** The base layer of a profile 7 [format], as plain HEVC; null for every other format. */
+    fun of(format: Format): Format? {
+        if (format.sampleMimeType != MimeTypes.VIDEO_DOLBY_VISION) return null
+        val codecs = format.codecs ?: return null
+        if (!codecs.startsWith("dvhe.07") && !codecs.startsWith("dvh1.07")) return null
+        return format.buildUpon().setSampleMimeType(MimeTypes.VIDEO_H265).setCodecs(null).build()
     }
 }
 
@@ -366,6 +464,7 @@ class AudioWatchdog(private val clock: () -> Long = { android.os.SystemClock.ela
 
     @Volatile private var armed = false
     @Volatile private var advancing = false
+    @Volatile private var advancingSinceMs = 0L
     /** Accumulated *playing* milliseconds since the audio format was accepted. */
     @Volatile private var playingSinceArmMs = 0L
     @Volatile private var lastTickMs = 0L
@@ -376,6 +475,12 @@ class AudioWatchdog(private val clock: () -> Long = { android.os.SystemClock.ela
     @Volatile private var lastBufferingAtMs = 0L
 
     private val underrunTimes = ArrayDeque<Long>()
+    @Volatile private var playingFromMs: Long? = null
+
+    override fun onIsPlayingChanged(eventTime: AnalyticsListener.EventTime, isPlaying: Boolean) {
+        // Ready and playing excludes startup, pauses and buffering. Let the sink refill after each gap.
+        playingFromMs = eventTime.realtimeMs.takeIf { isPlaying }
+    }
 
     /** The audio format currently feeding the sink, for the stream-info readout. */
     @Volatile var audioFormat: Format? = null
@@ -400,8 +505,13 @@ class AudioWatchdog(private val clock: () -> Long = { android.os.SystemClock.ela
             return !canBitstream(format.sampleMimeType) || (decoderInitialized && !passthrough)
         }
 
+    /** How long sound has been leaving the device in the current format; 0 while it has not started. */
+    val soundedForMs: Long
+        get() = if (advancing) android.os.SystemClock.elapsedRealtime() - advancingSinceMs else 0L
+
     /** Call when a new load starts. */
     fun reset() {
+        playingFromMs = null
         pendingReason = null; fired = false
         armed = false; advancing = false
         playingSinceArmMs = 0L; lastTickMs = 0L
@@ -475,6 +585,8 @@ class AudioWatchdog(private val clock: () -> Long = { android.os.SystemClock.ela
         eventTime: AnalyticsListener.EventTime,
         playoutStartSystemTimeMs: Long,
     ) {
+        // Reported again after every re-buffer; the sound has been running since the first.
+        if (!advancing) advancingSinceMs = android.os.SystemClock.elapsedRealtime()
         advancing = true
         // The renderer has committed to a path by the time sound actually leaves the device, so this
         // is the safe moment to conclude what it chose. **No decoder at all** means MediaCodec was
@@ -517,6 +629,9 @@ class AudioWatchdog(private val clock: () -> Long = { android.os.SystemClock.ela
             )
             return
         }
+        // Upstream: the first second after playback starts is the sink filling, not an underrun.
+        val started = playingFromMs ?: return
+        if (eventTime.realtimeMs - started < 1_000L) return
         val hit = synchronized(underrunTimes) {
             underrunTimes.addLast(now)
             while (underrunTimes.isNotEmpty() && now - underrunTimes.first() > AudioOutputPolicy.UNDERRUN_WINDOW_MS) {
@@ -573,16 +688,6 @@ class AudioWatchdog(private val clock: () -> Long = { android.os.SystemClock.ela
 
     /** Formats an Android audio sink can send to the TV undecoded; everything else is always decoded here. */
     private fun canBitstream(mimeType: String?): Boolean = mimeType in BITSTREAM_MIME_TYPES
-
-    /** Human-readable audio line for the stream-info overlay, or null when nothing is known yet. */
-    fun describe(): String? {
-        val f = audioFormat ?: return null
-        val codec = f.sampleMimeType?.substringAfterLast('/')?.uppercase() ?: "?"
-        val channels = if (f.channelCount != Format.NO_VALUE) "${f.channelCount}ch" else null
-        val rate = if (f.sampleRate != Format.NO_VALUE) "${f.sampleRate / 1000}kHz" else null
-        val path = if (passthrough) "passthrough" else "decoded"
-        return listOfNotNull(codec, channels, rate, path).joinToString(" · ")
-    }
 
     private companion object {
         /** What a sink can bitstream (Media3's passthrough encodings); see [canBitstream]. */

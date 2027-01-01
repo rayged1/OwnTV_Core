@@ -1,0 +1,290 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="setup_background_image">תמונת רקע</string>
+    <string name="setup_background_image_description">בחר תמונה שתוצג מאחורי הממשק, או נקה אותה כדי לחזור לפאנלים אטומים.</string>
+    <string name="setup_from_device">מקומי</string>
+    <string name="setup_from_phone">מרחוק</string>
+    <string name="setup_send_from_phone">שליחה ממכשיר אחר</string>
+    <string name="setup_phone_background_description">בכל מכשיר עם דפדפן באותה רשת Wi-Fi — טלפון, מחשב או טלוויזיה אחרת — סרוק את קוד ה-QR (או פתח את הכתובת), הזן את ה-PIN הזה ושלח תמונה. היא הופכת לרקע מיד.</string>
+    <string name="setup_opening_server">פותח שרת…</string>
+    <string name="setup_enter_pin_browser">הזן את ה-PIN הזה בדפדפן</string>
+    <string name="setup_open_url">או פתח את הכתובת הזו</string>
+    <string name="setup_try_again">נסה שוב</string>
+    <string name="setup_start_again_new_pin">התחל מחדש עם PIN חדש</string>
+    <string name="setup_companion_invalid_port">הזן פורט תקין בין 1 ל-65535.</string>
+    <string name="setup_companion_port_in_use">הפורט <xliff:g id="port">%1$d</xliff:g> כבר תפוס. נסה פורט אחר.</string>
+    <string name="setup_companion_unavailable">לא הצלחתי לפתוח את השרת המקומי. נסה שוב.</string>
+    <string name="setup_companion_locked">יותר מדי ניסיונות PIN שגויים — הקישור נסגר מטעמי אבטחה.</string>
+    <string name="setup_tmdb_name">הגדרת שם TMDB</string>
+    <string name="setup_tmdb_description">הקלד את שם הכותר המדויק ב-TMDB. השנה אופציונלית אבל עוזרת כשכמה כותרים חולקים שם.</string>
+    <string name="setup_year_optional">שנה (אופציונלי)</string>
+    <string name="setup_pick_location">בחירת מיקום</string>
+    <string name="setup_grant_storage_access">מתן גישה מלאה לאחסון</string>
+    <string name="setup_use_folder">השתמש בתיקייה הזו</string>
+    <string name="setup_new_folder">תיקייה חדשה</string>
+    <string name="setup_folder_name">שם התיקייה</string>
+    <string name="setup_folder_example">למשל הטלוויזיה שלי</string>
+    <string name="setup_from_current_folder">..</string>
+    <string name="setup_move_indicator">↕</string>
+    <string name="setup_get_started">בואו נתחיל</string>
+    <string name="setup_display_size_title">שיהיה נוח לקרוא</string>
+    <string name="setup_before_you_start">לפני שמתחילים</string>
+    <string name="setup_disclaimer">OwnTV הוא נגן מדיה בלבד. הוא לא כולל ערוצים, פלייליסטים או תוכן. באחריותך להוסיף מקורות Xtream, M3U, Stalker או Jellyfin משלך, שיש לך גישה חוקית אליהם.</string>
+    <string name="setup_i_understand">הבנתי</string>
+    <string name="setup_set_up_owntv">הגדרת OwnTV</string>
+    <string name="setup_setup_choice_description">התחל מאפס, או החזר את הפרופילים, הפלייליסטים והמועדפים שלך מקובץ גיבוי או ממכשיר אחר.</string>
+    <string name="setup_new_profile">פרופיל חדש</string>
+    <string name="setup_create_profile_add_sources">צור פרופיל והוסף מקורות</string>
+    <string name="setup_import_profiles_playlists">ייבוא פרופילים ופלייליסטים מקובץ</string>
+    <string name="setup_sync_device">ממכשיר אחר</string>
+    <string name="setup_sync_device_description">העתק הכול ממכשיר OwnTV אחר שלך דרך Wi-Fi</string>
+    <string name="setup_add_playlist">הוספת פלייליסט</string>
+    <string name="setup_add_playlist_description">הוסף מקור לפרופיל הזה, או הגדר אחד מאוחר יותר.</string>
+    <string name="setup_existing">קיים</string>
+    <string name="setup_use_other_profile_playlists">השתמש בפלייליסטים של פרופיל אחר</string>
+    <string name="setup_import">ייבוא</string>
+    <string name="setup_restore_backup_file">שחזור מקובץ גיבוי</string>
+    <string name="setup_skip_for_now">דלג בינתיים</string>
+    <string name="setup_use_existing_playlists">השתמש בפלייליסטים קיימים</string>
+    <string name="setup_pick_playlists">בחר את הפלייליסטים להוספה לפרופיל הזה.</string>
+    <plurals name="setup_add_selected_playlists">
+        <item quantity="one">הוסף <xliff:g id="count">%1$d</xliff:g></item>
+        <item quantity="two">הוסף <xliff:g id="count">%1$d</xliff:g></item>
+        <item quantity="other">הוסף <xliff:g id="count">%1$d</xliff:g></item>
+    </plurals>
+    <string name="setup_restoring">משחזר…</string>
+    <string name="setup_wrong_backup_password">סיסמת גיבוי שגויה</string>
+    <string name="setup_enter_backup_password">הזן סיסמת גיבוי</string>
+    <string name="setup_password_mismatch_sealed">הסיסמה לא התאימה. הגיבוי הזה מוצפן — אי אפשר לפתוח אותו בלי הסיסמה שאיתה נוצר.</string>
+    <string name="setup_password_mismatch">הסיסמה לא התאימה. נסה שוב, או דלג כדי לשחזר הכול חוץ מהסיסמאות השמורות.</string>
+    <string name="setup_backup_encrypted_prompt">הגיבוי הזה מוצפן. הזן את סיסמת הגיבוי כדי לפתוח ולשחזר אותו.</string>
+    <string name="setup_backup_passwords_encrypted_prompt">הסיסמאות בגיבוי הזה מוצפנות. הזן את סיסמת הגיבוי כדי לשחזר אותן, או דלג כדי לשחזר את כל השאר ולהזין סיסמאות מחדש אחר כך.</string>
+    <string name="setup_backup_password">סיסמת גיבוי</string>
+    <string name="setup_skip_no_passwords">דלג (בלי סיסמאות)</string>
+    <string name="setup_restore">שחזור</string>
+    <string name="setup_restore_failed">השחזור נכשל</string>
+    <string name="setup_backup_read_failed">לא הצלחתי לקרוא את קובץ הגיבוי</string>
+    <string name="setup_invalid_mac">כתובת MAC לא תקינה — השתמש בפורמט AA:BB:CC:DD:EE:FF</string>
+    <string name="setup_pick_backup_file">בחירת קובץ גיבוי לשחזור</string>
+    <string name="setup_restore_a_backup">שחזור גיבוי</string>
+    <string name="setup_restore_choice_description">שלח את הגיבוי דרך \'מרחוק\' מכל מכשיר עם דפדפן באותה רשת Wi-Fi, או בחר קובץ גיבוי שכבר במכשיר הזה.</string>
+    <string name="setup_upload_from_wifi_device">העלאה ממכשיר ברשת ה-Wi-Fi שלך</string>
+    <string name="setup_local_file">קובץ מקומי</string>
+    <string name="setup_pick_backup_local">בחירת קובץ גיבוי במכשיר הזה</string>
+    <string name="setup_run_in_background">המשך ברקע</string>
+    <string name="setup_importing_catalog">מייבא את הקטלוג…</string>
+    <string name="setup_preparing_catalog">מכין את הקטלוג</string>
+    <string name="setup_watching_during_import">אפשר להתחיל לצפות בזמן ששאר הקטלוג נטען.</string>
+    <string name="setup_all_set">הכול מוכן!</string>
+    <plurals name="setup_restored_items">
+        <item quantity="one">שוחזר <xliff:g id="items">%1$d</xliff:g> פריט. סנכרן מחדש את המקורות כדי לטעון תוכן.</item>
+        <item quantity="two">שוחזרו <xliff:g id="items">%1$d</xliff:g> פריטים. סנכרן מחדש את המקורות כדי לטעון תוכן.</item>
+        <item quantity="other">שוחזרו <xliff:g id="items">%1$d</xliff:g> פריטים. סנכרן מחדש את המקורות כדי לטעון תוכן.</item>
+    </plurals>
+    <string name="setup_passwords_omitted">אחר כך הזן מחדש סיסמאות שמורות, וכל כתובת שמוצגת כ-***.</string>
+    <string name="setup_need_password">פרטי התחברות חסרים, ולכן עדיין לא נטען: <xliff:g id="names">%1$s</xliff:g>. פתח את הפלייליסט בהגדרות והזן את הסיסמה, או את הכתובת המלאה אם היא מוצגת כ-***.</string>
+    <string name="setup_name_numbered"><xliff:g id="name">%1$s</xliff:g> <xliff:g id="number">%2$d</xliff:g></string>
+    <plurals name="setup_skipped_sources">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> מקור דולג כי הגרסה הזו לא תומכת בסוג הפלייליסט שלו.</item>
+        <item quantity="two"><xliff:g id="count">%1$d</xliff:g> מקורות דולגו כי הגרסה הזו לא תומכת בסוגי הפלייליסט שלהם.</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> מקורות דולגו כי הגרסה הזו לא תומכת בסוגי הפלייליסט שלהם.</item>
+    </plurals>
+    <string name="setup_continue">המשך</string>
+    <string name="setup_import_failed">הייבוא נכשל</string>
+    <string name="setup_try_again_caps">נסה שוב</string>
+    <string name="setup_opening">פותח…</string>
+    <string name="setup_add_source">הוספת מקור</string>
+    <string name="setup_edit_source">עריכת מקור</string>
+    <string name="setup_edit_from_phone">עריכה ממכשיר אחר</string>
+    <string name="setup_edit_source_description">עדכן את פרטי המקור הזה, או שנה את הגדרת הרענון האוטומטי שלו.</string>
+    <string name="setup_byo_source_description">OwnTV הוא נגן — הבא מקור Xtream, M3U, Stalker או Jellyfin משלך.</string>
+    <string name="setup_xtream">Xtream</string>
+    <string name="setup_m3u">M3U / M3U8</string>
+    <string name="setup_stalker_mac">Stalker (MAC)</string>
+    <string name="setup_source_name_optional">שם (אופציונלי)</string>
+    <string name="setup_default_iptv">ה-IPTV שלי</string>
+    <string name="setup_name_default_playlist">הפלייליסט שלי</string>
+    <string name="setup_default_portal">הפורטל שלי</string>
+    <string name="setup_default_profile">פרופיל</string>
+    <string name="setup_server_url">כתובת שרת</string>
+    <string name="setup_server_example">http://host:port</string>
+    <string name="setup_username">שם משתמש</string>
+    <string name="setup_password">סיסמה</string>
+    <string name="setup_password_keep">סיסמה (השאר ריק כדי לא לשנות)</string>
+    <string name="setup_playlist_url_local_file">כתובת פלייליסט או קובץ מקומי</string>
+    <string name="setup_playlist_example">http://…/playlist.m3u</string>
+    <string name="setup_playlist_file_unavailable">לא הצלחתי לפתוח את קובץ הפלייליסט. בחר אותו שוב; ייתכן שהוא הועבר.</string>
+    <string name="setup_playlist_path_unsupported">הנתיב המקומי הזה של הפלייליסט לא נתמך.</string>
+    <string name="setup_invalid_address">הכתובת הזו לא תקינה. היא חייבת להתחיל ב-http:// או https://.</string>
+    <string name="setup_local_file_choose">בחירת קובץ .m3u / .m3u8 מקומי…</string>
+    <string name="setup_local_file_prefix">קובץ מקומי: <xliff:g id="name">%1$s</xliff:g></string>
+    <string name="setup_portal_url">כתובת פורטל</string>
+    <string name="setup_portal_example">http://host:port/c/</string>
+    <string name="setup_mac_address">כתובת MAC</string>
+    <string name="setup_mac_example">00:1A:79:AA:BB:CC</string>
+    <string name="setup_mac_invalid">הזן 12 תווים, למשל 00:1A:79:AA:BB:CC</string>
+    <string name="setup_stalker_advanced_identity">זיהוי מכשיר מתקדם</string>
+    <string name="setup_stalker_serial_number_optional">מספר סריאלי (אופציונלי)</string>
+    <string name="setup_stalker_device_id_optional">מזהה מכשיר (אופציונלי)</string>
+    <string name="setup_stalker_device_id2_optional">מזהה מכשיר 2 (אופציונלי)</string>
+    <string name="setup_stalker_signature_optional">חתימה (אופציונלי)</string>
+    <string name="setup_device_model_preset">פריסט דגם מכשיר (User-Agent)…</string>
+    <string name="setup_testing">בודק…</string>
+    <string name="setup_test_connection">בדיקת חיבור</string>
+    <string name="setup_user_agent_optional">User-Agent (אופציונלי)</string>
+    <string name="setup_user_agent_example">למשל VLC/3.0.20 LibVLC/3.0.20</string>
+    <string name="setup_referer_optional">Referer (אופציונלי)</string>
+    <string name="setup_referer_example">למשל https://example.com/</string>
+    <string name="setup_auto_refresh">רענון אוטומטי</string>
+    <string name="setup_auto_refresh_description">כבוי, בהפעלה, או כשהנתונים לא מעודכנים</string>
+    <string name="setup_default_playlist">פלייליסט ברירת מחדל</string>
+    <string name="setup_default_playlist_description">הצג רק את הפלייליסט הזה בכל האפליקציה. כבה כדי לראות את כל הפלייליסטים; אפשר לשנות בכל רגע מהפס העליון.</string>
+    <string name="setup_what_to_sync">מה לסנכרן</string>
+    <string name="setup_sync_off_editing">מדורים כבויים נשארים מוסתרים ולא נטענים. הפעלה מחדש של מדור מציגה מיד שורות שמורות במטמון.</string>
+    <string name="setup_sync_choices">\'עכשיו\' מייבא קודם · \'מאוחר יותר\' מסנכרן ברקע · \'כבוי\' לא נטען ולא מוצג.</string>
+    <string name="setup_live_tv">שידור חי</string>
+    <string name="setup_channels_categories">ערוצים וקטגוריות</string>
+    <string name="setup_movies">סרטים</string>
+    <string name="setup_vod_movie_catalog">קטלוג סרטי VOD</string>
+    <string name="setup_series">סדרות</string>
+    <string name="setup_tv_series_catalog">קטלוג סדרות טלוויזיה</string>
+    <string name="setup_start_import">התחל ייבוא</string>
+    <string name="setup_update_source_save">שמירה</string>
+    <string name="setup_pick_playlist_file">בחירת קובץ פלייליסט (.m3u / .m3u8)</string>
+    <string name="setup_device_model_preset_title">פריסט דגם מכשיר</string>
+    <string name="setup_auto_refresh_title">רענון אוטומטי</string>
+    <string name="setup_on">דלוק</string>
+    <string name="setup_now">עכשיו</string>
+    <string name="setup_later">מאוחר יותר</string>
+    <string name="setup_off">כבוי</string>
+    <string name="setup_default_mag">ברירת מחדל (MAG200)</string>
+    <string name="setup_mag250">MAG250</string>
+    <string name="setup_mag254">MAG254</string>
+    <string name="setup_mag270">MAG270</string>
+    <string name="setup_mag420">MAG420</string>
+    <string name="companion_pin_page_title">OwnTV — הזנת PIN</string>
+    <string name="companion_pin_heading">הזן את ה-PIN</string>
+    <string name="companion_pin_description">הקלד את ה-PIN בן 6 הספרות שמופיע בטלוויזיה כדי להמשיך.</string>
+    <string name="companion_pin_placeholder">••••••</string>
+    <string name="companion_pin_aria">PIN</string>
+    <string name="companion_continue">המשך</string>
+    <string name="companion_pin_mismatch">ה-PIN לא התאים — נסה שוב.</string>
+    <string name="companion_service_config_empty">הזן מפתח API, כתובת Worker, או שניהם.</string>
+    <string name="companion_service_config_invalid_key">מפתח ה-API הזה לא נראה תקין.</string>
+    <string name="companion_service_config_invalid_url">הזן כתובת Worker תקינה ב-HTTPS.</string>
+    <string name="companion_service_config_empty_account">הזן את שם המשתמש והסיסמה שלך ל-OpenSubtitles, או את פרטי ה-API שלך.</string>
+    <string name="companion_service_config_invalid_credentials">פרטי החשבון האלה ארוכים מדי. בדוק אותם ונסה שוב.</string>
+    <string name="companion_open_subtitles_description">התחבר ל-OpenSubtitles עבור הטלוויזיה שלך. הוסף את פרטי ה-API שלך למטה רק אם יש לך כאלה.</string>
+    <string name="companion_service_config_sent">פרטי החיבור ממתינים עכשיו בטלוויזיה שלך. בדוק ושמור אותם שם.</string>
+    <string name="companion_service_config_again">שליחת פרטי חיבור אחרים</string>
+    <string name="companion_add_page_title">OwnTV — הוספת מקור</string>
+    <string name="companion_add_heading">הוספת מקור</string>
+    <string name="companion_add_description">מלא מקור אחד ולחץ \'שליחה\'. הוא יופיע בטלוויזיה — קח את השלט ולחץ שם \'התחל ייבוא\' כשתהיה מוכן.</string>
+    <string name="companion_default_playlist">פלייליסט ברירת מחדל</string>
+    <string name="companion_send_to_tv">שליחה לטלוויזיה</string>
+    <string name="companion_sync_xtream_hint">מה לסנכרן — \'עכשיו\' מייבא קודם, \'מאוחר יותר\' מסנכרן ברקע, \'כבוי\' לא נטען.</string>
+    <string name="companion_sync_stalker_hint">מה לסנכרן — שידור חי כברירת מחדל \'עכשיו\'; סרטים וסדרות כברירת מחדל \'מאוחר יותר\' (VOD של Stalker איטי).</string>
+    <string name="companion_saved_page_title">OwnTV — נשלח</string>
+    <string name="companion_saved_heading">נשלח לטלוויזיה שלך ✓</string>
+    <string name="companion_saved_source_body"><xliff:g id="name">%1$s</xliff:g> נמצא עכשיו במסך \'הוספת מקור\' בטלוויזיה. בדוק את הפרטים שם ולחץ \'התחל ייבוא\' בשלט.</string>
+    <string name="companion_saved_server_body"><xliff:g id="name">%1$s</xliff:g> נמצא עכשיו במסך \'הוספת מקור\' בטלוויזיה. בדוק את הפרטים שם ולחץ \'שמירה\' בשלט.</string>
+    <string name="companion_saved_send_another">שליחת מקור נוסף</string>
+    <string name="companion_edit_page_title">OwnTV — עריכת מקור</string>
+    <string name="companion_edit_heading">עריכת <xliff:g id="name">%1$s</xliff:g></string>
+    <string name="companion_edit_description">שנה את מה שצריך ולחץ \'שליחה לטלוויזיה\'. שדה שנשאר ריק שומר על הערך הנוכחי. השינויים יופיעו בטלוויזיה — לחץ שם \'שמירה\' בשלט.</string>
+    <string name="companion_keep_current">השאר ריק כדי לשמור על הנוכחי</string>
+    <string name="companion_saved_edit_body">השינויים ב-<xliff:g id="name">%1$s</xliff:g> נמצאים עכשיו במסך העריכה בטלוויזיה. בדוק אותם שם ולחץ \'שמירה\' בשלט.</string>
+    <string name="companion_saved_edit_again">שינוי משהו אחר</string>
+    <string name="companion_saved_backup_body">הגיבוי שלך נמצא עכשיו בטלוויזיה. קח את השלט ובחר אילו חלקים לשחזר.</string>
+    <string name="companion_saved_backup_link">שליחת קובץ אחר</string>
+    <string name="companion_saved_image_body">התמונה שלך היא עכשיו הרקע של הטלוויזיה.</string>
+    <string name="companion_saved_image_link">שליחת תמונה אחרת</string>
+    <string name="companion_backup_page_title">OwnTV — שחזור גיבוי</string>
+    <string name="companion_backup_heading">שחזור גיבוי</string>
+    <string name="companion_backup_description">בחר קובץ גיבוי של OwnTV (.own, או .json ישן יותר) ולחץ \'שליחה\'. הוא מועבר לטלוויזיה — קח את השלט ובחר שם מה לשחזר.</string>
+    <string name="companion_backup_file">קובץ גיבוי</string>
+    <string name="companion_choose_backup">קודם בחר קובץ גיבוי.</string>
+    <string name="companion_playlist_file">או העלה קובץ פלייליסט</string>
+    <string name="companion_playlist_url_or_file">הזן כתובת פלייליסט או בחר קובץ.</string>
+    <string name="companion_sending">שולח…</string>
+    <string name="companion_upload_failed">ההעלאה נכשלה (HTTP <xliff:g id="status">%1$d</xliff:g>). בדוק את ה-PIN ונסה שוב.</string>
+    <string name="companion_could_not_reach">לא הצלחתי להגיע לטלוויזיה. הישאר באותה רשת Wi-Fi ונסה שוב.</string>
+    <string name="companion_could_not_read">לא הצלחתי לקרוא את הקובץ הזה.</string>
+    <string name="companion_image_page_title">OwnTV — תמונת רקע</string>
+    <string name="companion_image_heading">שליחת תמונת רקע</string>
+    <string name="companion_image_description">בחר תמונה (JPG, PNG או WebP) ולחץ \'שליחה\'. היא הופכת לתמונת הרקע מאחורי ממשק הטלוויזיה.</string>
+    <string name="companion_image_file">קובץ תמונה</string>
+    <string name="companion_choose_image">קודם בחר תמונה.</string>
+    <string name="companion_image_too_large">התמונה הזו גדולה מדי (מקסימום 25 MB).</string>
+    <string name="companion_download_page_title">OwnTV — הורדת גיבוי</string>
+    <string name="companion_download_heading">הורדת הגיבוי שלך</string>
+    <string name="companion_download_description">הטלוויזיה שלך הכינה קובץ גיבוי של OwnTV. הקש על הכפתור כדי לשמור אותו במכשיר הזה (owntv-backup.own). שמור אותו במקום בטוח — אפשר לשחזר ממנו אחר כך.</string>
+    <string name="companion_download_backup">הורדת גיבוי</string>
+    <string name="companion_error_bad_request">בקשה שגויה</string>
+    <string name="companion_error_body_too_large">גוף הבקשה גדול מדי.</string>
+    <string name="companion_error_unauthorized">אין הרשאה. בדוק את ה-PIN ונסה שוב.</string>
+    <string name="companion_error_not_found">לא נמצא.</string>
+    <string name="companion_error_pair_failed">לא הצלחתי לצמד את המכשיר הזה.</string>
+    <string name="local_sync_browser_title">סנכרון מקומי של OwnTV</string>
+    <string name="local_sync_browser_body">הכתובת הזו מיועדת לאפליקציית OwnTV במכשיר האחר שלך. פתח שם \'סנכרון מקומי\' ובחר את המכשיר הזה מהרשימה.</string>
+    <string name="companion_error_no_backup">אין גיבוי זמין.</string>
+    <string name="companion_error_backup_too_large">הגיבוי גדול מדי.</string>
+    <string name="companion_error_empty_backup">הגיבוי ריק.</string>
+    <string name="companion_error_image_too_large">התמונה גדולה מדי.</string>
+    <string name="companion_error_invalid_image">זו לא העלאה של תמונה תקינה.</string>
+    <string name="companion_error_missing_fields">חסרים שדות חובה.</string>
+    <string name="setup_invalid_locale">הגיבוי הזה הכיל שפת אפליקציה לא נתמכת. השחזור הצליח, אבל השפה הנוכחית שלך נשמרה.</string>
+    <string name="setup_prefer_hls_live_tv">העדף HLS בשידור חי</string>
+    <string name="setup_prefer_hls_description">תן עדיפות ל-HLS (.m3u8) על פני MPEG-TS בשידור חי. אם HLS נכשל, עובר ל-MPEG-TS.</string>
+    <string name="setup_prefer_hls_description_supported">תן עדיפות ל-HLS (.m3u8) על פני MPEG-TS בשידור חי. אם HLS נכשל, עובר ל-MPEG-TS. הספק שלך מדווח על תמיכה ב-HLS.</string>
+    <string name="setup_prefer_hls_description_unsupported">תן עדיפות ל-HLS (.m3u8) על פני MPEG-TS בשידור חי. אם HLS נכשל, עובר ל-MPEG-TS. הספק שלך לא מדווח על תמיכה ב-HLS — אפשר לנסות בכל זאת.</string>
+    <string name="setup_prefer_hls_catchup">העדף HLS בצפייה חוזרת</string>
+    <string name="setup_prefer_hls_catchup_description">בקש תוכניות צפייה חוזרת כ-HLS (.m3u8) במקום MPEG-TS. אם HLS נכשל, עובר ל-MPEG-TS. רק חלק מהספקים מציעים צפייה חוזרת ב-HLS.</string>
+    <string name="setup_hls_test_support">בדיקת תמיכה ב-HLS</string>
+    <string name="setup_hls_testing">בודק HLS…</string>
+    <string name="setup_hls_test_failed">הבדיקה נכשלה: <xliff:g id="reason">%1$s</xliff:g></string>
+    <string name="setup_hls_test_provider_unreachable">לא הצלחתי להגיע לספק — בדוק את כתובת השרת, שם המשתמש והסיסמה.</string>
+    <string name="setup_hls_test_works">✓ HLS עובד — הספק החזיר פלייליסט.</string>
+    <string name="setup_hls_test_works_unadvertised">✓ HLS עובד — הספק החזיר פלייליסט למרות שהוא לא מדווח על תמיכה ב-HLS.</string>
+    <string name="setup_hls_test_busy">לא הצלחתי לסיים — לחשבון אין חיבורים פנויים כרגע (HTTP <xliff:g id="status">%1$d</xliff:g>). עצור כל שידור אחר ובדוק שוב.</string>
+    <string name="setup_hls_test_not_served">HLS לא עבד — <xliff:g id="reason">%1$s</xliff:g>. השאר את זה כבוי והשידור החי ישתמש ב-MPEG-TS.</string>
+    <string name="setup_hls_test_reason_not_playlist">השרת ענה, אבל לא בפלייליסט</string>
+    <string name="setup_hls_test_reason_no_endpoint">אין נקודת קצה HLS לערוץ הזה (HTTP <xliff:g id="status">%1$d</xliff:g>)</string>
+    <string name="setup_hls_test_inconclusive">לא הצלחתי לוודא (<xliff:g id="reason">%1$s</xliff:g>). <xliff:g id="provider_claim">%2$s</xliff:g></string>
+    <string name="setup_hls_test_reason_http">HTTP <xliff:g id="status">%1$d</xliff:g></string>
+    <string name="setup_hls_test_reason_no_answer">אין תשובה</string>
+    <string name="setup_hls_test_reason_no_live_channels">בפלייליסט הזה אין ערוצים חיים לבדיקה</string>
+    <string name="setup_hls_test_reason_dead_channel">ערוץ הבדיקה לא עבד גם ב-MPEG-TS, אז ייתכן שהוא פשוט מת</string>
+    <string name="setup_hls_provider_advertises">הספק שלך כן מדווח על תמיכה ב-HLS.</string>
+    <string name="setup_hls_provider_does_not_advertise">הספק שלך לא מדווח על תמיכה ב-HLS.</string>
+    <string name="setup_hide_new_categories">הסתר קטגוריות חדשות כברירת מחדל</string>
+    <string name="setup_hide_new_categories_description">ברמת הפרופיל: קטגוריות שמופיעות בסנכרונים הבאים מתחילות מוסתרות. אפשר לראות אותן בכל עת ב\'התאמה אישית\'.</string>
+    <string name="setup_step_display">תצוגה</string>
+    <string name="setup_step_playlist">פלייליסט</string>
+    <string name="setup_step_ready">מוכן</string>
+    <string name="setup_key_previous_step">השלב הקודם</string>
+    <string name="setup_welcome_title">ברוכים הבאים ל-OwnTV</string>
+    <string name="setup_welcome_sub">נגן ה-IPTV שלך. בחר שפה כדי להתחיל — אפשר לשנות אותה אחר כך בהגדרות.</string>
+    <plurals name="setup_languages_all">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> שפה</item>
+        <item quantity="two">כל <xliff:g id="count">%1$d</xliff:g> השפות</item>
+        <item quantity="other">כל <xliff:g id="count">%1$d</xliff:g> השפות</item>
+    </plurals>
+    <string name="setup_display_sub">כמה גדולים הממשק והטקסט שלו בטלוויזיה הזו. השורה למטה משתנה תוך כדי.</string>
+    <string name="setup_display_sub_mobile">כמה גדולים הממשק והטקסט שלו בטלפון הזה. השורה למטה משתנה תוך כדי.</string>
+    <string name="setup_line_zoom">כל מה שעל המסך</string>
+    <string name="setup_line_font">טקסט בלבד</string>
+    <string name="setup_line_app_icon">איך OwnTV מופיע במסך הבית של הטלוויזיה</string>
+    <string name="setup_line_app_icon_mobile">איך OwnTV מופיע במסך הבית שלך</string>
+    <string name="setup_restore_card_line">מקובץ, או דרך \'מרחוק\' ממכשיר אחר</string>
+    <string name="setup_device_appear">מכשירים עם מצב סנכרון דלוק יופיעו כאן</string>
+    <string name="setup_device_address_hint">או הקלד את הכתובת של המכשיר האחר</string>
+    <string name="setup_profile_sub">לכל פרופיל יש מועדפים, היסטוריה ומסך בית משלו. אפשר להוסיף עוד אחר כך בהגדרות › פרופיל.</string>
+    <string name="setup_avatar">אווטאר</string>
+    <string name="setup_avatar_line">בחר אחד, או השאר את האות</string>
+    <string name="setup_create_profile">יצירת פרופיל</string>
+    <string name="setup_phone_card_line">מלא את הטופס בדפדפן במכשיר אחר — הכי מהיר</string>
+    <string name="setup_importing_title">מייבא <xliff:g id="name">%1$s</xliff:g></string>
+    <string name="setup_add_guide">הוספת מדריך שידורים</string>
+    <string name="setup_add_guide_line">בהתקנה חדשה אין עדיין מדריך</string>
+</resources>

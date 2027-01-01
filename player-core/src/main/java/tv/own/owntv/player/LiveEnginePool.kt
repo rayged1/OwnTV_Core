@@ -31,6 +31,9 @@ class LiveEnginePool(private val newEngine: () -> LivePreviewEngine) {
     /** The tile whose sound is playing, or null while every tile is muted. */
     private val _audibleTile = MutableStateFlow<Int?>(null)
 
+    /** Whether any tile has the sound. */
+    val hasSound: Boolean get() = _audibleTile.value != null
+
     /** How many engines exist right now — tiles that have been asked for, filled or not. */
     val size: Int get() = engines.size
 
@@ -40,13 +43,14 @@ class LiveEnginePool(private val newEngine: () -> LivePreviewEngine) {
     val inUse: StateFlow<Boolean> = _inUse.asStateFlow()
 
     /**
-     * The engine for [tile], building it the first time. A new engine starts muted and capped: it is
-     * given the sound only by an explicit [giveSoundTo], so a tile can never steal audio by opening.
+     * The engine for [tile], building it the first time. A new engine starts muted and capped unless
+     * [giveSoundTo] already named its tile, so a tile can never steal audio by opening.
      */
     fun engineFor(tile: Int): LivePreviewEngine = engines.getOrPut(tile) {
         newEngine().also {
-            it.setMuted(true)
-            it.setMaxVideoHeight(BACKGROUND_TILE_HEIGHT)
+            val audible = _audibleTile.value == tile
+            it.setMuted(!audible)
+            it.setMaxVideoHeight(if (audible) null else BACKGROUND_TILE_HEIGHT)
             it.setTunnelingAllowed(false)
         }
     }.also { _inUse.value = true }
@@ -57,8 +61,13 @@ class LiveEnginePool(private val newEngine: () -> LivePreviewEngine) {
     /**
      * Move the sound to [tile] — or, with null, mute everything. The tile that gains the sound also
      * gains the full picture, and the one that loses it goes back to the capped one.
+     *
+     * A call, another app or unplugged headphones pause the tile with the sound ([PlaybackSession]).
+     * Choosing a tile is how the user says "go on", and a tile that lost the sound must not stay behind
+     * as a still picture, so whatever is paused plays again here.
      */
     fun giveSoundTo(tile: Int?) {
+        if (tile != null) engines.values.forEach { if (it.paused) it.togglePlayPause() }
         if (_audibleTile.value == tile) return
         _audibleTile.value = tile
         engines.forEach { (index, engine) ->
@@ -67,6 +76,11 @@ class LiveEnginePool(private val newEngine: () -> LivePreviewEngine) {
             engine.setMaxVideoHeight(if (audible) null else BACKGROUND_TILE_HEIGHT)
         }
     }
+
+    /** Holding a stream and told not to play it; an empty, stopped or failed tile is not paused. */
+    private val LivePreviewEngine.paused: Boolean
+        get() = !playRequested &&
+            (state.value == LivePreviewEngine.State.PLAYING || state.value == LivePreviewEngine.State.LOADING)
 
     /**
      * The background-audio case: one tile keeps the picture, another gives up its picture and
@@ -93,15 +107,29 @@ class LiveEnginePool(private val newEngine: () -> LivePreviewEngine) {
         _inUse.value = engines.isNotEmpty()
     }
 
-    /** Home / screensaver: every tile remembers its channel and frees its stream — the grid used to keep
-     *  playing, sound included, behind the launcher. Paired with [onAppForegrounded]. */
-    fun onAppBackgrounded() = engines.values.forEach { it.onAppBackgrounded() }
+    private val _visible = MutableStateFlow(true)
 
-    /** Back in front: every tile re-tunes the channel it had, at the live edge. */
-    fun onAppForegrounded() = engines.values.forEach { it.onAppForegrounded() }
+    /** False from [onAppBackgrounded] to [onAppForegrounded]. [MultiviewGrid] tunes only while it is true. */
+    val visible: StateFlow<Boolean> = _visible.asStateFlow()
 
-    /** Forget what [onAppForegrounded] would bring back — see [PlaybackEngines.discardBackgroundRestore]. */
-    fun discardBackgroundRestore() = engines.values.forEach { it.discardBackgroundRestore() }
+    /** Home / screensaver: every tile frees its stream. The flag goes first, so a tile still opening is
+     *  called off before the engines are stopped. */
+    fun onAppBackgrounded() {
+        _visible.value = false
+        engines.values.forEach { it.stop() }
+    }
+
+    /** Back in front: the grid tunes every tile again. */
+    fun onAppForegrounded() {
+        _visible.value = true
+    }
+
+    /** Nothing here plays again on return — see [PlaybackEngines.discardBackgroundRestore]. The grid itself
+     *  is closed by the app before this; the next one starts in front. */
+    fun discardBackgroundRestore() {
+        releaseAll()
+        _visible.value = true
+    }
 
     /** Critical memory pressure — see [LivePreviewEngine.onMemoryPressure]. */
     fun onMemoryPressure() = engines.values.forEach { it.onMemoryPressure() }

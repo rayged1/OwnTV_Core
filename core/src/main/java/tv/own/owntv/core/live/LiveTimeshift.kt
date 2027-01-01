@@ -95,6 +95,16 @@ class LiveTimeshift(
      *  playback position, so one field serves the rewind and the guide catch-up paths alike. */
     private var archiveBaseWall: Long? = null
 
+    /** The channel being rewound in the provider's archive; null outside a rewind. */
+    private var rewound: ChannelEntity? = null
+
+    /** What the picture has to get past before a rewind that ends is carried on again: the start of the
+     *  archive the user asked for, then the instant each join was made at (see [onArchiveEnded]). */
+    private var joinedAtWall = 0L
+
+    /** The rewind that ended in an error, and the instant it had reached, for [retry]. */
+    private var lost: Pair<ChannelEntity, Long>? = null
+
     /** Whether [ch] can be rewound at all: a provider archive, or its own saved copy. */
     fun canRewind(ch: ChannelEntity): Boolean = ch.catchup || local?.windowSec(ch) != null
 
@@ -105,7 +115,7 @@ class LiveTimeshift(
         // seconds to a NEGATIVE window, which made beginAt's coerceIn(1, window) an empty range —
         // an IllegalArgumentException in the middle of tuning. A month of archive is already more
         // than any provider keeps.
-        (ch.catchupDays.takeIf { it > 0 } ?: DEFAULT_CATCHUP_DAYS).coerceAtMost(MAX_CATCHUP_DAYS) * 24 * 3600
+        CatchupWindow.days(ch.catchupDays) * 24 * 3600
 
     /** Offsets worth offering for [ch], nearest first. Empty when the channel has no archive. */
     fun jumpOptions(ch: ChannelEntity): List<Int> =
@@ -142,10 +152,54 @@ class LiveTimeshift(
      */
     fun followArchiveFrom(baseWall: Long) {
         loadJob?.cancel() // a fixed programme supersedes any rewind load still coalescing
+        rewound = null
+        lost = null
         _offsetSec.value = null
         archiveBaseWall = baseWall
         startTick(rewinding = false)
     }
+
+    /**
+     * The rewind's archive ended or broke off. A provider is asked for a piece of its archive with a
+     * length, so every rewind reaches the end of its piece; going on is this class's job, whatever
+     * "Auto-play next" says, because the viewer is watching a channel and not a programme.
+     *
+     * Opens the archive again from the instant on screen, or hands back to live when that is so close to
+     * now that there is no more recording to ask for. False when nothing goes on: not a rewind, or this
+     * piece brought the picture no further than the last join, so a provider that serves nothing more is
+     * asked once and not for ever. The caller then shows the failure.
+     */
+    fun onArchiveEnded(): Boolean {
+        val ch = rewound ?: return false
+        if (loadJob?.isActive == true) return true // the user has already asked for another point
+        val watched = rewoundTo() ?: return false
+        if (watched - joinedAtWall < MIN_PROGRESS_MS) return false
+        val behindMs = nowMs() - watched
+        if (behindMs <= CatchupContinue.LIVE_EDGE_MS) {
+            onLiveEdge()
+            return true
+        }
+        val off = (behindMs / 1000).toInt()
+        _offsetSec.value = off
+        scheduleLoad(ch, off, fromWall = watched, join = true)
+        return true
+    }
+
+    /**
+     * Retry on the error screen of a rewind: the archive again, from the instant it had reached. False when
+     * no rewind failed, so the caller retries whatever else is on screen.
+     */
+    fun retry(): Boolean {
+        val (ch, wall) = lost ?: rewound?.let { ch -> rewoundTo()?.let { ch to it } } ?: return false
+        val off = ((nowMs() - wall) / 1000).toInt().coerceAtLeast(1)
+        _offsetSec.value = off
+        scheduleLoad(ch, off, fromWall = wall)
+        return true
+    }
+
+    /** The instant on screen of a rewind into the provider's archive; null when there is none. */
+    private fun rewoundTo(): Long? =
+        archiveBaseWall?.takeIf { _offsetSec.value != null }?.let { it + playback.positionMs }
 
     /**
      * Drop every trace of a live rewind: the pending archive load, the counters and the offset the HUD
@@ -160,6 +214,8 @@ class LiveTimeshift(
         loadJob?.cancel()
         tickJob?.cancel()
         followingLocal = false
+        rewound = null
+        lost = null
         _offsetSec.value = null
         archiveBaseWall = null
         _watchingWallMs.value = null
@@ -181,7 +237,9 @@ class LiveTimeshift(
     private fun reachSec(ch: ChannelEntity): Int =
         if (ch.catchup) windowSec(ch) else local?.takeIf { it.windowSec(ch) != null }?.depthSec() ?: 0
 
-    private fun scheduleLoad(ch: ChannelEntity, offsetSec: Int) {
+    /** [fromWall] is the exact instant to open, null for [offsetSec] behind the moment of loading. [join]
+     *  marks a load that carries on a rewind which ended, rather than one the user asked for. */
+    private fun scheduleLoad(ch: ChannelEntity, offsetSec: Int, fromWall: Long? = null, join: Boolean = false) {
         loadJob?.cancel()
         tickJob?.cancel()
         if (!ch.catchup && local != null) {
@@ -194,9 +252,11 @@ class LiveTimeshift(
             }
             return
         }
+        lost = null
+        rewound = ch
         loadJob = scope.launch {
             delay(coalesceMs) // coalesce rapid rewind/forward presses into one archive load
-            val startMs = loadArchive(ch, nowMs() - offsetSec * 1000L, offsetSec)
+            val startMs = loadArchive(ch, fromWall ?: (nowMs() - offsetSec * 1000L), offsetSec)
             if (startMs == null) {
                 // No archive opened — the provider has no recording, or the URL could not be built.
                 // The offset used to survive that, so the HUD went on claiming the viewer was ten
@@ -216,6 +276,7 @@ class LiveTimeshift(
             }
             // The archive's real start, not the asked-for one: both counters are measured from it.
             archiveBaseWall = startMs
+            joinedAtWall = if (join && fromWall != null) fromWall else startMs
             startTick(rewinding = true)
         }
     }
@@ -240,10 +301,17 @@ class LiveTimeshift(
                 delay(tickMs)
                 if (archiveBaseWall == null) break
                 if (rewinding && _offsetSec.value == null) break
-                // The archive failed. For a rewind that ends the rewind outright: leaving the offset set
-                // kept the rewind UI (and its "behind live" figure) alive over an error screen.
+                // The archive failed. A rewind that had been playing is carried on. Otherwise the failure
+                // ends the rewind outright: leaving the offset set kept the rewind UI (and its "behind
+                // live" figure) alive over an error screen. [retry] still knows where it was.
                 if (playback.hasError) {
-                    if (rewinding) clear() else _watchingWallMs.value = null
+                    if (!rewinding) {
+                        _watchingWallMs.value = null
+                    } else if (!onArchiveEnded()) {
+                        val at = rewound?.let { ch -> rewoundTo()?.let { ch to it } }
+                        clear()
+                        lost = at
+                    }
                     break
                 }
                 // The stream is gone entirely (player stopped, another item took over). Stop ticking, but
@@ -350,5 +418,8 @@ class LiveTimeshift(
         /** Behind the copy's edge by no more than this is "live" (a player keeps a few seconds buffered). */
         const val LOCAL_LIVE_SLACK_SEC = 8
         const val LOCAL_SETTLE_MS = 3_000L
+
+        /** How far a rewind has to play before its end is worth another load. */
+        const val MIN_PROGRESS_MS = 10_000L
     }
 }

@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="common_cancel">ביטול</string>
+    <string name="common_back">חזרה</string>
+    <string name="common_save">שמירה</string>
+    <string name="common_edit">עריכה</string>
+    <string name="common_delete">מחיקה</string>
+    <string name="common_clear">ניקוי</string>
+    <string name="common_retry">ניסיון חוזר</string>
+    <string name="common_create">יצירה</string>
+    <string name="common_reset">איפוס</string>
+    <string name="common_done">סיום</string>
+    <string name="common_ok">אישור</string>
+    <string name="common_on">דלוק</string>
+    <string name="common_off">כבוי</string>
+    <string name="common_share">שיתוף</string>
+    <string name="common_never">אף פעם</string>
+    <string name="common_exit">יציאה</string>
+    <string name="common_resume">המשך</string>
+    <string name="common_start_over">מההתחלה</string>
+    <string name="common_name">שם</string>
+    <string name="common_own_tv_user">משתמש OwnTV</string>
+    <string name="common_proxy">פרוקסי</string>
+    <string name="common_title">כותרת</string>
+    <string name="common_search_hint">חיפוש…</string>
+    <string name="common_search">חיפוש</string>
+    <string name="common_nav_search">חיפוש</string>
+    <string name="common_nav_home">בית</string>
+    <string name="common_nav_live_tv">שידור חי</string>
+    <string name="common_nav_movies">סרטים</string>
+    <string name="common_nav_series">סדרות</string>
+    <string name="common_nav_downloads">הורדות</string>
+    <string name="common_nav_guide">מדריך שידורים</string>
+    <string name="common_nav_guide_short">מדריך שידורים</string>
+    <string name="common_nav_library">ספרייה</string>
+    <string name="common_nav_more">עוד</string>
+    <string name="common_cast">העברה למסך</string>
+    <string name="common_nav_settings">הגדרות</string>
+    <string name="shell_no_source">אין מקור</string>
+    <string name="shell_now_playing">מתנגן כעת</string>
+    <string name="common_number_grouped"><xliff:g id="count">%1$,d</xliff:g></string>
+    <string name="common_percent"><xliff:g id="percent">%1$d</xliff:g>%%</string>
+    <string name="common_timestamp_minutes"><xliff:g id="minutes">%1$d</xliff:g>:<xliff:g id="seconds">%2$02d</xliff:g></string>
+    <string name="common_timestamp_hours"><xliff:g id="hours">%1$d</xliff:g>:<xliff:g id="minutes">%2$02d</xliff:g>:<xliff:g id="seconds">%3$02d</xliff:g></string>
+    <string name="common_resume_position">עצרת ב-<xliff:g id="position">%1$s</xliff:g>.</string>
+    <string name="common_resume_prompt">להמשיך לנגן?</string>
+    <string name="sync_error_offline">נראה שאתה לא מחובר לרשת. בדוק את החיבור ונסה שוב.</string>
+    <string name="sync_error_generic">משהו השתבש. נסה שוב.</string>
+    <string name="sync_error_timeout">השרת לא הגיב בזמן. נסה שוב.</string>
+    <string name="sync_error_unreachable">לא הצלחתי להגיע לשרת. בדוק את הכתובת ואת החיבור.</string>
+    <string name="sync_error_connection">לא הצלחתי להתחבר לשרת. ייתכן שהוא מושבת או שהכתובת שגויה.</string>
+    <string name="sync_error_interrupted">השרת קטע את ההורדה. נסה שוב.</string>
+    <string name="sync_error_mac">הפורטל דחה את כתובת ה-MAC הזו. בדוק את ה-MAC (ואת התאריך והשעה בטלוויזיה) — ייתכן גם שהמנוי פג.</string>
+    <string name="sync_error_invalid_mac">כתובת MAC לא תקינה — השתמש בפורמט AA:BB:CC:DD:EE:FF</string>
+    <string name="sync_counts_separator">"  ·  "</string>
+    <string name="sync_counts_success">הסתנכרן בהצלחה</string>
+    <string name="sync_counts_synced"><xliff:g id="counts">%1$s</xliff:g> סונכרנו</string>
+    <string name="sync_import_warnings">יובא עם אזהרות: <xliff:g id="phases">%1$s</xliff:g></string>
+    <string name="sync_warning_phase_error"><xliff:g id="phase">%1$s</xliff:g>: <xliff:g id="message">%2$s</xliff:g></string>
+    <plurals name="sync_warning_catalog_shrink">
+        <item quantity="one">נשמר <xliff:g id="stored">%1$d</xliff:g> פריט קיים — הייבוא הזה החזיר <xliff:g id="percent">%2$d</xliff:g>%% פחות. סנכרן שוב, או השתמש בניקוי מלא אם הספק באמת הסיר אותו.</item>
+        <item quantity="two">נשמרו <xliff:g id="stored">%1$d</xliff:g> פריטים קיימים — הייבוא הזה החזיר <xliff:g id="percent">%2$d</xliff:g>%% פחות. סנכרן שוב, או השתמש בניקוי מלא אם הספק באמת הסיר אותם.</item>
+        <item quantity="other">נשמרו <xliff:g id="stored">%1$d</xliff:g> פריטים קיימים — הייבוא הזה החזיר <xliff:g id="percent">%2$d</xliff:g>%% פחות. סנכרן שוב, או השתמש בניקוי מלא אם הספק באמת הסיר אותם.</item>
+    </plurals>
+    <string name="sync_warning_bulk_truncated">הרשימה של הספק נקטעה באמצע, ולכן השאר נאסף קטגוריה אחר קטגוריה. הכול כאן, אבל הסנכרון הזה לקח יותר זמן מהרגיל.</string>
+    <string name="sync_warning_bulk_truncated_partial">הרשימה של הספק נקטעה באמצע ולא הצלחתי לשחזר את הכול. ייתכן שחסרים כמה כותרים עד הסנכרון הבא.</string>
+    <plurals name="sync_warning_page_failures">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> דף מקור נכשל; ייתכן שחסר תוכן עד הסנכרון הבא.</item>
+        <item quantity="two"><xliff:g id="count">%1$d</xliff:g> דפי מקור נכשלו; ייתכן שחסר תוכן עד הסנכרון הבא.</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> דפי מקור נכשלו; ייתכן שחסר תוכן עד הסנכרון הבא.</item>
+    </plurals>
+    <string name="sync_remainder_note">שאר הקטלוג עדיין מסתנכרן ברקע — אפשר להתחיל לצפות עכשיו. ההתקדמות מוצגת בתווית הקטנה בתחתית המסך.</string>
+    <string name="sync_progress_preparing">מכין את הקטלוג</string>
+    <string name="sync_progress_connecting">מתחבר למקור…</string>
+    <string name="sync_progress_syncing">מסנכרן את הקטלוג</string>
+    <string name="sync_progress_percent">מסנכרן <xliff:g id="percent">%1$d</xliff:g>%%</string>
+    <string name="sync_status_catalog">מסנכרן <xliff:g id="source">%1$s</xliff:g></string>
+    <string name="sync_status_catalog_with_counts">מסנכרן <xliff:g id="source">%1$s</xliff:g> · <xliff:g id="counts">%2$s</xliff:g></string>
+    <string name="sync_status_epg">מעדכן מדריך · <xliff:g id="source">%1$s</xliff:g></string>
+    <string name="sync_status_epg_with_counts">מעדכן מדריך · <xliff:g id="source">%1$s</xliff:g> · <xliff:g id="counts">%2$s</xliff:g></string>
+    <string name="sync_status_complete">הסנכרון הושלם · <xliff:g id="source">%1$s</xliff:g></string>
+    <string name="sync_status_complete_with_changes">הסנכרון הושלם · <xliff:g id="source">%1$s</xliff:g> · <xliff:g id="changes">%2$s</xliff:g></string>
+    <string name="sync_status_failed">הסנכרון נכשל · <xliff:g id="source">%1$s</xliff:g>: <xliff:g id="reason">%2$s</xliff:g></string>
+    <string name="sync_status_cancelled">הסנכרון בוטל · <xliff:g id="source">%1$s</xliff:g></string>
+    <string name="sync_status_download">מוריד <xliff:g id="title">%1$s</xliff:g></string>
+    <string name="sync_status_download_with_progress">מוריד <xliff:g id="title">%1$s</xliff:g> · <xliff:g id="percent">%2$d</xliff:g>%%</string>
+    <string name="sync_status_download_locked">מוריד מקטגוריה נעולה</string>
+    <string name="sync_status_download_locked_with_progress">מוריד מקטגוריה נעולה · <xliff:g id="percent">%1$d</xliff:g>%%</string>
+    <string name="sync_status_trending_starting">הסנכרון הושלם · <xliff:g id="source">%1$s</xliff:g> · בונה \"עכשיו בטרנד\"</string>
+    <string name="sync_status_trending_detail_waiting">ממתין לתשובת מועמדים מ-TMDB</string>
+    <string name="sync_status_trending_detail_received">מועמדים מ-TMDB · סרטים: <xliff:g id="movies">%1$d</xliff:g> · סדרות: <xliff:g id="series">%2$d</xliff:g></string>
+    <string name="sync_status_trending_detail_preparing">אינדקס כותרים של הספק · <xliff:g id="processed">%1$d</xliff:g> / <xliff:g id="total">%2$d</xliff:g></string>
+    <string name="sync_status_trending_detail_movies">בדיקת סרטים: <xliff:g id="checked">%1$d</xliff:g>/<xliff:g id="candidates">%2$d</xliff:g> · התאמות: <xliff:g id="matched">%3$d</xliff:g>/<xliff:g id="target">%4$d</xliff:g></string>
+    <string name="sync_status_trending_detail_series">בדיקת סדרות: <xliff:g id="checked">%1$d</xliff:g>/<xliff:g id="candidates">%2$d</xliff:g> · התאמות: <xliff:g id="matched">%3$d</xliff:g>/<xliff:g id="target">%4$d</xliff:g></string>
+    <string name="sync_status_trending_detail_selected">נבחרו · סרטים: <xliff:g id="movies">%1$d</xliff:g> · סדרות: <xliff:g id="series">%2$d</xliff:g> · בית: <xliff:g id="home">%3$d</xliff:g></string>
+    <string name="sync_status_trending_detail_completed">הותאמו · סרטים: <xliff:g id="movie_matches">%1$d</xliff:g>/<xliff:g id="movie_candidates">%2$d</xliff:g> · סדרות: <xliff:g id="series_matches">%3$d</xliff:g>/<xliff:g id="series_candidates">%4$d</xliff:g></string>
+    <string name="sync_status_trending_preparing">מכין את כותרי הספק להתאמה מהירה</string>
+    <string name="sync_status_trending_matching_movies">מתאים סרטי טרנדים לספק שלך</string>
+    <string name="sync_status_trending_matching_series">מתאים סדרות טרנדים לספק שלך</string>
+    <string name="sync_status_trending_loading_seasons">טוען עונות מהספק</string>
+    <string name="sync_status_trending_detail_loading_seasons">סדרות שנבדקו: <xliff:g id="processed">%1$d</xliff:g>/<xliff:g id="total">%2$d</xliff:g></string>
+    <string name="sync_status_trending_preserved">רענון הטרנדים לא זמין · התוצאות הקודמות נשמרו</string>
+    <plurals name="sync_status_trending_received">
+        <item quantity="one">התקבל פריט טרנדים אחרון (<xliff:g id="count">%1$d</xliff:g>)</item>
+        <item quantity="two">התקבלו <xliff:g id="count">%1$d</xliff:g> פריטי טרנדים אחרונים</item>
+        <item quantity="other">התקבלו <xliff:g id="count">%1$d</xliff:g> פריטי טרנדים אחרונים</item>
+    </plurals>
+    <plurals name="sync_status_trending_building">
+        <item quantity="one">בונה \"עכשיו בטרנד\" · <xliff:g id="count">%1$d</xliff:g> התאמה</item>
+        <item quantity="two">בונה \"עכשיו בטרנד\" · <xliff:g id="count">%1$d</xliff:g> התאמות</item>
+        <item quantity="other">בונה \"עכשיו בטרנד\" · <xliff:g id="count">%1$d</xliff:g> התאמות</item>
+    </plurals>
+    <plurals name="sync_status_trending_publishing">
+        <item quantity="one">מפרסם \"עכשיו בטרנד\" · <xliff:g id="count">%1$d</xliff:g> פריט</item>
+        <item quantity="two">מפרסם \"עכשיו בטרנד\" · <xliff:g id="count">%1$d</xliff:g> פריטים</item>
+        <item quantity="other">מפרסם \"עכשיו בטרנד\" · <xliff:g id="count">%1$d</xliff:g> פריטים</item>
+    </plurals>
+    <plurals name="sync_status_trending_ready">
+        <item quantity="one">\"עכשיו בטרנד\" מוכן · <xliff:g id="count">%1$d</xliff:g> התאמה</item>
+        <item quantity="two">\"עכשיו בטרנד\" מוכן · <xliff:g id="count">%1$d</xliff:g> התאמות</item>
+        <item quantity="other">\"עכשיו בטרנד\" מוכן · <xliff:g id="count">%1$d</xliff:g> התאמות</item>
+    </plurals>
+    <plurals name="sync_status_trending_below_minimum">
+        <item quantity="one">\"עכשיו בטרנד\" מוסתר · רק <xliff:g id="count">%1$d</xliff:g> התאמה</item>
+        <item quantity="two">\"עכשיו בטרנד\" מוסתר · רק <xliff:g id="count">%1$d</xliff:g> התאמות</item>
+        <item quantity="other">\"עכשיו בטרנד\" מוסתר · רק <xliff:g id="count">%1$d</xliff:g> התאמות</item>
+    </plurals>
+    <string name="sync_phase_live">שידור חי</string>
+    <string name="sync_phase_movies">סרטים</string>
+    <string name="sync_phase_series">סדרות</string>
+    <plurals name="sync_count_channels">
+        <item quantity="one"><xliff:g id="count">%1$s</xliff:g> ערוץ</item>
+        <item quantity="two"><xliff:g id="count">%1$s</xliff:g> ערוצים</item>
+        <item quantity="other"><xliff:g id="count">%1$s</xliff:g> ערוצים</item>
+    </plurals>
+    <plurals name="sync_count_movies">
+        <item quantity="one"><xliff:g id="count">%1$s</xliff:g> סרט</item>
+        <item quantity="two"><xliff:g id="count">%1$s</xliff:g> סרטים</item>
+        <item quantity="other"><xliff:g id="count">%1$s</xliff:g> סרטים</item>
+    </plurals>
+    <plurals name="sync_count_series">
+        <item quantity="one"><xliff:g id="count">%1$s</xliff:g> סדרה</item>
+        <item quantity="two"><xliff:g id="count">%1$s</xliff:g> סדרות</item>
+        <item quantity="other"><xliff:g id="count">%1$s</xliff:g> סדרות</item>
+    </plurals>
+    <plurals name="sync_count_epg">
+        <item quantity="one"><xliff:g id="count">%1$s</xliff:g> רשומת מדריך</item>
+        <item quantity="two"><xliff:g id="count">%1$s</xliff:g> רשומות מדריך</item>
+        <item quantity="other"><xliff:g id="count">%1$s</xliff:g> רשומות מדריך</item>
+    </plurals>
+    <plurals name="sync_status_more">
+        <item quantity="one">+<xliff:g id="count">%1$d</xliff:g> פריט נוסף בסנכרון</item>
+        <item quantity="two">+<xliff:g id="count">%1$d</xliff:g> פריטים נוספים בסנכרון</item>
+        <item quantity="other">+<xliff:g id="count">%1$d</xliff:g> פריטים נוספים בסנכרון</item>
+    </plurals>
+    <plurals name="sync_categories_added">
+        <item quantity="one">נוספה <xliff:g id="count">%1$d</xliff:g> קטגוריה</item>
+        <item quantity="two">נוספו <xliff:g id="count">%1$d</xliff:g> קטגוריות</item>
+        <item quantity="other">נוספו <xliff:g id="count">%1$d</xliff:g> קטגוריות</item>
+    </plurals>
+    <plurals name="sync_categories_removed">
+        <item quantity="one">הוסרה <xliff:g id="count">%1$d</xliff:g> קטגוריה</item>
+        <item quantity="two">הוסרו <xliff:g id="count">%1$d</xliff:g> קטגוריות</item>
+        <item quantity="other">הוסרו <xliff:g id="count">%1$d</xliff:g> קטגוריות</item>
+    </plurals>
+    <string name="sync_error_portal">לא הצלחתי להגיע לפורטל. בדוק את כתובת הפורטל — היא בדרך כלל מסתיימת ב-/c/.</string>
+    <string name="sync_error_session">תוקף החיבור לפורטל פג. נסה שוב.</string>
+    <string name="sync_error_auth">השרת דחה את ההתחברות. בדוק את שם המשתמש והסיסמה.</string>
+    <string name="sync_error_address_incomplete">פרטי ההתחברות חסרים בכתובת הזו (***) כי בגיבוי לא הייתה סיסמה. ערוך אותה והזן את הכתובת המלאה.</string>
+    <string name="sync_error_not_found">לא נמצא בשרת. בדוק את הכתובת.</string>
+    <string name="sync_error_server">הייתה בעיה בשרת. נסה שוב מאוחר יותר.</string>
+    <string name="sync_error_secure">החיבור המאובטח נכשל — ייתכן שהתעודה של השרת אינה תקינה.</string>
+    <string name="sync_error_malformed_guide">נתוני המדריך מהשרת לא היו תקינים. ייתכן שחלק מהם נטען בכל זאת — נסה שוב, או בדוק את כתובת ה-EPG.</string>
+    <string name="sync_error_guide_empty">המדריך הזה ריק כרגע. ייתכן שהספק עדיין לא פרסם אותו — נסה שוב מאוחר יותר.</string>
+    <string name="sync_error_guide_no_matching_channels">אף אחד מערוצי המדריך הזה עדיין לא תואם לפלייליסט שלך. פתח את מדריך השידורים והשתמש בהתאמת EPG אוטומטית כדי לחבר ביניהם לפי שם.</string>
+    <string name="common_minutes">דקות</string>
+    <string name="common_size_mb"><xliff:g id="size">%1$s</xliff:g> MB</string>
+    <string name="common_size_gb"><xliff:g id="size">%1$s</xliff:g> GB</string>
+    <string name="common_plus">+</string>
+    <string name="common_minus">–</string>
+    <string name="common_hide">הסתר</string>
+    <string name="common_show">הצג</string>
+    <string name="common_qr_code_companion_url">קוד QR לכתובת האפליקציה הנלווית</string>
+    <string name="shell_rail_profile_line"><xliff:g id="playlist">%1$s</xliff:g> · החלפה</string>
+    <string name="shell_rail_detail_last">אחרון: <xliff:g id="title">%1$s</xliff:g></string>
+    <string name="shell_rail_detail_resume">המשך: <xliff:g id="title">%1$s</xliff:g></string>
+    <string name="shell_rail_detail_next">הבא: <xliff:g id="title">%1$s</xliff:g></string>
+    <string name="shell_rail_detail_episode"><xliff:g id="series">%1$s</xliff:g> <xliff:g id="episode">%2$s</xliff:g></string>
+    <string name="shell_rail_detail_more">הגדרות, מועדפים, גיבוי</string>
+    <plurals name="shell_rail_detail_downloads">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> בהורדה · <xliff:g id="progress">%2$s</xliff:g></item>
+        <item quantity="two"><xliff:g id="count">%1$d</xliff:g> בהורדה · <xliff:g id="progress">%2$s</xliff:g></item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> בהורדה · <xliff:g id="progress">%2$s</xliff:g></item>
+    </plurals>
+    <string name="shell_now_playing_audio">שמע</string>
+    <string name="common_weather_degrees_city"><xliff:g id="temperature">%1$d</xliff:g>° <xliff:g id="city">%2$s</xliff:g></string>
+    <string name="common_dismiss">סגירה</string>
+    <string name="database_migration_title">מבצע העברת מסד נתונים</string>
+    <string name="database_migration_body">הגרסה הזו שומרת את הערוצים, הסרטים והסדרות שלך במבנה מסד נתונים חדש. זה קורה פעם אחת בלבד ויכול לקחת עד שתי דקות בפלייליסטים גדולים.</string>
+    <string name="database_migration_keep">הפלייליסטים, המועדפים וההיסטוריה שלך נשמרים. שום דבר לא יורד מחדש. אנא אל תכבה את הטלוויזיה ואל תסגור את האפליקציה.</string>
+    <string name="database_migration_keep_mobile">הפלייליסטים, המועדפים וההיסטוריה שלך נשמרים. שום דבר לא יורד מחדש. אנא השאר את האפליקציה פתוחה.</string>
+</resources>

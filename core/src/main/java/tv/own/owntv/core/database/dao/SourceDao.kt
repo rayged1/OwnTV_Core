@@ -5,8 +5,10 @@ import androidx.room.Delete
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
+import androidx.room.Transaction
 import androidx.room.Update
 import kotlinx.coroutines.flow.Flow
+import tv.own.owntv.core.content.movedPlaylist
 import tv.own.owntv.core.database.entity.ProfileSourceCrossRef
 import tv.own.owntv.core.database.entity.SourceEntity
 import tv.own.owntv.core.model.HlsSupport
@@ -15,6 +17,96 @@ import tv.own.owntv.core.model.HlsSupport
 interface SourceDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insert(source: SourceEntity): Long
+
+    /** The [SourceEntity.sortOrder] that puts a new playlist after every other one. */
+    @Query("SELECT COALESCE(MAX(sortOrder) + 1, 0) FROM sources")
+    suspend fun nextSortOrder(): Int
+
+    /**
+     * Deletes [source] and, first, what every profile has on its items. Those rows name an item by its
+     * number only, so once the playlist is gone nothing could tell any more whose they were; a playlist
+     * added again gets new numbers and would not find them. Recordings and downloads are the user's files
+     * and stay, a downloaded film with the position it was left at. This is housekeeping, not a wish about each item, so it leaves no tombstones: another
+     * device that still has the playlist keeps its favourites through a sync.
+     */
+    @Transaction
+    suspend fun deleteWithUserData(source: SourceEntity) {
+        deleteFavoritesOf(source.id)
+        deleteHistoryOf(source.id)
+        deleteProgressOf(source.id)
+        deleteOrderOf(source.id)
+        deleteCustomMembersOf(source.id)
+        deleteSeriesSortingOf(source.id)
+        deleteRemindersOf(source.id)
+        deleteSubtitleChoicesOf(source.id)
+        deleteSubtitleTimingsOf(source.id)
+        delete(source)
+    }
+
+    @Query("DELETE FROM favorites WHERE $ITEM_OF_SOURCE")
+    suspend fun deleteFavoritesOf(sourceId: Long)
+
+    @Query("DELETE FROM watch_history WHERE $ITEM_OF_SOURCE")
+    suspend fun deleteHistoryOf(sourceId: Long)
+
+    /** Not of a downloaded film or episode: the file is still played from Downloads, which resumes by the same number. */
+    @Query(
+        "DELETE FROM playback_progress WHERE ($ITEM_OF_SOURCE) AND NOT EXISTS (SELECT 1 FROM downloads d " +
+            "WHERE d.profileId = playback_progress.profileId AND d.mediaType = playback_progress.mediaType AND d.itemId = playback_progress.itemId)",
+    )
+    suspend fun deleteProgressOf(sourceId: Long)
+
+    @Query("DELETE FROM content_order WHERE $ITEM_OF_SOURCE")
+    suspend fun deleteOrderOf(sourceId: Long)
+
+    @Query("DELETE FROM custom_category_members WHERE $ITEM_OF_SOURCE")
+    suspend fun deleteCustomMembersOf(sourceId: Long)
+
+    @Query("DELETE FROM series_sort_order WHERE EXISTS (SELECT 1 FROM series s WHERE s.id = seriesId AND s.sourceId = :sourceId)")
+    suspend fun deleteSeriesSortingOf(sourceId: Long)
+
+    @Query("DELETE FROM programme_reminders WHERE EXISTS (SELECT 1 FROM channels c WHERE c.id = channelId AND c.sourceId = :sourceId)")
+    suspend fun deleteRemindersOf(sourceId: Long)
+
+    /** The files themselves stay listed under Delete subtitles, and go once unused for long enough. */
+    @Query("DELETE FROM subtitle_selection WHERE $SUBTITLE_OF_SOURCE")
+    suspend fun deleteSubtitleChoicesOf(sourceId: Long)
+
+    @Query("DELETE FROM subtitle_timing WHERE $SUBTITLE_OF_SOURCE")
+    suspend fun deleteSubtitleTimingsOf(sourceId: Long)
+
+    companion object {
+        /** A user row's item belongs to `:sourceId`. Looked up item by item: these tables are small, the catalogue is not. */
+        private const val ITEM_OF_SOURCE =
+            "(mediaType = 'LIVE' AND EXISTS (SELECT 1 FROM channels c WHERE c.id = itemId AND c.sourceId = :sourceId)) OR " +
+                "(mediaType = 'MOVIE' AND EXISTS (SELECT 1 FROM movies m WHERE m.id = itemId AND m.sourceId = :sourceId)) OR " +
+                "(mediaType = 'SERIES' AND EXISTS (SELECT 1 FROM series s WHERE s.id = itemId AND s.sourceId = :sourceId)) OR " +
+                "(mediaType = 'EPISODE' AND EXISTS (SELECT 1 FROM episodes e JOIN series s ON s.id = e.seriesId " +
+                "WHERE e.id = itemId AND s.sourceId = :sourceId))"
+
+        /** Subtitle rows name their film or episode as `movie:<playlist>:…` / `episode:<playlist>:…`. */
+        private const val SUBTITLE_OF_SOURCE =
+            "contentKey GLOB 'movie:' || :sourceId || ':*' OR contentKey GLOB 'episode:' || :sourceId || ':*'"
+    }
+
+    @Query("UPDATE sources SET sortOrder = :place WHERE id = :id")
+    suspend fun setSortOrder(id: Long, place: Int)
+
+    /**
+     * Moves a playlist one place up or down in the list of [among], the playlists on screen; the ones a
+     * profile does not have keep their places. Every place is written anew, so equal numbers cannot stick.
+     * False at either end.
+     */
+    @Transaction
+    suspend fun move(id: Long, up: Boolean, among: List<Long>): Boolean {
+        val before = getAllOnce()
+        val all = before.map { it.id }
+        val moved = movedPlaylist(all.filter { it in among }, id, up)?.iterator() ?: return false
+        val places = before.associate { it.id to it.sortOrder }
+        all.map { if (it in among) moved.next() else it }
+            .forEachIndexed { place, one -> if (places[one] != place) setSortOrder(one, place) }
+        return true
+    }
 
     @Update
     suspend fun update(source: SourceEntity)
@@ -31,7 +123,7 @@ interface SourceDao {
     @Query("SELECT * FROM sources WHERE id = :id")
     suspend fun getById(id: Long): SourceEntity?
 
-    @Query("SELECT * FROM sources ORDER BY createdAt ASC")
+    @Query("SELECT * FROM sources ORDER BY sortOrder ASC, createdAt ASC, id ASC")
     fun observeAll(): Flow<List<SourceEntity>>
 
     @Query("UPDATE sources SET lastSyncAt = :timestamp WHERE id = :id")
@@ -125,7 +217,7 @@ interface SourceDao {
     @Query(
         "SELECT s.* FROM sources s " +
             "INNER JOIN profile_source ps ON ps.sourceId = s.id " +
-            "WHERE ps.profileId = :profileId ORDER BY s.createdAt ASC",
+            "WHERE ps.profileId = :profileId ORDER BY s.sortOrder ASC, s.createdAt ASC, s.id ASC",
     )
     fun observeForProfile(profileId: Long): Flow<List<SourceEntity>>
 
@@ -138,7 +230,7 @@ interface SourceDao {
     @Query("SELECT id FROM sources")
     suspend fun allSourceIds(): List<Long>
 
-    @Query("SELECT * FROM sources ORDER BY createdAt ASC")
+    @Query("SELECT * FROM sources ORDER BY sortOrder ASC, createdAt ASC, id ASC")
     suspend fun getAllOnce(): List<SourceEntity>
 
     @Query("SELECT * FROM profile_source")

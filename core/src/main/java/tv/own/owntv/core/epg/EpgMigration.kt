@@ -1,5 +1,6 @@
 package tv.own.owntv.core.epg
 
+import kotlinx.coroutines.CancellationException
 import tv.own.owntv.core.database.dao.SourceDao
 import tv.own.owntv.core.repository.EpgRepository
 
@@ -27,10 +28,9 @@ class EpgMigration(
                     // freeze the migration language and become stale on a later locale switch. Two feeds
                     // of one playlist share the name and are told apart by the URL shown beneath it.
                     val epg = store.add(src.name, url, src.userAgent)
-                    val now = System.currentTimeMillis()
-                    runCatching { epgRepository.refreshUrl(epg.id, epg.url, epg.userAgent) }
-                        .onSuccess { store.setSynced(epg.id, now, null) }
-                        .onFailure { store.setSynced(epg.id, now, it.message) }
+                    // A failure is recorded on the source; the next playlist still gets its turn.
+                    runCatching { refreshEpgSource(epg, epgRepository, store) }
+                        .onFailure { if (it is CancellationException) throw it }
                 }
             }
         }

@@ -104,6 +104,12 @@
     <string name="home_row_on_now">এখন চলছে</string>
     <string name="home_row_hero_description">একেবারে উপরের বড় প্রিভিউ সারি</string>
     <string name="home_row_continue_movies_description">সংরক্ষিত অবস্থানসহ সিনেমাগুলো</string>
+    <string name="home_row_popular">জনপ্রিয়</string>
+    <string name="home_row_popular_description">TMDB অনুযায়ী আপনার প্লেলিস্টের যেসব সিনেমা ও সিরিজ সবচেয়ে বেশি দেখা হয়</string>
+    <string name="home_row_top_rated">সর্বোচ্চ রেটিংপ্রাপ্ত</string>
+    <string name="home_row_top_rated_description">আপনার প্লেলিস্টের যেসব সিনেমা ও সিরিজ TMDB-তে সবচেয়ে বেশি রেটিং পেয়েছে</string>
+    <string name="home_row_new">সিনেমা হলে ও টিভিতে নতুন</string>
+    <string name="home_row_new_description">আপনার প্লেলিস্টে থাকা যেসব সিনেমা এখন হলে চলছে আর যেসব সিরিজের নতুন পর্ব এসেছে</string>
     <string name="home_row_continue_series_description">চালিয়ে যাওয়ার বা পরেরটি চালানোর পর্বগুলো</string>
     <string name="home_row_recent_description">আপনি সম্প্রতি টিউন করেছেন এমন লাইভ চ্যানেলগুলো</string>
     <string name="home_row_favorite_description">আপনার পছন্দের লাইভ চ্যানেলগুলো</string>
@@ -132,6 +138,20 @@
     <string name="update_damaged_download">আপডেটটি সম্পূর্ণ ডাউনলোড হয়নি। আপনার সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।</string>
     <string name="update_install_rejected">সিস্টেম ইনস্টলার আপডেটটি প্রত্যাখ্যান করেছে: <xliff:g id="reason">%1$s</xliff:g></string>
     <string name="update_ready">OwnTV v<xliff:g id="available">%1$s</xliff:g> প্রস্তুত (আপনার কাছে v<xliff:g id="current">%2$s</xliff:g> আছে)।</string>
+    <string name="goback_title">আগের সংস্করণে ফিরে যান</string>
+    <string name="goback_button">আগেরটিতে ফিরুন</string>
+    <string name="goback_looking">আগের সংস্করণ খোঁজা হচ্ছে…</string>
+    <string name="goback_not_offered">এই রিলিজের জন্য ফিরে যাওয়ার মতো আগের কোনো সংস্করণ নেই।</string>
+    <string name="goback_no_room">ফিরে যাওয়া সম্ভব নয়। আপডেটটি ডেটাবেস বদলে দিয়েছে, আর পুরনোটির একটি কপি রাখার মতো যথেষ্ট খালি স্টোরেজ ছিল না।</string>
+    <string name="goback_body">OwnTV সংস্করণ <xliff:g id="version">%1$s</xliff:g>-এ ফিরে যাবে। আপনার প্লেলিস্ট, পছন্দেরগুলো, ইতিহাস ও সেটিংস থেকে যাবে, আপডেটের পরে করা পরিবর্তনসহ। ডাউনলোড শেষ হলে সিস্টেম আপনাকে সেই সংস্করণটি ইনস্টল করতে বলবে।</string>
+    <string name="goback_downloading">আগের সংস্করণ ডাউনলোড হচ্ছে… <xliff:g id="percent">%1$d</xliff:g>%%</string>
+    <string name="goback_saving">আপনার ডেটা সংরক্ষণ করা হচ্ছে…</string>
+    <string name="goback_not_saved">আপনার ডেটা সংরক্ষণ করা যায়নি, তাই OwnTV ফিরে যায়নি। কিছুই বদলানো হয়নি।</string>
+    <string name="goback_failed">আগের সংস্করণটি ডাউনলোড বা ইনস্টল করা যায়নি। আপনার সংযোগ ও খালি স্টোরেজ পরীক্ষা করে আবার চেষ্টা করুন।</string>
+    <string name="goback_rescue_title">OwnTV চালু হচ্ছে না</string>
+    <string name="goback_rescue_body">চালু হওয়ার সময় OwnTV পরপর তিনবার বন্ধ হয়ে গেছে। আপনি আগের সংস্করণে ফিরে যেতে বা আবার চেষ্টা করতে পারেন।</string>
+    <string name="goback_rescue_not_saved">আপনার ডেটা সংরক্ষণ করা যায়নি। তবুও ফিরে গেলে আপনার প্লেলিস্ট, পছন্দেরগুলো, ইতিহাস ও সেটিংস আপডেটের আগের মতো হয়ে যাবে। তারপর থেকে করা পরিবর্তনগুলো হারিয়ে যাবে।</string>
+    <string name="goback_anyway">তবুও ফিরে যান</string>
     <string name="recovery_title">OwnTV এর ডেটাবেস খুলতে পারেনি</string>
     <string name="recovery_data_safe_full">আপনার প্রোফাইলগুলো, প্লেলিস্টগুলো, পছন্দেরগুলো ও ইতিহাস মোটেও মোছা হয়নি — এটি ডেটাবেস আপগ্রেড ব্যর্থ হওয়ার ঘটনা, এবং ডেটা এখনও এই ডিভাইসেই রয়েছে।\n\nঅনুগ্রহ করে সমস্যাটি জানান, যাতে এটি ঠিক করা যায়, এবং নিচের বার্তাটি সঙ্গে দিন।</string>
     <string name="recovery_retry">আবার চেষ্টা করুন</string>
@@ -238,6 +258,7 @@
     </plurals>
     <string name="recording_failed_encrypted">এই চ্যানেলটি এনক্রিপ্ট করা, তাই রেকর্ড করা যাবে না</string>
     <string name="recording_failed_drm">এই চ্যানেলটি DRM দ্বারা সুরক্ষিত, তাই এটি দেখা যায় কিন্তু রেকর্ড করা যায় না। এই সুরক্ষা আপনার প্রোভাইডারের দেওয়া, OwnTV-র নয়।</string>
+    <string name="recording_failed_separate_sound">এই চ্যানেলটি শব্দ আলাদাভাবে পাঠায়, এমন ফরম্যাটে যা রেকর্ড করা যায় না</string>
     <string name="recording_failed_metered">মোবাইল ডেটায় রেকর্ড করা হয়নি</string>
     <string name="recording_card_empty_title">এখনও কিছু রেকর্ড করা হয়নি</string>
     <string name="recording_card_body">টিভি গাইডে একটি অনুষ্ঠান বেছে রেকর্ড চাপুন, অথবা কোনো চ্যানেলে দীর্ঘক্ষণ চেপে সময় নির্ধারণ করুন। আপনি অন্য কিছু দেখার সময়ও এটি এখানে চলে আসে।</string>
@@ -537,6 +558,7 @@
     <string name="sports_auto_rebuild_app_start">প্রতিবার অ্যাপ চালু হলে</string>
     <string name="sports_calendar_refresh">ক্যালেন্ডার রিফ্রেশ</string>
     <string name="sports_calendar_refresh_description">সংরক্ষিত মাসগুলো কতবার আবার আনা হবে</string>
+    <string name="sports_watch_on"><xliff:g id="channel">%1$s</xliff:g> চ্যানেলে দেখুন</string>
     <plurals name="sports_calendar_refresh_days">
         <item quantity="one">প্রতি <xliff:g id="count">%1$d</xliff:g> দিনে</item>
         <item quantity="other">প্রতি <xliff:g id="count">%1$d</xliff:g> দিনে</item>
@@ -550,7 +572,20 @@
     <string name="sports_rebuild_failed">খেলার ডেটা আপডেট করা যায়নি</string>
     <string name="sports_refresh_data_now">এখনই খেলার ডেটা রিফ্রেশ করুন</string>
     <string name="sports_last_updated">শেষ আপডেট: <xliff:g id="time">%1$s</xliff:g></string>
-    <string name="sports_find_channels_from"><xliff:g id="time">%1$s</xliff:g> থেকে, অর্থাৎ খেলা শুরুর ৩০ মিনিট আগে, চ্যানেল খোঁজা যাবে।</string>
+    <string name="sports_find_channels_from"><xliff:g id="time">%1$s</xliff:g> থেকে চ্যানেল খোঁজা যাবে।</string>
+    <string name="sports_find_channels_time">খেলা শুরুর আগে চ্যানেল খোঁজা</string>
+    <string name="sports_find_channels_time_description">খেলা দেখায় এমন চ্যানেল কত আগে থেকে খুঁজতে পারবেন। খেলা শুরুর অনেক আগে গাইডে সেটি নাও থাকতে পারে।</string>
+    <plurals name="sports_find_channels_hours">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> ঘণ্টা</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> ঘণ্টা</item>
+    </plurals>
+    <string name="sports_add_league">লিগ যোগ করুন</string>
+    <string name="sports_add_league_description">তালিকায় নেই এমন লিগ ESPN-এ খুঁজুন</string>
+    <string name="sports_add_league_search">লিগের নাম, যেমন EPL</string>
+    <string name="sports_add_league_none">ESPN-এ এই নামের কোনো লিগ নেই।</string>
+    <string name="sports_add_league_empty">ESPN-এ <xliff:g id="league">%1$s</xliff:g>-এর বর্তমান কোনো খেলা বা পয়েন্ট তালিকা নেই, তাই এটি যোগ করা হয়নি।</string>
+    <string name="sports_add_league_failed">ESPN-এর সাথে সংযোগ করা যায়নি। একটু পরে আবার চেষ্টা করুন।</string>
+    <string name="sports_added_leagues">যোগ করা লিগ</string>
     <string name="sports_find_channels_ended">এই ম্যাচ শেষ, তাই খোঁজার মতো কোনো চ্যানেল নেই।</string>
     <string name="sports_tab_broadcasts">সম্প্রচার</string>
     <string name="sports_broadcasts_guide">আপনার গাইডে</string>

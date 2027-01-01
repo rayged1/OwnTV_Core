@@ -21,8 +21,4 @@ object EpisodeOrder {
 
     /** The season a show opens on: its first regular season, or the Specials when that is all it has. */
     fun openingSeason(seasons: Iterable<Int>): Int? = seasons.minByOrNull(::rank)
-
-    /** The season watched after [season] — skipping any gap in the numbering — or null after the last. */
-    fun seasonAfter(seasons: Iterable<Int>, season: Int): Int? =
-        seasons.filter { rank(it) > rank(season) }.minByOrNull(::rank)
 }

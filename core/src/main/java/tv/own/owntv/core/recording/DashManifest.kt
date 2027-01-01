@@ -52,10 +52,9 @@ data class DashManifest(
      * them out unchanged produces a file of exactly the right size that will not play.
      */
     val contentProtected: Boolean,
+    /** `<UTCTiming>`: where the provider's own clock can be read, in the order the manifest prefers. */
+    val timings: List<DashTiming> = emptyList(),
 ) {
-    /** True when the stream has a fixed end — nothing more will be published, so stop at the last segment. */
-    val endList: Boolean get() = !dynamic
-
     companion object {
         /**
          * Does this look like a manifest rather than a body of video?
@@ -86,7 +85,11 @@ data class DashManifest(
             val mpdBase = root.baseUrl()
             val representations = mutableListOf<DashRepresentation>()
 
-            root.children("Period").forEach { period ->
+            val dynamic = root.attr("type")?.equals("dynamic", ignoreCase = true) ?: false
+            val availabilityStart = parseInstantMs(root.attr("availabilityStartTime"))
+            val mpdOffset = root.baseUrlOffsetMs()
+
+            root.children("Period").zip(root.periodTimes(dynamic)).forEach { (period, times) ->
                 val periodBase = joinUrl(mpdBase, period.baseUrl())
                 val periodTemplate = period.templateSpec()
                 period.children("AdaptationSet").forEach { set ->
@@ -96,6 +99,10 @@ data class DashManifest(
                     set.children("Representation").forEach { rep ->
                         representations += rep.toRepresentation(
                             base = joinUrl(setBase, rep.baseUrl()),
+                            period = times.copy(
+                                availabilityOffsetMs = mpdOffset + period.baseUrlOffsetMs() + set.baseUrlOffsetMs() + rep.baseUrlOffsetMs(),
+                            ),
+                            clocked = dynamic && availabilityStart != null,
                             inheritedTemplate = setTemplate,
                             inheritedList = setList,
                             setMimeType = set.attr("mimeType"),
@@ -108,14 +115,17 @@ data class DashManifest(
 
             return DashManifest(
                 representations = representations,
-                dynamic = root.attr("type")?.equals("dynamic", ignoreCase = true) ?: false,
+                dynamic = dynamic,
                 minimumUpdatePeriodMs = parseDurationMs(root.attr("minimumUpdatePeriod")),
-                availabilityStartTimeMs = parseInstantMs(root.attr("availabilityStartTime")),
+                availabilityStartTimeMs = availabilityStart,
                 timeShiftBufferDepthMs = parseDurationMs(root.attr("timeShiftBufferDepth")),
                 mediaPresentationDurationMs = parseDurationMs(root.attr("mediaPresentationDuration")),
                 // Searched from the root, so it finds one wherever it sits — manifests declare it at
                 // AdaptationSet level far more often than at Representation level.
                 contentProtected = root.hasContentProtection(),
+                timings = root.children("UTCTiming").mapNotNull {
+                    DashTiming(it.attr("schemeIdUri") ?: return@mapNotNull null, it.attr("value") ?: return@mapNotNull null)
+                },
             )
         }
 
@@ -248,9 +258,15 @@ data class DashManifest(
  */
 enum class DashTrackKind { VIDEO, AUDIO, MUXED, UNKNOWN }
 
+/** One `<UTCTiming>`: [value] is a time or an address, as [scheme] says. */
+data class DashTiming(val scheme: String, val value: String)
+
 /** One media segment, addressed the way DASH addresses it — never by URL. See [DashSegments]. */
 data class DashSegment(
-    /** Identity. Monotonic within a Representation, and stable across manifest re-reads. */
+    /**
+     * Identity. Monotonic within a Representation, and stable across manifest re-reads: the segment number,
+     * or the start time when the manifest addresses its segments by `$Time$` or does not number them.
+     */
     val number: Long,
     /** `$Time$` in timescale units when the manifest uses a `SegmentTimeline`; null otherwise. */
     val time: Long?,
@@ -258,6 +274,53 @@ data class DashSegment(
     val url: String,
     val durationMs: Long,
 )
+
+/** Where a Period lies, counted from the start of the presentation. [endMs] is null while nobody knows. */
+data class DashPeriod(
+    val startMs: Long = 0L,
+    val endMs: Long? = null,
+    /** `availabilityTimeOffset`: how long before it is complete a segment may be asked for. */
+    val availabilityOffsetMs: Long = 0L,
+)
+
+/** An `<S r="-1">` with nothing behind it: segments of one length, one after the other, without a last one. */
+data class DashOpenEntry(
+    val mediaTemplate: String,
+    val timescale: Long,
+    /** Start of the first one, as `$Time$` states it. */
+    val time: Long,
+    val duration: Long,
+    /** `$Number$` of the first one. */
+    val number: Long,
+    /** `presentationTimeOffset`: what `$Time$` says where the Period begins. */
+    val timeOffset: Long,
+    val byTime: Boolean,
+) {
+    fun segment(index: Long): DashSegment {
+        val start = time + index * duration
+        return DashSegment(
+            number = if (byTime) start else number + index,
+            time = start,
+            url = DashManifest.expandTemplate(mediaTemplate, number = number + index, time = start),
+            durationMs = DashTicks.spanMs(start, duration, timescale),
+        )
+    }
+}
+
+/** Between milliseconds and a manifest's own units, without the product of a date and a timescale overflowing. */
+internal object DashTicks {
+    fun ofMs(ms: Long, timescale: Long): Long =
+        Math.floorDiv(ms, 1000L) * timescale + Math.floorMod(ms, 1000L) * timescale / 1000L
+
+    fun toMs(ticks: Long, timescale: Long): Long =
+        Math.floorDiv(ticks, timescale) * 1000L + Math.floorMod(ticks, timescale) * 1000L / timescale
+
+    /** Rounded where it begins and ends and not by its length, so that the sum of many is as long as they are. */
+    fun spanMs(start: Long, duration: Long, timescale: Long): Long = toMs(start + duration, timescale) - toMs(start, timescale)
+
+    /** How many segments of [duration] it takes to cover [ticks]; the last may be shorter. */
+    fun countIn(ticks: Long, duration: Long): Long = -Math.floorDiv(-ticks, duration)
+}
 
 /**
  * How a Representation's segments are addressed. The three shapes a recorder meets.
@@ -272,7 +335,13 @@ sealed interface DashSegments {
      * The manifest enumerates them: a `SegmentTimeline`, or an explicit `SegmentList`. Everything is
      * known at parse time, including each segment's `$Time$`.
      */
-    data class Explicit(val segments: List<DashSegment>) : DashSegments
+    data class Explicit(
+        val segments: List<DashSegment>,
+        /** The last entry repeats for as long as the channel runs: what follows [segments] is up to the clock. */
+        val open: DashOpenEntry? = null,
+        /** Set when [DashSegment.number] is a start time: the units per second it is counted in. */
+        val countedIn: Long? = null,
+    ) : DashSegments
 
     /**
      * A `SegmentTemplate` with `$Number$` and a fixed `@duration`, and no timeline. The manifest
@@ -283,8 +352,12 @@ sealed interface DashSegments {
         /** Still holding `$Number$`/`$Time$`; the other identifiers are already substituted. */
         val mediaTemplate: String,
         val startNumber: Long,
-        val durationMs: Long,
-    ) : DashSegments
+        /** In units of [timescale]. Never as whole milliseconds: counted from 1970, the cut adds up to hours. */
+        val duration: Long,
+        val timescale: Long = 1_000L,
+    ) : DashSegments {
+        val durationMs: Long get() = DashTicks.toMs(duration, timescale)
+    }
 
     /** One self-contained file — `SegmentBase`, or a bare `BaseURL`. Fetched whole, like a download. */
     data class Single(val url: String) : DashSegments
@@ -305,12 +378,28 @@ data class DashRepresentation(
      */
     val initializationUrl: String?,
     val segments: DashSegments,
+    val period: DashPeriod = DashPeriod(),
 ) {
+    /** Whether [DashSegment.number] means the same in both, so that one can go on where the other stopped. */
+    fun countsLike(other: DashRepresentation): Boolean {
+        val mine = segments
+        val theirs = other.segments
+        return when {
+            mine is DashSegments.Explicit && theirs is DashSegments.Explicit -> mine.countedIn == theirs.countedIn
+            mine is DashSegments.Numbered && theirs is DashSegments.Numbered ->
+                mine.startNumber == theirs.startNumber && period.startMs == other.period.startMs &&
+                    mine.duration * theirs.timescale == theirs.duration * mine.timescale
+            else -> false
+        }
+    }
+
     /** How long one segment covers, for working out how often to poll. */
     val segmentDurationMs: Long
         get() = when (segments) {
             is DashSegments.Numbered -> segments.durationMs
-            is DashSegments.Explicit -> segments.segments.firstOrNull()?.durationMs ?: DashManifest.DEFAULT_SEGMENT_MS
+            is DashSegments.Explicit -> segments.segments.firstOrNull()?.durationMs
+                ?: segments.open?.let { DashTicks.toMs(it.duration, it.timescale) }
+                ?: DashManifest.DEFAULT_SEGMENT_MS
             is DashSegments.Single -> DashManifest.DEFAULT_SEGMENT_MS
         }.coerceAtLeast(1L)
 }
@@ -328,6 +417,8 @@ private data class TemplateSpec(
     val duration: Long? = null,
     val startNumber: Long? = null,
     val timeline: List<TimelineEntry>? = null,
+    val timeOffset: Long? = null,
+    val availabilityOffsetMs: Long? = null,
 ) {
     /** DASH inheritance: whatever the child states wins, attribute by attribute. */
     fun mergedWith(child: TemplateSpec) = TemplateSpec(
@@ -337,6 +428,8 @@ private data class TemplateSpec(
         duration = child.duration ?: duration,
         startNumber = child.startNumber ?: startNumber,
         timeline = child.timeline ?: timeline,
+        timeOffset = child.timeOffset ?: timeOffset,
+        availabilityOffsetMs = child.availabilityOffsetMs ?: availabilityOffsetMs,
     )
 
     val isEmpty: Boolean get() = media == null && initialization == null && timeline == null
@@ -364,6 +457,35 @@ private fun Element.attr(name: String): String? = getAttribute(name).takeIf { it
 /** The element's own `<BaseURL>` text, or empty. Only the first is used; alternatives are mirrors. */
 private fun Element.baseUrl(): String = child("BaseURL")?.textContent?.trim().orEmpty()
 
+/**
+ * `availabilityTimeOffset` in ms. `INF` says that everything can be had from the start, which no live
+ * channel can keep: it is read as nothing stated.
+ */
+private fun Element.availabilityOffsetMs(): Long? =
+    attr("availabilityTimeOffset")?.toDoubleOrNull()?.takeIf { it.isFinite() }?.let { (it * 1000).toLong() }
+
+private fun Element.baseUrlOffsetMs(): Long = child("BaseURL")?.availabilityOffsetMs() ?: 0L
+
+/**
+ * Start and end of every Period: stated, or where the one before ends and the next one begins. The length
+ * of the whole ends the last one only when it is finished: a live channel may state one and run on.
+ */
+private fun Element.periodTimes(dynamic: Boolean): List<DashPeriod> {
+    val periods = children("Period")
+    val starts = mutableListOf<Long>()
+    fun durationOf(index: Int) = DashManifest.parseDurationMs(periods[index].attr("duration"))
+    periods.forEachIndexed { index, period ->
+        starts += DashManifest.parseDurationMs(period.attr("start"))
+            ?: if (index == 0) 0L else starts[index - 1] + (durationOf(index - 1) ?: 0L)
+    }
+    return periods.indices.map { index ->
+        val end = durationOf(index)?.let { starts[index] + it }
+            ?: starts.getOrNull(index + 1)
+            ?: if (dynamic) null else DashManifest.parseDurationMs(attr("mediaPresentationDuration"))
+        DashPeriod(starts[index], end?.takeIf { it > starts[index] })
+    }
+}
+
 /** `<ContentProtection>` anywhere beneath this element. */
 private fun Element.hasContentProtection(): Boolean =
     getElementsByTagName("ContentProtection").length > 0
@@ -376,6 +498,8 @@ private fun Element.templateSpec(): TemplateSpec {
         timescale = t.attr("timescale")?.toLongOrNull(),
         duration = t.attr("duration")?.toLongOrNull(),
         startNumber = t.attr("startNumber")?.toLongOrNull(),
+        timeOffset = t.attr("presentationTimeOffset")?.toLongOrNull(),
+        availabilityOffsetMs = t.availabilityOffsetMs(),
         timeline = t.child("SegmentTimeline")?.children("S")?.map { s ->
             TimelineEntry(
                 time = s.attr("t")?.toLongOrNull(),
@@ -387,21 +511,25 @@ private fun Element.templateSpec(): TemplateSpec {
 }
 
 /** An explicit `<SegmentList>`: its media URLs in order, plus its own initialisation. */
-private data class SegmentListSpec(val urls: List<String>, val initialization: String?, val durationMs: Long?)
+private data class SegmentListSpec(
+    val urls: List<String>, val initialization: String?, val duration: Long?, val timescale: Long, val startNumber: Long,
+)
 
 private fun Element.segmentList(): SegmentListSpec? {
     val list = child("SegmentList") ?: return null
-    val timescale = list.attr("timescale")?.toLongOrNull() ?: 1L
-    val duration = list.attr("duration")?.toLongOrNull()
     return SegmentListSpec(
         urls = list.children("SegmentURL").mapNotNull { it.attr("media") },
         initialization = list.child("Initialization")?.attr("sourceURL"),
-        durationMs = duration?.let { it * 1000L / timescale.coerceAtLeast(1L) },
+        duration = list.attr("duration")?.toLongOrNull(),
+        timescale = (list.attr("timescale")?.toLongOrNull() ?: 1L).coerceAtLeast(1L),
+        startNumber = list.attr("startNumber")?.toLongOrNull() ?: 0L,
     )
 }
 
 private fun Element.toRepresentation(
     base: String,
+    period: DashPeriod,
+    clocked: Boolean,
     inheritedTemplate: TemplateSpec,
     inheritedList: SegmentListSpec?,
     setMimeType: String?,
@@ -430,25 +558,28 @@ private fun Element.toRepresentation(
     val segments: DashSegments = when {
         // A timeline enumerates every segment, including its $Time$ — the most precise shape there is.
         template.timeline != null && mediaTemplate != null ->
-            DashSegments.Explicit(template.timeline.expand(mediaTemplate, timescale, template.startNumber ?: 1L))
+            template.timeline.expand(mediaTemplate, timescale, template, period, clocked)
         // A plain $Number$ template: nothing is listed, the clock decides. See [DashSegments.Numbered].
         mediaTemplate != null ->
-            DashSegments.Numbered(
-                mediaTemplate = mediaTemplate,
-                startNumber = template.startNumber ?: 1L,
-                durationMs = template.duration
-                    ?.let { it * 1000L / timescale }
-                    ?.takeIf { it > 0L }
-                    ?: DashManifest.DEFAULT_SEGMENT_MS,
-            )
+            template.duration.let { duration ->
+                val stated = duration != null && duration > 0L
+                DashSegments.Numbered(
+                    mediaTemplate = mediaTemplate,
+                    startNumber = template.startNumber ?: 1L,
+                    duration = if (stated) duration else DashManifest.DEFAULT_SEGMENT_MS,
+                    timescale = if (stated) timescale else 1_000L,
+                )
+            }
         list != null && list.urls.isNotEmpty() ->
             DashSegments.Explicit(
                 list.urls.mapIndexed { index, url ->
                     DashSegment(
-                        number = index.toLong(),
+                        // Counted on from the list's own start: a live one loses entries at its front.
+                        number = list.startNumber + index,
                         time = null,
                         url = DashManifest.joinUrl(base, url),
-                        durationMs = list.durationMs ?: DashManifest.DEFAULT_SEGMENT_MS,
+                        durationMs = list.duration?.let { DashTicks.spanMs(index * it, it, list.timescale) }
+                            ?: DashManifest.DEFAULT_SEGMENT_MS,
                     )
                 },
             )
@@ -464,34 +595,53 @@ private fun Element.toRepresentation(
         codecs = codecs,
         initializationUrl = initialization,
         segments = segments,
+        period = period.copy(availabilityOffsetMs = period.availabilityOffsetMs + (template.availabilityOffsetMs ?: 0L)),
     )
 }
 
-/** `S@t`/`@d`/`@r` expanded into one segment per repeat, each carrying the `$Time$` it starts at. */
-private fun List<TimelineEntry>.expand(mediaTemplate: String, timescale: Long, startNumber: Long): List<DashSegment> {
+/**
+ * `S@t`/`@d`/`@r` expanded into one segment per repeat, each carrying the `$Time$` it starts at.
+ *
+ * A live list loses entries at its front as it grows at its end. Counted from 1 at every read, the same
+ * segment would have another number each time and the newest one never a higher number than before. Its
+ * start time does not move, so that is what identifies it, unless the manifest really numbers the segments.
+ */
+private fun List<TimelineEntry>.expand(
+    mediaTemplate: String, timescale: Long, template: TemplateSpec, period: DashPeriod, clocked: Boolean,
+): DashSegments.Explicit {
     val out = mutableListOf<DashSegment>()
+    val timeOffset = template.timeOffset ?: 0L
     var time = 0L
-    var number = startNumber
-    forEach { entry ->
+    var number = template.startNumber ?: 1L
+    val byTime = template.startNumber == null || "\$Time" in mediaTemplate
+    var open: DashOpenEntry? = null
+    forEachIndexed { index, entry ->
         // `@t` is optional after the first `<S>`: the segment starts where the previous one ended.
         time = entry.time ?: time
-        // `@r` counts *additional* repeats, so `r="2"` is three segments. `r="-1"` means "until the
-        // next entry or the end of the window" — unknowable from the manifest alone, so it is taken
-        // as this one segment and the next poll picks the rest up.
-        val count = if (entry.repeat < 0) 1 else entry.repeat + 1
-        repeat(count) {
-            out += DashSegment(
-                number = number,
-                time = time,
-                url = DashManifest.expandTemplate(mediaTemplate, number = number, time = time),
-                durationMs = entry.duration * 1000L / timescale,
-            )
-            time += entry.duration
-            number++
-        }
+        val run = DashOpenEntry(mediaTemplate, timescale, time, entry.duration, number, timeOffset, byTime)
+        // `@r` counts *additional* repeats, so `r="2"` is three segments. `r="-1"` means "until the next
+        // entry, or until the Period ends".
+        val count = when {
+            entry.repeat >= 0 -> entry.repeat + 1L
+            entry.duration <= 0 -> 1L
+            index < lastIndex -> this[index + 1].time?.let { DashTicks.countIn(it - time, entry.duration) } ?: 1L
+            clocked -> {
+                open = run
+                0L
+            }
+            else -> period.endMs?.let {
+                DashTicks.countIn(DashTicks.ofMs(it - period.startMs, timescale) + timeOffset - time, entry.duration)
+            } ?: 1L
+        }.coerceIn(0L, MAX_REPEATS)
+        repeat(count.toInt()) { out += run.segment(it.toLong()) }
+        time += count * entry.duration
+        number += count
     }
-    return out
+    return DashSegments.Explicit(out, open, countedIn = timescale.takeIf { byTime })
 }
+
+/** A day of one-second segments. A manifest that asks for more has a unit wrong. */
+private const val MAX_REPEATS = 86_400L
 
 /**
  * Which track this is.

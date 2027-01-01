@@ -97,6 +97,16 @@ class WatchReader(private val data: WatchData) {
             }
         }
 
+    /**
+     * Resolve just the competition pick among visible channels, independently of the guide and match cache.
+     * A strict [filter] that would drop it from the search results drops it here too.
+     */
+    suspend fun remembered(match: Match, filter: WatchFilter, rememberedFor: (Match) -> RememberedChannel?): ChannelEntity? {
+        val pick = rememberedFor(match) ?: return null
+        val candidates = data.channelsNamingAll(ftsWords(pick.name))
+        return WatchMatcher.rememberedOptions(candidates, pick).firstOrNull { !filter.strict || filter.accepts(it) }?.channel
+    }
+
     private suspend fun ranked(raw: Raw, remembered: RememberedChannel?): List<WatchOption> {
         val rememberedCandidates = remembered?.let { data.channelsNamingAll(ftsWords(it.name)) }.orEmpty()
         return WatchMatcher.rank(raw.guide, raw.event, raw.likely, rememberedCandidates, remembered)
@@ -184,22 +194,22 @@ class RoomWatchData(
 
     private suspend fun scope(): Scope {
         val sources = activeProfileSources(settings, sourceDao).first()
-        val cust = customize.observe(sources.profileId, MediaType.LIVE).first()
+        val cust = customize.observeVisible(sources.profileId, MediaType.LIVE).first()
         val ids = sources.liveSourceIds
         val isKids = profileDao.getById(sources.profileId)?.isKids == true
         val hiddenCats = if (cust.hiddenCategories.isEmpty() && !isKids || ids.isEmpty()) emptySet()
-        else AdultCategoryClassifier.hiddenCategoryIds(categoryDao.observe(ids, MediaType.LIVE).first(), cust.hiddenCategories, isKids)
+        else AdultCategoryClassifier.hiddenCategoryIds(categoryDao.observe(ids, MediaType.LIVE).first(), cust.hiddenCategories, isKids) - cust.shownLinkedFolderIds
         return Scope(ids, { ch -> CustomizeKeys.channel(ch) !in cust.hiddenItems && (ch.categoryId == null || ch.categoryId !in hiddenCats) }, cust)
     }
 
     override suspend fun fingerprint(): String = withContext(Dispatchers.IO) {
         val sources = activeProfileSources(settings, sourceDao).first()
-        val cust = customize.observe(sources.profileId, MediaType.LIVE).first()
+        val cust = customize.observeVisible(sources.profileId, MediaType.LIVE).first()
         listOf(
             sources.profileId,
             sources.sources.filter { it.syncLive }.joinToString(",") { "${it.id}@${it.lastSyncAt}" },
             epgDao.newestProgrammeId(),
-            cust.epgMatches.hashCode(), cust.hiddenItems.keys.hashCode(), cust.hiddenCategories.hashCode(),
+            cust.epgMatches.hashCode(), cust.hiddenItems.keys.hashCode(), cust.hiddenCategories.hashCode(), cust.shownLinkedFolderIds.hashCode(),
         ).joinToString("|")
     }
 

@@ -31,8 +31,10 @@ class Converters {
     @TypeConverter fun recordingStatusToString(v: RecordingStatus): String = v.name
     @TypeConverter fun stringToRecordingStatus(v: String): RecordingStatus = RecordingStatus.valueOf(v)
 
+    // A row can come from a newer version (going back one): a reason this one does not know is no reason.
     @TypeConverter fun recordingFailureToString(v: RecordingFailure): String = v.name
-    @TypeConverter fun stringToRecordingFailure(v: String): RecordingFailure = RecordingFailure.valueOf(v)
+    @TypeConverter fun stringToRecordingFailure(v: String): RecordingFailure =
+        RecordingFailure.entries.firstOrNull { it.name == v } ?: RecordingFailure.NONE
 
     @TypeConverter fun tvProviderSurfaceToString(v: TvProviderSurface): String = v.name
     @TypeConverter fun stringToTvProviderSurface(v: String): TvProviderSurface = TvProviderSurface.valueOf(v)

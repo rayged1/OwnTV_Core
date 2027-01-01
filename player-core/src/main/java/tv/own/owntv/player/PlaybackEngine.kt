@@ -11,6 +11,9 @@ import kotlinx.coroutines.flow.StateFlow
  */
 interface PlaybackEngine {
     val isPlaying: StateFlow<Boolean>
+    /** Playing, or meant to as soon as it can: true while buffering. What a Play or Pause command asks, as
+     *  [togglePlayPause] pauses then too — asking [isPlaying] made Play during buffering a pause. */
+    val playRequested: Boolean get() = isPlaying.value
     val buffering: StateFlow<Boolean>
     val error: StateFlow<PlaybackFailure?>
     /** The structured underlying failure (plain reason • media spec • raw engine text), shown under the
@@ -187,6 +190,7 @@ interface PlaybackEngine {
 /** Adapts the full mpv player to [PlaybackEngine] (delegation only — keeps [OwnTVPlayer] untouched). */
 class MpvPlaybackEngine(private val p: OwnTVPlayer) : PlaybackEngine {
     override val isPlaying get() = p.isPlaying
+    override val playRequested get() = p.playRequested
     override val buffering get() = p.buffering
     override val error get() = p.error
     override val errorInfo get() = p.errorInfo

@@ -117,7 +117,10 @@ class StalkerEpgLoader(
     private suspend fun bulk(
         creds: StalkerCredentials, mac: String, periodDays: Int, cacheDir: File, sourceId: Long, sink: Sink,
     ): Int {
-        val dest = File(cacheDir, "portal_epg_$sourceId.json")
+        // One per download: two overlapping syncs must not write and delete each other's file.
+        val dest = File(cacheDir, "portal_epg_${sourceId}_${java.util.UUID.randomUUID()}.json")
+        // Left by an app that was closed in the middle of a download.
+        cacheDir.listFiles { f -> f.name.startsWith("portal_epg_") && f.lastModified() < System.currentTimeMillis() - LEFTOVER_MS }?.forEach { it.delete() }
         try {
             var attempt = 1
             while (true) {
@@ -241,6 +244,7 @@ class StalkerEpgLoader(
         const val BATCH = 2_000
 
         /** Attempts per bulk download (1 original + 2 retries) — see [isBrokenConnection]. */
+        const val LEFTOVER_MS = 3_600_000L
         const val DOWNLOAD_ATTEMPTS = 3
         private const val RETRY_DELAY_MS = 750L
 

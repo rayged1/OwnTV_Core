@@ -18,6 +18,22 @@ import tv.own.owntv.core.player.PlayerBudget
  * The low-memory trim ([OwnTVPlayer.onTrimMemory]) still wins over all of this until the next load.
  */
 internal object FilmNetwork {
+    // A timer seeing no picture while the fallback is still loading gives no evidence of a bad decoder.
+    fun terminalFailure(
+        last: PlaybackFailure,
+        mpvError: String?,
+        stillLoading: Boolean = false,
+        exoFirst: Boolean = false,
+    ): PlaybackFailure {
+        if (last == PlaybackFailure.Network) return last
+        val missingPicture = last == PlaybackFailure.AudioNoVideo && stillLoading
+        val failedOpen = exoFirst && (last is PlaybackFailure.StreamUnavailable || last is PlaybackFailure.Raw ||
+            last == PlaybackFailure.MpvOpenDecode || last == PlaybackFailure.FileCorrupt)
+        if ((missingPicture || failedOpen) && mpvError != null &&
+            PlayerErrors.classify(mpvError) == PlayerFailureReason.NETWORK
+        ) return PlaybackFailure.Network
+        return if (exoFirst) PlaybackFailure.BothEnginesExoFirst else PlaybackFailure.BothEnginesMpvFirst(last)
+    }
 
     /** mpv's own wait on a silent server, which Auto keeps. ExoPlayer's is its HTTP client's. */
     const val MPV_AUTO_TIMEOUT_SECS = 60

@@ -45,11 +45,16 @@ internal class FakeMpvCore : MpvCore {
 
     override fun init() {}
     override fun requestShutdown() { holdStop?.countDown() }
-    override fun destroy() { destroyed = true; disposed.countDown() }
+    /** Set to keep `destroy` from ever returning, as a core stuck inside the TV's own decoder. */
+    @Volatile var holdDestroy: java.util.concurrent.CountDownLatch? = null
+    override fun destroy() { holdDestroy?.await(); destroyed = true; disposed.countDown() }
     /** Set to make mpv refuse every surface it is given, as a core that cannot let go of its old one. */
     @Volatile var refuseSurface = false
     @Volatile var surfaceAttaches = 0
+    /** Set to keep mpv inside taking a surface until it is counted down. */
+    @Volatile var holdAttach: java.util.concurrent.CountDownLatch? = null
     override fun attachSurface(surface: Surface): Boolean {
+        holdAttach?.await()
         surfaceAttaches++
         if (refuseSurface) return false
         surfaceDetached = false
@@ -69,9 +74,10 @@ internal class FakeMpvCore : MpvCore {
     fun taggedEnd(id: Long) = onEventThread {
         observers.forEach { it.fileEvent(this, MPVLib.MpvEvent.MPV_EVENT_END_FILE, id, MPVLib.MpvEndFileReason.ERROR, -13) }
     }
-    var rejectLoad = false
+    fun taggedStart(id: Long) = onEventThread {
+        observers.forEach { it.fileEvent(this, MPVLib.MpvEvent.MPV_EVENT_START_FILE, id, 0, 0) }
+    }
     override fun command(cmd: Array<String>): Long {
-        if (rejectLoad && cmd.firstOrNull() == "loadfile") return -4
         if (cmd.firstOrNull() == "stop") { enteredStop.countDown(); holdStop?.await() }
         commands += cmd.toList()
         return if (cmd.firstOrNull() == "loadfile") ++entry else 0L
@@ -83,7 +89,18 @@ internal class FakeMpvCore : MpvCore {
     override fun setPropertyDouble(property: String, value: Double) { props[property] = value }
     override fun getPropertyBoolean(property: String): Boolean? = props[property] as? Boolean
     override fun setPropertyBoolean(property: String, value: Boolean) { props[property] = value }
-    override fun getPropertyString(property: String): String? = props[property]?.toString()
+    /** Set to keep a read of this property inside mpv, answering what it held when asked. */
+    @Volatile var holdRead: String? = null
+    val enteredRead = java.util.concurrent.CountDownLatch(1)
+    val releaseRead = java.util.concurrent.CountDownLatch(1)
+    override fun getPropertyString(property: String): String? {
+        val value = props[property]?.toString()
+        if (property == holdRead) {
+            enteredRead.countDown()
+            releaseRead.await(5, java.util.concurrent.TimeUnit.SECONDS)
+        }
+        return value
+    }
     override fun setPropertyString(property: String, value: String) { props[property] = value }
     override fun observeProperty(property: String, format: Int) {}
     override fun addObserver(o: MPVLib.EventObserver) { observers += o }
@@ -109,10 +126,14 @@ internal class FakeMpvCore : MpvCore {
 
     fun property(name: String, value: Long) = onEventThread { observers.forEach { it.eventProperty(name, value) } }
 
+    fun property(name: String, value: Boolean) = onEventThread { observers.forEach { it.eventProperty(name, value) } }
+
     fun property(name: String, value: String) = onEventThread { observers.forEach { it.eventProperty(name, value) } }
 
+    fun property(name: String, value: Double) = onEventThread { observers.forEach { it.eventProperty(name, value) } }
+
     /** A line of mpv's log, at "warn". */
-    fun log(text: String) = onEventThread { logObservers.forEach { it.logMessage("ffmpeg", 30, text) } }
+    fun log(text: String, level: Int = 30) = onEventThread { logObservers.forEach { it.logMessage("ffmpeg", level, text) } }
 }
 
 /**
@@ -141,11 +162,6 @@ internal class MpvHarness(attachInitially: Boolean = true) {
         // What the player learns about a panel lasts the session, which in a JVM is every test after it:
         // a software rescue in one test would start the next test's catch-up in software.
         LiveStreamQuirks.clearForTest()
-        // The diagnostics tail runs `logcat`, which a JVM has not got. Its restarts sleep through
-        // SystemClock, and Robolectric's sleep moves the clock every watchdog reads — so let it give up
-        // before the player starts.
-        diagnostics.start()
-        Thread.getAllStackTraces().keys.filter { it.name == "owntv-logcat" }.forEach { it.join(30_000) }
 
         val localeStore = LocaleStore.from(app)
         settings = SettingsRepository(app, localeStore)
@@ -204,10 +220,21 @@ internal class MpvHarness(attachInitially: Boolean = true) {
     fun playLive(url: String) { player.play(url, isLive = true); settle() }
     fun playFilm(url: String) { player.play(url, isLive = false); settle() }
 
+    /** mpv opened a file or channel that has sound and no picture. */
+    fun openedSoundOnly(positionSecs: Long = 1, durationSecs: Long = 0) {
+        core.props["track-list/count"] = 1
+        core.props["track-list/0/type"] = "audio"; core.props["track-list/0/id"] = 1
+        core.props["track-list/0/codec"] = "aac"; core.props["track-list/0/selected"] = true
+        core.fileLoaded()
+        if (durationSecs > 0) core.property("duration", durationSecs)
+        core.property("time-pos", positionSecs)
+        settle()
+    }
+
     /** mpv opened the file and is showing its first picture at [positionSecs]. */
-    fun opened(positionSecs: Long = 1, durationSecs: Long = 0) {
-        // One video and one audio track, as a normal channel lists them.
-        core.props["track-list/count"] = 2
+    fun opened(positionSecs: Long = 1, durationSecs: Long = 0, subtitles: Int = 0) {
+        // One video and one audio track, as a normal channel lists them; subtitles are the test's own.
+        core.props["track-list/count"] = 2 + subtitles
         core.props["track-list/0/type"] = "video"; core.props["track-list/0/id"] = 1
         core.props["track-list/1/type"] = "audio"; core.props["track-list/1/id"] = 1
         core.props["track-list/1/codec"] = "aac"; core.props["track-list/1/selected"] = true

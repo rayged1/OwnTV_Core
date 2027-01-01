@@ -1,5 +1,7 @@
 package tv.own.owntv.core.timeshift
 
+import tv.own.owntv.core.recording.DashPosition
+import tv.own.owntv.core.recording.HlsPosition
 import java.io.BufferedOutputStream
 import java.io.File
 import java.io.FileInputStream
@@ -44,6 +46,8 @@ class TimeshiftSession(
         /** How much of [bytes] the session's running total has already accounted for. */
         @Volatile var countedBytes: Long = 0
         @Volatile var durationMs: Long = 0
+        /** When its newest bytes came. */
+        @Volatile var lastBytesAtMs: Long = arrivedAtMs
         @Volatile var complete: Boolean = false
 
         /**
@@ -63,6 +67,18 @@ class TimeshiftSession(
     private var out: OutputStream? = null
     private var pendingGap = false
     @Volatile private var closed = false
+    private var lastGrowthMs: Long? = null
+    @Volatile internal var downloading = false
+    @Volatile internal var reconnecting = false
+
+    /** Milliseconds without media during a stall, zero while healthy, null without a running copy.
+     * The live edge of an open piece keeps moving even when the provider stops sending bytes. */
+    fun stalledForMs(): Long? = synchronized(lock) {
+        if (closed || !downloading) return@synchronized null
+        val age = lastGrowthMs?.let { (clock() - it).coerceAtLeast(0) } ?: return@synchronized null
+        // A playlist can be silent for several target durations before its first retry.
+        if (reconnecting || age >= 12_000L) age.coerceAtLeast(1L) else 0L
+    }
 
     @Volatile var container: Container = Container.TS
         private set
@@ -81,6 +97,22 @@ class TimeshiftSession(
      * stream has no such clock. A reconnect skips what it already has up to here — see [TsCutter].
      */
     @Volatile var savedPcrMs: Long? = null
+
+    /**
+     * Whether the connection that wrote the saved copy flagged random-access keyframes. A stream that
+     * never sets the flag cannot wait for one on resume; a stream known to set it keeps waiting.
+     */
+    @Volatile var savedStreamFlaggedRandomAccess: Boolean = true
+
+    /**
+     * How far the channel's HLS playlist has been saved. Kept when the pieces are dropped (a new init
+     * segment): it says what the provider was already asked for, not what is still on disk.
+     */
+    internal val hls = HlsPosition()
+
+    /** The same for a DASH channel. */
+    internal val dash = DashPosition()
+
     private var initFile: File? = null
     private var initBytes: ByteArray? = null
 
@@ -133,6 +165,9 @@ class TimeshiftSession(
     /** Delete every saved piece but stay open: readers wait for the next piece, as at a new buffer's start. */
     fun discardSaved() = synchronized(lock) {
         dropAllLocked()
+        // With nothing kept there is nothing to repeat: the channel starts as if tuned afresh.
+        hls.main.restart()
+        dash.tracks.forEach { it.restart() }
         lock.notifyAll()
     }
 
@@ -156,6 +191,9 @@ class TimeshiftSession(
         lock.notifyAll()
     }
 
+    /** A piece is being written; false after a drop or a park closed it. */
+    val hasOpenPiece: Boolean get() = synchronized(lock) { out != null }
+
     fun write(bytes: ByteArray, offset: Int, length: Int) {
         val stream = synchronized(lock) { out } ?: return
         stream.write(bytes, offset, length)
@@ -166,7 +204,16 @@ class TimeshiftSession(
         synchronized(lock) {
             val stream = out ?: return
             stream.flush()
-            pieces.lastOrNull()?.let { it.bytes = it.file.length(); countBytesLocked(it) }
+            pieces.lastOrNull()?.let {
+                val size = it.file.length()
+                it.lastBytesAtMs = clock()
+                if (size > it.bytes) {
+                    lastGrowthMs = it.lastBytesAtMs
+                    reconnecting = false
+                }
+                it.bytes = size
+                countBytesLocked(it)
+            }
             lock.notifyAll()
         }
     }
@@ -200,8 +247,9 @@ class TimeshiftSession(
         pieces.lastOrNull()?.let { piece ->
             piece.bytes = piece.file.length()
             countBytesLocked(piece)
-            // Closed without a measured length (a broken connection): the wall clock is all there is.
-            piece.durationMs = durationMs ?: (clock() - piece.arrivedAtMs).coerceAtLeast(0)
+            // Closed without a measured length (a broken connection): the wall clock is all there is, up to
+            // the last bytes. The silence before the connection was given up belongs to the hole behind it.
+            piece.durationMs = durationMs ?: (piece.lastBytesAtMs - piece.arrivedAtMs).coerceAtLeast(0)
             piece.complete = true
         }
     }
@@ -350,8 +398,13 @@ class TimeshiftSession(
      * [startIndexLocked]). Walking forward here would name a piece that does not exist yet, and the
      * stream would wait for it.
      */
-    fun pieceAt(wallMs: Long): Long? = synchronized(lock) {
-        pieces.lastOrNull { it.wallStartMs <= wallMs }?.index ?: pieces.firstOrNull()?.index
+    fun pieceAt(wallMs: Long, watchingWallMs: Long? = null): Long? = synchronized(lock) {
+        val at = pieces.indexOfLast { it.wallStartMs <= wallMs }
+        val piece = pieces.getOrNull(at) ?: return pieces.firstOrNull()?.index
+        val next = pieces.getOrNull(at + 1)?.takeIf { it.gapBefore } ?: return piece.index
+        if (wallMs < piece.wallStartMs + durationOfLocked(piece)) return piece.index
+        val stuck = watchingWallMs != null && wallMs < watchingWallMs && watchingWallMs - next.wallStartMs < MIN_STEP_MS
+        if (stuck) piece.index else next.index
     }
 
     /**
@@ -606,6 +659,7 @@ class TimeshiftSession(
 
     private fun dropAllLocked() {
         savedPcrMs = null
+        savedStreamFlaggedRandomAccess = true
         runCatching { out?.close() }
         out = null
         pieces.forEach { it.file.delete() }
@@ -615,5 +669,7 @@ class TimeshiftSession(
     private companion object {
         const val WRITE_BUFFER = 64 * 1024
         const val WAIT_SLICE_MS = 250L
+        /** A step back that would move the picture by less than this does nothing the viewer can see. */
+        const val MIN_STEP_MS = 3_000L
     }
 }

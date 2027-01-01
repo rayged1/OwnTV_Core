@@ -116,6 +116,7 @@ class SearchReader(
                     if (fts != null) channelDao.searchListDetailedFts(fts, sources.liveSourceIds, limit)
                     else channelDao.searchListDetailed(nameKeyOf(query), sources.liveSourceIds, limit)
                     )
+                    .sameNamesInPlaylistOrder(sources.liveSourceIds, { it.channel.nameKey }) { it.channel.sourceId }
                     .filter {
                         CustomizeKeys.channel(it.channel) !in custLive.hiddenItems &&
                             (it.channel.categoryId == null || it.channel.categoryId !in hiddenLiveCats)
@@ -129,6 +130,7 @@ class SearchReader(
                     if (fts != null) movieDao.searchListFts(fts, sources.movieSourceIds, limit)
                     else movieDao.searchList(nameKeyOf(query), sources.movieSourceIds, limit)
                     )
+                    .sameNamesInPlaylistOrder(sources.movieSourceIds, { it.nameKey }) { it.sourceId }
                     .filter {
                         CustomizeKeys.movie(it) !in custMovie.hiddenItems &&
                             (it.categoryId == null || it.categoryId !in hiddenMovieCats)
@@ -139,6 +141,7 @@ class SearchReader(
                     if (fts != null) seriesDao.searchListFts(fts, sources.seriesSourceIds, limit)
                     else seriesDao.searchList(nameKeyOf(query), sources.seriesSourceIds, limit)
                     )
+                    .sameNamesInPlaylistOrder(sources.seriesSourceIds, { it.nameKey }) { it.sourceId }
                     .filter {
                         CustomizeKeys.series(it) !in custSeries.hiddenItems &&
                             (it.categoryId == null || it.categoryId !in hiddenSeriesCats)
@@ -250,11 +253,13 @@ class SearchReader(
         isKidsProfile: Boolean,
     ): Set<Long> {
         if (cust.hiddenCategories.isEmpty() && !isKidsProfile) return emptySet()
+        // A folder the user hid but follows in a category of their own is still theirs to find. A locked
+        // folder, or an adult one on a Kids profile, never counts as followed.
         return AdultCategoryClassifier.hiddenCategoryIds(
             categoryDao.observe(sourceIds, type).first(),
             cust.hiddenCategories,
             isKidsProfile,
-        )
+        ) - cust.shownLinkedFolderIds
     }
 
     companion object {

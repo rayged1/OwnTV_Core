@@ -191,10 +191,15 @@ internal class SmbFolder(private val disk: DiskShare, private val address: SmbAd
         if (disk.fileExists(path)) disk.rm(path)
     }
 
+    /**
+     * The unfinished file of a recording. Shared with everyone: when the network drops, the server keeps the
+     * file open for the lost connection for minutes, and an exclusive one could then neither be written on
+     * nor get its final name.
+     */
     fun recording(target: ServerDownloadTarget, existing: Boolean) = disk.openFile(
         address.path(target.folders + target.partialName),
         setOf(AccessMask.GENERIC_READ, AccessMask.GENERIC_WRITE, AccessMask.DELETE),
-        null, emptySet(),
+        null, SMB2ShareAccess.ALL,
         if (existing) SMB2CreateDisposition.FILE_OPEN else SMB2CreateDisposition.FILE_OPEN_IF,
         setOf(SMB2CreateOptions.FILE_NON_DIRECTORY_FILE, SMB2CreateOptions.FILE_OPEN_REPARSE_POINT),
     )

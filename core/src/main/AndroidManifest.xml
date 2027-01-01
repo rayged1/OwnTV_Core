@@ -94,6 +94,17 @@
             android:noHistory="true"
             android:theme="@android:style/Theme.NoDisplay" />
 
+        <!-- "Go back" and "Try again" for an app that goes down at every start (StartGuard), in a process of
+             its own. Both apps' Application.onCreate return early in it. -->
+        <activity
+            android:name="tv.own.owntv.core.goback.RescueActivity"
+            android:process=":rescue"
+            android:taskAffinity=":rescue"
+            android:exported="false"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|uiMode"
+            android:excludeFromRecents="true"
+            android:theme="@android:style/Theme.Material.NoActionBar" />
+
         <!-- Google TV Home runs outside OwnTV, so it needs a public read-only URI for the
              generated logo files. LiveLogoArtProvider accepts only hash-named PNGs below its
              dedicated cache directory; it cannot expose any other app-private file. Disabled until

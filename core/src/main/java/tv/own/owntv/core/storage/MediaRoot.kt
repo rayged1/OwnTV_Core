@@ -36,6 +36,21 @@ sealed interface MediaRoot {
     /** Free and total bytes of whatever backs this root, for the Downloads storage bar. */
     fun space(): Space
 
+    /**
+     * Whether a file can really be made and written here, found out by doing it. A folder's own answer
+     * is not enough: a drive mounted read-only, or one Android keeps to itself, can still claim to be
+     * writable.
+     */
+    fun acceptsFiles(): Boolean = runCatching {
+        val probe = child("", "owntv-${java.util.UUID.randomUUID()}.tmp") ?: return false
+        try {
+            probe.openOutput(append = false).use { it.write(0) }
+            true
+        } finally {
+            probe.delete()
+        }
+    }.getOrDefault(false)
+
     /** Create `TV/`, `Movies/` and `Series/` if they are not already there. Best-effort and silent. */
     fun ensureFolders()
 
@@ -118,6 +133,10 @@ sealed interface MediaRoot {
     }
 
     companion object {
+        /** Exactly the folder [stored] names, there or not — no falling back, unlike [of]. */
+        internal fun at(context: Context, stored: String): MediaRoot =
+            if (MediaTarget.isDocument(stored)) Tree(context, stored.toUri()) else Path(File(stored))
+
         /**
          * The download root as configured, or the app's own folder when the setting is unset or
          * names somewhere that is not there right now — a USB stick or card that has been removed,

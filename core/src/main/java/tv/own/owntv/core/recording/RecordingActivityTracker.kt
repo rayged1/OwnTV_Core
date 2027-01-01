@@ -21,7 +21,8 @@ data class RecordingProgress(
  *
  * A **map**, not a single nullable: unlike downloads, recordings run concurrently up to the
  * playlist's connection budget, so there can be several at once and the pill shows a line for
- * each. Purely observational — nothing reads this to decide anything.
+ * each. A line goes when the recording has let go of its connection, which can be before its file is
+ * finished: whoever asks whether a recording holds a connection is answered by this too.
  */
 class RecordingActivityTracker {
 

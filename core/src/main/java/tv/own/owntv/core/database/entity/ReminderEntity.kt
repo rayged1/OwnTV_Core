@@ -20,7 +20,6 @@ import androidx.room.PrimaryKey
         ForeignKey(entity = ProfileEntity::class, parentColumns = ["id"], childColumns = ["profileId"], onDelete = ForeignKey.CASCADE),
     ],
     indices = [
-        Index("profileId"),
         Index("startMs"),
         // One reminder per programme per channel per profile: pressing Remind me twice updates it.
         Index(value = ["profileId", "channelId", "startMs"], unique = true),

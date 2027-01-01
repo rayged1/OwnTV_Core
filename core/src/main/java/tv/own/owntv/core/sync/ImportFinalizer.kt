@@ -30,6 +30,7 @@ class ImportFinalizer(
     private val bulkInsertHelper: BulkInsertHelper,
     private val metadataDao: tv.own.owntv.core.database.dao.MetadataDao,
     private val epgSourceStore: tv.own.owntv.core.epg.EpgSourceStore,
+    private val subtitles: tv.own.owntv.core.subtitles.SubtitleRepository,
 ) {
     suspend fun finalize(source: SourceEntity, deferIndexes: Boolean = false): SyncCounts {
         val counts = contentCounts(source.id)
@@ -43,6 +44,9 @@ class ImportFinalizer(
             val matches = metadataDao.evictMatchesOlderThan(cutoff)
             if (cache > 0 || matches > 0) Log.i(TAG, "Metadata eviction: cache=$cache matches=$matches")
         }
+        runCatching { subtitles.deleteUnused() }
+            .onSuccess { if (it > 0) Log.i(TAG, "Unused subtitles deleted: $it") }
+            .onFailure { Log.w(TAG, "Unused subtitles not cleaned up", it) }
         if (!deferIndexes) {
             // A sync does REPLACE on 100k+ rows, which invalidates SQLite's planner statistics
             // (sqlite_stat1). With stale stats the query planner IGNORES the single-column and

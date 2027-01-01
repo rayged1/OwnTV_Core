@@ -12,7 +12,7 @@
 
 <p align="center">
   <img alt="Platform" src="https://img.shields.io/badge/platform-Android%20library-3DDC84?logo=android&logoColor=white">
-  <img alt="Kotlin" src="https://img.shields.io/badge/Kotlin-2.4.20-7F52FF?logo=kotlin&logoColor=white">
+  <img alt="Kotlin" src="https://img.shields.io/badge/Kotlin-2.5.0-7F52FF?logo=kotlin&logoColor=white">
   <img alt="minSdk" src="https://img.shields.io/badge/minSdk-26-3DDC84">
   <img alt="Player" src="https://img.shields.io/badge/engines-libmpv%20%2B%20ExoPlayer-FB8C00">
   <img alt="License" src="https://img.shields.io/badge/license-GPLv3-blue">
@@ -93,6 +93,7 @@ have numbers that can disagree.
 - Zero-copy **4K HDR** direct rendering, frame-rate matching, throughput tracking, resolution and
   codec reporting, volume boost, subtitle shift and language selection
 - Live timeline geometry for catch-up/rewind, hero and preview engines for browse screens
+- How far a live channel is behind live (where an engine can measure it), and the jump back
 - **Skip intro, recap, end credits and preview** — times from [TheIntroDB](https://theintrodb.org/),
   asked from the device with the user's optional key, kept in memory only; the end credits drive the
   next-episode card
@@ -112,6 +113,8 @@ have numbers that can disagree.
   themselves without ever asking the user for a passphrase
 - Profiles, downloads, settings storage, TMDB metadata and trending, weather, update checks
 - Local video and audio browsing, folder queues, and matching subtitle files
+- The user's playlist order in every list across playlists, and custom categories that follow whole
+  provider folders
 
 ### 🌍 Strings & translations (`:core`)
 - Six Android resource components, **26 packaged locales**, and the toolkit that guards them:
@@ -119,8 +122,8 @@ have numbers that can disagree.
 
 ## 🧱 Tech stack
 
-Kotlin 2.4.20 · AGP 9.4.0 · Room 2.8.5 · SQLite 3.50 (bundled) · Media3 1.11.1 · libmpv ·
-Koin 4.2.2 · OkHttp 5 · Coroutines 1.11.0 · WorkManager · DataStore · Paging 3 · KSP 2.3.11 ·
+Kotlin 2.5.0 · AGP 9.5.3 · Room 2.8.5 · SQLite 3.50 (bundled) · Media3 1.11.2 · libmpv ·
+Koin 4.2.2 · OkHttp 5 · Coroutines 1.11.0 · WorkManager · DataStore · Paging 3 · KSP 2.3.16 ·
 minSdk 26
 
 ## 🔗 Who depends on this
@@ -271,7 +274,7 @@ Contributions, bug reports and ideas are welcome. Two things to know before open
 
 <img src="extras/partner-logos/Weblate_logo.svg" alt="Weblate" width="200">
 
-Core holds every string in the suite, and it speaks 28 languages because people translate it on
+Core holds every string in the suite, and it speaks 29 languages because people translate it on
 [**Weblate**](https://weblate.org/), which hosts the project free of charge for libre software.
 Thank you to Weblate and to every translator who has given OwnTV their language.
 

@@ -118,6 +118,7 @@
     <string name="sync_error_portal">Det gick inte att nå portalen. Kontrollera portalens URL – den slutar vanligtvis med /c/.</string>
     <string name="sync_error_session">Sessionen med portalen har gått ut. Försök igen.</string>
     <string name="sync_error_auth">Servern nekade din inloggning. Kontrollera ditt användarnamn och lösenord.</string>
+    <string name="sync_error_address_incomplete">Inloggningen saknas i den här adressen (***) eftersom säkerhetskopian inte hade något lösenord. Redigera den och ange hela adressen.</string>
     <string name="sync_error_not_found">Hittades inte på servern. Kontrollera URL:en.</string>
     <string name="sync_error_server">Ett fel uppstod på servern. Försök igen senare.</string>
     <string name="sync_error_secure">Den säkra anslutningen misslyckades – serverns certifikat kan vara ogiltigt.</string>

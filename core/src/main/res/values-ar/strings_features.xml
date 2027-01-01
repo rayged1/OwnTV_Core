@@ -128,6 +128,12 @@
     <string name="home_row_on_now">يُعرض الآن</string>
     <string name="home_row_hero_description">صف المعاينة الكبير في الأعلى</string>
     <string name="home_row_continue_movies_description">أفلام ذات موضع تشغيل محفوظ</string>
+    <string name="home_row_popular">الأكثر رواجًا</string>
+    <string name="home_row_popular_description">العناوين الأكثر مشاهدة حسب TMDB من قوائم التشغيل لديك</string>
+    <string name="home_row_top_rated">الأعلى تقييمًا</string>
+    <string name="home_row_top_rated_description">الأفلام والمسلسلات الحاصلة على أعلى التقييمات على TMDB من قوائم التشغيل لديك</string>
+    <string name="home_row_new">جديد السينما والتلفزيون</string>
+    <string name="home_row_new_description">الأفلام المعروضة حاليًا في دور السينما والمسلسلات ذات الحلقات الجديدة من قوائم التشغيل لديك</string>
     <string name="home_row_continue_series_description">حلقات لاستئنافها أو تشغيل التالية</string>
     <string name="home_row_recent_description">قنوات البث المباشر التي انتقلت إليها مؤخرًا</string>
     <string name="home_row_favorite_description">قنوات البث المباشر المضافة إلى المفضّلة</string>
@@ -156,6 +162,20 @@
     <string name="update_damaged_download">لم يكتمل تنزيل التحديث. تحقّق من اتصالك ثم أعد المحاولة.</string>
     <string name="update_install_rejected">رفض مثبّت النظام التحديث: <xliff:g id="reason">%1$s</xliff:g></string>
     <string name="update_ready">OwnTV v<xliff:g id="available">%1$s</xliff:g> جاهز (لديك v<xliff:g id="current">%2$s</xliff:g>).</string>
+    <string name="goback_title">العودة إلى الإصدار السابق</string>
+    <string name="goback_button">العودة</string>
+    <string name="goback_looking">جارٍ البحث عن الإصدار السابق…</string>
+    <string name="goback_not_offered">لا يوجد لهذا الإصدار إصدار أقدم يمكن العودة إليه.</string>
+    <string name="goback_no_room">العودة غير ممكنة. غيّر التحديث قاعدة البيانات، ولم تكن هناك مساحة تخزين كافية للاحتفاظ بنسخة من القديمة.</string>
+    <string name="goback_body">يعود OwnTV إلى الإصدار <xliff:g id="version">%1$s</xliff:g>. تبقى قوائم التشغيل والمفضّلة والسجل والإعدادات، بما فيها ما غيّرته منذ التحديث. عند اكتمال التنزيل، يطلب منك النظام تثبيت ذلك الإصدار.</string>
+    <string name="goback_downloading">جارٍ تنزيل الإصدار السابق… <xliff:g id="percent">%1$d</xliff:g>%%</string>
+    <string name="goback_saving">جارٍ حفظ بياناتك…</string>
+    <string name="goback_not_saved">تعذّر حفظ بياناتك، لذا لم يعد OwnTV إلى الإصدار السابق. لم يتغير أي شيء.</string>
+    <string name="goback_failed">تعذّر تنزيل الإصدار السابق أو تثبيته. تحقق من اتصالك ومن مساحة التخزين الفارغة، ثم أعد المحاولة.</string>
+    <string name="goback_rescue_title">OwnTV لا يبدأ التشغيل</string>
+    <string name="goback_rescue_body">أُغلق OwnTV ثلاث مرات متتالية أثناء بدء التشغيل. يمكنك العودة إلى الإصدار السابق أو إعادة المحاولة.</string>
+    <string name="goback_rescue_not_saved">تعذّر حفظ بياناتك. إذا عدت على أي حال، فستكون قوائم التشغيل والمفضّلة والسجل والإعدادات كما كانت قبل التحديث. سيُفقد ما غيّرته منذ ذلك الحين.</string>
+    <string name="goback_anyway">العودة على أي حال</string>
     <string name="recovery_title">تعذّر على OwnTV فتح قاعدة بياناته</string>
     <string name="recovery_data_safe_full">لم تُحذف ملفاتك الشخصية أو قوائم التشغيل أو المفضّلة أو سجل المشاهدة — فهذا إخفاق في ترقية قاعدة البيانات، وما تزال البيانات على هذا الجهاز.\n\nيرجى الإبلاغ عن ذلك حتى يمكن إصلاحه، وإرفاق الرسالة أدناه.</string>
     <string name="recovery_retry">إعادة المحاولة</string>
@@ -282,6 +302,7 @@
     </plurals>
     <string name="recording_failed_encrypted">هذه القناة مشفّرة ولا يمكن تسجيلها</string>
     <string name="recording_failed_drm">هذه القناة محمية بنظام DRM، لذا يمكن مشاهدتها لكن لا يمكن تسجيلها. الحماية من مزوّد الخدمة لديك، وليست من OwnTV.</string>
+    <string name="recording_failed_separate_sound">ترسل هذه القناة الصوت بشكل منفصل، بصيغة لا يمكن تسجيلها</string>
     <string name="recording_failed_metered">لم يُسجَّل عبر بيانات الهاتف</string>
     <string name="recording_card_empty_title">لا توجد تسجيلات بعد</string>
     <string name="recording_card_body">اختر برنامجًا في دليل التلفزيون ثم اختر تسجيل، أو اضغط مطولًا على قناة وجدول وقتًا. يصل التسجيل إلى هنا حتى أثناء مشاهدتك لشيء آخر.</string>
@@ -629,6 +650,7 @@
     <string name="sports_auto_rebuild_app_start">عند كل تشغيل للتطبيق</string>
     <string name="sports_calendar_refresh">تحديث التقويم</string>
     <string name="sports_calendar_refresh_description">عدد مرات جلب الأشهر المحفوظة من جديد</string>
+    <string name="sports_watch_on">شاهد على <xliff:g id="channel">%1$s</xliff:g></string>
     <plurals name="sports_calendar_refresh_days">
         <item quantity="zero">كل <xliff:g id="count">%1$d</xliff:g> يوم</item>
         <item quantity="one">كل <xliff:g id="count">%1$d</xliff:g> يوم</item>
@@ -646,7 +668,24 @@
     <string name="sports_rebuild_failed">تعذّر تحديث بيانات الرياضة</string>
     <string name="sports_refresh_data_now">تحديث بيانات الرياضة الآن</string>
     <string name="sports_last_updated">آخر تحديث <xliff:g id="time">%1$s</xliff:g></string>
-    <string name="sports_find_channels_from">يمكن البحث عن القنوات ابتداءً من <xliff:g id="time">%1$s</xliff:g>، قبل بداية المباراة بـ 30 دقيقة.</string>
+    <string name="sports_find_channels_from">يمكن البحث عن القنوات ابتداءً من <xliff:g id="time">%1$s</xliff:g>.</string>
+    <string name="sports_find_channels_time">البحث عن القنوات قبل بداية المباراة</string>
+    <string name="sports_find_channels_time_description">متى يمكنك البدء بالبحث عن قنوات تعرض المباراة. قبل المباراة بوقت طويل قد لا تكون مدرجة في الدليل بعد.</string>
+    <plurals name="sports_find_channels_hours">
+        <item quantity="zero"><xliff:g id="count">%1$d</xliff:g> ساعة</item>
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> ساعة</item>
+        <item quantity="two"><xliff:g id="count">%1$d</xliff:g> ساعة</item>
+        <item quantity="few"><xliff:g id="count">%1$d</xliff:g> ساعات</item>
+        <item quantity="many"><xliff:g id="count">%1$d</xliff:g> ساعة</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> ساعة</item>
+    </plurals>
+    <string name="sports_add_league">إضافة دوري</string>
+    <string name="sports_add_league_description">ابحث في ESPN عن دوري غير موجود في القائمة</string>
+    <string name="sports_add_league_search">اسم الدوري، مثل EPL</string>
+    <string name="sports_add_league_none">لا يوجد في ESPN دوري بهذا الاسم.</string>
+    <string name="sports_add_league_empty">لا توجد في ESPN مباريات حالية أو جدول ترتيب لـ <xliff:g id="league">%1$s</xliff:g>، لذلك لم تتم إضافته.</string>
+    <string name="sports_add_league_failed">تعذّر الوصول إلى ESPN. حاول مرة أخرى بعد قليل.</string>
+    <string name="sports_added_leagues">الدوريات المضافة</string>
     <string name="sports_find_channels_ended">انتهت هذه المباراة، لذا لا توجد قنوات للبحث عنها.</string>
     <string name="sports_tab_broadcasts">البث</string>
     <string name="sports_broadcasts_guide">في دليلك</string>

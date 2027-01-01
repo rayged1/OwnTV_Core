@@ -107,6 +107,57 @@ class EpgMatcherTest {
     }
 
     @Test
+    fun score_aDifferentWordOnEachSideStaysBelowAutoApply() {
+        // Sister channels: almost the same letters, another schedule.
+        listOf(
+            "Fox Sports West" to "Fox Sports East",
+            "ABP Sanjha" to "ABP Majha",
+            "MDR Fernsehen" to "NDR Fernsehen",
+            "Cinemax" to "Cinema",
+            "НТВ Право" to "НТВ Права",
+        ).forEach { (channel, guide) ->
+            val score = EpgMatcher.scoreNormalized(
+                EpgMatcher.normalizeForEpg(channel), EpgMatcher.normalizeForEpg(guide),
+            )
+            assertTrue("$channel / $guide: $score", score < EpgMatcher.AUTO_THRESHOLD)
+            assertTrue("$channel / $guide is still offered: $score", score >= EpgMatcher.REVIEW_THRESHOLD)
+        }
+    }
+
+    @Test
+    fun score_sameWordsWrittenAnotherWayStillAutoApply() {
+        listOf(
+            "La Sexta" to "laSexta HD",
+            "BabyTV" to "Baby TV",
+            "Dunya TV" to "DunyaTV.az", // "az" is a word of its own, "dunyatv" is not
+            "BBC One" to "bbc1",
+            "MTV 02" to "mtv2",
+            "MTV ٢ Hits" to "MTV2 Hits",
+            "Pluto TV Anime Acao" to "Pluto TV Anime Ação",
+            "RTL Ketto" to "RTL KETTŐ (HD)",
+            "Kenan & Kel" to "Kenan and Kel",
+            "Jewish Life Television" to "Jewish Life TV",
+            "MTV Ridiculousness Latam" to "MTV Ridiculousness",
+        ).forEach { (channel, guide) ->
+            val score = EpgMatcher.scoreNormalized(
+                EpgMatcher.normalizeForEpg(channel), EpgMatcher.normalizeForEpg(guide),
+            )
+            assertTrue("$channel / $guide: $score", score >= EpgMatcher.AUTO_THRESHOLD)
+        }
+    }
+
+    @Test
+    fun bestMatch_prefersTheSameWordsOverASisterChannel() {
+        val candidates = listOf(
+            EpgMatcher.Candidate("FoxSportsEast.us", "Fox Sports East"),
+            EpgMatcher.Candidate("FoxSportsWest.us", "FoxSports West HD"),
+        )
+        val result = EpgMatcher.bestEpgMatch("US| Fox Sports West", candidates)
+        assertEquals("FoxSportsWest.us", result?.epgChannelId)
+        assertTrue((result?.score ?: 0.0) >= EpgMatcher.AUTO_THRESHOLD)
+    }
+
+    @Test
     fun bulk_matchesTheSameWayAsTheSequentialScan() = runBlocking {
         // Above PARALLEL_MIN_ITEMS the bulk scan splits across cores; splitting must change wall
         // clock only. Same winners, same order, one entry per input including the misses.

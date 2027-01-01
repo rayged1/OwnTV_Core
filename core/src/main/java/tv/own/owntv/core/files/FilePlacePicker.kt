@@ -85,6 +85,8 @@ class FilePlacePicker(
     /** The ticked folders of the list shown, by [Folder.id]; cleared on every move, so ticks never cross folders. */
     val selected: StateFlow<Set<String>> = _selected.asStateFlow()
     private var work: Job? = null
+    /** The parent of the folder shown could not be read, so the next Back leaves the folders. */
+    private var parentFailed = false
 
     val places: Flow<FilePlaces> = settings.activeFilePlaces
 
@@ -123,7 +125,7 @@ class FilePlacePicker(
     fun back() {
         when (val step = _step.value) {
             is Step.Browse -> when {
-                step.trail.isNotEmpty() -> browse(step.copy(trail = step.trail.dropLast(1)))
+                step.trail.isNotEmpty() && !parentFailed -> browse(step.copy(trail = step.trail.dropLast(1)))
                 step.kind == FilePlaceKind.DEVICE -> go(Step.Kinds)
                 else -> go(Step.Servers(step.kind))
             }
@@ -216,19 +218,25 @@ class FilePlacePicker(
                         webdav.folders(server, target.trail.map { it.id }).map { Folder(it, it) }
                     }
                 }
+                parentFailed = false
                 _step.value = target.copy(folders = folders)
             } catch (e: CancellationException) {
                 throw e
             } catch (_: IOException) {
-                _error.value = R.string.files_folder_unavailable
-                if (_step.value !is Step.Browse) _step.value = target
+                unavailable(target)
             } catch (_: SecurityException) {
-                _error.value = R.string.files_folder_unavailable
-                if (_step.value !is Step.Browse) _step.value = target
+                unavailable(target)
             } finally {
                 _busy.value = false
             }
         }
+    }
+
+    private fun unavailable(target: Step.Browse) {
+        _error.value = R.string.files_folder_unavailable
+        val shown = _step.value
+        if (shown !is Step.Browse) _step.value = target
+        else if (target.trail.size < shown.trail.size) parentFailed = true
     }
 
     private suspend fun settingsSource(id: String): SourceEntity? {
@@ -258,6 +266,7 @@ class FilePlacePicker(
 
     private fun go(step: Step?) {
         work?.cancel()
+        parentFailed = false
         _busy.value = false
         _error.value = null
         _selected.value = emptySet()

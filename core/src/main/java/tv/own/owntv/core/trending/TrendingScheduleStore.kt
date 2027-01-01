@@ -10,6 +10,7 @@ import kotlin.random.Random
 import kotlinx.coroutines.flow.first
 import org.json.JSONArray
 import org.json.JSONObject
+import tv.own.owntv.core.database.entity.TRENDING_FEED
 import tv.own.owntv.core.metadata.MetadataType
 import tv.own.owntv.core.metadata.TrendingCandidate
 
@@ -25,7 +26,10 @@ private val Context.trendingScheduleStore: DataStore<Preferences> by
  * actually has to re-run on every sync is the *local matching* — the catalog changes, the trending
  * list does not — and matching costs nothing once the candidates are on disk.
  *
- * Two mechanisms keep the fetch rate down:
+ * This spares the shared Worker, so it counts only for fetches that may go through it. With direct access to
+ * TMDB every build loads the lists again, unless they are younger than [DIRECT_REUSE_MS] ([mayFetch]).
+ *
+ * Two mechanisms keep the Worker's fetch rate down:
  *  - a per-playlist deadline set a random 5–8 days out ([spanDaysFor]), re-rolled after each fetch and
  *    never repeating the previous span. The randomness matters at release time: without it every
  *    install that updates on day one would come due again on the same day forever, turning a smooth
@@ -98,23 +102,42 @@ class TrendingScheduleStore(private val context: Context) {
         }
     }
 
-    suspend fun candidates(): Candidates? {
-        val raw = context.trendingScheduleStore.data.first()[CANDIDATES] ?: return null
+    suspend fun candidates(feed: String = TRENDING_FEED): Candidates? {
+        val raw = context.trendingScheduleStore.data.first()[candidatesKey(feed)] ?: return null
         return runCatching { decodeCandidates(JSONObject(raw)) }.getOrNull()
     }
 
-    suspend fun storeCandidates(value: Candidates) {
+    suspend fun storeCandidates(value: Candidates, feed: String = TRENDING_FEED) {
         val encoded = encodeCandidates(value).toString()
-        context.trendingScheduleStore.edit { prefs -> prefs[CANDIDATES] = encoded }
+        context.trendingScheduleStore.edit { prefs -> prefs[candidatesKey(feed)] = encoded }
     }
 
     companion object {
         private val DEADLINES = stringPreferencesKey("fetch_deadlines")
-        private val CANDIDATES = stringPreferencesKey("shared_candidates")
+
+        /** Trending keeps the plain name it has always had; every other list gets its own entry. */
+        private fun candidatesKey(feed: String) =
+            stringPreferencesKey(if (feed == TRENDING_FEED) "shared_candidates" else "shared_candidates_$feed")
 
         const val DAY_MS = 24L * 60 * 60 * 1000
         /** A playlist coming due inside this window of the last fetch reuses the stored candidates. */
         const val SAME_DAY_WINDOW_MS = DAY_MS
+
+        /** With direct access only this holds: playlists refreshed together share one download. */
+        const val DIRECT_REUSE_MS = 60L * 60 * 1000
+
+        /** Which way a build may load the list: from the disk, straight from TMDB, or by whatever route answers. */
+        enum class Fetch { STORED, DIRECT, ANY_ROUTE }
+
+        /**
+         * [due]: the playlist's deadline has passed, or it has no row or no list yet. [fetchedAt] is when the stored
+         * list was loaded, null without one. [direct]: TMDB can be asked without the shared Worker.
+         */
+        fun mayFetch(due: Boolean, fetchedAt: Long?, now: Long, direct: Boolean): Fetch = when {
+            fetchedAt == null || (due && now - fetchedAt >= SAME_DAY_WINDOW_MS) -> Fetch.ANY_ROUTE
+            direct && now - fetchedAt !in 0 until DIRECT_REUSE_MS -> Fetch.DIRECT
+            else -> Fetch.STORED
+        }
 
         private val SPAN_DAYS = listOf(5, 6, 7, 8)
 

@@ -2,6 +2,7 @@ package tv.own.owntv.core.sync.work
 
 import android.content.Context
 import androidx.work.Constraints
+import androidx.work.Data
 import androidx.work.ExistingWorkPolicy
 import androidx.work.NetworkType
 import androidx.work.OneTimeWorkRequestBuilder
@@ -55,16 +56,9 @@ class EpgSyncScheduler(private val context: Context) {
         WorkManager.getInstance(context)
             .getWorkInfosForUniqueWorkFlow(workName(sourceId))
             .map { infos ->
-                val active = infos.firstOrNull { !it.state.isFinished }
-                if (active == null) {
-                    EpgSyncState.Idle
-                } else {
-                    EpgSyncState.Syncing(
-                        channels = active.progress.getInt(EpgSyncWorker.KEY_PROGRESS_CHANNELS, 0),
-                        programmes = active.progress.getInt(EpgSyncWorker.KEY_PROGRESS_PROGRAMMES, 0),
-                        baseProgrammes = active.progress.getInt(EpgSyncWorker.KEY_BASE_PROGRAMMES, 0),
-                    )
-                }
+                // A running job first: one queued to run after it is unfinished as well.
+                val active = infos.firstOrNull { it.state == WorkInfo.State.RUNNING } ?: infos.firstOrNull { !it.state.isFinished }
+                epgSyncState(active?.state, active?.progress ?: Data.EMPTY)
             }
             .distinctUntilChanged()
 
@@ -75,10 +69,24 @@ class EpgSyncScheduler(private val context: Context) {
     }
 }
 
+/** What the row of a guide says about its sync job, [state] null when there is none. */
+internal fun epgSyncState(state: WorkInfo.State?, progress: Data): EpgSyncState = when {
+    state == null || state.isFinished -> EpgSyncState.Idle
+    state != WorkInfo.State.RUNNING || progress.getBoolean(EpgSyncWorker.KEY_HELD_BACK, false) -> EpgSyncState.Waiting
+    else -> EpgSyncState.Syncing(
+        channels = progress.getInt(EpgSyncWorker.KEY_PROGRESS_CHANNELS, 0),
+        programmes = progress.getInt(EpgSyncWorker.KEY_PROGRESS_PROGRAMMES, 0),
+        baseProgrammes = progress.getInt(EpgSyncWorker.KEY_BASE_PROGRAMMES, 0),
+    )
+}
+
 sealed interface EpgSyncState {
     data object Idle : EpgSyncState
+
+    /** Queued: no network yet, a retry to come, or held back while something plays. */
+    data object Waiting : EpgSyncState
     data class Syncing(val channels: Int = 0, val programmes: Int = 0, val baseProgrammes: Int = 0) : EpgSyncState
 
     val isActive: Boolean
-        get() = this is Syncing
+        get() = this != Idle
 }

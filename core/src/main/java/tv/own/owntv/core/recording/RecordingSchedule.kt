@@ -1,7 +1,11 @@
 package tv.own.owntv.core.recording
 
 import tv.own.owntv.core.database.entity.RecordingEntity
+import tv.own.owntv.core.download.isServerDownload
+import tv.own.owntv.core.live.CatchupWindow
+import tv.own.owntv.core.model.RecordingFailure
 import tv.own.owntv.core.model.RecordingStatus
+import java.util.Calendar
 
 /**
  * When a recording should actually run, and which ones get in each other's way.
@@ -61,41 +65,34 @@ object RecordingSchedule {
         return start..stop
     }
 
-    /**
-     * The window for a **manual** recording — a channel and two clock times the user picked, with no
-     * guide behind them (#2). An end at or before the start means the next day ("23:00 to 01:00"), so
-     * the longest is a whole day. A window already under way starts now; one already over is null.
-     */
-    fun manualWindow(startMs: Long, stopMs: Long, now: Long): LongRange? {
-        val stop = if (stopMs <= startMs) stopMs + DAY_MS else stopMs
-        if (stop - startMs > DAY_MS || stop <= now) return null
-        return maxOf(startMs, now)..stop
+    /** What the clock reads [minutes] after midnight, [dayOffset] days from [nowMs]'s day, also when the clocks change. */
+    fun clockTime(nowMs: Long, dayOffset: Int, minutes: Int): Long = Calendar.getInstance().apply {
+        timeInMillis = nowMs
+        add(Calendar.DAY_OF_YEAR, dayOffset)
+        set(Calendar.HOUR_OF_DAY, minutes / 60)
+        set(Calendar.MINUTE, minutes % 60)
+        set(Calendar.SECOND, 0)
+        set(Calendar.MILLISECOND, 0)
+    }.timeInMillis
+
+    /** [manualWindow] from the clock times typed for one day; an end at or before the start is read off the next day's clock. */
+    fun manualTimes(nowMs: Long, dayOffset: Int, startMinutes: Int, stopMinutes: Int): Pair<Long, Long> {
+        val start = clockTime(nowMs, dayOffset, startMinutes)
+        if (stopMinutes <= startMinutes) return start to clockTime(nowMs, dayOffset + 1, stopMinutes)
+        val stop = clockTime(nowMs, dayOffset, stopMinutes)
+        // A start in the hour the clocks skip lands an hour later, at or behind the stop.
+        return start to if (stop > start) stop else start + (stopMinutes - startMinutes) * MINUTE_MS
     }
 
     /**
-     * Do these two windows contend for the same connection? The usual half-open test: one starts
-     * before the other ends, and ends after it starts. Touching at a single instant is not a clash —
-     * the 21:00 programme's recording starting exactly as the 20:00 one's stops is the normal case.
+     * The window for a **manual** recording — a channel and two clock times the user picked, with no
+     * guide behind them (#2). An end at or before the start means the next day ("23:00 to 01:00"), so
+     * the longest is a whole day (25 hours when the clocks go back). A window already under way starts now; one already over is null.
      */
-    fun overlaps(aStart: Long, aStop: Long, bStart: Long, bStop: Long): Boolean =
-        aStart < bStop && aStop > bStart
-
-    /**
-     * Which of [candidates] would contend with a recording over [startMs]..[stopMs] on the same
-     * playlist. Shown to the user **before** they commit to anything, because a live programme
-     * cannot wait its turn: "start when the other finishes" means "start half-way through".
-     */
-    fun clashesAmong(
-        candidates: List<RecordingEntity>,
-        sourceId: Long,
-        startMs: Long,
-        stopMs: Long,
-        excludeId: Long = 0,
-    ): List<RecordingEntity> = candidates.filter { other ->
-        other.id != excludeId &&
-            other.sourceId == sourceId &&
-            (other.status == RecordingStatus.SCHEDULED || other.status == RecordingStatus.RECORDING) &&
-            overlaps(startMs, stopMs, other.startMs, other.stopMs)
+    fun manualWindow(startMs: Long, stopMs: Long, now: Long): LongRange? {
+        val stop = if (stopMs <= startMs) stopMs + DAY_MS else stopMs
+        if (stop - startMs > DAY_MS + 60 * MINUTE_MS || stop <= now) return null
+        return maxOf(startMs, now)..stop
     }
 
     /**
@@ -134,8 +131,7 @@ object RecordingSchedule {
      */
     fun isWithinArchive(programmeStopMs: Long, catchupDays: Int, now: Long): Boolean {
         if (programmeStopMs > now) return false
-        val days = (if (catchupDays > 0) catchupDays else DEFAULT_ARCHIVE_DAYS).coerceAtMost(MAX_ARCHIVE_DAYS)
-        return programmeStopMs >= now - days * DAY_MS
+        return programmeStopMs >= now - CatchupWindow.days(catchupDays) * DAY_MS
     }
 
     /**
@@ -157,12 +153,19 @@ object RecordingSchedule {
     }
 
     /**
-     * Whether Retry on a failed or missed recording can still record anything: only while its window
-     * is open. Past it, a retry would only be closed out as missed again.
+     * Whether Retry on a failed or missed recording can still do anything: record, while its window is
+     * open, or send what was recorded to its server at any time. Otherwise it would only be closed out as
+     * missed again.
      */
     fun canRetry(recording: RecordingEntity, now: Long): Boolean =
         (recording.status == RecordingStatus.FAILED || recording.status == RecordingStatus.MISSED) &&
-            now < recording.stopMs
+            (now < recording.stopMs || isUnsent(recording))
+
+    /** Recorded, but its server was away or full: the recording still waits on this device. */
+    fun isUnsent(recording: RecordingEntity): Boolean =
+        recording.status == RecordingStatus.FAILED && isServerDownload(recording.filePath) &&
+            (recording.failure == RecordingFailure.SERVER_UNAVAILABLE || recording.failure == RecordingFailure.NO_SPACE) &&
+            recording.bytes >= RecordingRules.MIN_PLAYABLE_BYTES
 
     private const val MINUTE_MS = 60_000L
     private const val DAY_MS = 24 * 60 * MINUTE_MS
@@ -173,10 +176,4 @@ object RecordingSchedule {
      * that serves the archive slower than real time.
      */
     private const val ARCHIVE_SLACK_MS = 10 * MINUTE_MS
-
-    /** What to assume when a playlist claims catch-up but never says how deep it goes. */
-    private const val DEFAULT_ARCHIVE_DAYS = 7
-
-    /** A `catchup-days` from a playlist is not to be trusted; a month is already more than anyone keeps. */
-    private const val MAX_ARCHIVE_DAYS = 31
 }

@@ -7,6 +7,7 @@ import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
+import tv.own.owntv.core.settings.SettingsImportRules
 import tv.own.owntv.core.customize.CustomizationStore
 import tv.own.owntv.core.database.dao.ProfileDao
 import tv.own.owntv.core.database.dao.SourceDao
@@ -17,9 +18,13 @@ import tv.own.owntv.core.database.entity.ProfileEntity
 import tv.own.owntv.core.database.entity.ProfileSourceCrossRef
 import tv.own.owntv.core.database.entity.SourceEntity
 import tv.own.owntv.core.database.transaction
+import tv.own.owntv.core.epg.EpgSource
+import tv.own.owntv.core.epg.EpgSourceJson
 import tv.own.owntv.core.model.SourceType
 import tv.own.owntv.core.stalker.StalkerClient
+import tv.own.owntv.core.settings.LiveBuffer
 import tv.own.owntv.core.settings.SettingsRepository
+import tv.own.owntv.core.settings.SourceOverrides
 
 /**
  * Backup & restore of the painful-to-re-enter setup: **profiles** (name/avatar/kids/PIN),
@@ -79,7 +84,8 @@ class BackupManager(
      * [backupPassword] is a non-blank passphrase, they are encrypted field-by-field (AES-GCM), a
      * root `crypto` block records the KDF params, **and the whole container is sealed with the same
      * passphrase** so nothing inside — URLs, usernames, history, the file list — is readable without
-     * it. When it is null/blank, secrets are simply omitted and the container is a plain ZIP; the
+     * it. When it is null/blank, secrets are simply omitted, the account inside a playlist's, a
+     * guide's or a server's address is masked ([AddressSecrets]) and the container is a plain ZIP; the
      * caller is expected to have warned the user that passwords must be re-entered after restore.
      */
     suspend fun export(
@@ -99,6 +105,8 @@ class BackupManager(
          * download switch never travel this way.
          */
         profileSettings: Boolean = false,
+        /** The download folder and its server travel too; a local sync leaves them to each device. */
+        storage: Boolean = recordAsBackup,
     ): Result<String> = withContext(Dispatchers.IO) {
         runCatching {
             // Profile scoping: only the ticked profiles' rows and per-profile data enter the file.
@@ -115,7 +123,7 @@ class BackupManager(
             val seal: ((String) -> JSONObject)? = key?.let { k -> { plain -> BackupCrypto.encrypt(k, plain) } }
 
             val root = JSONObject().apply {
-                put("version", 30) // v30: "filePlaces" — each profile's folders added to Files. v29: Jellyfin activity and download server profile. v28: "profileDisplay" — each profile's own zoom, text size, popup text size and recent searches ({ "<profileId>": { "z", "f", "p", "r" } }); the shared ui_zoom_percent / font_size_percent / popup_font_size_percent in "settings" stay as the fallback for a profile with no entry, recent_searches is no longer read for a profile. v27: sources carry "catchupPreferHls" (absent = off). v26: "settingsPins" — each profile's Settings lock PIN hash, sealed like "customizePins" (encrypted backups only); "settingsLockMenus" — each profile's "also lock long-press changes" switch ({ "<profileId>": true }). "downloadsAllowed" — each profile's Allow downloads switch ({ "<profileId>": false }); a profile with no entry may download. "lastCategories" — each profile's remembered Live TV / Movies / Series category in portable form ({ "<profileId>": { "last_live_category": "FAV", … } }); the device-wide last_*_category values in "settings" are no longer written and, from older files, restore as the fallback for profiles with none of their own. Sources carry "ignoreConnectionLimit" (absent = off). A Move keeps only the moved items' positions (customizations "catPos" for categories, userData "order" rows for items); older files saved every item of a list, so their folder item orders and category orders ("catOrder") are dropped on import, Favorites kept. v25: "sportsConfigs" — each profile's Settings → Sports blob ({ "<profileId>": { ... } }: followed leagues and teams, filters, alerts, remembered channels by portable name); a file without it restores with the defaults. v24: "preferredLanguages" — each profile's preferred audio/subtitle language ({ "<profileId>": { "a", "s" } }); the shared pref_audio_lang/pref_sub_lang settings stay as the fallback for a profile with no entry. v23: "playbackQuirks" — what a stream needs, shared by every profile (sound-only marks and audio delays; the engine pins stay in compatMode so older readers still get them), and playbackPrefs carry the remembered track languages ("al"/"sl"). A playbackPrefs "d" from an older file restores into the shared delay. v22: sources carry the measured stream limit (maxConnections + maxConnectionsProbedAt), because measuring it costs minutes and interrupts playback and the answer belongs to the account, not the device. v21: "tombstones" — the user data the user DELETED, so a merge (restore or local sync) does not reinstate it. Older readers ignore the block and behave exactly as they do today. v20: playbackPrefs carry the per-item A/V-sync offset. v19: sources carry the per-playlist Live TV engine and Live latency overrides. v18: per-profile specific-channel startup targets. v17: startupModes/customizePins moved SOURCES→SETTINGS (readers accept both); PIN hashes and legacy URL-shaped player keys are encrypted-only; sources carry preferHls/livePrerollSecs/hlsSupported; source-keyed blocks scoped to the ticked profiles' sources. v16: optional Stalker serial/device IDs/signature. v15: custom category membership rides userData as kind "member"; customCategories blobs pass through unremapped. v14: .own container (wallpaper rides along). v13: sources.syncLive/Movies/Series. v12: per-profile OpenSubtitles login (encrypted-only). v11: profile-scoped export. v10: sources.mac. v9: custom TMDB names, encrypted TMDB key
+                put("version", 31) // v31: sources carry "sortOrder", their place in the list (absent = by "createdAt", as before); a custom category in "customizations" carries "folders", the provider folders linked to it (absent = says nothing about them); without a passphrase the account inside an address (sources "url"/"epgUrl"/"httpReferer", "epgSources", the server addresses in "settings") is written as "***". v30: "filePlaces" — each profile's folders added to Files. v29: Jellyfin activity and download server profile. v28: "profileDisplay" — each profile's own zoom, text size, popup text size and recent searches ({ "<profileId>": { "z", "f", "p", "r" } }); the shared ui_zoom_percent / font_size_percent / popup_font_size_percent in "settings" stay as the fallback for a profile with no entry, recent_searches is no longer read for a profile. v27: sources carry "catchupPreferHls" (absent = off). v26: "settingsPins" — each profile's Settings lock PIN hash, sealed like "customizePins" (encrypted backups only); "settingsLockMenus" — each profile's "also lock long-press changes" switch ({ "<profileId>": true }). "downloadsAllowed" — each profile's Allow downloads switch ({ "<profileId>": false }); a profile with no entry may download. "lastCategories" — each profile's remembered Live TV / Movies / Series category in portable form ({ "<profileId>": { "last_live_category": "FAV", … } }); the device-wide last_*_category values in "settings" are no longer written and, from older files, restore as the fallback for profiles with none of their own. Sources carry "ignoreConnectionLimit" (absent = off). A Move keeps only the moved items' positions (customizations "catPos" for categories, userData "order" rows for items); older files saved every item of a list, so their folder item orders and category orders ("catOrder") are dropped on import, Favorites kept. v25: "sportsConfigs" — each profile's Settings → Sports blob ({ "<profileId>": { ... } }: followed leagues and teams, filters, alerts, remembered channels by portable name); a file without it restores with the defaults. v24: "preferredLanguages" — each profile's preferred audio/subtitle language ({ "<profileId>": { "a", "s" } }); the shared pref_audio_lang/pref_sub_lang settings stay as the fallback for a profile with no entry. v23: "playbackQuirks" — what a stream needs, shared by every profile (sound-only marks and audio delays; the engine pins stay in compatMode so older readers still get them), and playbackPrefs carry the remembered track languages ("al"/"sl"). A playbackPrefs "d" from an older file restores into the shared delay. v22: sources carry the measured stream limit (maxConnections + maxConnectionsProbedAt), because measuring it costs minutes and interrupts playback and the answer belongs to the account, not the device. v21: "tombstones" — the user data the user DELETED, so a merge (restore or local sync) does not reinstate it. Older readers ignore the block and behave exactly as they do today. v20: playbackPrefs carry the per-item A/V-sync offset. v19: sources carry the per-playlist Live TV engine and Live latency overrides. v18: per-profile specific-channel startup targets. v17: startupModes/customizePins moved SOURCES→SETTINGS (readers accept both); PIN hashes and legacy URL-shaped player keys are encrypted-only; sources carry preferHls/livePrerollSecs/hlsSupported; source-keyed blocks scoped to the ticked profiles' sources. v16: optional Stalker serial/device IDs/signature. v15: custom category membership rides userData as kind "member"; customCategories blobs pass through unremapped. v14: .own container (wallpaper rides along). v13: sources.syncLive/Movies/Series. v12: per-profile OpenSubtitles login (encrypted-only). v11: profile-scoped export. v10: sources.mac. v9: custom TMDB names, encrypted TMDB key
                 put("sections", JSONArray().apply { sections.forEach { put(it.name) } })
                 if (salt != null) put("crypto", BackupCrypto.cryptoBlock(salt))
                 // Ticked profiles always ride (backup is profile-based); restore needs SOURCES to apply them.
@@ -126,17 +134,24 @@ class BackupManager(
                 settings.activeProfileId.first().takeIf { it in pids }?.let { put("activeProfileId", it) }
                 // Include shared storage with password-protected playlist backups, too.
                 // Keep local sync scoped to the sections explicitly selected for sync.
-                val withStorage = recordAsBackup && seal != null && Section.SOURCES in sections
-                val storage = if (withStorage || Section.SETTINGS in sections) downloadServerProfile?.export(seal) else null
+                val withStorage = storage && seal != null && Section.SOURCES in sections
+                val server = if (withStorage || Section.SETTINGS in sections) downloadServerProfile?.export(seal) else null
                 if (withStorage) {
-                    if (Section.SETTINGS !in sections) put("download_server", storage)
+                    if (Section.SETTINGS !in sections) put("download_server", server)
                     put("download_root", settings.downloadRoot.first())
                 }
+                // Every address below leaves through this: as it is in a sealed file, without the account in a
+                // file anyone can open.
+                val allSources = sourceDao.getAllOnce()
+                val known = AddressSecrets.knownIn(allSources)
+                val address: (String) -> String = { if (seal != null) it else AddressSecrets.mask(it, known) }
                 if (Section.SOURCES in sections) {
                     // Only sources at least one ticked profile uses, and only ticked profiles' links.
-                    put("sources", JSONArray().apply { sourceDao.getAllOnce().filter { it.id in linkedSourceIds }.forEach { put(sourceJson(it, seal)) } })
+                    put("sources", JSONArray().apply { allSources.filter { it.id in linkedSourceIds }.forEach { put(sourceJson(it, seal, address)) } })
                     put("links", JSONArray().apply { allLinks.forEach { put(JSONObject().put("profileId", it.profileId).put("sourceId", it.sourceId)) } })
-                    put("epgSources", epgSources.exportJson()) // standalone EPG feeds ride with sources
+                    // Standalone EPG feeds ride with sources. A failure message can quote the address it is about.
+                    val feeds = epgSources.exportJson()
+                    put("epgSources", if (seal != null) feeds else EpgSourceJson.write(EpgSourceJson.parse(feeds).map { it.copy(url = address(it.url), lastError = null) }))
                     // Per-source auto-refresh selections + default source, keyed by the preserved ids.
                     // Scoped to the ticked profiles' sources: an id belonging to a source that is NOT in
                     // this file cannot be remapped on restore, and an unmapped numeric id silently
@@ -187,6 +202,7 @@ class BackupManager(
                 if (profileSettings && Section.SETTINGS !in sections) putProfileSettings(pidKeys)
                 if (Section.SETTINGS in sections) {
                     val s = settings.exportSettings() // non-secret keys, incl. proxy host/port/user/enabled
+                    SettingsImportRules.ADDRESSES.forEach { k -> if (s.has(k)) s.put(k, address(s.getString(k))) }
                     // Proxy password rides here as an encrypted object (key not in the settings whitelist,
                     // so importSettings ignores it); omitted entirely when there is no passphrase.
                     val proxyPass = settings.currentProxyPassword()
@@ -198,7 +214,7 @@ class BackupManager(
                     if (seal != null && openSubtitlesKey.isNotEmpty()) s.put("opensub_api_key_enc", seal(openSubtitlesKey))
                     val theIntroDbKey = settings.currentTheIntroDbApiKey()
                     if (seal != null && theIntroDbKey.isNotEmpty()) s.put("theintrodb_key_enc", seal(theIntroDbKey))
-                    storage?.let { s.put("download_server", it) }
+                    server?.let { s.put("download_server", it) }
                     put("settings", s)
                     // Which device wrote this, so a restore can hold back the hardware settings when
                     // it lands somewhere else (see DeviceIdentity).
@@ -628,6 +644,8 @@ class BackupManager(
         val skippedSources: Int = 0,
         /** Optional locale field was present but not in the SupportedLocales catalogue. */
         val invalidLocale: Boolean = false,
+        /** Profiles with selected records that had no matching profile here. */
+        val skippedProfiles: Int = 0,
     )
 
     /** Thrown when a backup is encrypted and the supplied passphrase is wrong (or missing where required). */
@@ -729,7 +747,13 @@ class BackupManager(
                 val incoming = profileFrom(fileProfiles.getJSONObject(i), noSecrets)
                 val existing = deviceProfiles.firstOrNull { profileMatchKey(it.name) == profileMatchKey(incoming.name) }
                 if (intoProfile != null) continue
-                if (existing != null) profileIdByFileId[incoming.id] = existing.id else newProfiles++
+                if (existing != null) {
+                    profileIdByFileId[incoming.id] = existing.id
+                } else {
+                    // No row has this id, so everything the new profile brings counts as new.
+                    profileIdByFileId[incoming.id] = -1L
+                    newProfiles++
+                }
             }
             if (intoProfile != null) syncedFileProfile(root, fileProfiles)?.let { profileIdByFileId[it] = intoProfile }
 
@@ -795,6 +819,7 @@ class BackupManager(
                 root.optJSONObject("settings")?.let { incoming ->
                     val mine = settings.exportSettings()
                     incoming.keys().forEach { k ->
+                        if (AddressSecrets.isMasked(incoming.optString(k)) && k in SettingsImportRules.ADDRESSES) return@forEach
                         if (!mine.has(k) || mine.get(k).toString() != incoming.get(k).toString()) changedSettings++
                     }
                 }
@@ -885,6 +910,9 @@ class BackupManager(
          * Local sync: the profile here that the other device's profile in use merges into, whatever the
          * names. No profile row is added or changed, its PINs and download switch stay as they are, and
          * its own settings come along even when Settings is not ticked (see [export]'s `profileSettings`).
+         *
+         * Null with [ImportMode.MERGE] is a sync onto a device with no profile yet: the other device's
+         * profile is created here (or found by its name) whatever is ticked, and becomes the one in use.
          */
         intoProfile: Long? = null,
     ): Result<ImportSummary> = withContext(Dispatchers.IO) {
@@ -934,6 +962,7 @@ class BackupManager(
             // The file's ids of the profiles [holdBack] keeps as they are: left unmapped, and never
             // allowed through the unmapped-id fallback below either.
             val heldBackFileIds = HashSet<Long>()
+            val skippedProfiles = HashSet<Long>()
             // Each restored profile paired with its entry in the file, so the pictures the container
             // carries can be written once the database work is done.
             val restoredAvatars = ArrayList<Pair<Long, JSONObject>>()
@@ -945,6 +974,10 @@ class BackupManager(
             val fileProfiles = root.optJSONArray("profiles") ?: JSONArray()
             val fileSources = root.optJSONArray("sources") ?: JSONArray()
             val applySources = Section.SOURCES in sections && (root.has("profiles") || root.has("sources"))
+            // Everything a sync brings hangs on a profile, so a device without one takes the other device's.
+            val syncToNewDevice = mode == ImportMode.MERGE && intoProfile == null
+            // Refused before anything is written: a profile that is not here, or no profile to take over.
+            require(if (syncToNewDevice) fileProfiles.length() > 0 else intoProfile == null || intoProfile in existingProfileIds)
 
             // Interrupted-restore marker: set before the first write of any kind, cleared only
             // after the last one. A restore spans the database AND several DataStore files, so no
@@ -1013,7 +1046,7 @@ class BackupManager(
                             profileIdMap[incoming.id] = existing.id
                             if (applySources) claimedAvatar(existing.id)
                         }
-                        applySources -> {
+                        applySources || syncToNewDevice -> {
                             val keepId = incoming.id > 0 && incoming.id !in takenProfileIds
                             val named = if (choice is ProfileRestoreChoice.KeepBoth) incoming.copy(name = freeName(choice.name, takenNames)) else incoming
                             takenNames += profileMatchKey(named.name)
@@ -1036,6 +1069,7 @@ class BackupManager(
                 // it, so two playlists in the file can never land on the same row.
                 val unclaimedSources = deviceSources.toMutableList()
                 val takenSourceIds = deviceSources.map { it.id }.toMutableSet()
+                val placed = ArrayList<PlacedSource>()
                 for (i in 0 until fileSources.length()) {
                     val srcJson = fileSources.getJSONObject(i)
                     val incoming = sourceFrom(srcJson, unseal)
@@ -1048,6 +1082,12 @@ class BackupManager(
                     when {
                         existing != null -> {
                             if (applySources && existing.id !in heldBackSources) {
+                                // A masked address is never a reason to give up a whole one.
+                                val url = if (AddressSecrets.isMasked(existing.url)) incoming.url else existing.url
+                                val account = existing.copy(url = url, username = incoming.username ?: existing.username, password = incoming.password ?: existing.password)
+                                fun whole(theirs: String?, ours: String?): String? =
+                                    if (!AddressSecrets.isMasked(theirs)) theirs
+                                    else AddressSecrets.fill(theirs.orEmpty(), account) ?: ours ?: theirs
                                 // Non-secret playlist settings are applied from the FILE when it carries
                                 // them. They used to be skipped, so restoring onto an install that
                                 // already had the playlist kept the device's values and silently lost
@@ -1057,6 +1097,7 @@ class BackupManager(
                                 sourceDao.update(
                                     existing.copy(
                                         name = if (srcJson.has("name")) incoming.name else existing.name,
+                                        url = url,
                                         // A Stalker login is not part of its match key (see sourceMatchKey).
                                         username = incoming.username ?: existing.username,
                                         password = incoming.password ?: existing.password,
@@ -1066,7 +1107,7 @@ class BackupManager(
                                         stalkerDeviceId2 = incoming.stalkerDeviceId2 ?: existing.stalkerDeviceId2,
                                         stalkerSignature = incoming.stalkerSignature ?: existing.stalkerSignature,
                                         userAgent = incoming.userAgent ?: existing.userAgent,
-                                        epgUrl = incoming.epgUrl ?: existing.epgUrl,
+                                        epgUrl = whole(incoming.epgUrl, existing.epgUrl) ?: existing.epgUrl,
                                         syncLive = if (srcJson.has("syncLive")) incoming.syncLive else existing.syncLive,
                                         importPortalEpg = if (srcJson.has("importPortalEpg")) incoming.importPortalEpg else existing.importPortalEpg,
                                         syncMovies = if (srcJson.has("syncMovies")) incoming.syncMovies else existing.syncMovies,
@@ -1080,7 +1121,7 @@ class BackupManager(
                                         catchupOffsetMin = if (srcJson.has("catchupOffsetMin")) incoming.catchupOffsetMin else existing.catchupOffsetMin,
                                         vodEnginePreference = if (srcJson.has("vodEnginePreference")) incoming.vodEnginePreference else existing.vodEnginePreference,
                                         liveTuneTimeoutSecs = if (srcJson.has("liveTuneTimeoutSecs")) incoming.liveTuneTimeoutSecs else existing.liveTuneTimeoutSecs,
-                                        httpReferer = if (srcJson.has("httpReferer")) incoming.httpReferer else existing.httpReferer,
+                                        httpReferer = if (srcJson.has("httpReferer")) whole(incoming.httpReferer, existing.httpReferer) else existing.httpReferer,
                                         cleanChannelNames = if (srcJson.has("cleanChannelNames")) incoming.cleanChannelNames else existing.cleanChannelNames,
                                         channelNameStrip = if (srcJson.has("channelNameStrip")) incoming.channelNameStrip else existing.channelNameStrip,
                                         ignoreConnectionLimit = if (srcJson.has("ignoreConnectionLimit")) incoming.ignoreConnectionLimit else existing.ignoreConnectionLimit,
@@ -1110,9 +1151,13 @@ class BackupManager(
                             sourceIdMap[incoming.id] = deviceId
                         }
                     }
+                    sourceIdMap[incoming.id]?.let { placed += PlacedSource(it, srcJson.optIntOrNull("sortOrder"), incoming.createdAt) }
                 }
 
                 if (applySources) {
+                    val before = sourceDao.getAllOnce().associate { it.id to it.sortOrder }
+                    restoredSourceOrder(deviceSources, placed, keepDeviceOrder = mode == ImportMode.MERGE)
+                        .forEachIndexed { place, id -> if (before[id] != place) sourceDao.setSortOrder(id, place) }
                     val links = root.optJSONArray("links") ?: JSONArray()
                     for (i in 0 until links.length()) {
                         val l = links.getJSONObject(i)
@@ -1123,10 +1168,7 @@ class BackupManager(
                 }
             }
 
-            if (applySources) {
-                // EPG sources merge by URL; the returned map remaps the auto-refresh keys below.
-                epgIdMap = epgSources.mergeJson(root.optString("epgSources").takeIf { it.isNotBlank() })
-
+            if (applySources || syncToNewDevice) {
                 val profileIds = profileDao.getAllOnce().map { it.id }.toSet()
                 // Only a device with no usable active profile (fresh install) adopts a restored one —
                 // a merge restore must not switch the profile out from under someone mid-session.
@@ -1140,19 +1182,30 @@ class BackupManager(
                         .takeIf { it > 0 }?.let { profileIdMap[it] }
                     profileToAdopt = preferred ?: profileIdMap.values.firstOrNull()
                 }
+                existingProfileIds = profileIds
+            }
+
+            if (applySources) {
+                // EPG sources merge by URL; the returned map remaps the auto-refresh keys below.
+                // A masked one is completed first, or it would be added beside the feed it stands for.
+                val feeds = EpgSourceJson.parse(root.optString("epgSources"))
+                val sourcesNow = sourceDao.getAllOnce()
+                repairedFeeds(epgSources.getAll(), feeds, sourcesNow).forEach { epgSources.update(it) }
+                epgIdMap = epgSources.mergeJson(EpgSourceJson.write(completedFeeds(feeds, epgSources.getAll(), sourcesNow)))
+
                 // Pre-v17 files carried these in the SOURCES block, so keep honouring that for them.
                 // v17+ files are handled in the SETTINGS block, where they now belong.
                 if (fileVersion < 17) {
-                    root.optJSONObject("startupModes")?.let { settings.importStartupModes(remapProfileKeys(it, profileIdMap), profileIds) }
-                    root.optJSONObject("customizePins")?.let { settings.importCustomizePins(remapProfileKeys(it, profileIdMap), profileIds) }
+                    root.optJSONObject("startupModes")?.let { settings.importStartupModes(remapProfileKeys(it, profileIdMap), existingProfileIds) }
+                    root.optJSONObject("customizePins")?.let { settings.importCustomizePins(remapProfileKeys(it, profileIdMap), existingProfileIds) }
                 }
-                existingProfileIds = profileIds
                 // Auto-refresh maps + default source, remapped to device ids; entries whose ids didn't
                 // survive the merge are dropped; the device's other choices are kept (merge).
                 val sourceIds = sourceDao.getAllOnce().map { it.id }.toSet()
-                root.optJSONObject("playlistAutoRefresh")?.let { settings.importPlaylistAutoRefresh(remapKeys(it, sourceIdMap), sourceIds) }
-                root.optJSONObject("epgAutoRefresh")?.let { settings.importEpgAutoRefresh(remapKeys(it, epgIdMap), epgSources.getAll().map { s -> s.id }.toSet()) }
-                root.optJSONObject("epgUseLogos")?.let { settings.importEpgUseLogos(remapKeys(it, epgIdMap), epgSources.getAll().map { s -> s.id }.toSet()) }
+                root.optJSONObject("playlistAutoRefresh")?.let { settings.importPlaylistAutoRefresh(remapProfileKeys(it, sourceIdMap), sourceIds) }
+                // A guide the file does not carry is dropped: its number may be another guide here.
+                root.optJSONObject("epgAutoRefresh")?.let { settings.importEpgAutoRefresh(remapProfileKeys(it, epgIdMap), epgSources.getAll().map { s -> s.id }.toSet()) }
+                root.optJSONObject("epgUseLogos")?.let { settings.importEpgUseLogos(remapProfileKeys(it, epgIdMap), epgSources.getAll().map { s -> s.id }.toSet()) }
                 if (root.has("defaultSourceId")) {
                     // Only a source that actually took part in this restore may become the default.
                     // Falling back to the file's raw id was an id-collision bug: an unmapped id still
@@ -1225,7 +1278,12 @@ class BackupManager(
                         if (e.optString("kind") !in kinds) continue
                         val fileP = e.optLong("p", -1)
                         if (fileP in heldBackFileIds) continue
-                        val p = profileIdMap[fileP] ?: if (applySources) continue else fileP
+                        // Unmapped = not on this device; its number may be someone else here. Only a file that
+                        // lists no profiles at all has nothing better than its own numbers.
+                        val p = profileIdMap[fileP] ?: if (root.has("profiles")) {
+                            if (intoProfile == null && fileP >= 0) skippedProfiles += fileP
+                            continue
+                        } else fileP
                         if (p in holdBack) continue
                         e.put("p", p)
                         val src = e.optLong("src", -1)
@@ -1258,7 +1316,7 @@ class BackupManager(
                 }
             }
 
-            if (intoProfile != null && Section.SETTINGS !in sections && fileVersion >= 17) {
+            if (mode == ImportMode.MERGE && Section.SETTINGS !in sections && fileVersion >= 17) {
                 importProfileSettings(root, profileIdMap, sourceIdMap, profileDao.getAllOnce().map { it.id }.toSet())
             }
             root.optJSONObject("jellyfinActivity")?.let { activity ->
@@ -1429,7 +1487,7 @@ class BackupManager(
                 pendingLocaleTag?.let { tag -> settings.applyImportedLocale(tag) }
             }
             Log.i(TAG, "Restore done items=$count skippedSources=$skippedSources invalidLocale=$invalidLocale")
-            ImportSummary(items = count, skippedSources = skippedSources, invalidLocale = invalidLocale)
+            ImportSummary(items = count, skippedSources = skippedSources, invalidLocale = invalidLocale, skippedProfiles = skippedProfiles.size)
         }
     }
 
@@ -1465,21 +1523,30 @@ class BackupManager(
             val fileId = e.optLong("id", -1).takeIf { it > 0 } ?: continue
             val openSubFileId = if (e.has("openSubFileId")) e.optLong("openSubFileId") else null
             val fileName = e.optString("fileName").takeIf { it.isNotBlank() } ?: continue
+            val bytes = e.optString("file").takeIf { it.isNotBlank() }?.let { files[it] }
             // Already here? Reuse it — the file cache is device-level and shared across profiles, so a
-            // second copy of the same download would only waste space and split the dedupe.
+            // second copy of the same download would only waste space and split the dedupe. A local file
+            // is the same one only with the same content: every film can have its own "English.srt".
             val existing = runCatching {
-                if (openSubFileId != null) dao.findByOpenSubFileId(openSubFileId) else dao.findLocalByFileName(fileName)
+                if (openSubFileId != null) {
+                    dao.findByOpenSubFileId(openSubFileId)
+                } else {
+                    dao.localsByFileName(fileName).firstOrNull { row ->
+                        val copy = File(row.cachedPath)
+                        bytes != null && copy.length() == bytes.size.toLong() && copy.readBytes().contentEquals(bytes)
+                    }
+                }
             }.getOrNull()
             if (existing != null) {
                 cacheIdMap[fileId] = existing.id
                 continue
             }
-            val bytes = e.optString("file").takeIf { it.isNotBlank() }?.let { files[it] } ?: continue
+            if (bytes == null) continue
             val written = runCatching {
                 if (!subtitlesDir.exists()) subtitlesDir.mkdirs()
                 // Never reuse the backup's own file name verbatim: it came from another device and may
                 // collide with a file already here for a different subtitle.
-                File(subtitlesDir, "restored_${System.currentTimeMillis()}_${File(fileName).name}")
+                File(subtitlesDir, "restored_${System.currentTimeMillis()}_${fileId}_${File(fileName).name}")
                     .also { it.writeBytes(bytes) }
             }.getOrNull() ?: continue
             val newId = runCatching {
@@ -1494,7 +1561,9 @@ class BackupManager(
                         hearingImpaired = e.optBoolean("hearingImpaired", false),
                         fileName = fileName,
                         cachedPath = written.absolutePath,
-                        lastUsedAt = e.optLong("lastUsedAt", System.currentTimeMillis()),
+                        // Now, whatever the file says: bringing it back is a use, and an old date would
+                        // hand it straight to the clean-up of unused subtitles.
+                        lastUsedAt = System.currentTimeMillis(),
                     ),
                 )
             }.getOrNull()
@@ -1709,8 +1778,8 @@ class BackupManager(
         createdAt = o.optLong("createdAt", System.currentTimeMillis()),
     )
 
-    private fun sourceJson(s: SourceEntity, seal: ((String) -> JSONObject)?) = JSONObject().apply {
-        put("id", s.id); put("name", s.name); put("type", s.type.name); put("url", s.url)
+    private fun sourceJson(s: SourceEntity, seal: ((String) -> JSONObject)?, address: (String) -> String) = JSONObject().apply {
+        put("id", s.id); put("name", s.name); put("type", s.type.name); put("url", address(s.url))
         put("username", s.username ?: JSONObject.NULL)
         // Password: encrypted object when a passphrase was given, otherwise omitted (never plaintext).
         val pw = s.password?.takeIf { it.isNotEmpty() }
@@ -1726,7 +1795,7 @@ class BackupManager(
         put("stalkerDeviceId2", if (deviceId2 != null && seal != null) seal(deviceId2) else JSONObject.NULL)
         val signature = s.stalkerSignature?.takeIf { it.isNotEmpty() }
         put("stalkerSignature", if (signature != null && seal != null) seal(signature) else JSONObject.NULL)
-        put("userAgent", s.userAgent ?: JSONObject.NULL); put("epgUrl", s.epgUrl ?: JSONObject.NULL)
+        put("userAgent", s.userAgent ?: JSONObject.NULL); put("epgUrl", s.epgUrl?.let(address) ?: JSONObject.NULL)
         put("syncLive", s.syncLive); put("syncMovies", s.syncMovies); put("syncSeries", s.syncSeries)
         put("importPortalEpg", s.importPortalEpg)
         // v17: the two per-playlist player settings. Both are deliberate user choices made in the
@@ -1743,7 +1812,7 @@ class BackupManager(
         put("catchupOffsetMin", s.catchupOffsetMin ?: JSONObject.NULL)
         put("vodEnginePreference", s.vodEnginePreference ?: JSONObject.NULL)
         put("liveTuneTimeoutSecs", s.liveTuneTimeoutSecs ?: JSONObject.NULL)
-        put("httpReferer", s.httpReferer ?: JSONObject.NULL)
+        put("httpReferer", s.httpReferer?.let(address) ?: JSONObject.NULL)
         put("cleanChannelNames", s.cleanChannelNames)
         put("channelNameStrip", s.channelNameStrip ?: JSONObject.NULL)
         put("ignoreConnectionLimit", s.ignoreConnectionLimit)
@@ -1759,7 +1828,7 @@ class BackupManager(
         put("maxConnections", s.maxConnections)
         put("maxConnectionsProbedAt", s.maxConnectionsProbedAt)
         put("hlsSupported", s.hlsSupported.code)
-        put("createdAt", s.createdAt); put("lastSyncAt", s.lastSyncAt ?: JSONObject.NULL)
+        put("createdAt", s.createdAt); put("sortOrder", s.sortOrder); put("lastSyncAt", s.lastSyncAt ?: JSONObject.NULL)
     }
 
     /**
@@ -1796,17 +1865,19 @@ class BackupManager(
             // Pre-v17 backups omit these — fall back to the entity defaults (Prefer HLS off, follow
             // the global Pre-buffer, HLS support not yet known), which is what those installs had.
             preferHls = o.optBoolean("preferHls", false),
-            livePrerollSecs = o.optInt("livePrerollSecs", FOLLOW_GLOBAL_PREROLL),
+            // A number outside what the editor offers (a hand-edited file) also restores as "follow".
+            livePrerollSecs = o.optInt("livePrerollSecs", FOLLOW_GLOBAL_PREROLL).takeIf { it in 0..SettingsImportRules.MAX_PREROLL_SECS } ?: FOLLOW_GLOBAL_PREROLL,
             // Pre-v19 backups omit these three, so they restore as "follow the global setting" — which
             // is exactly what those installs did, since the settings did not exist there.
             liveEnginePreference = o.optStringOrNull("liveEnginePreference"),
             liveLatencyMode = o.optStringOrNull("liveLatencyMode"),
-            liveLatencyCustomSecs = o.optInt("liveLatencyCustomSecs", FOLLOW_GLOBAL_LATENCY_SECS),
+            liveLatencyCustomSecs = o.optInt("liveLatencyCustomSecs", FOLLOW_GLOBAL_LATENCY_SECS)
+                .takeIf { it in LiveBuffer.CUSTOM_MIN..LiveBuffer.CUSTOM_MAX } ?: FOLLOW_GLOBAL_LATENCY_SECS,
             // v44: absent (older backup) or null restores as "follow the global setting".
             catchupTimezone = o.optStringOrNull("catchupTimezone"),
-            catchupOffsetMin = o.optIntOrNull("catchupOffsetMin"),
+            catchupOffsetMin = o.optIntOrNull("catchupOffsetMin")?.takeIf { it in SettingsImportRules.CLOCK_OFFSET_MINUTES },
             vodEnginePreference = o.optStringOrNull("vodEnginePreference"),
-            liveTuneTimeoutSecs = o.optIntOrNull("liveTuneTimeoutSecs"),
+            liveTuneTimeoutSecs = o.optIntOrNull("liveTuneTimeoutSecs")?.takeIf { it in 0..SourceOverrides.MAX_TUNE_TIMEOUT_SECS },
             httpReferer = o.optStringOrNull("httpReferer"),
             cleanChannelNames = o.optBoolean("cleanChannelNames", false),
             channelNameStrip = o.optStringOrNull("channelNameStrip"),
@@ -1814,7 +1885,7 @@ class BackupManager(
             catchupPreferHls = o.optBoolean("catchupPreferHls", false),
             // Pre-v22 backups omit both, which restores as "nothing known, never measured" — exactly
             // what those installs had, and what makes a Re-test the obvious next step.
-            maxConnections = o.optInt("maxConnections", 0),
+            maxConnections = o.optInt("maxConnections", 0).coerceAtLeast(0),
             maxConnectionsProbedAt = o.optLong("maxConnectionsProbedAt", 0L),
             hlsSupported = HlsSupport.fromCode(o.optInt("hlsSupported", HlsSupport.UNKNOWN.code)),
             createdAt = o.optLong("createdAt", System.currentTimeMillis()),
@@ -1951,8 +2022,10 @@ private fun normalizeMacForMatch(mac: String?): String =
  * such a restore has to keep merging onto the existing playlist rather than duplicating it.
  */
 internal fun matchSourceForRestore(candidates: List<SourceEntity>, incoming: SourceEntity): SourceEntity? {
+    if (AddressSecrets.isMasked(incoming.url)) return matchMasked(candidates, incoming)
     val key = sourceMatchKey(incoming.type.name, incoming.url, incoming.username, incoming.mac)
     candidates.firstOrNull { sourceMatchKey(it.type.name, it.url, it.username, it.mac) == key }?.let { return it }
+    matchMasked(candidates.filter { AddressSecrets.isMasked(it.url) }, incoming)?.let { return it }
     if (incoming.type != SourceType.STALKER) return null
     val portalKey = sourceMatchKey(incoming.type.name, incoming.url, incoming.username)
     return candidates.firstOrNull {
@@ -1962,28 +2035,82 @@ internal fun matchSourceForRestore(candidates: List<SourceEntity>, incoming: Sou
 }
 
 /**
- * [remapKeys] for maps keyed by **profile** id (startup modes, Customize PINs, home layouts, "hide new
- * categories"). An id with no entry in [profileIdMap] belongs to someone who is not on this device —
- * profiles are matched by name, so every person who is here is mapped — and is dropped. Passing it
- * through, as [remapKeys] does for sources, handed that person's layout or PIN to whoever holds the
- * same number here. Non-numeric keys pass through.
+ * [matchSourceForRestore] when one of the two addresses went through a backup without a password:
+ * compared with the account taken out of both. Several playlists can then look alike (two accounts of
+ * one provider), so the one added at the same moment wins, then the one with the same name; with
+ * neither, a match is made only when there is nothing to confuse it with.
+ */
+private fun matchMasked(candidates: List<SourceEntity>, incoming: SourceEntity): SourceEntity? {
+    val known = AddressSecrets.knownIn(candidates + incoming)
+    fun key(s: SourceEntity) = sourceMatchKey(s.type.name, AddressSecrets.mask(s.url, known), s.username)
+    val alike = candidates.filter {
+        key(it) == key(incoming) &&
+            (it.mac.isNullOrBlank() || incoming.mac.isNullOrBlank() || normalizeMacForMatch(it.mac) == normalizeMacForMatch(incoming.mac))
+    }
+    return alike.singleOrNull { it.createdAt == incoming.createdAt }
+        ?: alike.singleOrNull { it.name.trim().equals(incoming.name.trim(), ignoreCase = true) }
+        ?: alike.singleOrNull()
+}
+
+/** Guides of this device whose address was masked, completed from a file that has the whole one. */
+internal fun repairedFeeds(device: List<EpgSource>, incoming: List<EpgSource>, sources: List<SourceEntity>): List<EpgSource> {
+    val known = AddressSecrets.knownIn(sources)
+    return device.filter { AddressSecrets.isMasked(it.url) }.mapNotNull { ours ->
+        incoming.filter { !AddressSecrets.isMasked(it.url) && AddressSecrets.mask(it.url, known) == ours.url }
+            .map { it.url }.distinct().singleOrNull()?.let { ours.copy(url = it) }
+    }
+}
+
+/**
+ * [incoming] with every masked address replaced by the one it stands for: this device's own copy of that
+ * guide, or the login of the playlist on the same server. One that stays unclear is restored masked, so
+ * it is still in the list to be completed by hand.
+ */
+internal fun completedFeeds(incoming: List<EpgSource>, device: List<EpgSource>, sources: List<SourceEntity>): List<EpgSource> {
+    val known = AddressSecrets.knownIn(sources)
+    return incoming.map { feed ->
+        if (!AddressSecrets.isMasked(feed.url)) return@map feed
+        val same = device.filter { AddressSecrets.mask(it.url, known) == feed.url }
+        val ours = same.singleOrNull { it.name == feed.name } ?: same.singleOrNull()
+        feed.copy(url = ours?.url ?: AddressSecrets.fillFrom(feed.url, sources) ?: feed.url)
+    }
+}
+
+/** A playlist of the file as it was restored: its row here, and the place the file gives it (null before v31). */
+internal class PlacedSource(val id: Long, val sortOrder: Int?, val createdAt: Long)
+
+/**
+ * The order of all playlists after a restore, as row ids. [device] is this device's list in its own order.
+ *
+ * The file's order is applied to the playlists both have, in the places those hold; one only this device
+ * has stays where it is, and new ones follow at the end. [keepDeviceOrder] (local sync) only adds the new
+ * ones: applying the order both ways would make two devices swap their orders at every sync. A file from
+ * before playlists could be ordered restores by age, as it always did, unless the user ordered the list here.
+ */
+internal fun restoredSourceOrder(device: List<SourceEntity>, file: List<PlacedSource>, keepDeviceOrder: Boolean): List<Long> {
+    val deviceIds = device.map { it.id }
+    val byAge = compareBy<Pair<Long, Long>>({ it.second }, { it.first })
+    if (file.any { it.sortOrder == null }) {
+        val ages = device.map { it.id to it.createdAt }
+        val added = file.filter { it.id !in deviceIds }.map { it.id to it.createdAt }
+        val all = if (!keepDeviceOrder && ages == ages.sortedWith(byAge)) (ages + added).sortedWith(byAge) else ages + added.sortedWith(byAge)
+        return all.map { it.first }
+    }
+    val fileOrder = file.sortedWith(compareBy({ it.sortOrder }, { it.createdAt }, { it.id })).map { it.id }.distinct()
+    val (shared, added) = fileOrder.partition { it in deviceIds }
+    val next = shared.iterator()
+    return deviceIds.map { if (!keepDeviceOrder && it in shared) next.next() else it } + added
+}
+
+/**
+ * Profile, playlist and guide numbers are local to a device. An unmapped number
+ * could apply a setting to an unrelated entry here. Non-numeric keys pass through.
  */
 internal fun remapProfileKeys(o: JSONObject, profileIdMap: Map<Long, Long>): JSONObject {
     val out = JSONObject()
     o.keys().forEach { k ->
         val id = k.toLongOrNull()
         if (id == null) out.put(k, o.get(k)) else profileIdMap[id]?.let { out.put(it.toString(), o.get(k)) }
-    }
-    return out
-}
-
-/** Rewrites an id-keyed JSON map ({"<fileId>": …}) to device ids; unmapped keys pass through. */
-internal fun remapKeys(o: JSONObject, idMap: Map<Long, Long>): JSONObject {
-    if (idMap.isEmpty()) return o
-    val out = JSONObject()
-    o.keys().forEach { k ->
-        val mapped = k.toLongOrNull()?.let { idMap[it] }?.toString() ?: k
-        out.put(mapped, o.get(k))
     }
     return out
 }
@@ -1999,7 +2126,7 @@ internal fun remapContentContextKey(contextKey: String, sourceIdMap: Map<Long, L
  * Rewrites the "<sourceId>:<rest>" content keys inside one SectionCustomizations JSON blob.
  *
  * Custom category ids ("custom:<uuid>", the `customCats` array and any custom keys in the maps)
- * contain no source id — "custom" never parses as a Long, so [remapContentKey] passes them through
+ * contain no source id of their own — "custom" never parses as a Long, so [remapContentKey] passes them through
  * verbatim. The `customCats` array holds OBJECTS (id/name/icon) rather than strings, so the array
  * branch handles both element kinds; without this the whole blob fell back unremapped.
  */
@@ -2038,8 +2165,13 @@ internal fun remapCustomizationValue(raw: String, sourceIdMap: Map<Long, Long>):
                         when (e) {
                             // Keyed list (hiddenCats, catOrder, lockedCats): remap content keys; custom keys pass through.
                             is String -> put(remapContentKey(e))
-                            // customCats objects: ids are "custom:<uuid>" (never remapped); copy verbatim.
-                            is JSONObject -> put(e)
+                            // customCats objects: ids are "custom:<uuid>" (never remapped); only the
+                            // linked folders of one name a playlist.
+                            is JSONObject -> put(
+                                e.optJSONArray("folders")?.let { links ->
+                                    JSONObject(e.toString()).put("folders", JSONArray((0 until links.length()).map { remapContentKey(links.getString(it)) }))
+                                } ?: e,
+                            )
                             else -> put(e)
                         }
                     }
@@ -2053,6 +2185,7 @@ internal fun remapCustomizationValue(raw: String, sourceIdMap: Map<Long, Long>):
                         out.put(field, JSONObject().apply { v.keys().forEach { k -> put(remapContentKey(k), remapContentKey(v.getString(k))) } })
                     } else {
                         out.put(field, JSONObject().apply { v.keys().forEach { k -> put(remapContentKey(k), v.get(k)) } })
+                        if (field == "epgShift") out.getJSONObject(field).let(::limitShifts)
                     }
                 }
                 else -> out.put(field, v)
@@ -2060,6 +2193,11 @@ internal fun remapCustomizationValue(raw: String, sourceIdMap: Map<Long, Long>):
         }
         out.toString()
     }.getOrDefault(raw)
+}
+
+/** Keeps each channel's own guide shift within what its dialog offers. */
+private fun limitShifts(shifts: JSONObject) = shifts.keys().asSequence().toList().forEach { k ->
+    shifts.optString(k).toIntOrNull()?.let { shifts.put(k, it.coerceIn(SettingsImportRules.CLOCK_OFFSET_MINUTES).toString()) }
 }
 
 /** Rewrites "type:<sourceId>:<rest>" keys of the custom-TMDB-name map to device source ids. */

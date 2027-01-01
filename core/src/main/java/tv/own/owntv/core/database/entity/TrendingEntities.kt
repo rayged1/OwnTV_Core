@@ -6,10 +6,13 @@ import androidx.room.ForeignKey
 import androidx.room.Index
 import tv.own.owntv.core.model.MediaType
 
-/** Persisted result of the most recent completed Trending refresh for one IPTV source. */
+/** The list TMDB calls Trending. Other TMDB lists of a playlist are kept beside it under their own name. */
+const val TRENDING_FEED = "trending"
+
+/** Persisted result of the most recent completed refresh of one TMDB list ([feed]) for one IPTV source. */
 @Entity(
     tableName = "trending_snapshots",
-    primaryKeys = ["sourceId"],
+    primaryKeys = ["sourceId", "feed"],
     foreignKeys = [
         ForeignKey(
             entity = SourceEntity::class,
@@ -21,6 +24,8 @@ import tv.own.owntv.core.model.MediaType
 )
 data class TrendingSnapshotEntity(
     val sourceId: Long,
+    /** Which TMDB list this is; [TRENDING_FEED] today. */
+    val feed: String = TRENDING_FEED,
     val status: TrendingSnapshotStatus,
     val metadataLanguage: String,
     val refreshedAt: Long,
@@ -57,22 +62,24 @@ enum class TrendingAttemptStatus {
  */
 @Entity(
     tableName = "trending_items",
-    primaryKeys = ["sourceId", "position"],
+    primaryKeys = ["sourceId", "feed", "position"],
     foreignKeys = [
         ForeignKey(
             entity = TrendingSnapshotEntity::class,
-            parentColumns = ["sourceId"],
-            childColumns = ["sourceId"],
+            parentColumns = ["sourceId", "feed"],
+            childColumns = ["sourceId", "feed"],
             onDelete = ForeignKey.CASCADE,
         ),
     ],
     indices = [
-        Index(value = ["sourceId", "mediaType", "providerItemId"]),
+        Index(value = ["sourceId", "feed", "mediaType", "providerItemId"]),
         Index(value = ["mediaType", "tmdbId"]),
     ],
 )
 data class TrendingItemEntity(
     val sourceId: Long,
+    /** The list this item belongs to, as in [TrendingSnapshotEntity.feed]. */
+    val feed: String = TRENDING_FEED,
     /** Final interleaved showcase position, zero based. */
     val position: Int,
     val tmdbId: Int,

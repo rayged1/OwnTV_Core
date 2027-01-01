@@ -10,6 +10,19 @@ class TrackRecallTest {
     private fun t(id: Int, lang: String?, selected: Boolean = false) =
         TrackOption(label = "", mpvId = id, selected = selected, lang = lang)
 
+    @Test fun `teletext restores the role and page even with the same language selected`() {
+        val regular = t(1, "de", true).copy(codec = "dvb_teletext", label = "150")
+        val accessible = regular.copy(mpvId = 2, selected = false, hearingImpaired = true)
+        val otherPage = regular.copy(mpvId = 3, selected = false, label = "151")
+        val tracks = listOf(regular, accessible, otherPage)
+        for (choice in listOf(TrackMemory.subtitleChoice(accessible), TrackMemory.subtitleChoice(otherPage), "de")) {
+            val recall = TrackRecall("channel")
+            recall.load(null, choice)
+            recall.applyTo(emptyList(), tracks)
+        }
+        assertEquals(listOf("sub:2", "sub:3"), picks)
+    }
+
     private val picks = mutableListOf<String>()
 
     private fun TrackRecall.applyTo(audio: List<TrackOption>, subs: List<TrackOption>) = apply(

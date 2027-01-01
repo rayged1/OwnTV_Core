@@ -171,7 +171,19 @@ object SportsCatalog {
 
     private val byKey: Map<String, League> = leagues.associateBy { it.key }
 
-    fun league(key: String): League? = byKey[key]
+    /**
+     * Leagues a profile added itself ([SportsConfig.addedLeagues]), so a key finds them like a built-in
+     * one. Every read of a config registers its own, and a config is read before anything it follows is
+     * looked up. Only for finding a league by its key: what a profile can choose is
+     * [SportsConfig.leaguesOf], so one profile's league never shows up in another's list.
+     */
+    private val added = java.util.concurrent.ConcurrentHashMap<String, League>()
+
+    internal fun register(leagues: List<League>) = leagues.forEach { if (it.key !in byKey) added[it.key] = it }
+
+    fun isBuiltIn(key: String): Boolean = key in byKey
+
+    fun league(key: String): League? = byKey[key] ?: added[key]
 
     /**
      * The names a guide or a channel may call [match]'s competition: the catalogue's search names
@@ -182,7 +194,9 @@ object SportsCatalog {
             .filter { it.isNotBlank() }.distinct()
 
     /** Every competition name there is, for telling a competition apart from a longer one around it. */
-    val allCompetitionNames: List<String> by lazy { leagues.flatMap { it.searchNames } + otherCompetitions }
+    val allCompetitionNames: List<String> get() = builtInNames + added.values.flatMap { it.searchNames }
+
+    private val builtInNames: List<String> by lazy { leagues.flatMap { it.searchNames } + otherCompetitions }
 
     /** The sports that have something in the catalogue, in chip order. */
     val sports: List<Sport> get() = Sport.entries.filter { s -> leagues.any { it.sport == s } }

@@ -66,6 +66,7 @@
     <string name="player_subtitle_folder_auto_description">Фильм или серия без собственных субтитров получает единственный файл отсюда, совпадающий с названием. Если совпадает несколько, ничего не загружается.</string>
     <string name="player_no_tracks">Нет доступных дорожек.</string>
     <string name="player_image_track"><xliff:g id="label">%1$s</xliff:g> · графические</string>
+    <string name="player_teletext_track"><xliff:g id="label">%1$s</xliff:g> · телетекст</string>
     <string name="player_av_sync">Синхронизация аудио и видео</string>
     <string name="player_av_sync_remember">Запомнить эту задержку</string>
     <string name="player_av_sync_tunneled">В туннельном режиме задержка звука <xliff:g id="delay">%1$s</xliff:g> не применяется.</string>
@@ -100,7 +101,9 @@
     <string name="player_smoothness_hint">Этот канал теряет кадры. Переключение плеера на mpv может сделать воспроизведение плавнее.</string>
     <string name="player_error_image_subtitle_audio">Графические субтитры недоступны для аудиоформата этого видео.</string>
     <string name="player_error_both_engines_exo_first">Воспроизведение не удалось в обоих видеодвижках (сначала ExoPlayer, затем mpv). Возможно, файл повреждён или использует формат, который этот телевизор не поддерживает.</string>
+    <string name="player_error_both_engines_exo_first_mobile">Воспроизведение не удалось в обоих видеодвижках (сначала ExoPlayer, затем mpv). Возможно, файл повреждён или использует формат, который это устройство не поддерживает.</string>
     <string name="player_error_both_engines_mpv_first">Воспроизведение не удалось в обоих видеодвижках (mpv и ExoPlayer). Возможно, файл повреждён или использует формат, который этот телевизор не поддерживает. (<xliff:g id="error">%1$s</xliff:g>)</string>
+    <string name="player_error_both_engines_mpv_first_mobile">Воспроизведение не удалось в обоих видеодвижках (mpv и ExoPlayer). Возможно, файл повреждён или использует формат, который это устройство не поддерживает. (<xliff:g id="error">%1$s</xliff:g>)</string>
     <string name="player_error_stream_link">Не удалось получить ссылку на поток от портала. Проверьте соединение и повторите попытку.</string>
     <string name="player_error_not_streaming">Это видео не подготовлено для потокового воспроизведения. Попросите поставщика повторно закодировать его с быстрым запуском или сначала загрузите его.</string>
     <string name="player_error_lost_connection">Соединение с этим каналом потеряно.</string>
@@ -115,6 +118,7 @@
     <string name="player_error_file_corrupt">Файл этого видео имеет неверную структуру или повреждён и не может быть воспроизведён.</string>
     <string name="player_error_multiple_videos">Не удалось воспроизвести несколько видео. Возможно, источник недоступен или файлы повреждены.</string>
     <string name="player_error_decoder_busy">Видеодекодер этого телевизора занят. Повторите попытку через некоторое время.</string>
+    <string name="player_error_decoder_busy_mobile">Видеодекодер этого устройства занят. Повторите попытку через некоторое время.</string>
     <string name="player_error_no_internet">Нет подключения к интернету. Проверьте сеть и повторите попытку.</string>
     <string name="player_error_stream_unavailable">Не удалось воспроизвести этот поток. Возможно, источник не в сети или использует неподдерживаемый формат. <xliff:g id="hint">%1$s</xliff:g></string>
     <string name="player_error_account_in_use">Эта учётная запись уже воспроизводит на другом устройстве или в другом приложении. Остановите воспроизведение там и нажмите «Повторить».</string>
@@ -123,6 +127,7 @@
     <string name="player_error_fairplay">Этот поток защищён Apple FairPlay, который устройства Android не могут воспроизвести. Плейлист рассчитан на устройства Apple.</string>
     <string name="player_error_surround">Этот аудиовыход не поддерживает многоканальный звук — выполнено переключение на стерео.</string>
     <string name="player_error_hardware_fallback">Формат этого потока не удалось декодировать аппаратно на данном телевизоре, поэтому было использовано программное декодирование, которое не справляется с <xliff:g id="resolution">%1$s</xliff:g> без перегрузки телевизора. При этом телевизор может нормально воспроизводить другой контент в 4K; проблема связана с форматом именно этого потока.</string>
+    <string name="player_error_hardware_fallback_mobile">Формат этого потока не удалось декодировать аппаратно на данном устройстве, поэтому было использовано программное декодирование, которое не справляется с <xliff:g id="resolution">%1$s</xliff:g> без перегрузки устройства. При этом устройство может нормально воспроизводить другой контент в 4K; проблема связана с форматом именно этого потока.</string>
     <string name="player_error_hardware_disabled">Аппаратное декодирование отключено — программное декодирование не справляется с видео в разрешении <xliff:g id="resolution">%1$s</xliff:g>. Включите аппаратное декодирование в разделе «Настройки → Видеоплеер».</string>
     <string name="player_error_custom_user_agent">Возможно, этому поставщику требуется собственный User-Agent в настройках источника.</string>
     <string name="player_reason_decoder_busy">Аппаратный видеодекодер занят или не справляется с этим потоком</string>
@@ -288,6 +293,7 @@
     <string name="player_stream_readahead">упреждающее чтение <xliff:g id="seconds">%1$s</xliff:g> сек.</string>
     <string name="player_stream_playlist_override">переопределение плейлистом</string>
     <string name="player_error_hardware_format">Аппаратный видеодекодер этого телевизора не может декодировать <xliff:g id="resolution">%1$s</xliff:g> <xliff:g id="codec">%2$s</xliff:g>. С файлом всё в порядке, но телевизор не может воспроизвести этот формат в таком разрешении.</string>
+    <string name="player_error_hardware_format_mobile">Аппаратный видеодекодер этого устройства не может декодировать <xliff:g id="resolution">%1$s</xliff:g> <xliff:g id="codec">%2$s</xliff:g>. С файлом всё в порядке, но устройство не может воспроизвести этот формат в таком разрешении.</string>
     <string name="player_report_saved">Отчёт о потоке сохранён в журнале воспроизведения</string>
     <string name="player_subtitles_filter_title">Фильтр по языку</string>
     <string name="player_subtitles_filter_description">Выкл. — показывает все языки, на которых у OpenSubtitles есть субтитры для этого названия, чтобы вы могли выбрать из полного списка. Вкл. — показывает только выбранный вами язык.</string>

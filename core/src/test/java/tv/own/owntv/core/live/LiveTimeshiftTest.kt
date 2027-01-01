@@ -53,6 +53,9 @@ class LiveTimeshiftTest {
             scope = scope,
             playback = playback,
             loadArchive = { _, startMs, offsetSec ->
+                // A new load starts at its own beginning, without the last one's error — as the player does.
+                playback.positionMs = 0
+                playback.hasError = false
                 loads += startMs to offsetSec
                 if (loadSucceeds) effectiveStart(startMs) else null
             },
@@ -200,6 +203,118 @@ class LiveTimeshiftTest {
         h.playback.hasError = true
         h.await("the rewind to end") { !h.timeshift.isRewound }
         assertNull(h.timeshift.watchingWallMs.value)
+        h.stop()
+    }
+
+    /** A rewind of [offsetSec] that has loaded and played [playedMs] of its piece. */
+    private fun Harness.rewindPlaying(offsetSec: Int, playedMs: Long): Long {
+        timeshift.beginAt(channel, offsetSec)
+        await("the first load") { loads.size == 1 }
+        val start = effectiveStart(loads.single().first)
+        playback.positionMs = playedMs
+        now += playedMs
+        await("the counters") { timeshift.watchingWallMs.value == start + playedMs }
+        return start
+    }
+
+    @Test
+    fun `a rewind whose archive ends goes on from the instant being watched`() {
+        val h = Harness()
+        val start = h.rewindPlaying(offsetSec = 600, playedMs = 900_000) // the piece was fifteen minutes long
+        assertTrue(h.timeshift.onArchiveEnded())
+        h.await("the next piece") { h.loads.size == 2 }
+        assertEquals(start + 900_000, h.loads[1].first)
+        assertEquals(600, h.loads[1].second)
+        h.await("the clock on the next piece") { h.timeshift.watchingWallMs.value == start + 900_000 }
+        assertEquals(600, h.timeshift.offsetSec.value)
+        assertEquals(0, h.liveEdgeRequests)
+        h.stop()
+    }
+
+    @Test
+    fun `a rewind that ends close to now goes live`() {
+        val h = Harness()
+        h.rewindPlaying(offsetSec = 170, playedMs = 60_000)
+        assertTrue(h.timeshift.onArchiveEnded())
+        assertEquals(1, h.liveEdgeRequests)
+        runBlocking { delay(60) }
+        assertEquals(1, h.loads.size)
+        h.stop()
+    }
+
+    @Test
+    fun `a next piece that brings nothing new stops the rewind instead of looping`() {
+        // On the minute, so the next piece starts before the instant it was asked for and replays a little.
+        val h = Harness(effectiveStart = { it - Math.floorMod(it, 60_000L) })
+        h.rewindPlaying(offsetSec = 600, playedMs = 900_000)
+        h.playback.positionMs += 30_000
+        assertTrue(h.timeshift.onArchiveEnded())
+        h.await("the next piece") { h.loads.size == 2 && h.timeshift.watchingWallMs.value == h.effectiveStart(h.loads[1].first) }
+        h.playback.positionMs = h.loads[1].first - h.effectiveStart(h.loads[1].first) + 2_000 // 2 s past the join
+        // Until the job that loaded the piece has ended, a new piece counts as on its way.
+        h.await("nothing to go on with") { !h.timeshift.onArchiveEnded() }
+        h.playback.hasError = true
+        h.await("the rewind to end") { !h.timeshift.isRewound }
+        assertEquals(2, h.loads.size)
+        h.stop()
+    }
+
+    @Test
+    fun `an error in a rewind that had been playing carries it on`() {
+        val h = Harness()
+        val start = h.rewindPlaying(offsetSec = 600, playedMs = 120_000)
+        h.playback.hasError = true
+        h.await("the next piece") { h.loads.size == 2 }
+        assertEquals(start + 120_000, h.loads[1].first)
+        assertTrue(h.timeshift.isRewound)
+        h.stop()
+    }
+
+    @Test
+    fun `the end of an archive changes nothing outside a rewind`() {
+        val h = Harness()
+        assertFalse(h.timeshift.onArchiveEnded())
+        h.timeshift.followArchiveFrom(1_700_000_000_000L) // a guide programme has its own next step
+        h.playback.positionMs = 600_000
+        assertFalse(h.timeshift.onArchiveEnded())
+        assertFalse(h.timeshift.retry())
+        assertEquals(0, h.loads.size)
+        h.stop()
+    }
+
+    @Test
+    fun `an ending archive does not replace a point the user has just asked for`() {
+        val h = Harness()
+        h.rewindPlaying(offsetSec = 600, playedMs = 120_000)
+        h.timeshift.beginAt(channel, 3_600)
+        assertTrue(h.timeshift.onArchiveEnded())
+        h.await("the chosen point") { h.loads.size == 2 }
+        assertEquals(3_600, h.loads[1].second)
+        h.stop()
+    }
+
+    @Test
+    fun `retry opens a failed rewind again where it was`() {
+        val h = Harness()
+        val start = h.rewindPlaying(offsetSec = 600, playedMs = 5_000) // too short a piece to carry on
+        h.playback.hasError = true
+        h.await("the rewind to end") { !h.timeshift.isRewound }
+        h.now += 30_000 // the user reads the error
+        assertTrue(h.timeshift.retry())
+        h.await("the retry") { h.loads.size == 2 }
+        assertEquals(start + 5_000, h.loads[1].first)
+        assertTrue(h.timeshift.isRewound)
+        h.stop()
+    }
+
+    @Test
+    fun `going live forgets a failed rewind`() {
+        val h = Harness()
+        h.rewindPlaying(offsetSec = 600, playedMs = 5_000)
+        h.playback.hasError = true
+        h.await("the rewind to end") { !h.timeshift.isRewound }
+        h.timeshift.clear()
+        assertFalse(h.timeshift.retry())
         h.stop()
     }
 

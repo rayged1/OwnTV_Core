@@ -57,4 +57,11 @@ interface DownloadDao {
         id: Long, status: DownloadStatus, downloaded: Long, total: Long, timestamp: Long,
         reason: DownloadReason?, httpCode: Int?,
     )
+
+    /** One statement, so a download that finished or failed meanwhile is never turned back into a paused one. */
+    @Query(
+        "UPDATE downloads SET status = 'PAUSED', downloadedBytes = :downloaded, updatedAt = :timestamp, " +
+            "reason = :reason, httpCode = NULL WHERE id = :id AND status IN ('QUEUED', 'RUNNING')",
+    )
+    suspend fun pause(id: Long, downloaded: Long, timestamp: Long, reason: DownloadReason?)
 }

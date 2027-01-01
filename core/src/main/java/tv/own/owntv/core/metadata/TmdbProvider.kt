@@ -2,15 +2,13 @@ package tv.own.owntv.core.metadata
 
 import android.util.Log
 import org.json.JSONObject
-import tv.own.owntv.core.CoreBuildInfo
 import tv.own.owntv.core.network.HttpClient
 import tv.own.owntv.core.settings.SettingsRepository
 import java.net.URLEncoder
 
 /**
- * TMDB-backed [MetadataProvider]. All three access tiers run through this one class — [resolveEndpoint]
- * turns the current [MetadataConfig] into a base URL + optional api_key, so search/details calls are
- * tier-agnostic.
+ * TMDB-backed [MetadataProvider]. All three access tiers run through this one class: [fetch] picks the
+ * base URL and the key from the current [MetadataConfig], so search/details calls are tier-agnostic.
  *
  * Only small JSON calls go through here. Images load directly from image.tmdb.org (no key), never via the
  * provider, so a proxy/Worker never sees heavy image traffic.
@@ -18,95 +16,58 @@ import java.net.URLEncoder
 class TmdbProvider(
     private val http: HttpClient,
     private val settings: SettingsRepository,
-    private val clientId: OwnTVClientId,
-    private val budget: MetadataBudget,
+    private val routes: TmdbRoutes,
 ) : MetadataProvider {
 
-    /**
-     * Resolved base URL + auth + content language for one call. [apiKey] is null for Worker / self-host
-     * tiers; [language] is blank when the user hasn't chosen one (TMDB then defaults to en-US).
-     * [headers] carries the default Worker's identity headers and is empty on every other tier.
-     */
-    private data class Endpoint(
-        val baseUrl: String,
-        val apiKey: String?,
-        val language: String,
-        val headers: Map<String, String> = emptyMap(),
-        /** True only for the shared default Worker — the one tier whose usage is rationed. */
-        val metered: Boolean = false,
-    )
+    private suspend fun language(): String = settings.metadataConfig().resolvedLanguage
 
-    /** Precedence: self-host URL > user key > default Worker. */
-    private suspend fun resolveEndpoint(): Endpoint {
-        val cfg = settings.metadataConfig()
-        val lang = cfg.resolvedLanguage
-        return when (cfg.tier) {
-            MetadataConfig.Tier.SELF_HOST -> Endpoint(cfg.customServerUrl.trimEnd('/'), apiKey = null, language = lang)
-            MetadataConfig.Tier.OWN_KEY -> Endpoint(TMDB_DIRECT_BASE, apiKey = cfg.tmdbApiKey.trim(), language = lang)
-            // Identity headers are sent on THIS TIER ONLY. A self-hoster's Worker has no such rule and a
-            // user calling TMDB with their own key must never carry the maintainer's shared secret.
-            MetadataConfig.Tier.DEFAULT_WORKER -> Endpoint(
-                baseUrl = defaultWorkerBase(),
-                apiKey = null,
-                language = lang,
-                headers = defaultWorkerHeaders(),
-                metered = true,
-            )
-        }
-    }
+    override suspend fun canLoadExtraRows(): Boolean =
+        settings.metadataConfig().tier != MetadataConfig.Tier.BUILT_IN || routes.isDirect()
 
     /**
-     * Identity for the maintainer's Worker: the shared edge-rule secret plus an opaque per-install id.
-     * Empty when the build carries no key (fork CI, fresh clone) — that build talks to the unprotected
-     * legacy address instead, so sending a bare client id there would be pointless.
-     */
-    private suspend fun defaultWorkerHeaders(): Map<String, String> {
-        val key = CoreBuildInfo.edgeKey
-        if (key.isBlank()) return emptyMap()
-        return mapOf(
-            "x-owntv-key" to key,
-            // The default Worker validates the key per app version, so it needs the version alongside it.
-            "x-owntv-version" to CoreBuildInfo.versionName,
-            "x-owntv-client" to runCatching { clientId.get() }.getOrDefault(""),
-        )
-    }
-
-    /**
-     * Every TMDB call goes through here so the per-install allowance is impossible to bypass by adding
-     * a new endpoint later.
+     * Every TMDB call goes through here, so no endpoint added later can get around the limits of the
+     * built-in service ([TmdbRoutes]). Precedence: self-host URL > user key > built-in service.
      *
-     * Returns null both when the allowance is spent and when the request fails. That is deliberate:
+     * Returns null both when an allowance is spent and when the request fails. That is deliberate:
      * callers already treat null as a transport failure and skip negative-caching, so a refused call
      * behaves exactly like being offline — provider data still shows, and nothing is poisoned for the
-     * next 7 days. Only the shared default Worker is metered; a user's own key or server is not.
+     * next 7 days. A user's own key or server is never metered.
      */
-    private suspend fun fetch(ep: Endpoint, url: String, label: String): String? {
-        if (ep.metered && !budget.tryConsume()) {
-            Log.w(TAG, "metadata allowance spent, skipping $label")
-            return null
+    private suspend fun fetch(label: String, allowWorker: Boolean = true, url: (baseUrl: String, apiKey: String?) -> String): String? {
+        val cfg = settings.metadataConfig()
+        val own = when (cfg.tier) {
+            MetadataConfig.Tier.SELF_HOST -> url(cfg.customServerUrl.trimEnd('/'), null)
+            MetadataConfig.Tier.OWN_KEY -> url(TMDB_DIRECT_BASE, cfg.tmdbApiKey.trim())
+            MetadataConfig.Tier.BUILT_IN -> return routes.fetch(label, allowWorker, url)
         }
-        // Dev-only accounting: the allowance counter in Settings shows a total, not what spent it. This
-        // is the single choke point every metered call passes through, so one line here answers "what
-        // actually consumed my allowance". Compiled out of shipping builds.
-        if (CoreBuildInfo.devTools && ep.metered) Log.i(SPEND_TAG, "spend: $label")
-        return runCatching { http.getText(url, headers = ep.headers) }
+        return runCatching { http.getText(own) }
             .onFailure { Log.w(TAG, "TMDB $label failed: ${it.message}") }
             .getOrNull()
     }
 
     /** `&language=<code>`, or "" when no language is configured (TMDB falls back to en-US). */
-    private fun Endpoint.langParam(): String =
+    private fun langParam(language: String): String =
         if (language.isBlank()) "" else "&language=" + enc(language)
 
-    override suspend fun trendingPage(type: MetadataType, page: Int): TrendingFeedPage? {
+    override suspend fun trendingPage(type: MetadataType, page: Int, allowWorker: Boolean): TrendingFeedPage? {
         require(type == MetadataType.MOVIE || type == MetadataType.TV)
         require(page > 0)
-        val endpoint = resolveEndpoint()
-        val url = buildTrendingUrl(endpoint.baseUrl, endpoint.apiKey, endpoint.language, type, page)
-        val body = fetch(endpoint, url, "Trending type=$type page=$page") ?: return null
+        val language = language()
+        val body = fetch("Trending type=$type page=$page", allowWorker) { base, key -> buildTrendingUrl(base, key, language, type, page) } ?: return null
         return TmdbTrendingParser.parsePage(type, page, body).also {
             if (it == null) Log.w(TAG, "TMDB Trending parse failed type=$type page=$page")
         }
+    }
+
+    override suspend fun listPage(list: TmdbList, type: MetadataType, page: Int): TrendingFeedPage? {
+        require(type == MetadataType.MOVIE || type == MetadataType.TV)
+        require(page > 0)
+        val language = language()
+        val path = if (type == MetadataType.TV) list.tvPath else list.moviePath
+        val body = fetch("list=${list.feed} type=$type page=$page", allowWorker = false) { base, key ->
+            buildFeedUrl(base, key, language, path, page)
+        } ?: return null
+        return TmdbTrendingParser.parsePage(type, page, body)
     }
 
     override suspend fun searchMovie(title: String, year: Int?, includeAdult: Boolean): List<MetadataSearchResult>? =
@@ -118,57 +79,55 @@ class TmdbProvider(
     private suspend fun search(type: MetadataType, title: String, year: Int?, includeAdult: Boolean): List<MetadataSearchResult>? {
         val query = title.trim()
         if (query.isEmpty()) return emptyList()
-        val ep = resolveEndpoint()
+        val language = language()
         val path = if (type == MetadataType.TV) "/3/search/tv" else "/3/search/movie"
         val yearParam = when {
             year == null -> ""
             type == MetadataType.TV -> "&first_air_date_year=$year"
             else -> "&year=$year"
         }
-        val url = buildString {
-            append(ep.baseUrl).append(path)
+        fun url(base: String, key: String?) = buildString {
+            append(base).append(path)
             append("?query=").append(enc(query))
             append(yearParam)
             append("&include_adult=").append(includeAdult)
-            append(ep.langParam())
-            ep.apiKey?.takeIf { it.isNotBlank() }?.let { append("&api_key=").append(enc(it)) }
+            append(langParam(language))
+            key?.takeIf { it.isNotBlank() }?.let { append("&api_key=").append(enc(it)) }
         }
-        // Transport failure (network down, HTTP 429 rate limit, proxy/Worker error) → null, NOT empty:
+        // Transport failure (network down, HTTP 429 rate limit, proxy error) → null, NOT empty:
         // an empty list means "TMDB said no results" and gets negative-cached for 7 days upstream.
-        val json = fetch(ep, url, "search type=$type") ?: return null
+        val json = fetch("search type=$type", url = ::url) ?: return null
 
         return parseResults(type, json, includeAdult)
     }
 
     override suspend fun movieDetails(tmdbId: Int): MovieDetails? {
         if (tmdbId <= 0) return null
-        val ep = resolveEndpoint()
-        val url = buildDetailsUrl(ep.baseUrl, ep.apiKey, ep.language, MetadataType.MOVIE, tmdbId)
-        val json = fetch(ep, url, "movie details id=$tmdbId") ?: return null
-        return runCatching { parseMovieDetails(json, ep.language.substringBefore('-')) }.getOrNull()
+        val language = language()
+        val json = fetch("movie details id=$tmdbId") { base, key -> buildDetailsUrl(base, key, language, MetadataType.MOVIE, tmdbId) } ?: return null
+        return runCatching { parseMovieDetails(json, language.substringBefore('-')) }.getOrNull()
     }
 
     override suspend fun tvDetails(tmdbId: Int): MovieDetails? {
         if (tmdbId <= 0) return null
-        val ep = resolveEndpoint()
-        val url = buildDetailsUrl(ep.baseUrl, ep.apiKey, ep.language, MetadataType.TV, tmdbId)
-        val json = fetch(ep, url, "tv details id=$tmdbId") ?: return null
-        return runCatching { parseTvDetails(json, ep.language.substringBefore('-')) }.getOrNull()
+        val language = language()
+        val json = fetch("tv details id=$tmdbId") { base, key -> buildDetailsUrl(base, key, language, MetadataType.TV, tmdbId) } ?: return null
+        return runCatching { parseTvDetails(json, language.substringBefore('-')) }.getOrNull()
     }
 
     override suspend fun tvSeasonBundle(tvId: Int, seasons: List<Int>): List<SeasonEpisode>? {
         if (tvId <= 0 || seasons.isEmpty()) return null
-        val ep = resolveEndpoint()
+        val language = language()
         // TMDB rejects the WHOLE request with status_code 27 past 20 appended parts, so this must clamp
         // rather than rely on the server to trim. Verified against the Worker: 20 parts pass, 21 fails.
         val wanted = seasons.distinct().sorted().take(MAX_BUNDLED_SEASONS)
-        val url = buildString {
-            append(ep.baseUrl).append("/3/tv/").append(tvId)
+        fun url(base: String, key: String?) = buildString {
+            append(base).append("/3/tv/").append(tvId)
             append("?append_to_response=").append(wanted.joinToString(",") { "season/$it" })
-            append(ep.langParam())
-            ep.apiKey?.takeIf { it.isNotBlank() }?.let { append("&api_key=").append(enc(it)) }
+            append(langParam(language))
+            key?.takeIf { it.isNotBlank() }?.let { append("&api_key=").append(enc(it)) }
         }
-        val json = fetch(ep, url, "season bundle tv=$tvId seasons=${wanted.firstOrNull()}..${wanted.lastOrNull()}")
+        val json = fetch("season bundle tv=$tvId seasons=${wanted.firstOrNull()}..${wanted.lastOrNull()}", url = ::url)
             ?: return null
         return runCatching {
             val root = JSONObject(json)
@@ -231,9 +190,6 @@ class TmdbProvider(
 
     companion object {
         private const val TAG = "TmdbProvider"
-
-        /** Own tag so a spend trace can be filtered on its own: `adb logcat -s OwnTVSpend`. */
-        private const val SPEND_TAG = "OwnTVSpend"
         private const val CAST_LIMIT = 15
 
         /**
@@ -245,11 +201,14 @@ class TmdbProvider(
          */
         const val MAX_BUNDLED_SEASONS = 10
 
-        /** Direct TMDB API base (Tier 2, user's own key). */
+        /** TMDB itself: the built-in service's first choice, and the address for a user's own key. */
         const val TMDB_DIRECT_BASE = "https://api.themoviedb.org"
 
-        /** Tier 0 default caching Worker — maintainer's key lives in the Worker secret,
-         *  never in the APK. The app never sends api_key on this tier; the Worker injects it.
+        /** TMDB's other name for the same service, for networks where the first one is blocked. */
+        const val TMDB_SECOND_BASE = "https://api.tmdb.org"
+
+        /** The shared caching Worker, the built-in service's last resort. The app never sends a key to it;
+         *  the Worker adds its own.
          *
          *  Behind a Cloudflare edge rule that refuses anything without the right `x-owntv-key`, so only
          *  a build that carries the key can use it. */
@@ -258,10 +217,6 @@ class TmdbProvider(
         /** The original, unprotected address. Kept as the fallback for builds with no edge key — fork CI
          *  and fresh clones have no secret and would otherwise get a 403 for every lookup. */
         const val LEGACY_WORKER_BASE = "https://owntv-tmdb-meta.xiannero.workers.dev"
-
-        /** Protected base when this build carries the edge key, the open legacy one when it does not. */
-        fun defaultWorkerBase(): String =
-            if (CoreBuildInfo.edgeKey.isBlank()) LEGACY_WORKER_BASE else DEFAULT_WORKER_BASE
 
         /** TMDB image CDN — poster/backdrop paths render straight from here, no key. */
         const val IMAGE_BASE = "https://image.tmdb.org/t/p"
@@ -274,10 +229,14 @@ class TmdbProvider(
             page: Int,
         ): String {
             require(type == MetadataType.MOVIE || type == MetadataType.TV)
-            require(page > 0)
             val mediaPath = if (type == MetadataType.TV) "tv" else "movie"
+            return buildFeedUrl(baseUrl, apiKey, language, "trending/$mediaPath/day", page)
+        }
+
+        internal fun buildFeedUrl(baseUrl: String, apiKey: String?, language: String, path: String, page: Int): String {
+            require(page > 0)
             return buildString {
-                append(baseUrl.trimEnd('/')).append("/3/trending/").append(mediaPath).append("/day")
+                append(baseUrl.trimEnd('/')).append("/3/").append(path)
                 append("?page=").append(page)
                 if (language.isNotBlank()) append("&language=").append(URLEncoder.encode(language, "UTF-8"))
                 apiKey?.takeIf { it.isNotBlank() }

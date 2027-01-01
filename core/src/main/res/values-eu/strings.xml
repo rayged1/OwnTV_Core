@@ -152,6 +152,7 @@
     <string name="sync_error_portal">Ezin izan da ataria atzitu. Egiaztatu atariaren URLa — normalean /c/ amaieran izaten du.</string>
     <string name="sync_error_session">Atariko saioa iraungi da. Saiatu berriro, mesedez.</string>
     <string name="sync_error_auth">Zerbitzariak zure saio-hasiera baztertu du. Egiaztatu erabiltzaile-izena eta pasahitza.</string>
+    <string name="sync_error_address_incomplete">Saio-hasierako datuak falta dira helbide honetan (***), babeskopiak ez zuelako pasahitzik. Editatu eta idatzi helbide osoa.</string>
     <string name="sync_error_not_found">Ez da zerbitzarian aurkitu. Egiaztatu URLa.</string>
     <string name="sync_error_server">Zerbitzariak arazo bat izan du. Saiatu berriro geroago, mesedez.</string>
     <string name="sync_error_secure">Konexio seguruak huts egin du — baliteke zerbitzariaren ziurtagiria baliogabea izatea.</string>

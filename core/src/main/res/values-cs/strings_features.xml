@@ -116,6 +116,12 @@
     <string name="home_row_on_now">Právě vysíláme</string>
     <string name="home_row_hero_description">Velký řádek s náhledem nahoře</string>
     <string name="home_row_continue_movies_description">Filmy s uloženou pozicí</string>
+    <string name="home_row_popular">Oblíbené</string>
+    <string name="home_row_popular_description">Nejsledovanější tituly podle TMDB z vašich playlistů</string>
+    <string name="home_row_top_rated">Nejlépe hodnocené</string>
+    <string name="home_row_top_rated_description">Filmy a seriály z vašich playlistů s nejvyšším hodnocením na TMDB</string>
+    <string name="home_row_new">Novinky v kinech a v TV</string>
+    <string name="home_row_new_description">Filmy právě v kinech a seriály s novými díly z vašich playlistů</string>
     <string name="home_row_continue_series_description">Epizody, v jejichž přehrávání lze pokračovat, nebo přehrát další</string>
     <string name="home_row_recent_description">Kanály živého vysílání, které jste nedávno sledovali</string>
     <string name="home_row_favorite_description">Vaše oblíbené kanály živého vysílání</string>
@@ -144,6 +150,20 @@
     <string name="update_damaged_download">Aktualizace se nestáhla celá. Zkontrolujte připojení a zkuste to znovu.</string>
     <string name="update_install_rejected">Instalátor systému aktualizaci odmítl: <xliff:g id="reason">%1$s</xliff:g></string>
     <string name="update_ready">OwnTV v<xliff:g id="available">%1$s</xliff:g> je připravena (máte v<xliff:g id="current">%2$s</xliff:g>).</string>
+    <string name="goback_title">Vrátit se k předchozí verzi</string>
+    <string name="goback_button">Vrátit se</string>
+    <string name="goback_looking">Hledání předchozí verze…</string>
+    <string name="goback_not_offered">Pro toto vydání není žádná starší verze, ke které by se dalo vrátit.</string>
+    <string name="goback_no_room">Návrat není možný. Aktualizace změnila databázi a nebylo dost volného místa pro uložení kopie té staré.</string>
+    <string name="goback_body">OwnTV se vrátí k verzi <xliff:g id="version">%1$s</xliff:g>. Vaše playlisty, oblíbené, historie i nastavení zůstanou, včetně změn od aktualizace. Po dokončení stahování vás systém požádá o instalaci této verze.</string>
+    <string name="goback_downloading">Stahování předchozí verze… <xliff:g id="percent">%1$d</xliff:g>%%</string>
+    <string name="goback_saving">Ukládání vašich dat…</string>
+    <string name="goback_not_saved">Vaše data se nepodařilo uložit, takže se OwnTV k předchozí verzi nevrátila. Nic se nezměnilo.</string>
+    <string name="goback_failed">Předchozí verzi se nepodařilo stáhnout nebo nainstalovat. Zkontrolujte připojení a volné místo a zkuste to znovu.</string>
+    <string name="goback_rescue_title">OwnTV se nespouští</string>
+    <string name="goback_rescue_body">OwnTV se třikrát po sobě zavřela při spouštění. Můžete se vrátit k předchozí verzi nebo to zkusit znovu.</string>
+    <string name="goback_rescue_not_saved">Vaše data se nepodařilo uložit. Pokud se přesto vrátíte, budou vaše playlisty, oblíbené, historie a nastavení takové jako před aktualizací. Změny provedené od té doby budou ztraceny.</string>
+    <string name="goback_anyway">Přesto se vrátit</string>
     <string name="recovery_title">OwnTV nemohla otevřít svou databázi</string>
     <string name="recovery_data_safe_full">Vaše profily, playlisty, oblíbené položky ani historie NEBYLY odstraněny — jde o selhání upgradu databáze a data jsou stále v tomto zařízení.\n\nNahlaste prosím tuto chybu, aby ji bylo možné opravit, a přiložte níže uvedenou zprávu.</string>
     <string name="recovery_retry">Zkusit znovu</string>
@@ -260,6 +280,7 @@
     </plurals>
     <string name="recording_failed_encrypted">Tento kanál je šifrovaný a nelze jej nahrát</string>
     <string name="recording_failed_drm">Tento kanál je chráněný technologií DRM, takže jej lze sledovat, ale ne nahrávat. Ochranu uplatňuje váš poskytovatel, nikoli OwnTV.</string>
+    <string name="recording_failed_separate_sound">Tento kanál vysílá zvuk odděleně, ve formě, kterou nelze nahrát</string>
     <string name="recording_failed_metered">Nenahráno přes mobilní data</string>
     <string name="recording_card_empty_title">Zatím nic nenahráno</string>
     <string name="recording_card_body">Vyberte pořad v TV průvodci a zvolte Nahrát, nebo dlouze stiskněte kanál a naplánujte čas. Nahrávka se objeví zde, i když sledujete něco jiného.</string>
@@ -583,6 +604,7 @@
     <string name="sports_auto_rebuild_app_start">Při každém spuštění aplikace</string>
     <string name="sports_calendar_refresh">Obnova kalendáře</string>
     <string name="sports_calendar_refresh_description">Jak často se uložené měsíce znovu načtou</string>
+    <string name="sports_watch_on">Sledovat na <xliff:g id="channel">%1$s</xliff:g></string>
     <plurals name="sports_calendar_refresh_days">
         <item quantity="one">Každý <xliff:g id="count">%1$d</xliff:g> den</item>
         <item quantity="few">Každé <xliff:g id="count">%1$d</xliff:g> dny</item>
@@ -598,7 +620,22 @@
     <string name="sports_rebuild_failed">Sportovní data se nepodařilo aktualizovat</string>
     <string name="sports_refresh_data_now">Aktualizovat sportovní data teď</string>
     <string name="sports_last_updated">Naposledy aktualizováno <xliff:g id="time">%1$s</xliff:g></string>
-    <string name="sports_find_channels_from">Kanály lze hledat od <xliff:g id="time">%1$s</xliff:g>, 30 minut před výkopem.</string>
+    <string name="sports_find_channels_from">Kanály lze hledat od <xliff:g id="time">%1$s</xliff:g>.</string>
+    <string name="sports_find_channels_time">Hledání kanálů před výkopem</string>
+    <string name="sports_find_channels_time_description">Jak brzy můžete hledat kanály, které vysílají zápas. Dlouho před výkopem ještě nemusí být v programu.</string>
+    <plurals name="sports_find_channels_hours">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> hodina</item>
+        <item quantity="few"><xliff:g id="count">%1$d</xliff:g> hodiny</item>
+        <item quantity="many"><xliff:g id="count">%1$d</xliff:g> hodin</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> hodin</item>
+    </plurals>
+    <string name="sports_add_league">Přidat ligu</string>
+    <string name="sports_add_league_description">Vyhledat na ESPN ligu, která v seznamu chybí</string>
+    <string name="sports_add_league_search">Název ligy, například EPL</string>
+    <string name="sports_add_league_none">ESPN nemá ligu s tímto názvem.</string>
+    <string name="sports_add_league_empty">ESPN nemá pro <xliff:g id="league">%1$s</xliff:g> žádné aktuální zápasy ani tabulku, proto nebyla přidána.</string>
+    <string name="sports_add_league_failed">ESPN není dostupné. Zkuste to za chvíli znovu.</string>
+    <string name="sports_added_leagues">Přidané ligy</string>
     <string name="sports_find_channels_ended">Tento zápas skončil, takže není co hledat.</string>
     <string name="sports_tab_broadcasts">Vysílání</string>
     <string name="sports_broadcasts_guide">Ve vašem průvodci</string>

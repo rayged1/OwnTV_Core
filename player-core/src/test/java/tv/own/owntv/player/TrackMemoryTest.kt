@@ -29,6 +29,14 @@ class TrackMemoryTest {
         assertNull(TrackMemory.audioToSelect(tracks, null))
     }
 
+    @Test fun teletextIsChosenLikeAnyTextSubtitle() {
+        val teletext = t(3, "ger").copy(codec = "dvb_teletext", typeIndex = -1)
+        val tracks = listOf(t(1, "ger", image = true), t(2, "eng"), teletext)
+        assertEquals(TrackMemory.SubtitleAction.Select(teletext), TrackMemory.subtitleAction(tracks, "de", allowImage = false))
+        assertEquals(TrackMemory.SubtitleAction.None, TrackMemory.subtitleAction(tracks, null, allowImage = false))
+        assertEquals(TrackMemory.SubtitleAction.None, TrackMemory.subtitleAction(tracks, PlaybackPrefsStore.SUBTITLES_OFF, allowImage = false))
+    }
+
     @Test fun subtitlesOffOnlyActsWhenOneIsOn() {
         val on = listOf(t(1, "eng", selected = true))
         val off = listOf(t(1, "eng"))

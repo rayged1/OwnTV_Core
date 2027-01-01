@@ -118,6 +118,7 @@
     <string name="sync_error_portal">পোর্টালে পৌঁছানো যায়নি। পোর্টালের URL পরীক্ষা করুন — এটি সাধারণত /c/ দিয়ে শেষ হয়।</string>
     <string name="sync_error_session">পোর্টাল সেশনের মেয়াদ শেষ হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।</string>
     <string name="sync_error_auth">সার্ভার আপনার লগইন প্রত্যাখ্যান করেছে। আপনার ব্যবহারকারীর নাম ও পাসওয়ার্ড পরীক্ষা করুন।</string>
+    <string name="sync_error_address_incomplete">এই ঠিকানায় লগইন নেই (***), কারণ ব্যাকআপটিতে পাসওয়ার্ড ছিল না। এটি সম্পাদনা করে পুরো ঠিকানা লিখুন।</string>
     <string name="sync_error_not_found">সার্ভারে পাওয়া যায়নি। URL পরীক্ষা করুন।</string>
     <string name="sync_error_server">সার্ভারে একটি সমস্যা হয়েছে। অনুগ্রহ করে পরে আবার চেষ্টা করুন।</string>
     <string name="sync_error_secure">নিরাপদ সংযোগ ব্যর্থ হয়েছে — সার্ভারের সার্টিফিকেটটি অবৈধ হতে পারে।</string>

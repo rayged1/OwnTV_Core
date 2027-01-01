@@ -254,6 +254,18 @@
     <string name="home_trending_unavailable">This version is no longer available</string>
     <!-- Translators: Home row description in Settings for "Continue Watching Movies". -->
     <string name="home_row_continue_movies_description">Movies with a saved position</string>
+    <!-- Translators: A row on Home and its switch in Home settings: the titles most people watch right now, according to TMDB. -->
+    <string name="home_row_popular">Popular</string>
+    <!-- Translators: Description of the "Popular" Home row. Only titles found in the user's own playlists are shown. -->
+    <string name="home_row_popular_description">What people watch most, according to TMDB, from your own playlists</string>
+    <!-- Translators: A row on Home and its switch in Home settings: the best rated films and series on TMDB. -->
+    <string name="home_row_top_rated">Top rated</string>
+    <!-- Translators: Description of the "Top rated" Home row. Only titles found in the user's own playlists are shown. -->
+    <string name="home_row_top_rated_description">The best rated films and series on TMDB, from your own playlists</string>
+    <!-- Translators: A row on Home and its switch in Home settings: films now in cinemas and series with new episodes on TV. -->
+    <string name="home_row_new">New in cinemas and on TV</string>
+    <!-- Translators: Description of the "New in cinemas and on TV" Home row. Only titles found in the user's own playlists are shown. -->
+    <string name="home_row_new_description">Films in cinemas now and series with new episodes, from your own playlists</string>
     <!-- Translators: Home row description in Settings for "Continue Watching Series". -->
     <string name="home_row_continue_series_description">Episodes to resume or play next</string>
     <!-- Translators: Home row description in Settings for "Recent Channels". -->
@@ -314,6 +326,35 @@
     <string name="update_install_rejected">The system installer refused the update: <xliff:g id="reason">%1$s</xliff:g></string>
     <!-- Translators: Status text when an update has been downloaded and is ready to install. "available" is the new version, "current" is the installed version. -->
     <string name="update_ready">OwnTV v<xliff:g id="available">%1$s</xliff:g> is ready (you have v<xliff:g id="current">%2$s</xliff:g>).</string>
+
+    <!-- Translators: Button on the About page and title of its dialog: installs the version of OwnTV that was there before the last update. -->
+    <string name="goback_title">Go back to the previous version</string>
+    <!-- Translators: Button that starts going back to the previous version of the app. Not the "Back" of navigation. -->
+    <string name="goback_button">Go back</string>
+    <!-- Translators: Status while the app asks the update server which earlier version there is. -->
+    <string name="goback_looking">Looking for the previous version\u2026</string>
+    <!-- Translators: Shown when the update server has no earlier version for this release. -->
+    <string name="goback_not_offered">There is no earlier version to go back to for this release.</string>
+    <!-- Translators: Shown instead of the button's dialog when going back cannot work. -->
+    <string name="goback_no_room">Going back is not possible. The update changed the database, and there was not enough free storage to keep a copy of the old one.</string>
+    <!-- Translators: Explains what going back does, before the user starts it. "version" is the earlier version, such as 5.2.3. -->
+    <string name="goback_body">OwnTV goes back to version <xliff:g id="version">%1$s</xliff:g>. Your playlists, favorites, history and settings stay, including what you changed since the update. When the download finishes, the system asks you to install that version.</string>
+    <!-- Translators: Progress status. "percent" is the download percentage. The double percent (%%) is an XML escape. -->
+    <string name="goback_downloading">Downloading the previous version\u2026 <xliff:g id="percent">%1$d</xliff:g>%%</string>
+    <!-- Translators: Status while the app saves the user's favorites, history and settings before going back. -->
+    <string name="goback_saving">Saving your data\u2026</string>
+    <!-- Translators: Error: saving the user's data failed, so going back was stopped. -->
+    <string name="goback_not_saved">Your data could not be saved, so OwnTV did not go back. Nothing was changed.</string>
+    <!-- Translators: Error on the screen of an app that does not start: the earlier version could not be downloaded or installed. -->
+    <string name="goback_failed">The previous version could not be downloaded or installed. Check your connection and the free storage, then try again.</string>
+    <!-- Translators: Title of the screen shown instead of the app when it closes at every start. "OwnTV" is a brand name. -->
+    <string name="goback_rescue_title">OwnTV does not start</string>
+    <!-- Translators: Body of that screen, above the buttons "Go back" and "Try again". -->
+    <string name="goback_rescue_body">OwnTV closed three times in a row while starting. You can go back to the previous version or try again.</string>
+    <!-- Translators: Warning on that screen, above the button "Go back anyway". -->
+    <string name="goback_rescue_not_saved">Your data could not be saved. If you go back anyway, your playlists, favorites, history and settings will be as they were before the update. What you changed since then is lost.</string>
+    <!-- Translators: Button that goes back although the data since the update is lost. -->
+    <string name="goback_anyway">Go back anyway</string>
 
     <!-- Translators: Dialog title for the database recovery screen. "OwnTV" is a brand name. -->
     <string name="recovery_title">OwnTV could not open its database</string>
@@ -426,6 +467,8 @@
     <string name="recording_failed_encrypted">This channel is scrambled and cannot be recorded</string>
     <!-- Translators: Shown on a recording that was refused because the channel declares DRM (Widevine/ClearKey). The second sentence exists so the user understands this is the provider's protection rather than a fault in the app, and does not report it as a bug. Keep both sentences. -->
     <string name="recording_failed_drm">This channel is DRM-protected, so it can be watched but not recorded. The protection comes from your provider, not from OwnTV.</string>
+    <!-- Translators: Shown on a recording that captured nothing because the channel delivers picture and sound as two separate streams of a kind the recorder cannot put together. -->
+    <string name="recording_failed_separate_sound">This channel sends its sound separately, in a form that cannot be recorded</string>
     <!-- Translators: Shown on a recording that was skipped because the device was on a metered (mobile data) connection and the user has turned off recording over mobile data. -->
     <string name="recording_failed_metered">Not recorded on mobile data</string>
     <!-- Translators: Downloads screen, Recordings card: nothing has been recorded so far. -->
@@ -999,6 +1042,8 @@
         <item quantity="one">Every <xliff:g id="count">%1$d</xliff:g> day</item>
         <item quantity="other">Every <xliff:g id="count">%1$d</xliff:g> days</item>
     </plurals>
+    <!-- Translators: Play the match on the channel previously chosen for this competition. 'channel' is its name. -->
+    <string name="sports_watch_on">Watch on <xliff:g id="channel">%1$s</xliff:g></string>
     <!-- Translators: Button on a match page: search the user's channels and guide for this match. -->
     <string name="sports_find_channels">Find channels</string>
     <!-- Translators: Under that button, before the search has run. -->
@@ -1017,8 +1062,31 @@
     <string name="sports_refresh_data_now">Refresh sports data now</string>
     <!-- Translators: Under that row: when the sports data was last rebuilt. 'time' is a day and time, e.g. "Today 14:05". -->
     <string name="sports_last_updated">Last updated <xliff:g id="time">%1$s</xliff:g></string>
-    <!-- Translators: On a match page before Find channels opens (30 minutes before kick-off). 'time' is a day and time, e.g. "Sat 13:00". -->
-    <string name="sports_find_channels_from">Channels can be found from <xliff:g id="time">%1$s</xliff:g>, 30 minutes before kick-off.</string>
+    <!-- Translators: On a match page before Find channels opens. 'time' is a day and time, e.g. "Sat 13:00". -->
+    <string name="sports_find_channels_from">Channels can be found from <xliff:g id="time">%1$s</xliff:g>.</string>
+    <!-- Translators: Setting: how long before kick-off the "Find channels" button of a match page works. Its value is a number of minutes or hours. -->
+    <string name="sports_find_channels_time">Find channels before kick-off</string>
+    <!-- Translators: Description of that setting. -->
+    <string name="sports_find_channels_time_description">How early you can search for channels that show a match. Long before kick-off the guide may not list it yet.</string>
+    <!-- Translators: A number of hours (2 to 24), the value of the setting above. -->
+    <plurals name="sports_find_channels_hours">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> hour</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> hours</item>
+    </plurals>
+    <!-- Translators: Settings row and page title: add a sports league that is not in the app's own list. -->
+    <string name="sports_add_league">Add league</string>
+    <!-- Translators: Description of the "Add league" row. ESPN is the source of the scores. -->
+    <string name="sports_add_league_description">Search ESPN for a league that is missing in the list</string>
+    <!-- Translators: Hint in the empty search field of the "Add league" page. EPL is a well-known short name and stays. -->
+    <string name="sports_add_league_search">League name, for example EPL</string>
+    <!-- Translators: On the "Add league" page when the search found nothing. -->
+    <string name="sports_add_league_none">ESPN has no league with this name.</string>
+    <!-- Translators: After choosing a league that ESPN lists but has no data for. 'league' is its name. -->
+    <string name="sports_add_league_empty">ESPN has no current matches or table for <xliff:g id="league">%1$s</xliff:g>, so it was not added.</string>
+    <!-- Translators: On the "Add league" page when the search or the check got no answer. -->
+    <string name="sports_add_league_failed">ESPN could not be reached. Try again in a moment.</string>
+    <!-- Translators: Heading above the leagues the user added; switching one off removes it. -->
+    <string name="sports_added_leagues">Added leagues</string>
     <!-- Translators: On a match page when the match ended more than 30 minutes ago (or was postponed or cancelled): no channels are searched. -->
     <string name="sports_find_channels_ended">This match is over, so there are no channels to find.</string>
     <!-- Translators: Match page tab: who shows the match on TV. -->

@@ -2,10 +2,12 @@ package tv.own.owntv.core.recording
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import tv.own.owntv.core.database.entity.EpgProgrammeEntity
 import tv.own.owntv.core.database.entity.RecordingEntity
+import tv.own.owntv.core.database.entity.RecordingRuleEntity
 import tv.own.owntv.core.model.RecordingStatus
 
 /**
@@ -30,47 +32,46 @@ class RecordingRuleMatcherTest {
 
     @Test
     fun `a quality or repeat tag describes the showing, not the programme`() {
-        assertTrue(RecordingRuleMatcher.sameProgramme("The News", "The News (HD)"))
-        assertTrue(RecordingRuleMatcher.sameProgramme("The News", "The News [Repeat]"))
+        assertEquals(RecordingRuleMatcher.fold("The News"), RecordingRuleMatcher.fold("The News (HD)"))
+        assertEquals(RecordingRuleMatcher.fold("The News"), RecordingRuleMatcher.fold("The News [Repeat]"))
         // Providers stack them.
-        assertTrue(RecordingRuleMatcher.sameProgramme("The News", "The News (HD) [S2 E4]"))
+        assertEquals(RecordingRuleMatcher.fold("The News"), RecordingRuleMatcher.fold("The News (HD) [S2 E4]"))
     }
 
     @Test
     fun `an episode suffix does not make each episode its own programme`() {
-        assertTrue(RecordingRuleMatcher.sameProgramme("The News", "The News - Episode 4"))
-        assertTrue(RecordingRuleMatcher.sameProgramme("The News", "The News: Part 2"))
-        assertTrue(RecordingRuleMatcher.sameProgramme("The News", "The News – Ep. 12"))
+        assertEquals(RecordingRuleMatcher.fold("The News"), RecordingRuleMatcher.fold("The News - Episode 4"))
+        assertEquals(RecordingRuleMatcher.fold("The News"), RecordingRuleMatcher.fold("The News: Part 2"))
+        assertEquals(RecordingRuleMatcher.fold("The News"), RecordingRuleMatcher.fold("The News – Ep. 12"))
     }
 
     @Test
     fun `an apostrophe is not a difference, whichever kind the feed used`() {
-        assertTrue(RecordingRuleMatcher.sameProgramme("Marvel's What If…?", "Marvels What If"))
+        assertEquals(RecordingRuleMatcher.fold("Marvel's What If…?"), RecordingRuleMatcher.fold("Marvels What If"))
         // Straight and curly, which one feed will happily mix inside a single week.
-        assertTrue(RecordingRuleMatcher.sameProgramme("Marvel's What If", "Marvel’s What If"))
+        assertEquals(RecordingRuleMatcher.fold("Marvel's What If"), RecordingRuleMatcher.fold("Marvel’s What If"))
     }
 
     @Test
     fun `other punctuation separates words rather than vanishing`() {
         // `Law & Order` must fold to "law order", not "laworder" — otherwise titles that differ only
         // by a joining word would start colliding.
-        assertFalse(RecordingRuleMatcher.sameProgramme("Law & Order", "Law and Order"))
-        assertTrue(RecordingRuleMatcher.sameProgramme("Law & Order", "Law - Order"))
+        assertNotEquals(RecordingRuleMatcher.fold("Law & Order"), RecordingRuleMatcher.fold("Law and Order"))
+        assertEquals(RecordingRuleMatcher.fold("Law & Order"), RecordingRuleMatcher.fold("Law - Order"))
     }
 
     @Test
     fun `matching is exact after folding, never fuzzy`() {
         // The whole reason: a rule that quietly starts recording Newsnight because the user asked for
         // The News is worse than one that misses a showing — the user finds out when the disk is full.
-        assertFalse(RecordingRuleMatcher.sameProgramme("The News", "Newsnight"))
-        assertFalse(RecordingRuleMatcher.sameProgramme("The News", "The News Quiz"))
-        assertFalse(RecordingRuleMatcher.sameProgramme("The News", "Breakfast News"))
+        assertNotEquals(RecordingRuleMatcher.fold("The News"), RecordingRuleMatcher.fold("Newsnight"))
+        assertNotEquals(RecordingRuleMatcher.fold("The News"), RecordingRuleMatcher.fold("The News Quiz"))
+        assertNotEquals(RecordingRuleMatcher.fold("The News"), RecordingRuleMatcher.fold("Breakfast News"))
     }
 
     @Test
     fun `a title that folds away to nothing matches nothing`() {
-        assertFalse(RecordingRuleMatcher.sameProgramme("", ""))
-        assertFalse(RecordingRuleMatcher.sameProgramme("   ", "   "))
+        assertEquals("", RecordingRuleMatcher.fold(""))
         // …and no rule can be built from one, so nothing is ever scheduled against it.
         assertEquals("", RecordingRuleMatcher.fold("  "))
     }
@@ -179,6 +180,155 @@ class RecordingRuleMatcherTest {
     fun `a rule with no usable title schedules nothing`() {
         val programmes = listOf(programme(1, "The News", nine))
         assertTrue(RecordingRuleMatcher.showingsToSchedule("", 7, programmes, emptyList(), nine - hour).isEmpty())
+    }
+
+    // --- A showing the guide has moved ---
+
+    @Test
+    fun `episode identity frees the neighbouring slot before it is reused`() {
+        for (shift in listOf(hour, -hour)) {
+            val rows = listOf(recording(nine).copy(episode = "1"), recording(nine + hour).copy(episode = "2"))
+            val guide = rows.map { programme(it.id, it.title, it.startMs + shift).copy(episode = it.episode) }
+            val result = plan(guide.reversed(), rows)
+            assertTrue(result.add.isEmpty())
+            assertEquals(2, result.move.size)
+            assertEquals(if (shift > 0) "2" else "1", result.move.first().first.episode)
+            for ((row, p) in result.move) assertEquals(row.episode, p.episode)
+        }
+    }
+
+    @Test
+    fun `a description or full title beats a nearer slot and a showing is used once`() {
+        for (title in listOf("The News", "The News - Episode 2")) {
+            val detail = if (title == "The News") "second" else null
+            val later = recording(nine + hour).copy(title = title, description = detail)
+            val guide = programme(1, title, nine + minute).copy(description = detail)
+            assertEquals(listOf(later to guide), plan(listOf(guide), listOf(recording(nine), later)).move)
+        }
+    }
+
+    @Test
+    fun `the nearest timer wins when episode details are missing`() {
+        val nearer = recording(nine + hour)
+        val guide = programme(1, nearer.title, nine + hour - minute)
+        assertEquals(listOf(nearer to guide), plan(listOf(guide), listOf(recording(nine), nearer)).move)
+    }
+
+    private val minute = 60_000L
+    private val rule = RecordingRuleEntity(
+        id = 1, profileId = 1, sourceId = 1, channelId = 7, channelName = "BBC One", title = "The News", titleKey = key,
+    )
+
+    private fun plan(programmes: List<EpgProgrammeEntity>, existing: List<RecordingEntity>, now: Long = nine - hour) =
+        RecordingRuleMatcher.planFor(rule, programmes, existing, now)
+
+    @Test
+    fun `a moved showing takes its timer along instead of getting a second one`() {
+        for (shift in listOf(-5 * minute, 5 * minute, 50 * minute)) {
+            val plan = plan(listOf(programme(1, "The News (HD)", nine + shift)), listOf(recording(nine)))
+            assertEquals(listOf(nine to nine + shift), plan.move.map { it.first.programmeStartMs to it.second.startMs })
+            assertTrue(plan.add.isEmpty() && plan.extend.isEmpty())
+        }
+    }
+
+    @Test
+    fun `a repeat at another time is a showing of its own`() {
+        val later = nine + 3 * hour
+        val plan = plan(listOf(programme(1, "The News", nine), programme(2, "The News", later)), listOf(recording(nine)))
+        assertEquals(listOf(later), plan.add.map { it.startMs })
+        assertTrue(plan.move.isEmpty())
+        // Also when the first showing has left the guide.
+        assertEquals(listOf(later), plan(listOf(programme(2, "The News", later)), listOf(recording(nine))).add.map { it.startMs })
+    }
+
+    @Test
+    fun `back to back episodes that all shift keep one timer each`() {
+        val plan = plan(
+            listOf(programme(1, "The News", nine + 5 * minute), programme(2, "The News", nine + hour + 5 * minute)),
+            listOf(recording(nine), recording(nine + hour)),
+        )
+        assertEquals(
+            listOf(nine to nine + 5 * minute, nine + hour to nine + hour + 5 * minute),
+            plan.move.map { it.first.programmeStartMs to it.second.startMs },
+        )
+        assertTrue(plan.add.isEmpty())
+    }
+
+    @Test
+    fun `an episode whose listed time overlaps the one before by a minute is still scheduled`() {
+        val next = nine + hour - minute
+        val plan = plan(listOf(programme(1, "The News", nine), programme(2, "The News", next)), listOf(recording(nine)))
+        assertEquals(listOf(next), plan.add.map { it.startMs })
+    }
+
+    @Test
+    fun `two feeds listing one showing minutes apart make one timer that stays put`() {
+        val both = listOf(programme(1, "The News", nine), programme(2, "The News", nine + 5 * minute))
+        assertEquals(listOf(nine), plan(both, emptyList()).add.map { it.startMs })
+        val again = plan(both, listOf(recording(nine)))
+        assertTrue(again.add.isEmpty() && again.move.isEmpty() && again.extend.isEmpty())
+    }
+
+    @Test
+    fun `a running recording is not moved but goes on when the programme ends later`() {
+        val running = recording(nine, status = RecordingStatus.RECORDING)
+        val later = plan(listOf(programme(1, "The News", nine + 10 * minute)), listOf(running), now = nine + minute)
+        assertEquals(listOf(nine + 10 * minute + hour), later.extend.map { it.second.stopMs })
+        assertTrue(later.add.isEmpty() && later.move.isEmpty())
+        val earlier = plan(listOf(programme(1, "The News", nine - 10 * minute)), listOf(running), now = nine + minute)
+        assertTrue(earlier.add.isEmpty() && earlier.move.isEmpty() && earlier.extend.isEmpty())
+    }
+
+    @Test
+    fun `a showing cancelled or recorded already does not come back by moving`() {
+        for (status in listOf(RecordingStatus.CANCELLED, RecordingStatus.COMPLETED)) {
+            val plan = plan(listOf(programme(1, "The News", nine + 5 * minute)), listOf(recording(nine, status = status)))
+            assertTrue(plan.add.isEmpty() && plan.move.isEmpty())
+        }
+    }
+
+    @Test
+    fun `a missed showing that moved to later gets another chance`() {
+        val plan = plan(listOf(programme(1, "The News", nine + 5 * minute)), listOf(recording(nine, status = RecordingStatus.MISSED)))
+        assertEquals(1, plan.add.size)
+    }
+
+    @Test
+    fun `changed guide text at the same time refreshes only a waiting timer`() {
+        val timer = recording(nine)
+        for (guide in listOf(programme(1, "The NEWS", nine), programme(1, timer.title, nine).copy(description = "Updated"))) {
+            assertEquals(listOf(timer to guide), plan(listOf(guide), listOf(timer)).move)
+            for (status in listOf(RecordingStatus.RECORDING, RecordingStatus.COMPLETED)) {
+                assertTrue(plan(listOf(guide), listOf(timer.copy(status = status))).move.isEmpty())
+            }
+        }
+    }
+
+    @Test
+    fun `only the end moving changes the timer too`() {
+        val longer = programme(1, "The News", nine).copy(stopMs = nine + 2 * hour)
+        assertEquals(listOf(nine + 2 * hour), plan(listOf(longer), listOf(recording(nine))).move.map { it.second.stopMs })
+        assertTrue(plan(listOf(programme(1, "The News", nine)), listOf(recording(nine))).move.isEmpty())
+    }
+
+    @Test
+    fun `a recording scheduled by hand is left where the user put it`() {
+        val plan = plan(listOf(programme(1, "The News", nine + 5 * minute)), listOf(recording(nine, ruleId = null)))
+        assertTrue(plan.move.isEmpty())
+        assertEquals(1, plan.add.size)
+    }
+
+    // --- Deleting a failed server recording ---
+
+    @Test
+    fun `only a recording written straight onto the share needs its server to be deleted`() {
+        val size = 27_000_000L
+        assertFalse(sentToServer(writesDirectly = false, recordedBytes = size, localBytes = 0))
+        assertFalse(sentToServer(writesDirectly = false, recordedBytes = size, localBytes = size))
+        assertFalse(sentToServer(writesDirectly = true, recordedBytes = size, localBytes = size))
+        // The share was offline from the start.
+        assertFalse(sentToServer(writesDirectly = true, recordedBytes = 0, localBytes = 0))
+        assertTrue(sentToServer(writesDirectly = true, recordedBytes = size, localBytes = 0))
     }
 
     // --- Turning a rule off ---

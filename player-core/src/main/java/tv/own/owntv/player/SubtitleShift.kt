@@ -31,15 +31,16 @@ object SubtitleShift {
         }.getOrDefault(source)
     }
 
-    // SRT "00:00:20,000 --> 00:00:24,400" / VTT "00:00:20.000 --> 00:00:24.400" (only on cue lines).
-    private val SRT_TIME = Regex("""(\d{2}):(\d{2}):(\d{2})[,.](\d{3})""")
+    // SRT "00:00:20,000 --> 00:00:24,400" / VTT "00:00:20.000 --> 00:00:24.400", and VTT may leave out the
+    // hours: "00:20.000" (only on cue lines).
+    private val SRT_TIME = Regex("""(?:(\d+):)?(\d{2}):(\d{2})[,.](\d{3})""")
 
     private fun shiftSrtVtt(text: String, offsetMs: Int, dot: Boolean): String =
         text.lineSequence().joinToString("\n") { line ->
             if (!line.contains("-->")) line
             else SRT_TIME.replace(line) { m ->
                 val (h, min, s, ms) = m.destructured
-                val total = (h.toLong() * 3_600_000 + min.toLong() * 60_000 + s.toLong() * 1_000 + ms.toLong() + offsetMs)
+                val total = ((h.toLongOrNull() ?: 0L) * 3_600_000 + min.toLong() * 60_000 + s.toLong() * 1_000 + ms.toLong() + offsetMs)
                     .coerceAtLeast(0)
                 // Locale.ROOT, not the default locale: Java's Formatter localises %d digits, so on an
                 // Arabic / Persian / Nepali device a bare format(...) writes Arabic-Indic or Devanagari

@@ -40,7 +40,8 @@ internal object CustomizationJson {
         put(
             "customCats",
             JSONArray(c.customCategories.map {
-                JSONObject().put("id", it.id).put("name", it.name).put("icon", it.icon)
+                // "folders" is written even when empty: its absence marks a file from before links existed.
+                JSONObject().put("id", it.id).put("name", it.name).put("icon", it.icon).put("folders", JSONArray(it.folders.toList()))
             }),
         )
     }.toString()
@@ -50,14 +51,26 @@ internal object CustomizationJson {
      * restore's Merge or a local sync writes whole section blobs, so a file or a device with no locks
      * would otherwise unlock a parent's category without a word. Only an unlock with the PIN removes
      * one; a lock the incoming side holds is added.
+     *
+     * A custom category's linked folders are kept as well when the incoming blob says nothing about them,
+     * which is a file or a device from before they existed.
      */
     fun keepingLocks(existing: String?, incoming: String): String {
-        val held = parse(existing).lockedCategories
-        if (held.isEmpty()) return incoming
+        val held = parse(existing)
         val next = parse(incoming)
-        if (next.lockedCategories.containsAll(held)) return incoming
-        return serialize(next.copy(lockedCategories = next.lockedCategories + held))
+        val linked = held.customCategories.filter { it.folders.isNotEmpty() }.associate { it.id to it.folders }
+        val silent = if (linked.isEmpty()) emptySet() else categoriesWithoutLinkField(incoming)
+        val merged = next.copy(
+            lockedCategories = next.lockedCategories + held.lockedCategories,
+            customCategories = next.customCategories.map { if (it.id in silent) it.copy(folders = linked[it.id].orEmpty()) else it },
+        )
+        return if (merged == next) incoming else serialize(merged)
     }
+
+    private fun categoriesWithoutLinkField(raw: String): Set<String> = runCatching {
+        val cats = JSONObject(raw).optJSONArray("customCats") ?: return emptySet()
+        (0 until cats.length()).mapNotNull { cats.optJSONObject(it) }.filterNot { it.has("folders") }.mapTo(HashSet()) { it.optString("id") }
+    }.getOrDefault(emptySet())
 
     private fun JSONArray?.toStringList(): List<String> =
         if (this == null) emptyList() else (0 until length()).map { getString(it) }
@@ -87,6 +100,7 @@ internal object CustomizationJson {
                 id = id,
                 name = o.optString("name"),
                 icon = o.optString("icon").ifEmpty { null },
+                folders = o.optJSONArray("folders").toStringSet(),
             )
         }
     }

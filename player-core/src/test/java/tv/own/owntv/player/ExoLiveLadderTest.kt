@@ -25,6 +25,7 @@ import tv.own.owntv.core.player.PlaybackPrefsStore
 import tv.own.owntv.core.settings.SettingsRepository
 import java.net.InetSocketAddress
 import java.time.Duration
+import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicInteger
 
@@ -42,6 +43,10 @@ class ExoLiveLadderTest {
     private val serving = AtomicBoolean(true)
     private val requests = AtomicInteger()
     private val busyRequests = AtomicInteger()
+    /** How long the channel takes to answer, and how often it answered after that wait. */
+    @Volatile private var answerDelayMs = 0L
+    private val lateAnswers = AtomicInteger()
+    private val threads = Executors.newCachedThreadPool()
     private lateinit var server: HttpServer
     private lateinit var url: String
     private lateinit var engine: LivePreviewEngine
@@ -50,16 +55,27 @@ class ExoLiveLadderTest {
     @Before
     fun setUp() {
         server = HttpServer.create(InetSocketAddress("127.0.0.1", 0), 0).apply {
+            executor = threads // a request left unanswered must not hold up the next one
             createContext("/") { ex ->
                 requests.incrementAndGet()
                 if (serving.get()) {
+                    val wait = answerDelayMs
+                    if (wait > 0) Thread.sleep(wait)
                     ex.responseHeaders.add("Content-Type", "video/mp2t")
                     ex.sendResponseHeaders(200, media.size.toLong())
                     ex.responseBody.use { it.write(media) }
+                    if (wait > 0) lateAnswers.incrementAndGet()
                 } else {
                     ex.sendResponseHeaders(503, -1)
                     ex.close()
                 }
+            }
+            // A radio station: ten seconds of silent MP3 frames and no picture.
+            createContext("/radio/") { ex ->
+                val frame = ByteArray(417).also { it[0] = -1; it[1] = 0xFB.toByte(); it[2] = 0x90.toByte() }
+                ex.responseHeaders.add("Content-Type", "audio/mpeg")
+                ex.sendResponseHeaders(200, 0)
+                ex.responseBody.use { out -> repeat(383) { out.write(frame) } }
             }
             // A one-session panel still holding the previous stream: "come back in 3 s".
             createContext("/busy/") { ex ->
@@ -86,6 +102,7 @@ class ExoLiveLadderTest {
     fun tearDown() {
         engine.release()
         server.stop(0)
+        threads.shutdownNow()
     }
 
     @Test
@@ -103,6 +120,25 @@ class ExoLiveLadderTest {
         // The ladder's own record: every attempt spent, then the honest end state — not a spinner.
         val raw = engine.errorInfo.value?.raw.orEmpty()
         assertTrue(raw, raw.contains("gave up after 8 reconnects"))
+    }
+
+    @Test
+    fun aChannelWhoseServerNowTakesSixSecondsToAnswerPlaysAgain() {
+        engine.play(url, muted = true)
+        runUntil(10_000) { engine.state.value == LivePreviewEngine.State.PLAYING }
+
+        answerDelayMs = 6_000 // longer than the first deadline for an answer
+        // Real time from here: the deadline for an answer runs on the machine's clock.
+        runUntil(90_000, stepRealMs = 20) { engine.state.value != LivePreviewEngine.State.PLAYING }
+        runUntil(90_000, stepRealMs = 20) { engine.state.value == LivePreviewEngine.State.PLAYING && lateAnswers.get() > 0 }
+        assertEquals(null, engine.error.value)
+    }
+
+    @Test
+    fun aRadioChannelPreviewedMutedPlays() {
+        engine.play("http://127.0.0.1:${server.address.port}/radio/u/p/3.mp3", muted = true)
+        runUntil(5_000, stepRealMs = 20) { engine.state.value == LivePreviewEngine.State.PLAYING }
+        assertEquals(null, engine.error.value)
     }
 
     @Test
@@ -124,13 +160,16 @@ class ExoLiveLadderTest {
 
     private fun idle() = shadowOf(Looper.getMainLooper()).idle()
 
-    /** Moves the clock in small steps until [done], failing after [limitMs] of player time. */
-    private fun runUntil(limitMs: Long, done: () -> Boolean) {
+    /**
+     * Moves the clock in small steps until [done], failing after [limitMs] of player time. [stepRealMs] of 20
+     * is real time, for an open that a busy machine must not lose to the engine's own alarms.
+     */
+    private fun runUntil(limitMs: Long, stepRealMs: Long = 1, done: () -> Boolean) {
         var spent = 0L
         while (!done()) {
             check(spent < limitMs) { "not reached after ${spent}ms: state=${engine.state.value} error=${engine.error.value}" }
             shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(20))
-            Thread.sleep(1)
+            Thread.sleep(stepRealMs)
             spent += 20
         }
     }

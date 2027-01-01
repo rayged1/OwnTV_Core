@@ -99,8 +99,9 @@ class ProxyConfigHolder(configFlow: Flow<ProxyConfig>) {
         val c = live()
         if (!c.usable) return null
         val auth = if (c.hasAuth) {
-            val u = URLEncoder.encode(c.username, "UTF-8")
-            val p = URLEncoder.encode(c.password, "UTF-8")
+            // URLEncoder writes a space as "+", which FFmpeg reads as a plus.
+            val u = URLEncoder.encode(c.username, "UTF-8").replace("+", "%20")
+            val p = URLEncoder.encode(c.password, "UTF-8").replace("+", "%20")
             "$u:$p@"
         } else {
             ""

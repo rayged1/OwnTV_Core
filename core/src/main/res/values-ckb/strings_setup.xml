@@ -79,8 +79,8 @@
         <item quantity="one"><xliff:g id="items">%1$d</xliff:g> ئایتم گەڕێنرایەوە. سەرچاوەکانت دووبارە هاوکات بکە بۆ بارکردنی ناوەڕۆک.</item>
         <item quantity="other"><xliff:g id="items">%1$d</xliff:g> ئایتم گەڕێنرانەوە. سەرچاوەکانت دووبارە هاوکات بکە بۆ بارکردنی ناوەڕۆک.</item>
     </plurals>
-    <string name="setup_passwords_omitted">دواتر هەر وشە نهێنییەکی پاشەکەوتکراو دووبارە بنووسەوە.</string>
-    <string name="setup_need_password">وشەی نهێنیی پاشەکەوتکراو نییە، بۆیە هێشتا بار نەکراوە: <xliff:g id="names">%1$s</xliff:g>. لیستی پەخشەکە لە ڕێکخستنەکان بکەرەوە و وشەی نهێنییەکەی بنووسە.</string>
+    <string name="setup_passwords_omitted">دواتر هەر وشە نهێنییەکی پاشەکەوتکراو و هەر ناونیشانێک کە *** پیشان دەدات دووبارە بنووسەوە.</string>
+    <string name="setup_need_password">زانیاریی چوونەژوورەوە نییە، بۆیە هێشتا بار نەکراوە: <xliff:g id="names">%1$s</xliff:g>. لیستی پەخشەکە لە ڕێکخستنەکان بکەرەوە و وشەی نهێنییەکەی بنووسە، یان ناونیشانە تەواوەکەی ئەگەر *** پیشان بدات.</string>
     <string name="setup_name_numbered"><xliff:g id="name">%1$s</xliff:g> <xliff:g id="number">%2$d</xliff:g></string>
     <plurals name="setup_skipped_sources">
         <item quantity="one"><xliff:g id="count">%1$d</xliff:g> سەرچاوە تێپەڕێنرا چونکە ئەم وەشانە جۆری لیستی پەخشەکەی پشتگیری ناکات.</item>

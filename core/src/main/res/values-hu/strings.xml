@@ -152,6 +152,7 @@
     <string name="sync_error_portal">A portál nem érhető el. Ellenőrizd a portál URL-jét — általában /c/ végződésű.</string>
     <string name="sync_error_session">A portálmunkamenet lejárt. Kérjük, próbáld újra.</string>
     <string name="sync_error_auth">A kiszolgáló elutasította a bejelentkezést. Ellenőrizd a felhasználónevet és a jelszót.</string>
+    <string name="sync_error_address_incomplete">Ebből a címből hiányoznak a belépési adatok (***), mert a biztonsági mentésnek nem volt jelszava. Szerkeszd, és add meg a teljes címet.</string>
     <string name="sync_error_not_found">Nem található a kiszolgálón. Ellenőrizd az URL-t.</string>
     <string name="sync_error_server">A kiszolgálón hiba történt. Kérjük, próbáld újra később.</string>
     <string name="sync_error_secure">A biztonságos kapcsolat nem jött létre — lehet, hogy a kiszolgáló tanúsítványa érvénytelen.</string>

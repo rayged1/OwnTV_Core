@@ -1,5 +1,7 @@
 package tv.own.owntv.core.recording
 
+import kotlin.math.abs
+
 /**
  * Every decision a DASH recording makes that is arithmetic rather than I/O.
  *
@@ -15,8 +17,8 @@ object DashRecordingPlan {
      * **Fixed at the start, never followed.** A manifest may drop a Representation or add a new
      * quality mid-programme; switching to it would change the codec or the resolution partway through
      * the file, which is exactly what the mux at the end cannot absorb — the result is a recording
-     * that stops playing at the switch. If the chosen Representation disappears, that is a failure
-     * with a truthful reason, not a silent substitution.
+     * that stops playing at the switch. If the chosen Representation disappears, another one can only go
+     * into a further file; see [replacementFor].
      *
      * **Highest bitrate wins.** A recorder only moves bytes — it never decodes — so the weak box
      * recording the programme is no argument for recording it badly. The one thing that matters is
@@ -44,6 +46,19 @@ object DashRecordingPlan {
     }
 
     /**
+     * What a recording goes on with, in a further file, when [gone] is no longer offered: the nearest quality
+     * of the same codec. Null when there is none.
+     */
+    fun replacementFor(gone: DashRepresentation, manifest: DashManifest): DashRepresentation? =
+        manifest.representations
+            .filter { it.kind == gone.kind && it.mimeType == gone.mimeType && codecNames(it) == codecNames(gone) }
+            .minByOrNull { abs(it.bandwidthBps - gone.bandwidthBps) }
+
+    /** "avc1.640028, mp4a.40.2" is `avc1` and `mp4a`, whatever the profile. */
+    private fun codecNames(representation: DashRepresentation): Set<String> =
+        representation.codecs.orEmpty().split(',').map { it.trim().substringBefore('.').lowercase() }.toSet()
+
+    /**
      * Which segments of [representation] to fetch now, given the last one already written.
      *
      * **Segments are identified by number, never by URL.** Several providers sign each segment
@@ -67,7 +82,11 @@ object DashRecordingPlan {
                 DashFetchPlan(listOf(DashSegment(0L, null, segments.url, representation.segmentDurationMs)), 0L)
             }
 
-        is DashSegments.Explicit -> explicitPlan(manifest, segments.segments, lastNumber)
+        is DashSegments.Explicit -> explicitPlan(
+            manifest,
+            segments.segments + segments.open?.let { openSegments(manifest, representation.period, it, lastNumber, nowMs) }.orEmpty(),
+            lastNumber,
+        )
 
         is DashSegments.Numbered -> numberedPlan(manifest, representation, segments, lastNumber, nowMs)
     }
@@ -85,6 +104,34 @@ object DashRecordingPlan {
         val fromSegments = representation.segmentDurationMs / 2
         return (stated ?: fromSegments).coerceIn(MIN_POLL_MS, MAX_POLL_MS)
     }
+
+    /**
+     * The segments of an entry that repeats without an end which are there by now and still wanted. The same
+     * arithmetic and the same limits as a numbered template, only counted from the entry's start.
+     */
+    private fun openSegments(
+        manifest: DashManifest, period: DashPeriod, open: DashOpenEntry, lastNumber: Long, nowMs: Long,
+    ): List<DashSegment> {
+        // The entry's start, counted from the Period's.
+        val offset = open.time - open.timeOffset
+        val elapsed = elapsedMs(manifest, period, nowMs) ?: return emptyList()
+        val available = Math.floorDiv(DashTicks.ofMs(elapsed, open.timescale) - offset, open.duration)
+        val whole = period.endMs?.let { DashTicks.countIn(DashTicks.ofMs(it - period.startMs, open.timescale) - offset, open.duration) }
+        val last = minOf(available, whole ?: Long.MAX_VALUE) - 1
+        val first = if (lastNumber < 0) last else maxOf(
+            if (open.byTime) Math.floorDiv(lastNumber - open.time, open.duration) + 1 else lastNumber - open.number + 1,
+            manifest.timeShiftBufferDepthMs?.let { last - DashTicks.ofMs(it, open.timescale) / open.duration } ?: 0L,
+            last - MAX_SEGMENTS_PER_CYCLE + 1,
+        )
+        return (first.coerceAtLeast(0L)..last).map(open::segment)
+    }
+
+    /**
+     * How much of [period] may be asked for at [nowMs], or null without a zero point. A provider that lets a
+     * segment be read while it is still being made says by how much earlier.
+     */
+    private fun elapsedMs(manifest: DashManifest, period: DashPeriod, nowMs: Long): Long? =
+        manifest.availabilityStartTimeMs?.let { nowMs - it - period.startMs + period.availabilityOffsetMs }
 
     /**
      * The manifest enumerates its segments, so the arithmetic is only "which of these are new".
@@ -115,8 +162,8 @@ object DashRecordingPlan {
     /**
      * A `$Number$` template lists nothing, so which segment exists is a function of the wall clock.
      *
-     * Segment `n` covers `availabilityStartTime + (n − startNumber) × duration`, and is complete — and
-     * therefore fetchable — one duration after it begins. Without `availabilityStartTime` a live
+     * Segment `n` begins at `availabilityStartTime + Period@start + (n − startNumber) × duration`, and is
+     * complete — and therefore fetchable — one duration after that. Without `availabilityStartTime` a live
      * stream has no zero point to count from, and the plan says so rather than guessing: a guess here
      * requests thousands of segments that do not exist.
      */
@@ -127,27 +174,29 @@ object DashRecordingPlan {
         lastNumber: Long,
         nowMs: Long,
     ): DashFetchPlan {
-        val duration = segments.durationMs.coerceAtLeast(1L)
+        val duration = segments.duration.coerceAtLeast(1L)
+        fun ticks(ms: Long) = DashTicks.ofMs(ms, segments.timescale)
+        val period = representation.period
+        val end = (period.endMs ?: manifest.mediaPresentationDurationMs.takeIf { !manifest.dynamic })
+            ?.let { segments.startNumber + DashTicks.countIn(ticks(it - period.startMs), duration) - 1 }
 
         if (!manifest.dynamic) {
             // A static numbered template: the whole programme, counted off its own duration.
-            val total = manifest.mediaPresentationDurationMs
-                ?: return DashFetchPlan(emptyList(), lastNumber, unschedulable = true)
-            val last = segments.startNumber + (total / duration) - 1
+            val last = end ?: return DashFetchPlan(emptyList(), lastNumber, unschedulable = true)
             val from = if (lastNumber < 0) segments.startNumber else lastNumber + 1
             return plan(representation, segments, from, last, lastNumber, biasNewest = false)
         }
 
-        val start = manifest.availabilityStartTimeMs
-            ?: return DashFetchPlan(emptyList(), lastNumber, unschedulable = true)
-        val elapsed = nowMs - start
+        val elapsed = ticks(
+            elapsedMs(manifest, period, nowMs) ?: return DashFetchPlan(emptyList(), lastNumber, unschedulable = true),
+        )
         if (elapsed < duration) return DashFetchPlan(emptyList(), lastNumber)
         // The newest segment that has finished publishing.
-        val live = segments.startNumber + (elapsed / duration) - 1
+        val live = minOf(segments.startNumber + (elapsed / duration) - 1, end ?: Long.MAX_VALUE)
 
         // How far back the provider still serves. Asking for anything older is a 404 per segment.
         val oldest = manifest.timeShiftBufferDepthMs
-            ?.let { live - (it / duration) }
+            ?.let { live - (ticks(it) / duration) }
             ?.coerceAtLeast(segments.startNumber)
             ?: segments.startNumber
 
@@ -184,7 +233,7 @@ object DashRecordingPlan {
                 number = number,
                 time = null,
                 url = DashManifest.expandTemplate(segments.mediaTemplate, number = number),
-                durationMs = representation.segmentDurationMs,
+                durationMs = DashTicks.spanMs((number - segments.startNumber) * segments.duration, segments.duration, segments.timescale),
             )
         }
         return DashFetchPlan(due, due.last().number)

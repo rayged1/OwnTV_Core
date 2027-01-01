@@ -66,6 +66,7 @@
     <string name="player_subtitle_folder_auto_description">Ein Film oder eine Folge ohne eigene Untertitel erhält die eine Datei hier, die zum Namen passt. Passen mehrere, wird keine geladen.</string>
     <string name="player_no_tracks">Keine Spuren verfügbar.</string>
     <string name="player_image_track"><xliff:g id="label">%1$s</xliff:g> · Bild</string>
+    <string name="player_teletext_track"><xliff:g id="label">%1$s</xliff:g> · Videotext</string>
     <string name="player_av_sync">A/V-Synchronisierung</string>
     <string name="player_av_sync_remember">Diese Verzögerung merken</string>
     <string name="player_av_sync_tunneled">Bei aktivem Tunneling bleibt die Audioverzögerung von <xliff:g id="delay">%1$s</xliff:g> ohne Wirkung.</string>
@@ -100,7 +101,9 @@
     <string name="player_smoothness_hint">Dieser Sender verliert Bilder. Mit MPV als Player läuft er möglicherweise flüssiger.</string>
     <string name="player_error_image_subtitle_audio">Bildbasierte Untertitel sind für das Audioformat dieses Videos nicht verfügbar.</string>
     <string name="player_error_both_engines_exo_first">Die Wiedergabe ist mit beiden Video-Engines fehlgeschlagen (zuerst ExoPlayer, dann mpv). Die Datei ist möglicherweise beschädigt oder verwendet ein Format, das dieser Fernseher nicht wiedergeben kann.</string>
+    <string name="player_error_both_engines_exo_first_mobile">Die Wiedergabe ist mit beiden Video-Engines fehlgeschlagen (zuerst ExoPlayer, dann mpv). Die Datei ist möglicherweise beschädigt oder verwendet ein Format, das dieses Gerät nicht wiedergeben kann.</string>
     <string name="player_error_both_engines_mpv_first">Die Wiedergabe ist mit beiden Video-Engines fehlgeschlagen (mpv und ExoPlayer). Die Datei ist möglicherweise beschädigt oder verwendet ein Format, das dieser Fernseher nicht wiedergeben kann. (<xliff:g id="error">%1$s</xliff:g>)</string>
+    <string name="player_error_both_engines_mpv_first_mobile">Die Wiedergabe ist mit beiden Video-Engines fehlgeschlagen (mpv und ExoPlayer). Die Datei ist möglicherweise beschädigt oder verwendet ein Format, das dieses Gerät nicht wiedergeben kann. (<xliff:g id="error">%1$s</xliff:g>)</string>
     <string name="player_error_stream_link">Vom Portal konnte kein Stream-Link abgerufen werden. Prüfe die Verbindung und versuche es erneut.</string>
     <string name="player_error_not_streaming">Dieses Video ist nicht für das Streaming formatiert. Bitte den Anbieter, es mit Fast Start neu zu codieren, oder lade es zuerst herunter.</string>
     <string name="player_error_lost_connection">Die Verbindung zu diesem Sender wurde unterbrochen.</string>
@@ -115,6 +118,7 @@
     <string name="player_error_file_corrupt">Die Datei dieses Videos ist fehlerhaft oder beschädigt und kann nicht wiedergegeben werden.</string>
     <string name="player_error_multiple_videos">Mehrere Videos konnten nicht wiedergegeben werden. Die Quelle ist möglicherweise nicht verfügbar oder die Dateien sind beschädigt.</string>
     <string name="player_error_decoder_busy">Der Videodecoder dieses Fernsehers ist ausgelastet. Versuche es gleich noch einmal.</string>
+    <string name="player_error_decoder_busy_mobile">Der Videodecoder dieses Geräts ist ausgelastet. Versuche es gleich noch einmal.</string>
     <string name="player_error_no_internet">Keine Internetverbindung. Prüfe dein Netzwerk und versuche es erneut.</string>
     <string name="player_error_stream_unavailable">Dieser Stream konnte nicht wiedergegeben werden. Die Quelle ist möglicherweise Offline oder verwendet ein nicht unterstütztes Format. <xliff:g id="hint">%1$s</xliff:g></string>
     <string name="player_error_account_in_use">Dieses Konto spielt bereits auf einem anderen Gerät oder in einer anderen App ab. Beende die Wiedergabe dort und drücke dann auf Erneut versuchen.</string>
@@ -123,6 +127,7 @@
     <string name="player_error_fairplay">Dieser Stream ist mit Apple FairPlay geschützt, das Android-Geräte nicht abspielen können. Die Playlist ist für Apple-Geräte gedacht.</string>
     <string name="player_error_surround">Diese Audioausgabe unterstützt keinen Surround-Sound – zu Stereo gewechselt.</string>
     <string name="player_error_hardware_fallback">Das Format dieses Streams konnte auf diesem Fernseher nicht per Hardware decodiert werden. Daher wurde auf Softwaredecodierung zurückgegriffen, die <xliff:g id="resolution">%1$s</xliff:g> nicht ohne Überlastung des Fernsehers bewältigen kann. Andere 4K-Inhalte werden auf dem Fernseher möglicherweise weiterhin problemlos wiedergegeben; die Ursache ist das Format dieses Streams.</string>
+    <string name="player_error_hardware_fallback_mobile">Das Format dieses Streams konnte auf diesem Gerät nicht per Hardware decodiert werden. Daher wurde auf Softwaredecodierung zurückgegriffen, die <xliff:g id="resolution">%1$s</xliff:g> nicht ohne Überlastung des Geräts bewältigen kann. Andere 4K-Inhalte werden auf dem Gerät möglicherweise weiterhin problemlos wiedergegeben; die Ursache ist das Format dieses Streams.</string>
     <string name="player_error_hardware_disabled">Die Hardwaredecodierung ist deaktiviert – die Softwaredecodierung kann Videos mit <xliff:g id="resolution">%1$s</xliff:g> nicht bewältigen. Aktiviere sie unter Einstellungen → Video-Player.</string>
     <string name="player_error_custom_user_agent">Dieser Anbieter erfordert möglicherweise einen benutzerdefinierten User-Agent in den Einstellungen der Quelle.</string>
     <string name="player_reason_decoder_busy">Der Hardwaredecoder ist ausgelastet oder kann diesen Stream nicht verarbeiten</string>
@@ -274,6 +279,7 @@
     <string name="player_stream_readahead">Readahead <xliff:g id="seconds">%1$s</xliff:g> s</string>
     <string name="player_stream_playlist_override">Playlist-Override</string>
     <string name="player_error_hardware_format">Die Videohardware dieses Fernsehers kann <xliff:g id="resolution">%1$s</xliff:g> <xliff:g id="codec">%2$s</xliff:g> nicht dekodieren. Die Datei ist in Ordnung, aber der Fernseher kann dieses Format bei dieser Auflösung nicht wiedergeben.</string>
+    <string name="player_error_hardware_format_mobile">Die Videohardware dieses Geräts kann <xliff:g id="resolution">%1$s</xliff:g> <xliff:g id="codec">%2$s</xliff:g> nicht dekodieren. Die Datei ist in Ordnung, aber das Gerät kann dieses Format bei dieser Auflösung nicht wiedergeben.</string>
     <string name="player_report_saved">Streambericht im Wiedergabeprotokoll gespeichert</string>
     <string name="player_subtitles_filter_title">Nach Sprache filtern</string>
     <string name="player_subtitles_filter_description">Bei „Aus“ werden alle Sprachen angezeigt, die OpenSubtitles für einen Titel anbietet, sodass du aus der vollständigen Liste auswählen kannst. Bei „Ein“ wird nur deine gewählte Sprache angezeigt.</string>

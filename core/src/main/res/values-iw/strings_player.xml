@@ -1,0 +1,380 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="player_trailer_exit">יציאה</string>
+    <string name="player_trailer_progress"><xliff:g id="current">%1$s</xliff:g> / <xliff:g id="duration">%2$s</xliff:g></string>
+    <string name="player_zoom_fit_screen">התאמה למסך</string>
+    <string name="player_zoom_fill_crop">מילוי / חיתוך</string>
+    <string name="player_zoom_stretch">מתיחה</string>
+    <string name="player_zoom_original">מקורי (1:1)</string>
+    <string name="player_zoom_force_16_9">כפיית 16:9</string>
+    <string name="player_zoom_force_4_3">כפיית 4:3</string>
+    <string name="player_zoom_force_20_9">כפיית 20:9</string>
+    <string name="player_mini_top_left">למעלה משמאל</string>
+    <string name="player_mini_top_center">למעלה במרכז</string>
+    <string name="player_mini_top_right">למעלה מימין</string>
+    <string name="player_mini_bottom_left">למטה משמאל</string>
+    <string name="player_mini_bottom_center">למטה במרכז</string>
+    <string name="player_mini_bottom_right">למטה מימין</string>
+    <string name="player_channel_label">ערוץ</string>
+    <string name="player_at_live_edge">● בקצה השידור החי</string>
+    <string name="player_behind_live">● <xliff:g id="offset">%1$s</xliff:g> מאחורי השידור החי</string>
+    <string name="player_live_offset">−<xliff:g id="offset">%1$s</xliff:g></string>
+    <string name="player_go_live">חזרה לשידור החי</string>
+    <string name="player_timeshift_resume_title">להמשיך מהמקום שבו עצרת?</string>
+    <string name="player_timeshift_resume_message">הערוץ הזה נשמר בזמן שלא היית.</string>
+    <string name="player_previous_channel">הערוץ הקודם</string>
+    <string name="player_tool_sources">מקורות</string>
+    <string name="player_sources_none">לא נמצאה גרסה אחרת של הערוץ הזה.</string>
+    <string name="player_next_channel_in_list">הערוץ הבא</string>
+    <string name="player_previous_channel_in_list">הערוץ הקודם ברשימה</string>
+    <string name="player_live_scrub_at"><xliff:g id="time">%1$s</xliff:g> · <xliff:g id="programme">%2$s</xliff:g></string>
+    <string name="player_tool_volume">עוצמת שמע</string>
+    <string name="player_tool_brightness">בהירות</string>
+    <string name="player_skip_back">דילוג אחורה</string>
+    <string name="player_skip_forward">דילוג קדימה</string>
+    <string name="player_tool_audio">שמע</string>
+    <string name="player_tool_subtitles">כתוביות</string>
+    <string name="player_tool_favorite">מועדף</string>
+    <string name="player_tool_catchup">צפייה חוזרת</string>
+    <string name="player_tool_speed">מהירות</string>
+    <string name="player_tool_aspect">יחס תמונה</string>
+    <string name="player_tool_quality">איכות</string>
+    <string name="player_tool_mini">מוקטן</string>
+    <string name="player_tool_audio_only">שמע בלבד</string>
+    <string name="player_tool_engine">נגן</string>
+    <string name="player_tool_info">מידע</string>
+    <string name="player_tool_report">דיווח</string>
+    <string name="player_channel_not_found">הערוץ לא נמצא</string>
+    <string name="player_channel_number_entry">מספר ערוץ</string>
+    <string name="player_multiple_channels">כמה ערוצים</string>
+    <string name="player_tune_failed">המעבר לערוץ נכשל</string>
+    <string name="player_playback_error">שגיאת ניגון</string>
+    <string name="player_raw_error">שגיאה: <xliff:g id="error">%1$s</xliff:g></string>
+    <string name="player_provider_retry_after">HTTP <xliff:g id="code">%1$d</xliff:g>: <xliff:g id="reason">%2$s</xliff:g> מנסה שוב בעוד <xliff:g id="seconds">%3$d</xliff:g> שנ\'.</string>
+    <string name="player_provider_busy">הספק עמוס.</string>
+    <string name="player_reconnecting">השידור נקטע. מתחבר מחדש…</string>
+    <string name="player_audio_track">רצועת שמע</string>
+    <string name="player_subtitles">כתוביות</string>
+    <string name="player_subtitle_timing">תזמון כתוביות</string>
+    <string name="player_add_subtitles">הוספת כתוביות</string>
+    <string name="player_adjust">כיוונון</string>
+    <string name="player_search_subtitles">חיפוש ב-OpenSubtitles</string>
+    <string name="player_select_local_subtitle">בחירת קובץ כתוביות מקומי</string>
+    <string name="player_subtitle_find_in_folder">חיפוש בתיקייה</string>
+    <string name="player_subtitle_folder_title">כתוביות בתיקייה</string>
+    <string name="player_subtitle_folder_choose">בחירת תיקיית כתוביות</string>
+    <string name="player_subtitle_folder_change">שינוי תיקייה</string>
+    <string name="player_subtitle_folder_empty">אין קבצי כתוביות בתיקייה הזו</string>
+    <string name="player_subtitle_folder_auto">טעינת כתובית מתאימה אוטומטית</string>
+    <string name="player_subtitle_folder_auto_description">סרט או פרק בלי כתובית משלו יקבל את הקובץ היחיד כאן שמתאים לשמו. אם כמה מתאימים, שום דבר לא נטען.</string>
+    <string name="player_no_tracks">אין רצועות זמינות.</string>
+    <string name="player_image_track"><xliff:g id="label">%1$s</xliff:g> · תמונה</string>
+    <string name="player_teletext_track"><xliff:g id="label">%1$s</xliff:g> · טלטקסט</string>
+    <string name="player_av_sync">סנכרון שמע-וידאו</string>
+    <string name="player_av_sync_remember">זכור את העיכוב הזה</string>
+    <string name="player_av_sync_tunneled">עיכוב שמע של <xliff:g id="delay">%1$s</xliff:g> לא מוחל כשמינהור (tunneling) פעיל.</string>
+    <string name="player_no_offset">בלי היסט</string>
+    <string name="player_subtitles_later">כתוביות מוצגות מאוחר יותר</string>
+    <string name="player_subtitles_earlier">כתוביות מוצגות מוקדם יותר</string>
+    <string name="player_delay_zero">0 ms</string>
+    <string name="player_delay_positive">+<xliff:g id="ms">%1$d</xliff:g> ms</string>
+    <string name="player_delay_negative"><xliff:g id="ms">%1$d</xliff:g> ms</string>
+    <string name="player_speed_normal">1.0x (רגיל)</string>
+    <string name="player_speed_normal_short">1.0x</string>
+    <string name="player_speed"><xliff:g id="speed">%1$s</xliff:g>x</string>
+    <string name="player_next_episode">הפרק הבא בעוד <xliff:g id="seconds">%1$d</xliff:g> שנ\'</string>
+    <string name="player_play_now">נגן עכשיו</string>
+    <string name="player_volume">עוצמת שמע</string>
+    <string name="player_unmute">ביטול השתקה</string>
+    <string name="player_mute">השתקה</string>
+    <string name="player_percent"><xliff:g id="value">%1$d</xliff:g>%%</string>
+    <string name="player_duration_minutes"><xliff:g id="minutes">%1$d</xliff:g> דק\'</string>
+    <string name="player_season_number">עונה <xliff:g id="season">%1$d</xliff:g></string>
+    <string name="player_episode_number">פרק <xliff:g id="episode">%1$d</xliff:g></string>
+    <string name="player_episode_context_title"><xliff:g id="title">%1$s</xliff:g> · S<xliff:g id="season">%2$d</xliff:g>E<xliff:g id="episode">%3$d</xliff:g></string>
+    <string name="player_channel_number">#<xliff:g id="number">%1$s</xliff:g></string>
+    <string name="player_live">שידור חי</string>
+    <string name="player_subtitle_delay_zero">0.0 s</string>
+    <string name="player_subtitle_delay_positive">+<xliff:g id="seconds">%1$.1f</xliff:g> s</string>
+    <string name="player_subtitle_delay_negative">−<xliff:g id="seconds">%1$.1f</xliff:g> s</string>
+    <string name="player_time_progress"><xliff:g id="position">%1$s</xliff:g> / <xliff:g id="duration">%2$s</xliff:g></string>
+    <string name="player_time_remaining">−<xliff:g id="time">%1$s</xliff:g></string>
+    <string name="player_switch_exo">עברנו ל-ExoPlayer</string>
+    <string name="player_switch_mpv">עברנו ל-MPV</string>
+    <string name="player_smoothness_hint">הערוץ הזה מפספס פריימים. העברת הנגן ל-MPV עשויה לנגן אותו חלק יותר.</string>
+    <string name="player_error_image_subtitle_audio">כתוביות תמונה לא זמינות לפורמט השמע של הווידאו הזה.</string>
+    <string name="player_error_both_engines_exo_first">הניגון נכשל בשני מנועי הווידאו (ExoPlayer ואז mpv). ייתכן שהקובץ פגום או בפורמט שהטלוויזיה הזו לא יכולה לנגן.</string>
+    <string name="player_error_both_engines_exo_first_mobile">הניגון נכשל בשני מנועי הווידאו (ExoPlayer ואז mpv). ייתכן שהקובץ פגום או בפורמט שהמכשיר הזה לא יכול לנגן.</string>
+    <string name="player_error_both_engines_mpv_first">הניגון נכשל בשני מנועי הווידאו (mpv ו-ExoPlayer). ייתכן שהקובץ פגום או בפורמט שהטלוויזיה הזו לא יכולה לנגן. (<xliff:g id="error">%1$s</xliff:g>)</string>
+    <string name="player_error_both_engines_mpv_first_mobile">הניגון נכשל בשני מנועי הווידאו (mpv ו-ExoPlayer). ייתכן שהקובץ פגום או בפורמט שהמכשיר הזה לא יכול לנגן. (<xliff:g id="error">%1$s</xliff:g>)</string>
+    <string name="player_error_stream_link">לא הצלחתי לקבל קישור שידור מהפורטל. בדוק את החיבור ונסה שוב.</string>
+    <string name="player_error_not_streaming">הווידאו הזה לא מותאם להזרמה. בקש מהספק לקודד מחדש עם fast-start, או הורד אותו קודם.</string>
+    <string name="player_error_lost_connection">החיבור לערוץ הזה אבד.</string>
+    <string name="player_error_channel">לא הצלחתי לנגן את הערוץ הזה.</string>
+    <string name="player_error_exo_decode">ExoPlayer לא יכול לפענח את הפורמט של הווידאו הזה במכשיר הזה (<xliff:g id="error">%1$s</xliff:g>).</string>
+    <string name="player_error_exo_play">ExoPlayer לא הצליח לנגן את השידור הזה (<xliff:g id="error">%1$s</xliff:g>).</string>
+    <string name="player_error_image_format">כתוביות תמונה לא זמינות לפורמט של הקובץ הזה.</string>
+    <string name="player_error_image_show">לא הצלחתי להציג כתוביות תמונה לקובץ הזה.</string>
+    <string name="player_external_could_not_open">לא הצלחתי לפתוח את השידור הזה.</string>
+    <string name="player_external_not_found">לא נמצא נגן חיצוני — התקן VLC או MX Player.</string>
+    <string name="player_error_audio_no_video">השמע מתנגן, אבל את הווידאו לא הצלחתי להציג במכשיר הזה.</string>
+    <string name="player_error_file_corrupt">הקובץ של הווידאו הזה פגום ולא ניתן לניגון.</string>
+    <string name="player_error_multiple_videos">כמה קבצי וידאו לא הצליחו לנגן. ייתכן שהמקור לא זמין או שהקבצים פגומים.</string>
+    <string name="player_error_decoder_busy">מפענח הווידאו של הטלוויזיה הזו תפוס. נסה שוב בעוד רגע.</string>
+    <string name="player_error_decoder_busy_mobile">מפענח הווידאו של המכשיר הזה תפוס. נסה שוב בעוד רגע.</string>
+    <string name="player_error_no_internet">אין חיבור לאינטרנט. בדוק את הרשת ונסה שוב.</string>
+    <string name="player_error_stream_unavailable">לא הצלחתי לנגן את השידור הזה. ייתכן שהמקור לא זמין או בפורמט לא נתמך. <xliff:g id="hint">%1$s</xliff:g></string>
+    <string name="player_error_account_in_use">החשבון הזה כבר מנגן במכשיר או באפליקציה אחרים. עצור אותו שם ולחץ \'ניסיון חוזר\'.</string>
+    <string name="player_error_mpv_open_decode">mpv לא הצליח לפתוח או לפענח את הקובץ הזה.</string>
+    <string name="player_error_mpv_stream_never_started">השידור לא התחיל ב-mpv גם אחרי כמה ניסיונות.</string>
+    <string name="player_error_fairplay">השידור הזה מוגן ב-Apple FairPlay, שמכשירי אנדרואיד לא יכולים לנגן. הפלייליסט מיועד למכשירי אפל.</string>
+    <string name="player_error_surround">היציאה הזו לא תומכת בצליל היקפי — עברתי לסטריאו.</string>
+    <string name="player_error_hardware_fallback">הפורמט של השידור הזה לא ניתן לפענוח חומרה בטלוויזיה הזו, ולכן עבר לפענוח תוכנה — שלא מצליח להחזיק <xliff:g id="resolution">%1$s</xliff:g> בלי להעמיס על הטלוויזיה. ייתכן שהטלוויזיה תנגן תוכן 4K אחר בלי בעיה; הבעיה היא בפורמט של השידור הזה.</string>
+    <string name="player_error_hardware_fallback_mobile">הפורמט של השידור הזה לא ניתן לפענוח חומרה במכשיר הזה, ולכן עבר לפענוח תוכנה — שלא מצליח להחזיק <xliff:g id="resolution">%1$s</xliff:g> בלי להעמיס על המכשיר. ייתכן שהמכשיר ינגן תוכן 4K אחר בלי בעיה; הבעיה היא בפורמט של השידור הזה.</string>
+    <string name="player_error_hardware_disabled">פענוח החומרה כבוי — פענוח תוכנה לא יכול להתמודד עם וידאו <xliff:g id="resolution">%1$s</xliff:g>. הפעל אותו בהגדרות → נגן וידאו.</string>
+    <string name="player_error_custom_user_agent">ייתכן שהספק הזה דורש User-Agent מותאם בהגדרות המקור.</string>
+    <string name="player_reason_decoder_busy">מפענח הווידאו בחומרה תפוס או לא מצליח להתמודד עם השידור הזה</string>
+    <string name="player_reason_decoder_transient">שגיאה זמנית במפענח הווידאו בחומרה — נסה שוב</string>
+    <string name="player_reason_unsupported_video">המפענח של המכשיר הזה לא תומך בפורמט או בפרופיל הווידאו הזה (למשל HEVC 10-bit)</string>
+    <string name="player_reason_decoder_memory">נגמר הזיכרון למפענח במכשיר — נסה לסגור אפליקציות אחרות</string>
+    <string name="player_reason_drm">שגיאת DRM או שגיאה במפענח המאובטח</string>
+    <string name="player_reason_http_509">הספק חסם את החיבור — יותר מדי שידורים במקביל (HTTP 509)</string>
+    <string name="player_reason_http_403">הספק מנע גישה (HTTP 403) — פרטי התחברות, מנוי, או חסימת IP</string>
+    <string name="player_reason_http_401">הספק דחה את ההתחברות שלך (HTTP 401)</string>
+    <string name="player_reason_http_404">השידור לא נמצא אצל הספק (HTTP 404)</string>
+    <string name="player_reason_http_400">הספק דחה את הבקשה (HTTP 400) — קישור שגוי או שפג תוקפו</string>
+    <string name="player_reason_ssl">תעודת ה-SSL של הספק לא תקינה או שפג תוקפה</string>
+    <string name="player_reason_format">פורמט השידור לא מזוהה (שידור פגום או חלקי)</string>
+    <string name="player_reason_network">בעיית רשת בהגעה לספק</string>
+    <string name="player_reason_audio">שגיאת יציאת שמע — המכשיר לא הצליח לנגן את פורמט השמע הזה</string>
+    <string name="player_audio_track_number">שמע <xliff:g id="number">%1$d</xliff:g></string>
+    <string name="player_subtitle_track_number">כתובית <xliff:g id="number">%1$d</xliff:g></string>
+    <string name="player_metadata_separator">" · "</string>
+    <string name="player_stream_info">מידע על השידור</string>
+    <string name="player_stream_engine">מנוע</string>
+    <string name="player_stream_format">פורמט</string>
+    <string name="player_stream_source">מקור</string>
+    <string name="player_stream_video">וידאו</string>
+    <string name="player_stream_hdr">HDR</string>
+    <string name="player_stream_hdr10_pq">HDR10 (PQ)</string>
+    <string name="player_stream_hlg">HLG</string>
+    <string name="player_stream_sdr">SDR</string>
+    <string name="player_stream_interlacing">שזירה</string>
+    <string name="player_stream_progressive">אין (פרוגרסיבי)</string>
+    <string name="player_stream_deinterlaced_by_player">שזור · השזירה בוטלה בנגן</string>
+    <string name="player_stream_deinterlaced_by_device">שזור · השזירה בוטלה במכשיר</string>
+    <string name="player_stream_not_deinterlaced">שזור · השזירה לא בוטלה</string>
+    <string name="player_stream_bitrate">קצב סיביות</string>
+    <string name="player_stream_decoder">מפענח</string>
+    <string name="player_stream_audio">שמע</string>
+    <string name="player_stream_buffer">חוצץ</string>
+    <string name="player_stream_engine_exo_preferred">ExoPlayer (מועדף)</string>
+    <string name="player_stream_engine_exo_fallback">ExoPlayer (גיבוי אחרי כשל mpv)</string>
+    <string name="player_stream_engine_exo_image_subtitle">ExoPlayer (הועבר בשביל כתוביות תמונה)</string>
+    <string name="player_stream_fps"><xliff:g id="fps">%1$.2f</xliff:g> fps</string>
+    <string name="player_stream_bit_depth"><xliff:g id="bits">%1$d</xliff:g>-bit</string>
+    <string name="player_stream_mbps"><xliff:g id="value">%1$s</xliff:g> Mbps</string>
+    <string name="player_stream_khz"><xliff:g id="value">%1$s</xliff:g> kHz</string>
+    <string name="player_stream_kbps"><xliff:g id="value">%1$s</xliff:g> kbps</string>
+    <string name="player_stream_seconds"><xliff:g id="value">%1$s</xliff:g> שנ\' בחוצץ</string>
+    <string name="player_audio_only_title">שמע בלבד</string>
+    <string name="player_audio_only_body">לזה יש סאונד אבל אין תמונה. הכול תקין — זה מתנגן כרגיל.</string>
+    <string name="player_audio_mono">מונו</string>
+    <string name="player_audio_stereo">סטריאו</string>
+    <plurals name="player_audio_channels">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> ערוץ</item>
+        <item quantity="two"><xliff:g id="count">%1$d</xliff:g> ערוצים</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> ערוצים</item>
+    </plurals>
+    <plurals name="player_stream_dropped_frames">
+        <item quantity="one">נשמט <xliff:g id="count">%1$d</xliff:g> פריים</item>
+        <item quantity="two">נשמטו <xliff:g id="count">%1$d</xliff:g> פריימים</item>
+        <item quantity="other">נשמטו <xliff:g id="count">%1$d</xliff:g> פריימים</item>
+    </plurals>
+    <string name="player_decoder_hardware">מפענח חומרה</string>
+    <string name="player_decoder_software">מפענח תוכנה</string>
+    <string name="player_decoder_direct">ישיר</string>
+    <string name="player_decoder_gpu">GPU</string>
+    <string name="player_subtitles_search_title">חיפוש ב-OpenSubtitles</string>
+    <string name="player_subtitles_working">עובד…</string>
+    <string name="player_subtitles_edit_search">עריכת החיפוש</string>
+    <string name="player_subtitles_title_label">כותרת</string>
+    <string name="player_subtitles_delete_title">מחיקת כתוביות OpenSub</string>
+    <string name="player_subtitles_sign_in">התחברות</string>
+    <string name="player_subtitles_sign_out">התנתקות</string>
+    <string name="player_subtitles_account">חשבון</string>
+    <string name="player_subtitles_username">שם משתמש</string>
+    <string name="player_subtitles_password">סיסמה</string>
+    <string name="player_subtitles_stay_signed_in">הישאר מחובר</string>
+    <string name="player_subtitles_sign_in_title">התחברות ל-OpenSubtitles</string>
+    <string name="player_subtitles_connect_description">חבר את חשבון OpenSubtitles של הפרופיל הזה.</string>
+    <string name="player_subtitles_contacting">יוצר קשר עם OpenSubtitles…</string>
+    <string name="player_subtitles_api_notice">המוצר הזה משתמש ב-API של OpenSubtitles אבל אינו מאושר או מוסמך על ידי OpenSubtitles.</string>
+    <string name="player_subtitles_delete_description">הסרת כתוביות שהורדת לסרטים ולסדרות.</string>
+    <string name="player_subtitles_delete_login_message">מסיר את ההתחברות ל-OpenSubtitles של הפרופיל הזה מהמכשיר. כתוביות שכבר הורדו נשארות זמינות לא מקוון.</string>
+    <string name="player_subtitles_delete_action">מחק כתוביות</string>
+    <string name="player_subtitles_downloads">הורדות</string>
+    <string name="player_subtitles_vip">VIP</string>
+    <string name="player_subtitles_refresh">רענון</string>
+    <string name="player_subtitles_sign_in_to_use">השתמש בחשבון opensubtitles.com שלך. פתיחת חשבון חינם.</string>
+    <plurals name="player_subtitles_remaining">
+        <item quantity="one">נותרו <xliff:g id="remaining">%1$d</xliff:g> מתוך <xliff:g id="total">%2$d</xliff:g> הורדות היום</item>
+        <item quantity="two">נותרו <xliff:g id="remaining">%1$d</xliff:g> מתוך <xliff:g id="total">%2$d</xliff:g> הורדות היום</item>
+        <item quantity="other">נותרו <xliff:g id="remaining">%1$d</xliff:g> מתוך <xliff:g id="total">%2$d</xliff:g> הורדות היום</item>
+    </plurals>
+    <plurals name="player_subtitles_remaining_short">
+        <item quantity="one">נותרה <xliff:g id="remaining">%1$d</xliff:g> הורדה היום</item>
+        <item quantity="two">נותרו <xliff:g id="remaining">%1$d</xliff:g> הורדות היום</item>
+        <item quantity="other">נותרו <xliff:g id="remaining">%1$d</xliff:g> הורדות היום</item>
+    </plurals>
+    <plurals name="player_subtitles_remaining_reset">
+        <item quantity="one">נותרה <xliff:g id="remaining">%1$d</xliff:g> הורדה היום · מתאפס בעוד <xliff:g id="reset">%2$s</xliff:g></item>
+        <item quantity="two">נותרו <xliff:g id="remaining">%1$d</xliff:g> הורדות היום · מתאפס בעוד <xliff:g id="reset">%2$s</xliff:g></item>
+        <item quantity="other">נותרו <xliff:g id="remaining">%1$d</xliff:g> הורדות היום · מתאפס בעוד <xliff:g id="reset">%2$s</xliff:g></item>
+    </plurals>
+    <plurals name="player_subtitles_remaining_count">
+        <item quantity="one">נותרה <xliff:g id="remaining">%1$d</xliff:g> הורדה היום</item>
+        <item quantity="two">נותרו <xliff:g id="remaining">%1$d</xliff:g> הורדות היום</item>
+        <item quantity="other">נותרו <xliff:g id="remaining">%1$d</xliff:g> הורדות היום</item>
+    </plurals>
+    <string name="player_subtitles_session">תוקף החיבור מוגבל בזמן. כבה כדי לשמור רק חיבור זמני.</string>
+    <string name="player_subtitles_free_description_full">OpenSubtitles הוא שירות כתוביות חינמי וקהילתי. התחבר עם חשבון opensubtitles.com משלך; פתיחת חשבון חינם. זה חל רק על הפרופיל הנוכחי.</string>
+    <string name="player_subtitles_session_expired">תוקף החיבור שלך ל-OpenSubtitles פג. כדי להמשיך לחפש ולהוריד כתוביות, התחבר שוב מהגדרות → נגן וידאו → כתוביות → OpenSubtitles.</string>
+    <string name="player_subtitles_account_needed">נדרש חשבון OpenSubtitles\n\nכדי לחפש ולהוריד כתוביות, התחבר מהגדרות → נגן וידאו → כתוביות → OpenSubtitles. OpenSubtitles הוא שירות קהילתי חינמי — כל אחד יכול לפתוח חשבון חינם ב-opensubtitles.com.</string>
+    <string name="player_subtitles_show_all_languages">הצג את כל השפות</string>
+    <string name="player_subtitles_all_languages">כל השפות</string>
+    <string name="player_subtitles_try_again">נסה שוב</string>
+    <string name="player_subtitles_limit_reached">הגעת למגבלת חיפוש הכתוביות היומית. נסה שוב מחר.</string>
+    <string name="player_subtitles_network_error">לא הצלחתי להגיע ל-OpenSubtitles. בדוק את החיבור ונסה שוב.</string>
+    <string name="player_subtitles_subtitle">כתובית</string>
+    <string name="player_subtitles_trusted">מהימן</string>
+    <string name="player_subtitles_sdh">SDH</string>
+    <string name="player_subtitles_ai">AI</string>
+    <plurals name="player_subtitles_download_count">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> הורדה</item>
+        <item quantity="two"><xliff:g id="count">%1$d</xliff:g> הורדות</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> הורדות</item>
+    </plurals>
+    <string name="player_subtitles_tags_separator">" · "</string>
+    <string name="player_subtitles_search">חיפוש</string>
+    <string name="player_subtitles_connected_as">מחובר בתור</string>
+    <string name="player_subtitles_connected_user">מחובר בתור <xliff:g id="username">%1$s</xliff:g></string>
+    <string name="player_subtitles_resets">מתאפס</string>
+    <string name="player_subtitles_free_account">חינם</string>
+    <string name="player_subtitles_enter_credentials">הזן את שם המשתמש והסיסמה שלך ל-OpenSubtitles.</string>
+    <string name="player_subtitles_invalid_credentials">OpenSubtitles לא הצליח להתחבר עם פרטי החשבון האלה.</string>
+    <string name="player_subtitles_sign_in_network_error">לא הצלחתי להגיע ל-OpenSubtitles. בדוק את חיבור האינטרנט ונסה שוב.</string>
+    <string name="player_subtitles_sign_in_server_error">OpenSubtitles דחה את הבקשה (שגיאה <xliff:g id="code">%1$d</xliff:g>). חיבור האינטרנט שלך תקין — נסה שוב מאוחר יותר, וציין את המספר הזה אם תדווח על הבעיה.</string>
+    <string name="player_subtitles_refresh_network_error">לא הצלחתי לרענן את OpenSubtitles. בדוק את חיבור האינטרנט.</string>
+    <string name="player_subtitles_no_matches_all_languages">לא נמצאו כתוביות מתאימות. נסה לערוך את כותרת החיפוש.</string>
+    <string name="player_subtitles_no_matches_chosen_language">לא נמצאו כתוביות מתאימות בשפה שבחרת.</string>
+    <string name="player_subtitles_search_language">שפת חיפוש</string>
+    <string name="player_reason_software_fallback">עבר לפענוח תוכנה</string>
+    <string name="player_reason_copy_mode_fallback">עבר לפענוח במצב copy</string>
+    <string name="player_reason_archive_software_fallback">ארכיון הצפייה החוזרת נפתח מחדש בפענוח תוכנה</string>
+    <string name="player_reason_stereo_fallback">עבר לסטריאו</string>
+    <string name="player_reason_one_session_provider">הספק מאפשר חיבור אחד בכל פעם</string>
+    <string name="player_reason_mpv_handoff">הערוץ הזה הועבר ל-mpv</string>
+    <string name="player_reason_live_fallback">ניגון חי עבר לגיבוי</string>
+    <string name="player_reason_live_no_fallback">ניגון חי נכשל — לא נותר גיבוי</string>
+    <string name="player_reason_stream_report">דוח שידור</string>
+    <string name="player_stream_audio_output">יציאת שמע</string>
+    <string name="player_stream_live_buffer">חוצץ חי</string>
+    <string name="player_stream_audio_passthrough">passthrough (הטלוויזיה או המקלט מפענח)</string>
+    <string name="player_stream_audio_decoded_in_app">מפוענח באפליקציה</string>
+    <string name="player_stream_audio_pcm"><xliff:g id="channels">%1$s</xliff:g> PCM</string>
+    <string name="player_stream_multichannel_allowed">שמע רב-ערוצי מותר</string>
+    <string name="player_stream_fell_back">עבר לגיבוי: <xliff:g id="reason">%1$s</xliff:g></string>
+    <string name="player_stream_preroll_video">חוצץ מקדים של <xliff:g id="seconds">%1$s</xliff:g>s וידאו</string>
+    <string name="player_stream_preroll_off">חוצץ מקדים כבוי</string>
+    <string name="player_stream_depth">עומק <xliff:g id="seconds">%1$s</xliff:g>s</string>
+    <string name="player_stream_readahead">קריאה מראש <xliff:g id="seconds">%1$s</xliff:g>s</string>
+    <string name="player_stream_playlist_override">עקיפת הפלייליסט</string>
+    <string name="player_error_hardware_format">החומרה של הטלוויזיה הזו לא יכולה לפענח <xliff:g id="resolution">%1$s</xliff:g> <xliff:g id="codec">%2$s</xliff:g>. הקובץ תקין, אבל הטלוויזיה לא יכולה לנגן את הפורמט הזה ברזולוציה הזו.</string>
+    <string name="player_error_hardware_format_mobile">החומרה של המכשיר הזה לא יכולה לפענח <xliff:g id="resolution">%1$s</xliff:g> <xliff:g id="codec">%2$s</xliff:g>. הקובץ תקין, אבל המכשיר לא יכול לנגן את הפורמט הזה ברזולוציה הזו.</string>
+    <string name="player_report_saved">דוח השידור נשמר ביומן הניגון</string>
+    <string name="player_subtitles_filter_title">סינון לפי שפה</string>
+    <string name="player_subtitles_filter_description">כבוי מציג כל שפה שיש ל-OpenSubtitles עבור הכותר, כדי שתוכל לבחור מהרשימה המלאה. דלוק מציג רק את השפה שבחרת.</string>
+    <string name="player_subtitles_search_language_description">רק כתוביות בשפה הזו יופיעו בתוצאות החיפוש. עדיין אפשר ללחוץ על \"כל השפות\" בתוצאות כדי לראות הכול בחיפוש אחד.</string>
+    <string name="player_subtitles_language_not_set">לא נקבע</string>
+    <string name="player_frame_rate_prompt_title">התנועה בערוץ הזה עלולה להיראות מקוטעת</string>
+    <string name="player_frame_rate_prompt_description">הוא משודר ב-<xliff:g id="fps">%1$d</xliff:g> fps בזמן שהטלוויזיה שלך רצה על <xliff:g id="current_hz">%2$d</xliff:g> Hz, שלא יכולה להציג את הפריימים האלה באופן אחיד — התנועה נראית קצת מקוטעת.\n\nקצב פריימים אוטומטי מעביר את הטלוויזיה ל-<xliff:g id="target_hz">%3$d</xliff:g> Hz בזמן שאתה צופה ומחזיר אותה אחר כך. טלוויזיות מסוימות מהבהבות לרגע כשהקצב משתנה; אפשר לכבות את זה שוב בהגדרות → תמונה → קצב פריימים.</string>
+    <string name="player_frame_rate_turn_on">הפעל</string>
+    <string name="player_error_data_saver">חוסך הנתונים דלוק, ולכן הזרמה בגלישה סלולרית כבויה. התחבר ל-Wi-Fi, או כבה את חוסך הנתונים בהגדרות.</string>
+    <string name="player_sleep_timer">טיימר שינה</string>
+    <string name="player_sleep_timer_end_of_programme">בסוף התוכנית</string>
+    <string name="player_sleep_timer_end_of_movie">בסוף הסרט</string>
+    <string name="player_sleep_timer_end_of_episode">בסוף הפרק</string>
+    <string name="player_sleep_timer_remaining">נעצר בעוד <xliff:g id="time">%1$s</xliff:g></string>
+    <string name="player_sleep_timer_screen_off">גם לכבות את המסך</string>
+    <string name="player_sleep_timer_screen_off_explanation">משמש רק לכיבוי המסך כשהטיימר מסתיים, ולא בשום זמן אחר.</string>
+    <string name="player_sleep_timer_screen_off_unavailable">המכשיר הזה לא מאפשר לאפליקציות לכבות את המסך.</string>
+    <string name="player_pip_expand">הרחבה</string>
+    <string name="player_error_cast_unsupported">המכשיר שאליו אתה משדר לא יכול לנגן את השידור הזה. ערוצים חיים רבים משתמשים בפורמט שהוא לא תומך בו — נגן אותו בטלפון שלך.</string>
+    <string name="player_error_cast_connection_lost">אבד החיבור למכשיר שאליו אתה משדר. בדוק שהוא דלוק ובאותה רשת Wi-Fi, ונסה שוב.</string>
+    <string name="player_error_file_gone">הקובץ הזה כבר לא בשרת. ייתכן שהוא הועבר או נמחק.</string>
+    <string name="player_cast_playing_on">מתנגן ב-<xliff:g id="device">%1$s</xliff:g></string>
+    <string name="multiview_button">מסך מפוצל</string>
+    <string name="multiview_add_channel">הוסף ערוץ</string>
+    <string name="multiview_refused_single">הספק שלך מאפשר שידור אחד בכל פעם.</string>
+    <string name="multiview_refused_single_recording">הספק שלך מאפשר שידור אחד בכל פעם, והקלטה משתמשת בו.</string>
+    <plurals name="multiview_refused_all_in_use">
+        <item quantity="one">הספק שלך מאפשר <xliff:g id="count">%1$d</xliff:g> שידור בכל פעם, והוא תפוס.</item>
+        <item quantity="two">הספק שלך מאפשר <xliff:g id="count">%1$d</xliff:g> שידורים בכל פעם, וכולם תפוסים.</item>
+        <item quantity="other">הספק שלך מאפשר <xliff:g id="count">%1$d</xliff:g> שידורים בכל פעם, וכולם תפוסים.</item>
+    </plurals>
+    <plurals name="multiview_refused_all_in_use_recording">
+        <item quantity="one">הספק שלך מאפשר <xliff:g id="count">%1$d</xliff:g> שידור בכל פעם. <xliff:g id="recording">%2$d</xliff:g> מהם מקליט.</item>
+        <item quantity="two">הספק שלך מאפשר <xliff:g id="count">%1$d</xliff:g> שידורים בכל פעם. <xliff:g id="recording">%2$d</xliff:g> מהם מקליטים.</item>
+        <item quantity="other">הספק שלך מאפשר <xliff:g id="count">%1$d</xliff:g> שידורים בכל פעם. <xliff:g id="recording">%2$d</xliff:g> מהם מקליטים.</item>
+    </plurals>
+    <string name="multiview_refused_reserved">חיבור אחד נשמר פנוי כדי שתוכל להמשיך לצפות. אפשר לשנות את זה בהגדרות כדי להקליט בכל החיבורים.</string>
+    <string name="multiview_decoder_exhausted">הטלוויזיה הזו לא יכולה לפענח ערוץ נוסף באותו זמן.</string>
+    <string name="multiview_decoder_exhausted_mobile">המכשיר הזה לא יכול לפענח ערוץ נוסף באותו זמן.</string>
+    <string name="multiview_tile_change_channel">החלף ערוץ</string>
+    <string name="multiview_tile_fullscreen">למסך מלא</string>
+    <string name="multiview_tile_remove">הסר אריח</string>
+    <string name="multiview_audio_tile">השמע באריח הזה</string>
+    <string name="multiview_add_to">הוסף למסך המפוצל</string>
+    <string name="multiview_added">נשמר למסך המפוצל · <xliff:g id="count">%1$d</xliff:g> מתוך <xliff:g id="total">%2$d</xliff:g>. נגן ערוץ כדי לפתוח את הרשת.</string>
+    <string name="multiview_tile_sound_only">שמע בלבד</string>
+    <string name="multiview_tile_show_picture">הצג תמונה</string>
+    <string name="multiview_sound_only_note">שמע בלבד — עדיין אחד השידורים של הספק שלך</string>
+    <string name="player_trailer_skip">דלג 10 שנ\'</string>
+    <string name="player_trailer_blocked_title">הקדימון הזה לא יכול להתנגן ב-OwnTV</string>
+    <string name="player_trailer_blocked_body">הבעלים שלו מאפשר לנגן אותו רק ב-YouTube.</string>
+    <string name="player_trailer_open_youtube">פתח ב-YouTube</string>
+    <string name="player_lock_screen">נעל מסך</string>
+    <string name="player_hold_to_unlock">החזק לביטול הנעילה</string>
+    <string name="player_skip_intro">דלג על הפתיח</string>
+    <string name="player_skip_recap">דלג על התקציר</string>
+    <string name="player_skip_credits">דלג על הקרדיטים</string>
+    <string name="player_skip_preview">דלג על התצוגה המקדימה</string>
+    <string name="player_skipped_intro">דילגנו על הפתיח</string>
+    <string name="player_skipped_recap">דילגנו על התקציר</string>
+    <string name="player_skipped_credits">דילגנו על הקרדיטים</string>
+    <string name="player_skipped_preview">דילגנו על התצוגה המקדימה</string>
+    <string name="player_watch_credits">צפה בקרדיטים</string>
+    <string name="player_keep_credits">לחץ על מקש כדי לצפות בקרדיטים</string>
+    <string name="player_keep_credits_mobile">הקש כדי לצפות בקרדיטים</string>
+    <string name="player_rotate_screen">סובב מסך</string>
+    <string name="audio_lyrics">מילות השיר</string>
+    <string name="audio_up_next">הבא בתור</string>
+    <string name="audio_no_lyrics">אין מילות שיר זמינות</string>
+    <string name="audio_online_lyrics">חיפוש מילות שיר באינטרנט</string>
+    <string name="audio_online_covers">חיפוש עטיפות אלבום באינטרנט</string>
+    <string name="audio_back_keeps_playing">המשך לנגן מוזיקה בלחיצה על \'חזרה\'</string>
+    <string name="audio_back_keeps_playing_description">דלוק: \'חזרה\' מקטין את נגן המוזיקה לפס שבראש המסך והמוזיקה ממשיכה. כבוי: \'חזרה\' עוצר את המוזיקה.</string>
+    <string name="audio_back_keeps_playing_description_mobile">דלוק: \'חזרה\' מקטין את נגן המוזיקה לנגן המוקטן והמוזיקה ממשיכה. כבוי: \'חזרה\' עוצר את המוזיקה.</string>
+    <string name="audio_shuffle">ערבוב</string>
+    <string name="audio_repeat">ניגון חוזר</string>
+    <string name="audio_repeat_all">חזור על הכול</string>
+    <string name="audio_repeat_one">חזור על אחד</string>
+    <string name="audio_source_file">מילות שיר: קובץ</string>
+    <string name="audio_source_online">מילות שיר: LRCLIB</string>
+    <string name="audio_minimize">מזעור</string>
+    <string name="audio_lyrics_synced">מילות שיר מסונכרנות</string>
+    <string name="audio_album">אלבום</string>
+    <string name="audio_track">רצועה</string>
+    <string name="audio_file">קובץ</string>
+</resources>

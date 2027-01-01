@@ -127,6 +127,7 @@
     <string name="sync_error_portal">Impossible de joindre le portail. Vérifiez l’URL du portail — elle se termine généralement par /c/.</string>
     <string name="sync_error_session">La session du portail a expiré. Veuillez réessayer.</string>
     <string name="sync_error_auth">Le serveur a refusé vos identifiants. Vérifiez votre nom d’utilisateur et votre mot de passe.</string>
+    <string name="sync_error_address_incomplete">Les identifiants manquent dans cette adresse (***), car la sauvegarde n’avait pas de mot de passe. Modifiez-la et saisissez l’adresse complète.</string>
     <string name="sync_error_not_found">Élément introuvable sur le serveur. Vérifiez l’URL.</string>
     <string name="sync_error_server">Le serveur a rencontré un problème. Veuillez réessayer plus tard.</string>
     <string name="sync_error_secure">Échec de la connexion sécurisée — le certificat du serveur est peut-être non valide.</string>

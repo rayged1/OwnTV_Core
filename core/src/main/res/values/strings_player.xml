@@ -139,6 +139,8 @@
     <string name="player_no_tracks">No tracks available.</string>
     <!-- Translators: Track label for image-based subtitle tracks (PGS/VOBSUB/DVB). "label" is the track name or language. -->
     <string name="player_image_track"><xliff:g id="label">%1$s</xliff:g> \u00b7 image</string>
+    <!-- Translators: Track label for a subtitle that a TV channel sends as a teletext page. "label" is the language. Use the usual name of teletext in your country. -->
+    <string name="player_teletext_track"><xliff:g id="label">%1$s</xliff:g> \u00b7 teletext</string>
     <!-- Translators: Section header in the audio dialog for the A/V sync adjustment controls. -->
     <string name="player_av_sync">A/V sync</string>
     <!-- Translators: Player audio menu action that stores the current A/V-sync offset for this item. -->
@@ -207,8 +209,12 @@
     <string name="player_error_image_subtitle_audio">Image subtitles aren\'t available for this video\'s audio format.</string>
     <!-- Translators: Error message when both ExoPlayer and mpv fail. "ExoPlayer" and "mpv" are engine brand names. Shown in player error overlay and toast. -->
     <string name="player_error_both_engines_exo_first">Playback failed on both video engines (ExoPlayer, then mpv). The file may be corrupted or use a format this TV can\'t play.</string>
+    <!-- Translators: Playback error on phones and tablets. Refer to the device generically. -->
+    <string name="player_error_both_engines_exo_first_mobile">Playback failed on both video engines (ExoPlayer, then mpv). The file may be corrupted or use a format this device can\'t play.</string>
     <!-- Translators: Error message when both engines fail, with mpv tried first. "error" is another complete localized failure sentence; it is rendered recursively. -->
     <string name="player_error_both_engines_mpv_first">Playback failed on both video engines (mpv and ExoPlayer). The file may be corrupted or use a format this TV can\'t play. (<xliff:g id="error">%1$s</xliff:g>)</string>
+    <!-- Translators: Playback error on phones and tablets. Refer to the device generically. -->
+    <string name="player_error_both_engines_mpv_first_mobile">Playback failed on both video engines (mpv and ExoPlayer). The file may be corrupted or use a format this device can\'t play. (<xliff:g id="error">%1$s</xliff:g>)</string>
     <!-- Translators: Error when the Stalker portal fails to return a stream link. "portal" refers to the Stalker middleware. -->
     <string name="player_error_stream_link">Could not get a stream link from the portal. Check the connection and try again.</string>
     <!-- Translators: Error when the video file is not properly configured for streaming (missing fast-start). -->
@@ -237,6 +243,8 @@
     <string name="player_error_multiple_videos">Multiple videos failed to play. The source may be unavailable or the files are corrupted.</string>
     <!-- Translators: Error when the TV\'s hardware video decoder is busy. -->
     <string name="player_error_decoder_busy">This TV\'s video decoder is busy. Try again in a moment.</string>
+    <!-- Translators: Phone version of the message above: the device's video decoder is in use by something else. -->
+    <string name="player_error_decoder_busy_mobile">This device\'s video decoder is busy. Try again in a moment.</string>
     <!-- Translators: Error when there is no internet connection. -->
     <string name="player_error_no_internet">No internet connection. Check your network and try again.</string>
     <!-- Translators: Generic stream playback error with an optional hint. "hint" is a hint string (may be empty or contain player_error_custom_user_agent text). -->
@@ -253,6 +261,8 @@
     <string name="player_error_surround">This audio output can\'t do surround \u2014 switched to stereo.</string>
     <!-- Translators: Error when hardware decoding fails and software decoding cannot handle the resolution. "resolution" is a string such as "4K" or "3840x2160". This is a technical diagnostic, not actionable advice for most users. -->
     <string name="player_error_hardware_fallback">This stream\'s format couldn\'t be hardware-decoded on this TV, so it fell back to software decoding \u2014 which can\'t sustain <xliff:g id="resolution">%1$s</xliff:g> without overloading the TV. The TV may still play other 4K content fine; this particular stream\'s format is the issue.</string>
+    <!-- Translators: Playback error on phones and tablets. Refer to the device generically. -->
+    <string name="player_error_hardware_fallback_mobile">This stream\'s format couldn\'t be hardware-decoded on this device, so it fell back to software decoding \u2014 which can\'t sustain <xliff:g id="resolution">%1$s</xliff:g> without overloading the device. The device may still play other 4K content fine; this particular stream\'s format is the issue.</string>
     <!-- Translators: Error when hardware decoding is disabled in settings and the resolution is too high for software decoding. "resolution" is a string such as "4K". Directs the user to Settings. -->
     <string name="player_error_hardware_disabled">Hardware decoding is turned off \u2014 software decoding can\'t handle <xliff:g id="resolution">%1$s</xliff:g> video. Enable it in Settings \u2192 Video Player.</string>
     <!-- Translators: Hint appended to player_error_stream_unavailable when the provider may require a custom User-Agent. Shown as a hint, not a standalone error. -->
@@ -536,6 +546,8 @@
     <string name="player_stream_playlist_override">playlist override</string>
     <!-- Translators: Playback error when a device cannot decode a particular resolution and codec. -->
     <string name="player_error_hardware_format">This TV\'s video hardware can\'t decode <xliff:g id="resolution">%1$s</xliff:g> <xliff:g id="codec">%2$s</xliff:g>. The file is fine, but the TV can\'t play this format at this resolution.</string>
+    <!-- Translators: Playback error on phones and tablets. Refer to the device generically. -->
+    <string name="player_error_hardware_format_mobile">This device\'s video hardware can\'t decode <xliff:g id="resolution">%1$s</xliff:g> <xliff:g id="codec">%2$s</xliff:g>. The file is fine, but the device can\'t play this format at this resolution.</string>
     <!-- Translators: Brief confirmation after the user saves a stream report from the player. -->
     <string name="player_report_saved">Stream report saved to the playback log</string>
     <string name="player_subtitles_filter_title">Filter by language</string>

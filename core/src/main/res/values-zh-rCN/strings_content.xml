@@ -171,6 +171,8 @@
     <string name="content_storage_chosen_folder">所选文件夹</string>
     <string name="content_storage_folder_lost">该文件夹已不可用。请重新选择该文件夹，或选择其他文件夹。</string>
     <string name="content_storage_folder_fallback">下载文件夹当前不可用，因此在它恢复之前，下载内容会保存到 OwnTV 自己的文件夹。</string>
+    <string name="content_storage_app_folder_used">在此 Android 版本上，OwnTV 只能保存到此驱动器上它自己的文件夹。卸载 OwnTV 会删除该文件夹及其中的所有内容。</string>
+    <string name="content_storage_folder_not_writable">OwnTV 无法在此文件夹中保存文件。请选择其他文件夹。</string>
     <string name="content_downloads_queued">已排队…</string>
     <string name="content_downloads_failed_group">失败</string>
     <string name="content_downloads_play">播放</string>

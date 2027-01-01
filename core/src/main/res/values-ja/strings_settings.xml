@@ -82,7 +82,7 @@
     <string name="settings_help_player_swap_channel_keys">通常はCH+と方向キーの上で次のチャンネル、CH−と下で前のチャンネルへ移ります。オンにすると、視聴中に全画面とミニプレーヤーでこれを入れ替えます。一覧の閲覧には影響しません。</string>
     <string name="settings_player_number_keys_tune">数字キーでチャンネル切替</string>
     <string name="settings_player_number_keys_tune_description">ライブプレーヤーでチャンネル番号を入力</string>
-    <string name="settings_help_player_number_keys_tune">全画面のライブプレーヤーでリモコンからチャンネル番号を入力すると、そのチャンネルへ移ります。オフにすると、数字ボタンをリモコンショートカット用に空けておけます。番号の入力には、ライブTVの設定でチャンネル番号もオンにする必要があります。</string>
+    <string name="settings_help_player_number_keys_tune">全画面のライブプレーヤーでリモコンからチャンネル番号を入力すると、そのチャンネルへ移ります。オフにすると、数字ボタンをリモコンショートカット用に空けておけます。OK ですぐに選局し、戻るでキャンセルします。チャンネル番号を非表示にしていても使えます。</string>
     <string name="settings_player_dpad_up_down">十字キーの上/下</string>
     <string name="settings_player_dpad_up_down_description">ライブプレーヤーで上と下が行う操作</string>
     <string name="settings_help_player_dpad_up_down">全画面のライブプレーヤーでは、上と下でチャンネルが切り替わります。「操作パネルと最近視聴」を選ぶと下で操作パネルを表示し、上で最近視聴したチャンネルを開きます。「オフ」を選ぶとどちらのボタンも何もしません。CH+ と CH− は常にチャンネルを切り替えます。</string>
@@ -145,19 +145,21 @@
         <item quantity="other">残り <xliff:g id="remaining">%1$d</xliff:g> / <xliff:g id="limit">%2$d</xliff:g></item>
     </plurals>
     <string name="settings_metadata_active_source">使用中のソース</string>
-    <string name="settings_metadata_shared_worker_description">OwnTV Worker · 設定不要</string>
+    <string name="settings_metadata_direct_description">TMDBから直接取得 · 設定不要</string>
+    <string name="settings_metadata_worker_description">TMDBに直接接続できないため、OwnTVのサーバーを経由しています</string>
+    <string name="settings_metadata_built_in">内蔵</string>
     <string name="settings_metadata_connection">接続</string>
     <string name="settings_metadata_remote_advanced">詳細なTMDB情報を取得</string>
-    <string name="settings_metadata_remote_advanced_description">共有の既定サービスではなく、独自のTMDB APIキーまたは自分でホストしたWorkerを使います。</string>
+    <string name="settings_metadata_remote_advanced_description">内蔵サービスの代わりに、ご自身のTMDB APIキーまたはサーバーを使用します。</string>
     <string name="settings_metadata_key_label">キー</string>
     <string name="settings_metadata_server_label">サーバー</string>
     <string name="settings_metadata_clear_advanced_title">独自のキーの使用をやめますか？</string>
-    <string name="settings_metadata_clear_advanced_message">TMDB APIキーと独自サーバーのアドレスがこの端末から削除され、OwnTVは1日の利用枠がある内蔵の共有サービスに戻ります。</string>
-    <string name="settings_metadata_fair_share">内蔵のメタデータサービスはOwnTVを使うすべてのユーザーで共有しているため、各デバイスには1日ごとの利用枠があります。枠を使い切ると、ポスターと説明は回復するまで一時停止します。お使いのプレイリスト自身の情報はこれまでどおり表示されます。独自のTMDB APIキーまたはサーバーを追加すると、この制限はなくなります。無料で、個人キーには実質的に制限がありません。</string>
-    <string name="settings_metadata_limit_reached">1日のメタデータ利用枠を使い切りました。設定 → メタデータで独自のTMDBキーを追加すると、この制限がなくなります。</string>
+    <string name="settings_metadata_clear_advanced_message">この端末からご自身のTMDB APIキーとサーバーのアドレスが削除され、OwnTVは内蔵サービスに戻ります。</string>
+    <string name="settings_metadata_fair_share">このネットワークではTMDBに直接接続できないため、OwnTVのサーバーがリクエストを中継します。全員で共有するサーバーのため、端末ごとに1分、1時間、1日あたりの利用上限があります。いずれかの上限に達すると、利用枠がリセットされるまでTMDBの詳細情報の取得を休止します。プレイリストの情報は引き続き利用できます。TMDBに直接接続できるようになると、ホーム画面の「人気作品」「高評価の作品」「映画館とテレビの新作」の各行の更新を再開します。</string>
+    <string name="settings_metadata_limit_reached">この端末のOwnTVサーバーの利用枠を使い切ったため、TMDBの詳細情報の取得を休止しています。プレイリストの情報は引き続き利用できます。</string>
     <string name="settings_metadata_language">メタデータの言語</string>
     <string name="settings_metadata_language_description">TMDBから取得するあらすじ・ジャンル・タイトルの言語です。TMDBが翻訳していない項目は英語のままです。詳細は言語ごとにキャッシュされるため、元に戻すのは瞬時です。</string>
-    <string name="settings_metadata_server_description">内蔵の共有サーバーを使用する場合は両方を空欄にしてください（セットアップ不要）。TMDBを直接呼び出すには独自のTMDB APIキーを入力し、独自のプロキシ／ミラーを使用するにはセルフホストサーバーのURLを入力します。URLはキーより優先されます。</string>
+    <string name="settings_metadata_server_description">内蔵サービスを使用する場合は両方を空欄にしてください（セットアップ不要）。TMDBを直接呼び出すには独自のTMDB APIキーを入力し、独自のプロキシ／ミラーを使用するにはセルフホストサーバーのURLを入力します。URLはキーより優先されます。</string>
     <string name="settings_metadata_key_from_phone">別の端末からキーを取得</string>
     <string name="settings_metadata_key_from_phone_desc">任意の機器（スマホ、パソコン、別のテレビ）のブラウザーでアドレスを開き、TMDB にサインインしてキーを送ります。リモコンでの入力は不要です。</string>
     <string name="settings_metadata_key_received">TMDBキーを受信しました</string>
@@ -175,7 +177,7 @@
     <string name="settings_metadata_provider_only">プロバイダーのみ</string>
     <string name="settings_metadata_provider_plus_tmdb">プロバイダー + TMDB</string>
     <string name="settings_metadata_tmdb_only">TMDBのみ</string>
-    <string name="settings_tier_default">デフォルト（共有）</string>
+    <string name="settings_tier_default">内蔵サービス</string>
     <string name="settings_tier_key">自分のTMDBキー</string>
     <string name="settings_tier_self_host">セルフホスト</string>
     <string name="settings_title">設定</string>
@@ -242,7 +244,7 @@
     <string name="settings_mini_player_root_description">ドッキングしたミニプレーヤーのサイズと位置</string>
     <string name="settings_pip_on_leave">アプリを離れたときのピクチャー イン ピクチャー</string>
     <string name="settings_pip_on_leave_description">ホームを押すと、動画が小さなウィンドウで再生され続けます</string>
-    <string name="settings_prefer_sdr_description">ストリームに SDR と HDR の両方の映像がある場合、SDR を再生します。HDR が白っぽく、または暗すぎて見えるテレビ向けです。HDR のみのストリームは HDR のままです。ExoPlayer と mpv の両方で使えます。</string>
+    <string name="settings_prefer_sdr_description">ストリームに SDR と HDR の両方の映像がある場合、SDR を再生します。HDR が白っぽく、または暗すぎて見えるテレビ向けです。HDR のみのストリームは HDR のままです。ExoPlayer と mpv の両方で使えます。次のチャンネルまたは映画から適用されます。</string>
     <string name="settings_auto_frame_rate_films">映画・シリーズの自動フレームレート</string>
     <string name="settings_auto_frame_rate_films_description">全画面表示で映画やエピソードの再生時にTVのリフレッシュレートを動画（24/25/50/60 fps）に合わせ、終了時に元に戻します。</string>
     <string name="settings_auto_frame_rate_live">ライブTVの自動フレームレート</string>
@@ -252,9 +254,9 @@
     <string name="settings_afr_resolution">解像度を合わせる</string>
     <string name="settings_afr_resolution_description">映画のみ。映画のために表示モードが変わるとき、テレビを映画の解像度にも切り替えます（4K テレビで HD 映画なら 1080p）。開始時の解像度を超えることはありません。オフでは解像度はそのままで、テレビがアップスケールします。通常はこちらのほうがきれいです。</string>
     <string name="settings_free_frame_timing">自由なフレームタイミング</string>
-    <string name="settings_free_frame_timing_description">ExoPlayer ではカクつくのに mpv では滑らかな映像に。ExoPlayer は通常、Android が画面に対して報告するリフレッシュレートに各フレームを合わせます。テレビによっては別のレートで映像を表示します（Android が 60 Hz と報告しているのに 50 Hz など）。その場合フレームが画面に残る時間が不均一になり、動きがカクつきます。オン：ExoPlayer は各フレームをそれぞれ本来のタイミングで表示します。変化がなければオフのままにしてください。次のチャンネルまたは映画から適用されます。</string>
+    <string name="settings_free_frame_timing_description">ExoPlayer ではカクつくのに mpv では滑らかな映像に。ExoPlayer は通常、Android が画面に対して報告するリフレッシュレートに各フレームを合わせます。テレビによっては別のレートで映像を表示します（Android が 60 Hz と報告しているのに 50 Hz など）。その場合フレームが画面に残る時間が不均一になり、動きがカクつきます。オン：ExoPlayer は各フレームをそれぞれ本来のタイミングで表示します。変化がなければオフのままにしてください。ライブ TV にはすぐに、映画には次の映画から適用されます。</string>
     <string name="settings_surround_sound">サラウンドサウンド</string>
-    <string name="settings_surround_description_mobile">このデバイスに接続した実際の5.1/7.1対応レシーバー向けにDolby/DTSをサラウンド（5.1/7.1）へデコードします。内蔵スピーカー、ヘッドホン、ステレオサウンドバーではオフのままにしてください。マルチチャンネル音声が映像より遅れることがあります。ずれが生じる場合は、プレーヤーの「音声」メニュー→「A/V同期」で微調整してください。</string>
+    <string name="settings_surround_description_mobile">このデバイスに接続した実際の5.1/7.1対応レシーバー向けにDolby/DTSをサラウンド（5.1/7.1）へデコードします。「自動」がおすすめです。サラウンドを再生できないときはステレオに戻ります。内蔵スピーカー、ヘッドホン、ステレオサウンドバーで音声が映像より遅れる場合にのみ「ステレオのみ」を選んでください。ずれが生じる場合は、プレーヤーの「音声」メニュー→「A/V同期」で微調整してください。</string>
     <string name="settings_audio_passthrough">Dolby/DTS パススルー</string>
     <string name="settings_audio_passthrough_description">オン：テレビ、サウンドバー、AV アンプが再生できると通知した場合、Dolby と DTS をデコードせずに送ります（ExoPlayer）。オフ：アプリでデコードします。「サラウンドサウンド」が許可していればサラウンドのままです。mpv は常にデコードします。「ナイトモード」または「音量の平準化」がオンの間は使われません。</string>
     <string name="settings_ffmpeg_audio">ExoPlayer の FFmpeg 音声デコード</string>
@@ -475,12 +477,16 @@
     <string name="settings_reset_saved_audio_delay_description">すべてのプロフィールで共有。プレーヤーで「この遅延を記憶する」を選ぶと、そのチャンネル・映画・エピソードの音声同期が保存されます。リセットするとすべてが上記の設定に戻ります。</string>
     <string name="settings_reset_saved_audio_delay_confirm">保存したA/V同期をリセットしますか？</string>
     <string name="settings_reset_saved_audio_delay_confirm_description">すべてのプロフィールで共有。すべてのチャンネル・映画・エピソードが上記の音声同期に戻ります。保存したズームと音量はそのままです。個別の値はいつでもプレーヤーから設定し直せます。</string>
+    <string name="settings_reset_saved_tracks">保存したトラックの選択をリセット</string>
+    <string name="settings_reset_saved_tracks_description">プレーヤーで音声トラックや字幕を選ぶと、その言語がチャンネル・映画・シリーズ全体用に保存されます。字幕をオフにしたことも保存されます。リセットすると、すべてが再び優先言語に従います。</string>
+    <string name="settings_reset_saved_tracks_confirm">保存したトラックの選択をリセットしますか？</string>
+    <string name="settings_reset_saved_tracks_confirm_description">字幕をオフにしたものも含め、すべてのチャンネル・映画・シリーズが優先する音声言語と字幕言語に戻ります。保存したズーム、音量、音声同期はそのままです。</string>
     <string name="settings_seek_step">シークの幅</string>
     <string name="settings_seek_step_description">映画やエピソードで巻き戻し・早送りが動く長さです。</string>
     <string name="settings_vod_buffer">映画のバッファ</string>
-    <string name="settings_vod_buffer_description">映画・エピソード・キャッチアップをどれだけ先まで読み込むか。自動ではこの端末に合った値を使います。長いバッファほど不安定な回線に強くなりますが、上限は端末のメモリで決まるため、ビットレートの高い映画では選んだ量より少なくなることがあります。</string>
+    <string name="settings_vod_buffer_description">映画・エピソード・キャッチアップをどれだけ先まで読み込むか。自動ではこの端末に合った値を使います。長いバッファほど不安定な回線に強くなりますが、上限は端末のメモリで決まるため、ビットレートの高い映画では選んだ量より少なくなることがあります。次の映画またはエピソードから適用されます。</string>
     <string name="settings_vod_network_timeout">ネットワークのタイムアウト</string>
-    <string name="settings_vod_network_timeout_description">映画・エピソード・キャッチアップが、応答のないサーバーをどれだけ待ってから接続切れとみなすか。自動では各プレーヤー本来の待ち時間を使います（mpv は 60 秒、ExoPlayer は 20 秒）。</string>
+    <string name="settings_vod_network_timeout_description">映画・エピソード・キャッチアップが、応答のないサーバーをどれだけ待ってから接続切れとみなすか。自動では各プレーヤー本来の待ち時間を使います（mpv は 60 秒、ExoPlayer は 20 秒）。次の映画またはエピソードから適用されます。</string>
     <string name="settings_vod_reconnects">再接続の試行回数</string>
     <string name="settings_vod_reconnects_description">接続が切れた映画やエピソードを、エラーを表示する前に止まった位置から何回開き直すか。1 分間安定して再生すると回数が戻ります。</string>
     <string name="settings_vod_network_auto">自動</string>
@@ -520,10 +526,10 @@
     <string name="settings_audio_output_speaker">内蔵スピーカー</string>
     <string name="settings_audio_output_other">ヘッドホンまたは USB</string>
     <string name="settings_live_tv">ライブTV</string>
-    <string name="settings_live_latency_description">ライブ放送にどの程度近い位置を再生するかを設定します。低くするとライブに近づきますが、バッファが小さくなるため、不安定なストリームでは途切れや再接続が増えることがあります。次に開くチャンネルから適用されます。</string>
+    <string name="settings_live_latency_description">ライブ放送にどの程度近い位置を再生するかを設定します。低くするとライブに近づきますが、バッファが小さくなるため、不安定なストリームでは途切れや再接続が増えることがあります。再生中のチャンネルにもすぐに適用されます。プレイリスト個別の値は、次に開くチャンネルから適用されます。</string>
     <string name="settings_live_latency_bitrate_note">ビットレートが非常に高いチャンネル（特に4K）では、メモリに保持できる映像の量に上限があるため、指定した長さよりも短いぶんしかバッファできないことがあります。</string>
     <string name="settings_channel_numbers">チャンネル番号</string>
-    <string name="settings_channel_numbers_description">ライブTVの一覧、チャンネル一覧オーバーレイ、プレーヤーで、名前の横にプロバイダーのチャンネル番号を表示します。また、全画面再生中にリモコンで番号を入力すると、そのチャンネルへ直接切り替えられます（OKを押すとすぐに切り替え、戻るでキャンセル）。オフにするとすべての番号が非表示になり、数字キーも無視されます。データが失われることはなく、オンに戻すと再び表示されます。</string>
+    <string name="settings_channel_numbers_description">ライブTVの一覧、チャンネル一覧オーバーレイ、プレーヤーで、名前の横にプロバイダーのチャンネル番号を表示します。オフにしても番号が非表示になるだけで、リモコンでの番号入力は引き続き使えます。</string>
     <string name="settings_live_left_right_rewinds">左右キーでライブ TV を巻き戻す</string>
     <string name="settings_live_left_right_rewinds_description">操作パネルが非表示のとき、巻き戻せるチャンネル（キャッチアップ、または「ライブ TV の一時停止と巻き戻し」で保存）では左右キーでチャンネルリストと履歴を開く代わりに巻き戻し・早送りします。</string>
     <string name="settings_timeshift">ライブ TV の一時停止と巻き戻し</string>
@@ -554,9 +560,9 @@
     <string name="settings_audio_delay"><xliff:g id="delay">%1$d</xliff:g> ms</string>
     <string name="settings_external_player_description">外部アプリで開くセクションを選択します。</string>
     <string name="settings_audio_delay_value"><xliff:g id="delay">%1$d</xliff:g> ms</string>
-    <string name="settings_movies_player_description">mpv（推奨）は対応形式が最も広く、DTS/TrueHD 音声や珍しいファイルに対応しています。ExoPlayer は一部のテレビで mpv が再生できないストリームを再生できますが、DTS/TrueHD 音声はデコードできません。組み合わせの選択肢では、最初のプレーヤーが失敗すると自動的にもう一方を試します。単独のプレーヤーの選択肢では決して試さないため、もう一方がお使いのテレビでどのみち動作しない場合に数秒の黒画面を省けます。</string>
-    <string name="settings_movies_player_description_mobile">mpv（推奨）は対応形式が最も広く、DTS/TrueHD 音声や珍しいファイルに対応しています。ExoPlayer は一部のデバイスで mpv が再生できないストリームを再生できますが、DTS/TrueHD 音声はデコードできません。組み合わせの選択肢では、最初のプレーヤーが失敗すると自動的にもう一方を試します。単独のプレーヤーの選択肢では決して試さないため、もう一方がお使いのデバイスでどのみち動作しない場合に数秒の黒画面を省けます。</string>
-    <string name="settings_live_player_description">ExoPlayer（推奨）はチャンネルを開くのがはるかに速く、ライブ字幕に対応する唯一のプレーヤーです。mpv は ExoPlayer で再生できないチャンネル、たとえば珍しい音声を含むチャンネルも再生できます。組み合わせの選択肢では、最初のプレーヤーが失敗すると自動的にもう一方を試します。単独のプレーヤーの選択肢では決して試さないため、もう一方がお使いのテレビでどのみち動作しない場合に数秒の黒画面を省けます。プレーヤーで手動で切り替えたチャンネルでは、いずれの場合も選択が保持されます。</string>
+    <string name="settings_movies_player_description">mpv（推奨）は対応形式が最も広く、DTS/TrueHD 音声や珍しいファイルに対応しています。ExoPlayer は一部のテレビで mpv が再生できないストリームを再生できますが、DTS/TrueHD 音声には「ExoPlayer の FFmpeg 音声デコード」をオンにするか、デコードできるレシーバーが必要な場合があります。組み合わせの選択肢では、最初のプレーヤーが失敗すると自動的にもう一方を試します。単独のプレーヤーの選択肢では決して試さないため、もう一方がお使いのテレビでどのみち動作しない場合に数秒の黒画面を省けます。次の映画またはエピソードから適用されます。</string>
+    <string name="settings_movies_player_description_mobile">mpv（推奨）は対応形式が最も広く、DTS/TrueHD 音声や珍しいファイルに対応しています。ExoPlayer は一部のデバイスで mpv が再生できないストリームを再生できますが、DTS/TrueHD 音声には「ExoPlayer の FFmpeg 音声デコード」をオンにするか、デコードできるレシーバーが必要な場合があります。組み合わせの選択肢では、最初のプレーヤーが失敗すると自動的にもう一方を試します。単独のプレーヤーの選択肢では決して試さないため、もう一方がお使いのデバイスでどのみち動作しない場合に数秒の黒画面を省けます。次の映画またはエピソードから適用されます。</string>
+    <string name="settings_live_player_description">ExoPlayer（推奨）はチャンネルを開くのがはるかに高速です。mpv は ExoPlayer で再生できないチャンネル、たとえば珍しい音声を含むチャンネルも再生できます。どちらもライブ字幕を表示しますが、mpv のクローズドキャプションは通常 1080p までです。組み合わせの選択肢では、最初のプレーヤーが失敗すると自動的にもう一方を試します。単独のプレーヤーの選択肢では決して試さないため、もう一方がお使いのテレビでどのみち動作しない場合に数秒の黒画面を省けます。プレーヤーで手動で切り替えたチャンネルでは、いずれの場合も選択が保持されます。次に開くチャンネルから適用されます。</string>
     <string name="settings_reset_player_choices_description">プレーヤーで個々の映画やエピソードをmpvとExoPlayerで切り替えると、その選択が次回のために保存されます。リセットすると、すべてが再び上記の設定に従います。ライブチャンネルの保存済みの選択はそのまま残ります。</string>
     <string name="settings_reset_player_choices_none">保存なし</string>
     <plurals name="settings_reset_player_choices_count">
@@ -601,7 +607,7 @@
     <string name="settings_preparing_backup">バックアップを準備中…</string>
     <string name="settings_ui_zoom_range">インターフェース全体を拡大縮小します（<xliff:g id="min">%1$d</xliff:g>%%～<xliff:g id="max">%2$d</xliff:g>%%）。</string>
     <string name="settings_low_zoom_warning_title">⚠️ 低ズームの警告</string>
-    <string name="settings_low_zoom_warning">ズームを<xliff:g id="zoom">%1$d</xliff:g>%%にすると、一度に画面に表示される項目が大幅に増えます。メモリが少ないデバイス（例：2 GBのTVスティック）では、特に大きなプレイリストやEPGデータを使用すると、アプリが不安定になったりクラッシュしたりする可能性があります。\n\n続行するにはOKを押してください。<xliff:g id="safe_zoom">%2$d</xliff:g>%%のままにするには戻るを押してください。</string>
+    <string name="settings_low_zoom_warning">ズームを<xliff:g id="zoom">%1$d</xliff:g>%%にすると、一度に画面に表示される項目が大幅に増えます。メモリが少ないデバイス（例：2 GBのTVスティック）では、特に大きなプレイリストやEPGデータを使用すると、アプリが不安定になったりクラッシュしたりする可能性があります。</string>
     <string name="settings_low_zoom_warning_mobile">ズームを<xliff:g id="zoom">%1$d</xliff:g>%%にすると、一度に画面に表示される項目が大幅に増えます。メモリが少ないデバイスでは、特に大きなプレイリストやEPGデータを使用すると、アプリが不安定になったりクラッシュしたりする可能性があります。\n\n<xliff:g id="safe_zoom">%2$d</xliff:g>%%のままにするには「キャンセル」を選択してください。</string>
     <string name="settings_low_zoom_accept">理解したうえでリスクを受け入れます</string>
     <string name="settings_surface_transparency"><xliff:g id="percent">%1$d</xliff:g>%%</string>
@@ -721,7 +727,8 @@
     <string name="settings_sources_deleting">削除中…</string>
     <string name="settings_sources_resync">再同期</string>
     <string name="settings_sources_delete_title">「<xliff:g id="name">%1$s</xliff:g>」を削除しますか？</string>
-    <string name="settings_sources_delete_message">このソースと、そのすべてのチャンネル、映画、シリーズが全プロフィールから削除されます。</string>
+    <string name="settings_sources_place">プレイリスト（全 <xliff:g id="total">%2$d</xliff:g> 件中 <xliff:g id="position">%1$d</xliff:g> 件目）。複数のプレイリストをまとめて表示する場合は、この順序で並びます。</string>
+    <string name="settings_sources_delete_message">このソースと、そのすべてのチャンネル、映画、シリーズが全プロフィールから削除されます。これらのお気に入り、視聴履歴、再開位置も削除されます。ダウンロードと録画は残ります。</string>
     <string name="settings_sources_type_m3u">M3U · <xliff:g id="url">%1$s</xliff:g></string>
     <string name="settings_sources_type_xtream">Xtream · <xliff:g id="url">%1$s</xliff:g></string>
     <string name="settings_sources_type_stalker">Stalker · <xliff:g id="url">%1$s</xliff:g></string>
@@ -834,7 +841,7 @@
     <string name="settings_backup_what_backup">バックアップする項目</string>
     <string name="settings_backup_what_restore">復元する項目</string>
     <string name="settings_backup_encrypt_title">このバックアップを暗号化しますか？</string>
-    <string name="settings_backup_encrypt_message">バックアップパスワードを設定すると、プレイリスト、プロフィール、保存済みパスワードを含むファイル全体が暗号化され、そのパスワードなしでは内容を一切読み取れません。パスワードは安全に保管してください。紛失すると、バックアップを開けなくなります。パスワードを設定しない場合、ファイルは暗号化されず、保存済みパスワードとPINは含まれません。</string>
+    <string name="settings_backup_encrypt_message">バックアップパスワードを設定すると、プレイリスト、プロフィール、保存済みパスワードを含むファイル全体が暗号化され、そのパスワードなしでは内容を一切読み取れません。パスワードは安全に保管してください。紛失すると、バックアップを開けなくなります。パスワードを設定しない場合、ファイルは暗号化されません。保存済みパスワードとPINは含まれず、プレイリストや番組表のアドレス内のログイン情報は *** に置き換えられます。</string>
     <string name="settings_backup_export_title">バックアップをエクスポート</string>
     <string name="settings_backup_restore_title">バックアップを復元</string>
     <string name="settings_backup_password">バックアップパスワード</string>
@@ -878,17 +885,18 @@
     <string name="settings_backup_section_settings">アプリ設定</string>
     <string name="settings_backup_section_settings_desc">テーマ、アクセントカラー、プレーヤー、レイアウトの設定</string>
     <string name="settings_backup_device_settings">もう一方のデバイスのハードウェア設定</string>
-    <string name="settings_backup_device_settings_desc">プレーヤーエンジン、ハードウェアデコード、フレームレート、HDR、サラウンド。両方のデバイスが同じハードウェアの場合にのみ復元してください。</string>
+    <string name="settings_backup_device_settings_desc">プレーヤーエンジン、ハードウェアデコード、フレームレート、HDR、サラウンド、音声同期、最大画質、映画のバッファ、ライブ TV の一時停止。両方のデバイスが同じハードウェアの場合にのみ復元してください。</string>
     <string name="settings_backup_saved_to"><xliff:g id="path">%1$s</xliff:g>に保存しました。</string>
-    <string name="settings_backup_saved_to_without_passwords"><xliff:g id="path">%1$s</xliff:g>に保存しました。パスワードとPINは含まれていません。</string>
+    <string name="settings_backup_saved_to_without_passwords"><xliff:g id="path">%1$s</xliff:g>に保存しました。パスワード、PIN、アドレス内のログイン情報は含まれていません。</string>
     <plurals name="settings_backup_restored">
         <item quantity="other"><xliff:g id="items">%1$d</xliff:g>件の項目を復元しました。</item>
     </plurals>
     <string name="settings_backup_restore_resync">コンテンツを読み込むには、ソースを再同期してください。</string>
-    <string name="settings_backup_restore_password_note">保存済みのパスワードは「ソース／プロキシ」で、プロフィールのPINと併せて再入力してください。</string>
+    <string name="settings_backup_restore_password_note">保存済みのパスワードは「ソース／プロキシ」で、*** と表示されるアドレスとプロフィールのPINも併せて再入力してください。</string>
     <plurals name="settings_backup_skipped_sources">
         <item quantity="other">プレイリストの種類がサポートされていないため、<xliff:g id="count">%1$d</xliff:g>件のソースをスキップしました。</item>
     </plurals>
+    <string name="settings_backup_skipped_profiles">一致するプロフィールがこのデバイスにないため、一部のプロフィールはスキップされました。</string>
     <string name="settings_backup_export_error">エクスポートに失敗しました。</string>
     <string name="settings_backup_no_file_app">この端末にはファイルを保存できるアプリがありません。代わりに「共有」を使ってください。</string>
     <string name="settings_backup_read_error">バックアップファイルを読み取れませんでした。</string>
@@ -985,6 +993,10 @@
     <string name="settings_move_category_new">＋ 新しいカテゴリ…</string>
     <string name="settings_move_category_keep">「<xliff:g id="name">%1$s</xliff:g>」にも残す</string>
     <string name="settings_move_category_action">移動</string>
+    <string name="settings_linked_folders">リンクしたフォルダー</string>
+    <string name="settings_linked_folders_description">チェックを入れたフォルダーの内容はすべて「<xliff:g id="name">%1$s</xliff:g>」にも表示されます。プロバイダーが後から追加する内容も含まれます。ロックされたフォルダーはロックされたままです。</string>
+    <string name="settings_link_folder">自分のカテゴリに追加</string>
+    <string name="settings_link_folder_description">「<xliff:g id="name">%1$s</xliff:g>」は元の場所に残ります。フォルダーの内容はすべて選択したカテゴリにも表示されます。プロバイダーが後から追加する内容も含まれます。</string>
     <string name="settings_dns_description">ドメイン名の名前解決にカスタムDNSサーバーを使用します</string>
     <string name="settings_dns_toggle_description">OwnTV と ExoPlayer でカスタム DNS を使います。mpv はシステムの DNS を使います。</string>
     <string name="settings_dns_use_custom">カスタムDNSを使用</string>
@@ -1168,6 +1180,8 @@
     <string name="settings_swipe_sideways_live_description">見逃し配信で巻き戻すか、前後のチャンネルに切り替えます</string>
     <string name="settings_swipe_sideways_seek">巻き戻し・早送り</string>
     <string name="settings_swipe_sideways_channel">前後のチャンネル</string>
+    <string name="settings_swipe_seek_vod">映画とシリーズで左右にスワイプ</string>
+    <string name="settings_swipe_seek_vod_description">スワイプで映画・エピソード・見逃し配信を巻き戻し・早送りします</string>
     <string name="settings_swipe_down">下にスワイプ</string>
     <string name="settings_swipe_down_description">プレーヤーを小さくするか、ライブTVではチャンネル一覧を開きます</string>
     <string name="settings_swipe_down_mini_player">ミニプレーヤー</string>
@@ -1466,8 +1480,8 @@
     <string name="settings_line_quick_live_preview">ライブ TV でフォーカス中のチャンネルを再生</string>
     <string name="settings_line_preview_sound">ライブプレビューの音声</string>
     <string name="settings_line_preview_on_ok">まずプレビュー、次に全画面</string>
-    <string name="settings_line_quick_channel_numbers">リモコンで番号を入力して選局</string>
     <string name="settings_line_prefer_sdr">ストリームに両方あるときは SDR</string>
+    <string name="settings_line_prefer_sdr_mobile">ストリームに両方あるときは SDR。次のチャンネルまたは映画から適用されます。</string>
     <string name="settings_line_quick_autoplay">次のエピソードを自動で開始</string>
     <string name="settings_line_live_engine">チャンネルを開くエンジンと予備</string>
     <string name="settings_line_saved_live_choices">手動で切り替えたチャンネル</string>
@@ -1493,6 +1507,7 @@
     <string name="settings_line_audio_sync">音声を早めたり遅らせたりする</string>
     <string name="settings_line_output_audio_delay">現在の出力の追加遅延</string>
     <string name="settings_line_saved_audio_sync">すべてのプロフィールで共有</string>
+    <string name="settings_line_saved_tracks">プレーヤーで選んだ音声と字幕</string>
     <string name="settings_line_audio_lang">ストリームにあればこの音声を再生</string>
     <string name="settings_line_sub_lang">この言語の字幕をオンにする</string>
     <string name="settings_line_sub_style">サイズ、色、位置、背景</string>
@@ -1503,6 +1518,7 @@
     <string name="settings_title_saved_zoom">保存したズーム</string>
     <string name="settings_title_saved_volume">保存した音量</string>
     <string name="settings_title_saved_audio_sync">保存した音声の同期</string>
+    <string name="settings_title_saved_tracks">保存したトラックの選択</string>
     <string name="settings_line_channel_numbers">名前の横にプロバイダーの番号</string>
     <string name="settings_line_live_preview">フォーカス中のチャンネルを再生</string>
     <string name="settings_line_timeshift">キャッチアップのないチャンネルを視聴中に保存</string>
@@ -1550,10 +1566,10 @@
     <string name="settings_help_auto_start_boot">テレビの起動が終わると、アプリ起動時で選んだ画面で OwnTV を自動で開きます。Android では、他のアプリの上に重ねて表示できるアプリしか自分で開けないため、オンにするとその権限の画面が開きます。この権限がないテレビでは自動起動は使えません。</string>
     <string name="settings_help_auto_start_wake">テレビがスリープから復帰するたびに OwnTV を開きます。別のアプリのために復帰させた場合も同じです。アプリ起動時でチャンネルを開く設定にしていると、復帰のたびにそのストリームが始まります。オンの間は、OwnTV が音の出ない通知とともに小さなバックグラウンドサービスを動かします。起動時の自動起動と同じく、他のアプリの上に重ねて表示する権限が必要です。</string>
     <string name="settings_help_dns">ネットワーク既定の DNS ではなく、選んだ DNS サーバーでプロバイダーのアドレスを調べます。ネットワークがアドレスをブロックしたり転送したりするときに役立ちます。</string>
-    <string name="settings_help_live_engine">ExoPlayer はチャンネルをずっと速く開き、ライブ字幕に対応する唯一のプレーヤーです。mpv は ExoPlayer で再生できないチャンネルや、一部の珍しい音声も再生します。組み合わせの選択肢では、最初のプレーヤーが失敗するともう一方を試します。</string>
+    <string name="settings_help_live_engine">ExoPlayer はチャンネルをずっと速く開きます。mpv は ExoPlayer で再生できないチャンネルや、一部の珍しい音声も再生します。どちらもライブ字幕を表示しますが、mpv のクローズドキャプションは通常 1080p までです。組み合わせの選択肢では、最初のプレーヤーが失敗するともう一方を試します。次に開くチャンネルから適用されます。</string>
     <string name="settings_help_hw">テレビのハードウェアデコーダーを使います。4K がなめらかになり、発熱も減ります。一部のストリームがカクついたりブロックが出たりする場合だけオフにしてください。その場合はソフトウェアデコーダーが処理します。</string>
     <string name="settings_help_volume">すべてのチャンネル、映画、エピソードの開始時の音量です。100%% を超えると小さい音声を増幅します。プレーヤーで変えた音量は、リセットするまでその作品に保存されます。</string>
-    <string name="settings_help_channel_numbers">ライブ TV の一覧、チャンネル一覧オーバーレイ、プレーヤーで名前の横にプロバイダーのチャンネル番号を表示し、全画面ではリモコンで番号を入力してそのチャンネルへ移動できます。</string>
+    <string name="settings_help_channel_numbers">ライブ TV の一覧、チャンネル一覧オーバーレイ、プレーヤーで名前の横にプロバイダーのチャンネル番号を表示します。リモコンでの番号入力には専用のスイッチがあります：リモコンショートカットの「数字キーでチャンネル切替」。</string>
     <string name="settings_help_seek_step">映画やエピソードで、1 回押したときに早戻し・早送りが飛ぶ幅です。押し続けると続けて飛びます。</string>
     <string name="settings_help_zoom_mode">再生開始時に映像が画面をどう埋めるか。フィットは映像全体を表示し、ほかの選択肢は全面表示、引き伸ばし、比率の固定を行います。プレーヤーで変えたズームはその作品に保存されます。</string>
     <string name="settings_help_sub_lang">ストリームにこの言語の字幕があれば自動でオンになります。なければ、プレーヤーで字幕を選ぶまでオフのままです。</string>
@@ -1723,7 +1739,6 @@
         <item quantity="other"><xliff:g id="count">%1$d</xliff:g> カテゴリ</item>
     </plurals>
     <string name="settings_customize_hold_note_mobile">行を長押し：名前を変更・移動・非表示・または範囲を指定してまとめて変更。</string>
-    <string name="settings_line_quick_channel_numbers_mobile">番号を入力してチャンネルを切り替え</string>
     <string name="settings_line_playlists_mobile">M3U / Xtream / Stalker / Jellyfin を追加・再同期・削除</string>
     <string name="settings_line_accent_mobile">ボタン、ハイライト、バーをすべて色付け</string>
     <string name="settings_line_glass_bg_mobile">すりガラスのバーとシート、背景画像</string>
@@ -1785,4 +1800,6 @@
     <string name="settings_theintrodb_root_description">イントロ、あらすじ、クレジットをスキップ</string>
     <string name="settings_theintrodb_contribute">TheIntroDB にはすべての映画やシリーズがあるわけではありません。時間は視聴者が追加しています。足りない作品は自分で追加できます。theintrodb.org にサインインして時間を送信すると、みんながスキップボタンを使えるようになります。</string>
     <string name="settings_verify_mpv_certificates">mpv で証明書を検証</string>
+    <string name="settings_verify_mpv_certificates_description">次のストリームから適用されます。オンにすると、独自の（自己署名）証明書を使うプロバイダーは mpv で再生できなくなります。</string>
+    <string name="settings_line_verify_mpv_certificates">信頼できない証明書のサーバーを拒否</string>
 </resources>

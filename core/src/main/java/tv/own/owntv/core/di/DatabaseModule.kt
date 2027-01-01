@@ -32,7 +32,7 @@ val databaseModule = module {
             //
             // Revert path, if 3.x ever misbehaves on a specific device: change this to
             // AndroidSQLiteDriver(). Nothing else in the codebase knows the difference.
-            .setDriver(BundledSQLiteDriver())
+            .setDriver(tv.own.owntv.core.goback.GoBack.driver(androidContext(), BundledSQLiteDriver()))
             .addMigrations(*OwnTVDatabase.ALL_MIGRATIONS.map(tv.own.owntv.core.database.DatabaseUpgrade::watch).toTypedArray())
             .addCallback(object : RoomDatabase.Callback() {
                 // Self-heal index/FTS drift on every open (no-op when healthy): an interrupted bulk

@@ -175,6 +175,12 @@
     <string name="home_trending_pause">Пауза</string>
     <string name="home_trending_unavailable">Ця версія більше недоступна</string>
     <string name="home_row_continue_movies_description">Фільми зі збереженою позицією</string>
+    <string name="home_row_popular">Популярне</string>
+    <string name="home_row_popular_description">Фільми й серіали з ваших плейлистів, які, за даними TMDB, дивляться найчастіше</string>
+    <string name="home_row_top_rated">З найвищим рейтингом</string>
+    <string name="home_row_top_rated_description">Фільми й серіали з ваших плейлистів із найвищими оцінками на TMDB</string>
+    <string name="home_row_new">Новинки кіно й ТБ</string>
+    <string name="home_row_new_description">Фільми в прокаті й серіали з новими серіями з ваших плейлистів</string>
     <string name="home_row_continue_series_description">Епізоди для продовження або наступні</string>
     <string name="home_row_recent_description">Канали наживо, які ви нещодавно вмикали</string>
     <string name="home_row_favorite_description">Ваші обрані канали наживо</string>
@@ -202,6 +208,20 @@
     <string name="update_damaged_download">Оновлення завантажилося не повністю. Перевірте підключення й спробуйте ще раз.</string>
     <string name="update_install_rejected">Системний інсталятор відхилив оновлення: <xliff:g id="reason">%1$s</xliff:g></string>
     <string name="update_ready">OwnTV v<xliff:g id="available">%1$s</xliff:g> готовий (у вас v<xliff:g id="current">%2$s</xliff:g>).</string>
+    <string name="goback_title">Повернутися до попередньої версії</string>
+    <string name="goback_button">Повернутися</string>
+    <string name="goback_looking">Пошук попередньої версії…</string>
+    <string name="goback_not_offered">Для цього випуску немає ранішої версії, до якої можна повернутися.</string>
+    <string name="goback_no_room">Повернутися неможливо. Оновлення змінило базу даних, а вільного місця, щоб зберегти копію старої, не вистачило.</string>
+    <string name="goback_body">OwnTV повернеться до версії <xliff:g id="version">%1$s</xliff:g>. Ваші плейлисти, обране, історія та налаштування залишаться, разом зі змінами, зробленими після оновлення. Коли завантаження завершиться, система запропонує встановити цю версію.</string>
+    <string name="goback_downloading">Завантаження попередньої версії… <xliff:g id="percent">%1$d</xliff:g>%%</string>
+    <string name="goback_saving">Збереження ваших даних…</string>
+    <string name="goback_not_saved">Не вдалося зберегти ваші дані, тому OwnTV не повернувся до попередньої версії. Нічого не змінено.</string>
+    <string name="goback_failed">Не вдалося завантажити або встановити попередню версію. Перевірте підключення та вільне місце, а потім спробуйте знову.</string>
+    <string name="goback_rescue_title">OwnTV не запускається</string>
+    <string name="goback_rescue_body">OwnTV тричі поспіль закрився під час запуску. Ви можете повернутися до попередньої версії або повторити спробу.</string>
+    <string name="goback_rescue_not_saved">Не вдалося зберегти ваші дані. Якщо все одно повернутися, плейлисти, обране, історія та налаштування стануть такими, як до оновлення. Зміни, зроблені відтоді, буде втрачено.</string>
+    <string name="goback_anyway">Усе одно повернутися</string>
     <string name="recovery_title">OwnTV не зміг відкрити свою базу даних</string>
     <string name="recovery_data_safe_full">Ваші профілі, плейлисти, обране та історію НЕ видалено — це збій оновлення бази даних, а дані й досі на цьому пристрої.\n\nПовідомте про це, щоб це можна було виправити, і додайте повідомлення нижче.</string>
     <string name="recovery_retry">Повторити спробу</string>
@@ -260,6 +280,7 @@
     </plurals>
     <string name="recording_failed_encrypted">Цей канал зашифрований, і його не можна записати</string>
     <string name="recording_failed_drm">Цей канал захищений DRM, тому його можна дивитися, але не записувати. Захист забезпечує ваш провайдер, а не OwnTV.</string>
+    <string name="recording_failed_separate_sound">Цей канал передає звук окремо, у формі, яку не можна записати</string>
     <string name="recording_failed_metered">Не записано через мобільний інтернет</string>
     <string name="recording_card_empty_title">Поки що нічого не записано</string>
     <string name="recording_card_body">Виберіть передачу в «Програмі передач» і натисніть «Записати» або утримуйте канал і заплануйте час. Запис з’явиться тут, навіть коли ви дивитеся щось інше.</string>
@@ -583,6 +604,7 @@
     <string name="sports_auto_rebuild_app_start">При кожному запуску застосунку</string>
     <string name="sports_calendar_refresh">Оновлення календаря</string>
     <string name="sports_calendar_refresh_description">Як часто збережені місяці отримуються знову</string>
+    <string name="sports_watch_on">Дивитися на <xliff:g id="channel">%1$s</xliff:g></string>
     <plurals name="sports_calendar_refresh_days">
         <item quantity="one">Кожен <xliff:g id="count">%1$d</xliff:g> день</item>
         <item quantity="few">Кожні <xliff:g id="count">%1$d</xliff:g> дні</item>
@@ -598,7 +620,22 @@
     <string name="sports_rebuild_failed">Не вдалося оновити спортивні дані</string>
     <string name="sports_refresh_data_now">Оновити спортивні дані зараз</string>
     <string name="sports_last_updated">Востаннє оновлено <xliff:g id="time">%1$s</xliff:g></string>
-    <string name="sports_find_channels_from">Канали можна знайти з <xliff:g id="time">%1$s</xliff:g>, за 30 хвилин до початку.</string>
+    <string name="sports_find_channels_from">Канали можна знайти з <xliff:g id="time">%1$s</xliff:g>.</string>
+    <string name="sports_find_channels_time">Пошук каналів до початку матчу</string>
+    <string name="sports_find_channels_time_description">Наскільки заздалегідь можна шукати канали, що показують матч. Задовго до початку його може ще не бути в телепрограмі.</string>
+    <plurals name="sports_find_channels_hours">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> година</item>
+        <item quantity="few"><xliff:g id="count">%1$d</xliff:g> години</item>
+        <item quantity="many"><xliff:g id="count">%1$d</xliff:g> годин</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> годин</item>
+    </plurals>
+    <string name="sports_add_league">Додати лігу</string>
+    <string name="sports_add_league_description">Знайти на ESPN лігу, якої немає у списку</string>
+    <string name="sports_add_league_search">Назва ліги, наприклад EPL</string>
+    <string name="sports_add_league_none">На ESPN немає ліги з такою назвою.</string>
+    <string name="sports_add_league_empty">На ESPN немає поточних матчів або таблиці для <xliff:g id="league">%1$s</xliff:g>, тому лігу не додано.</string>
+    <string name="sports_add_league_failed">Не вдалося зв’язатися з ESPN. Спробуйте ще раз трохи пізніше.</string>
+    <string name="sports_added_leagues">Додані ліги</string>
     <string name="sports_find_channels_ended">Цей матч закінчився, тож каналів для пошуку немає.</string>
     <string name="sports_tab_broadcasts">Трансляції</string>
     <string name="sports_broadcasts_guide">У вашій програмі передач</string>

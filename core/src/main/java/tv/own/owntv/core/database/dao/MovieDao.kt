@@ -9,6 +9,7 @@ import androidx.room.Transaction
 import androidx.room.Update
 import kotlinx.coroutines.flow.Flow
 import tv.own.owntv.core.catalog.withProviderCatalogMetadata
+import tv.own.owntv.core.content.pagedInPlaylistOrder
 import tv.own.owntv.core.database.entity.ContentHashProjection
 import tv.own.owntv.core.database.entity.MovieEntity
 import tv.own.owntv.core.database.entity.nameKeyOf
@@ -143,8 +144,12 @@ interface MovieDao {
     @Query("SELECT * FROM movies WHERE sourceId IN (:sourceIds) ORDER BY nameKey ASC, name ASC")
     fun pagingAll(sourceIds: List<Long>): PagingSource<Int, MovieEntity>
 
+    /** Playlist by playlist in the order of [sourceIds], each in its provider's own order. */
+    fun pagingAllOriginal(sourceIds: List<Long>): PagingSource<Int, MovieEntity> =
+        pagedInPlaylistOrder(sourceIds, ::pagingAllBySource)
+
     @Query("SELECT * FROM movies WHERE sourceId IN (:sourceIds) ORDER BY sourceId ASC, sortOrder ASC, name ASC")
-    fun pagingAllOriginal(sourceIds: List<Long>): PagingSource<Int, MovieEntity>
+    fun pagingAllBySource(sourceIds: List<Long>): PagingSource<Int, MovieEntity>
 
     // Highest provider rating first; unrated (NULL) sink to the bottom (SQLite sorts NULL last in DESC).
     // Index-served by (sourceId, rating, name) / (categoryId, rating, name) — see MIGRATION_10_11.

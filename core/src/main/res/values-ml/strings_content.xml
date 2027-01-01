@@ -179,6 +179,8 @@
     <string name="content_storage_chosen_folder">തിരഞ്ഞെടുത്ത ഫോൾഡർ</string>
     <string name="content_storage_folder_lost">ആ ഫോൾഡർ ഇനി ലഭ്യമല്ല. അത് വീണ്ടും തിരഞ്ഞെടുക്കുക, അല്ലെങ്കിൽ മറ്റൊന്ന് തിരഞ്ഞെടുക്കുക.</string>
     <string name="content_storage_folder_fallback">നിങ്ങളുടെ ഡൗൺലോഡ് ഫോൾഡർ ഇപ്പോൾ ലഭ്യമല്ല, അതിനാൽ അത് തിരികെ വരുന്നതുവരെ ഡൗൺലോഡുകൾ OwnTV-യുടെ സ്വന്തം ഫോൾഡറിൽ സംരക്ഷിക്കുന്നു.</string>
+    <string name="content_storage_app_folder_used">ഈ Android പതിപ്പിൽ, ഈ ഡ്രൈവിലെ സ്വന്തം ഫോൾഡറിൽ മാത്രമേ OwnTV-ക്ക് സേവ് ചെയ്യാനാകൂ. OwnTV അൺഇൻസ്റ്റാൾ ചെയ്താൽ ആ ഫോൾഡറും അതിലുള്ളതെല്ലാം ഇല്ലാതാകും.</string>
+    <string name="content_storage_folder_not_writable">ഈ ഫോൾഡറിൽ OwnTV-ക്ക് ഫയലുകൾ സേവ് ചെയ്യാനാകില്ല. മറ്റൊന്ന് തിരഞ്ഞെടുക്കുക.</string>
     <string name="content_downloads_queued">നിരയിലുണ്ട്…</string>
     <string name="content_downloads_failed_group">പരാജയപ്പെട്ടവ</string>
     <string name="content_downloads_play">പ്ലേ ചെയ്യുക</string>

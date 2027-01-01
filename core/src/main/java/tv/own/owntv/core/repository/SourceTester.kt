@@ -152,8 +152,9 @@ class SourceTester(
     private suspend fun testStalker(source: SourceEntity): SourceTestResult {
         val mac = StalkerClient.canonicalizeMac(source.mac.orEmpty())
             ?: return SourceTestResult.AuthFailed
+        // Sessions are kept by source id, and the values tested may be unsaved edits of a saved playlist.
+        val creds = source.stalkerCredentials(mac).copy(sourceId = nextTestSessionId.getAndIncrement())
         return try {
-            val creds = source.stalkerCredentials(mac)
             val session = stalkerAuth.testConnection(creds)
             val profile = session.profile
             // The expiry is worth a second request: portals keep it in `account_info`, not in the
@@ -171,6 +172,8 @@ class SourceTester(
             )
         } catch (e: Exception) {
             if (e is StalkerClient.StalkerAuthException) SourceTestResult.AuthFailed else classify(e)
+        } finally {
+            stalkerAuth.invalidate(creds.sourceId)
         }
     }
 
@@ -191,5 +194,7 @@ class SourceTester(
     private companion object {
         const val TAG = "SourceTester"
         const val PLAYLIST_PROBE_BYTES = 1024
+        /** Counts up from the lowest id, far from playlist ids and the small negative guide ids. */
+        val nextTestSessionId = java.util.concurrent.atomic.AtomicLong(Long.MIN_VALUE)
     }
 }

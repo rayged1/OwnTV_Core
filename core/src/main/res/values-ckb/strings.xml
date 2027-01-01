@@ -10,7 +10,7 @@
     <string name="common_create">دروستکردن</string>
     <string name="common_reset">ڕێکخستنەوە</string>
     <string name="common_done">تەواو</string>
-    <string name="common_ok">OK</string>
+    <string name="common_ok">باشە</string>
     <string name="common_on">کراوە</string>
     <string name="common_off">کوژاوە</string>
     <string name="common_share">هاوبەشکردن</string>
@@ -152,6 +152,7 @@
     <string name="sync_error_portal">نەتوانرا بە پۆرتاڵ بگەیت. URLی پۆرتاڵ بپشکنە — زۆرجار بە /c/ کۆتایی دێت.</string>
     <string name="sync_error_session">دانیشتنی پۆرتاڵ بەسەرچوو. تکایە دووبارە هەوڵبدەرەوە.</string>
     <string name="sync_error_auth">سێرڤەر چوونەژوورەوەکەتی ڕەتکردەوە. ناوی بەکارهێنەر و وشەی نهێنی بپشکنە.</string>
+    <string name="sync_error_address_incomplete">زانیاریی چوونەژوورەوە لەم ناونیشانەدا نییە (***) چونکە پاڵپشتەکە وشەی نهێنیی نەبوو. دەستکاریی بکە و ناونیشانە تەواوەکە بنووسە.</string>
     <string name="sync_error_not_found">لەسەر سێرڤەر نەدۆزرایەوە. URL بپشکنە.</string>
     <string name="sync_error_server">سێرڤەر کێشەی هەبوو. تکایە دواتر دووبارە هەوڵبدەرەوە.</string>
     <string name="sync_error_secure">پەیوەندیی پارێزراو سەرکەوتوو نەبوو — لەوانەیە بڕوانامەی سێرڤەر دروست نەبێت.</string>

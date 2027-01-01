@@ -82,7 +82,7 @@
     <string name="settings_help_player_swap_channel_keys">通常 CH+ 和方向上键转到下一个频道,CH− 和下键转到上一个。开启后在观看时互换它们,全屏和迷你播放器中均适用。浏览列表不受影响。</string>
     <string name="settings_player_number_keys_tune">数字键切换频道</string>
     <string name="settings_player_number_keys_tune_description">在直播播放器中输入频道号</string>
-    <string name="settings_help_player_number_keys_tune">在全屏直播播放器中用遥控器输入频道号即可跳到该频道。关闭后数字键留给遥控器快捷键。输入频道号还需要在直播电视设置中开启频道编号。</string>
+    <string name="settings_help_player_number_keys_tune">在全屏直播播放器中用遥控器输入频道号即可跳到该频道。关闭后数字键留给遥控器快捷键。按“确定”立即调台，按“返回”取消。隐藏频道编号时也能使用。</string>
     <string name="settings_player_dpad_up_down">方向键上/下</string>
     <string name="settings_player_dpad_up_down_description">直播播放器中上和下的作用</string>
     <string name="settings_help_player_dpad_up_down">在全屏直播播放器中，上和下用于切换频道。选择“控制栏和最近观看”后，按下显示控制栏，按上打开最近观看的频道；选择“已关闭”则两个按钮都不起作用。CH+ 和 CH− 始终切换频道。</string>
@@ -145,19 +145,21 @@
         <item quantity="other">剩余 <xliff:g id="remaining">%1$d</xliff:g> / <xliff:g id="limit">%2$d</xliff:g></item>
     </plurals>
     <string name="settings_metadata_active_source">当前来源</string>
-    <string name="settings_metadata_shared_worker_description">OwnTV Worker · 无需设置</string>
+    <string name="settings_metadata_direct_description">直接从 TMDB 获取 · 无需设置</string>
+    <string name="settings_metadata_worker_description">无法直连 TMDB · 正通过 OwnTV 服务器转发请求</string>
+    <string name="settings_metadata_built_in">内置</string>
     <string name="settings_metadata_connection">连接</string>
     <string name="settings_metadata_remote_advanced">获取高级 TMDB 信息</string>
-    <string name="settings_metadata_remote_advanced_description">使用你自己的 TMDB API 密钥或自建 Worker，而不是共享的默认服务。</string>
+    <string name="settings_metadata_remote_advanced_description">使用你自己的 TMDB API 密钥或服务器代替内置服务。</string>
     <string name="settings_metadata_key_label">密钥</string>
     <string name="settings_metadata_server_label">服务器</string>
     <string name="settings_metadata_clear_advanced_title">不再使用你自己的密钥？</string>
-    <string name="settings_metadata_clear_advanced_message">你的 TMDB API 密钥和自有服务器地址将从此设备删除，OwnTV 将回到带有每日额度的内置共享服务。</string>
-    <string name="settings_metadata_fair_share">内置元数据服务由所有 OwnTV 用户共享，因此每台设备每天都有自己的额度。用完额度后，海报和简介会暂停显示，直到额度恢复；播放列表自带的信息不受影响。添加你自己的 TMDB API 密钥或服务器即可取消此限制：它是免费的，而且个人密钥几乎没有限制。</string>
-    <string name="settings_metadata_limit_reached">今日元数据额度已用完 — 在“设置 → 元数据”中添加你自己的 TMDB 密钥即可取消此限制。</string>
+    <string name="settings_metadata_clear_advanced_message">将从此设备删除你的 TMDB API 密钥和自有服务器地址，OwnTV 将恢复使用内置服务。</string>
+    <string name="settings_metadata_fair_share">当前网络无法直连 TMDB，因此由 OwnTV 服务器转发请求。所有用户共用这台服务器，每台设备每分钟、每小时和每天都有使用限额。任一额度用完后，将暂停获取 TMDB 详情，直到额度恢复。播放列表信息仍可正常使用。恢复直连 TMDB 后，主屏幕上的“热门”、“高分佳作”和“影院和电视新作”三行将恢复更新。</string>
+    <string name="settings_metadata_limit_reached">已暂停获取 TMDB 详情。此设备在 OwnTV 服务器上的额度已用完。播放列表信息仍可正常使用。</string>
     <string name="settings_metadata_language">元数据语言</string>
     <string name="settings_metadata_language_description">TMDB 提供的剧情、类型和标题的语言。TMDB 未翻译的字段将保持英文。详细信息按语言分别缓存，因此切换回来是即时的。</string>
-    <string name="settings_metadata_server_description">两项均留空即可使用内置共享服务器（无需初始设置）。输入你自己的 TMDB API 密钥可直接调用 TMDB，或输入自托管服务器 URL 以使用自己的代理/镜像。URL 的优先级高于密钥。</string>
+    <string name="settings_metadata_server_description">两项均留空即可使用内置服务（无需初始设置）。输入你自己的 TMDB API 密钥可直接调用 TMDB，或输入自托管服务器 URL 以使用自己的代理/镜像。URL 的优先级高于密钥。</string>
     <string name="settings_metadata_key_from_phone">用其他设备获取密钥</string>
     <string name="settings_metadata_key_from_phone_desc">在任意设备（手机、电脑或另一台电视）的浏览器中打开地址，登录 TMDB 并发送密钥。无需用遥控器输入。</string>
     <string name="settings_metadata_key_received">已接收 TMDB 密钥</string>
@@ -175,7 +177,7 @@
     <string name="settings_metadata_provider_only">仅服务提供商</string>
     <string name="settings_metadata_provider_plus_tmdb">服务提供商 + TMDB</string>
     <string name="settings_metadata_tmdb_only">仅 TMDB</string>
-    <string name="settings_tier_default">默认（共享）</string>
+    <string name="settings_tier_default">内置服务</string>
     <string name="settings_tier_key">你的 TMDB 密钥</string>
     <string name="settings_tier_self_host">自托管</string>
     <string name="settings_title">设置</string>
@@ -242,7 +244,7 @@
     <string name="settings_mini_player_root_description">已停靠迷你播放器的大小和位置</string>
     <string name="settings_pip_on_leave">离开应用时使用画中画</string>
     <string name="settings_pip_on_leave_description">按主页键时，视频会在小窗口中继续播放</string>
-    <string name="settings_prefer_sdr_description">当流同时提供 SDR 和 HDR 画面时，播放 SDR 画面：适合 HDR 显得发灰或过暗的电视。仅有 HDR 的流仍为 HDR。适用于 ExoPlayer 和 mpv。</string>
+    <string name="settings_prefer_sdr_description">当流同时提供 SDR 和 HDR 画面时，播放 SDR 画面：适合 HDR 显得发灰或过暗的电视。仅有 HDR 的流仍为 HDR。适用于 ExoPlayer 和 mpv。从下一个频道或电影起生效。</string>
     <string name="settings_auto_frame_rate_films">电影和剧集自动匹配帧率</string>
     <string name="settings_auto_frame_rate_films_description">在全屏播放电影或剧集时，使电视刷新率与视频匹配（24/25/50/60 fps），并在退出时恢复。</string>
     <string name="settings_auto_frame_rate_live">直播电视自动匹配帧率</string>
@@ -252,9 +254,9 @@
     <string name="settings_afr_resolution">匹配分辨率</string>
     <string name="settings_afr_resolution_description">仅限电影。为电影切换显示模式时，电视也会切换到电影的分辨率（在 4K 电视上播放高清电影时为 1080p），但不会高于开始时的分辨率。关闭时保持分辨率不变，由电视放大画面，通常画质更好。</string>
     <string name="settings_free_frame_timing">自由帧时序</string>
-    <string name="settings_free_frame_timing_description">适用于在 ExoPlayer 中卡顿、在 mpv 中流畅的画面。ExoPlayer 通常会让每一帧对齐 Android 为屏幕报告的刷新率。有些电视以另一种刷新率显示视频（Android 报告 60 Hz，实际为 50 Hz），这时各帧在屏幕上停留的时间不均匀，动作就会卡顿。开启：ExoPlayer 改为按每一帧自己的时间显示。如果没有变化，请保持关闭。从下一个频道或电影起生效。</string>
+    <string name="settings_free_frame_timing_description">适用于在 ExoPlayer 中卡顿、在 mpv 中流畅的画面。ExoPlayer 通常会让每一帧对齐 Android 为屏幕报告的刷新率。有些电视以另一种刷新率显示视频（Android 报告 60 Hz，实际为 50 Hz），这时各帧在屏幕上停留的时间不均匀，动作就会卡顿。开启：ExoPlayer 改为按每一帧自己的时间显示。如果没有变化，请保持关闭。对直播立即生效，对电影从下一部起生效。</string>
     <string name="settings_surround_sound">环绕声</string>
-    <string name="settings_surround_description_mobile">为连接到此设备的真正 5.1/7.1 接收器将 Dolby/DTS 解码为环绕声（5.1/7.1）。使用内置扬声器、耳机或立体声音箱时请保持关闭 — 多声道可能导致音频滞后于视频。如果出现不同步，请在播放器的“音频”菜单 →“音视频同步”中进行微调。</string>
+    <string name="settings_surround_description_mobile">为连接到此设备的真正 5.1/7.1 接收器将 Dolby/DTS 解码为环绕声（5.1/7.1）。推荐使用“自动”：无法播放环绕声时会切换回立体声。仅当内置扬声器、耳机或立体声音箱的声音滞后于画面时，才选择“仅立体声”。如果出现不同步，请在播放器的“音频”菜单 →“音视频同步”中进行微调。</string>
     <string name="settings_audio_passthrough">Dolby/DTS 直通</string>
     <string name="settings_audio_passthrough_description">开启：当电视、回音壁或功放表示可以播放时，Dolby 和 DTS 不经解码直接发送（ExoPlayer）。关闭：由应用解码，在环绕声允许时仍为环绕声。mpv 始终解码。夜间模式或音量均衡开启时不使用。</string>
     <string name="settings_ffmpeg_audio">ExoPlayer 使用 FFmpeg 音频解码</string>
@@ -475,12 +477,16 @@
     <string name="settings_reset_saved_audio_delay_description">所有个人资料共用。在播放器中选择“记住此延迟”会为该频道、电影或剧集保存音频同步。重置后所有内容将重新遵循上面的设置。</string>
     <string name="settings_reset_saved_audio_delay_confirm">要重置已保存的音视频同步吗？</string>
     <string name="settings_reset_saved_audio_delay_confirm_description">所有个人资料共用。每个频道、电影和剧集都会回到上面的音频同步。已保存的缩放和音量会保留。你随时可以在播放器中重新单独设置。</string>
+    <string name="settings_reset_saved_tracks">重置已保存的音轨和字幕选择</string>
+    <string name="settings_reset_saved_tracks_description">在播放器中选择音轨或字幕后，该语言会为对应的频道、电影或整部剧集保存下来。关闭字幕也会保存。重置后，所有内容将重新遵循首选语言。</string>
+    <string name="settings_reset_saved_tracks_confirm">要重置已保存的音轨和字幕选择吗？</string>
+    <string name="settings_reset_saved_tracks_confirm_description">所有频道、电影和剧集将恢复为首选的音频和字幕语言，包括你关闭了字幕的内容。已保存的缩放、音量和音视频同步会保留。</string>
     <string name="settings_seek_step">快进步长</string>
     <string name="settings_seek_step_description">在电影或剧集中，快退和快进一次移动的时长。</string>
     <string name="settings_vod_buffer">电影缓冲</string>
-    <string name="settings_vod_buffer_description">电影、剧集和回看提前加载多少。自动会使用适合本设备的值。缓冲越长越能扛住不稳定的网络；但上限仍由设备内存决定，因此高码率电影可能缓冲得比所选少。</string>
+    <string name="settings_vod_buffer_description">电影、剧集和回看提前加载多少。自动会使用适合本设备的值。缓冲越长越能扛住不稳定的网络；但上限仍由设备内存决定，因此高码率电影可能缓冲得比所选少。从下一部电影或下一集起生效。</string>
     <string name="settings_vod_network_timeout">网络超时</string>
-    <string name="settings_vod_network_timeout_description">电影、剧集和回看在认定连接中断前，等待无响应服务器的时长。自动保留各播放器自己的等待时间：mpv 为 60 秒，ExoPlayer 为 20 秒。</string>
+    <string name="settings_vod_network_timeout_description">电影、剧集和回看在认定连接中断前，等待无响应服务器的时长。自动保留各播放器自己的等待时间：mpv 为 60 秒，ExoPlayer 为 20 秒。从下一部电影或下一集起生效。</string>
     <string name="settings_vod_reconnects">重连次数</string>
     <string name="settings_vod_reconnects_description">电影或剧集断开连接后，在显示错误前从停止处重新打开的次数。稳定播放一分钟后次数会恢复。</string>
     <string name="settings_vod_network_auto">自动</string>
@@ -520,10 +526,10 @@
     <string name="settings_audio_output_speaker">内置扬声器</string>
     <string name="settings_audio_output_other">耳机或 USB</string>
     <string name="settings_live_tv">直播电视</string>
-    <string name="settings_live_latency_description">设置播放位置与直播的接近程度。数值越低，越接近直播，但缓冲区也越小，因此信号较弱的流可能更容易卡顿或重新连接。此设置将在您下次打开频道时生效。</string>
+    <string name="settings_live_latency_description">设置播放位置与直播的接近程度。数值越低，越接近直播，但缓冲区也越小，因此信号较弱的流可能更容易卡顿或重新连接。立即生效，包括正在播放的频道；播放列表的单独设置从下次打开的频道起生效。</string>
     <string name="settings_live_latency_bitrate_note">在码率非常高的频道上（尤其是 4K），由于内存中一次能保存的视频量有限，缓冲的时长可能比你设置的更短。</string>
     <string name="settings_channel_numbers">频道编号</string>
-    <string name="settings_channel_numbers_description">在直播电视列表、频道列表浮层和播放器中，在名称旁显示服务提供商的频道编号；全屏播放时还可用遥控器输入编号直接跳转到对应频道（按“确定”立即调台，按“返回”取消）。关闭后会隐藏所有编号并忽略数字键；不会丢失任何数据，重新开启即可恢复显示。</string>
+    <string name="settings_channel_numbers_description">在直播电视列表、频道列表浮层和播放器中，在名称旁显示服务提供商的频道编号。关闭后只会隐藏编号，仍可用遥控器输入编号。</string>
     <string name="settings_live_left_right_rewinds">左右键倒回直播</string>
     <string name="settings_live_left_right_rewinds_description">控制栏隐藏时，在可以倒回的频道上（支持回看，或由“暂停和倒回直播”保存），左右键会快退和快进，而不是打开频道列表和历史记录。</string>
     <string name="settings_timeshift">暂停和倒回直播</string>
@@ -554,9 +560,9 @@
     <string name="settings_audio_delay"><xliff:g id="delay">%1$d</xliff:g> 毫秒</string>
     <string name="settings_external_player_description">选择要在外部应用中打开的内容板块。</string>
     <string name="settings_audio_delay_value"><xliff:g id="delay">%1$d</xliff:g> 毫秒</string>
-    <string name="settings_movies_player_description">mpv（推荐）支持的格式最广——DTS/TrueHD 音频、少见的文件。在某些电视上，ExoPlayer 能播放 mpv 打不开的流，但它无法解码 DTS/TrueHD 音频。组合选项会在第一个播放器失败时自动尝试另一个；单一播放器选项则从不尝试，如果另一个播放器在你的电视上本来就用不了，这样可以省下几秒钟黑屏。</string>
-    <string name="settings_movies_player_description_mobile">mpv（推荐）支持的格式最广——DTS/TrueHD 音频、少见的文件。在某些设备上，ExoPlayer 能播放 mpv 打不开的流，但它无法解码 DTS/TrueHD 音频。组合选项会在第一个播放器失败时自动尝试另一个；单一播放器选项则从不尝试，如果另一个播放器在你的设备上本来就用不了，这样可以省下几秒钟黑屏。</string>
-    <string name="settings_live_player_description">ExoPlayer（推荐）打开频道快得多，也是唯一支持直播字幕的播放器。mpv 能播放 ExoPlayer 打不开的频道，包括一些音频格式少见的频道。组合选项会在第一个播放器失败时自动尝试另一个；单一播放器选项则从不尝试，如果另一个播放器在你的电视上本来就用不了，这样可以省下几秒钟黑屏。在播放器里手动切换过的频道，两种情况下都会保留你的选择。</string>
+    <string name="settings_movies_player_description">mpv（推荐）支持的格式最广——DTS/TrueHD 音频、少见的文件。在某些电视上，ExoPlayer 能播放 mpv 打不开的流，但播放 DTS/TrueHD 音频可能需要开启“ExoPlayer 使用 FFmpeg 音频解码”，或使用能解码它的接收器。组合选项会在第一个播放器失败时自动尝试另一个；单一播放器选项则从不尝试，如果另一个播放器在你的电视上本来就用不了，这样可以省下几秒钟黑屏。从下一部电影或下一集起生效。</string>
+    <string name="settings_movies_player_description_mobile">mpv（推荐）支持的格式最广——DTS/TrueHD 音频、少见的文件。在某些设备上，ExoPlayer 能播放 mpv 打不开的流，但播放 DTS/TrueHD 音频可能需要开启“ExoPlayer 使用 FFmpeg 音频解码”，或使用能解码它的接收器。组合选项会在第一个播放器失败时自动尝试另一个；单一播放器选项则从不尝试，如果另一个播放器在你的设备上本来就用不了，这样可以省下几秒钟黑屏。从下一部电影或下一集起生效。</string>
+    <string name="settings_live_player_description">ExoPlayer（推荐）打开频道快得多。mpv 能播放 ExoPlayer 打不开的频道，包括一些音频格式少见的频道。两者都能显示直播字幕；但隐藏字幕（CC）在 mpv 上通常最高仅支持 1080p。组合选项会在第一个播放器失败时自动尝试另一个；单一播放器选项则从不尝试，如果另一个播放器在你的电视上本来就用不了，这样可以省下几秒钟黑屏。在播放器里手动切换过的频道，两种情况下都会保留你的选择。此设置将在您下次打开频道时生效。</string>
     <string name="settings_reset_player_choices_description">在播放器中将单个电影或剧集在 mpv 与 ExoPlayer 之间切换后，该选择会保存下来供下次使用。重置后，所有内容将重新遵循上面的设置。直播频道已保存的选择会保留。</string>
     <string name="settings_reset_player_choices_none">未保存任何选择</string>
     <plurals name="settings_reset_player_choices_count">
@@ -601,7 +607,7 @@
     <string name="settings_preparing_backup">正在准备备份…</string>
     <string name="settings_ui_zoom_range">缩放整个界面（<xliff:g id="min">%1$d</xliff:g>%%–<xliff:g id="max">%2$d</xliff:g>%%）。</string>
     <string name="settings_low_zoom_warning_title">⚠️ 低缩放比例警告</string>
-    <string name="settings_low_zoom_warning"><xliff:g id="zoom">%1$d</xliff:g>%% 的缩放比例会在屏幕上同时显示更多项目。在内存有限的设备上（例如配备 2 GB 内存的电视棒），这可能会导致应用运行不稳定或崩溃，尤其是在播放列表和电子节目指南（EPG）数据较大时。\n\n按“确定”继续，或按“返回”保留在 <xliff:g id="safe_zoom">%2$d</xliff:g>%%。</string>
+    <string name="settings_low_zoom_warning"><xliff:g id="zoom">%1$d</xliff:g>%% 的缩放比例会在屏幕上同时显示更多项目。在内存有限的设备上（例如配备 2 GB 内存的电视棒），这可能会导致应用运行不稳定或崩溃，尤其是在播放列表和电子节目指南（EPG）数据较大时。</string>
     <string name="settings_low_zoom_warning_mobile"><xliff:g id="zoom">%1$d</xliff:g>%% 的缩放比例会在屏幕上同时显示更多项目。在内存有限的设备上，这可能会导致应用运行不稳定或崩溃，尤其是在播放列表和电子节目指南（EPG）数据较大时。\n\n选择“取消”保留在 <xliff:g id="safe_zoom">%2$d</xliff:g>%%。</string>
     <string name="settings_low_zoom_accept">我已了解并接受风险</string>
     <string name="settings_surface_transparency"><xliff:g id="percent">%1$d</xliff:g>%%</string>
@@ -721,7 +727,8 @@
     <string name="settings_sources_deleting">正在删除…</string>
     <string name="settings_sources_resync">重新同步</string>
     <string name="settings_sources_delete_title">删除“<xliff:g id="name">%1$s</xliff:g>”？</string>
-    <string name="settings_sources_delete_message">这将从所有用户档案中移除此源及其所有频道、电影和剧集。</string>
+    <string name="settings_sources_place">第 <xliff:g id="position">%1$d</xliff:g> 个播放列表，共 <xliff:g id="total">%2$d</xliff:g> 个。同时显示多个播放列表时，会按此顺序排列。</string>
+    <string name="settings_sources_delete_message">这将从所有用户档案中移除此源及其所有频道、电影和剧集。它们的收藏、观看记录和续播位置也会一并删除。下载和录制内容会保留。</string>
     <string name="settings_sources_type_m3u">M3U · <xliff:g id="url">%1$s</xliff:g></string>
     <string name="settings_sources_type_xtream">Xtream · <xliff:g id="url">%1$s</xliff:g></string>
     <string name="settings_sources_type_stalker">Stalker · <xliff:g id="url">%1$s</xliff:g></string>
@@ -834,7 +841,7 @@
     <string name="settings_backup_what_backup">要备份的内容</string>
     <string name="settings_backup_what_restore">要恢复的内容</string>
     <string name="settings_backup_encrypt_title">加密此备份？</string>
-    <string name="settings_backup_encrypt_message">设置备份密码后，整个文件都会被加密，包括播放列表、用户档案和已保存的密码；没有该密码将无法读取其中任何内容。请妥善保管：如果丢失密码，将完全无法打开此备份。不设置密码时，文件不会加密，且不会包含已保存的密码和 PIN 码。</string>
+    <string name="settings_backup_encrypt_message">设置备份密码后，整个文件都会被加密，包括播放列表、用户档案和已保存的密码；没有该密码将无法读取其中任何内容。请妥善保管：如果丢失密码，将完全无法打开此备份。不设置密码时，文件不会加密。其中不会包含已保存的密码和 PIN 码，播放列表或节目指南地址中的登录信息会替换为 ***。</string>
     <string name="settings_backup_export_title">导出备份</string>
     <string name="settings_backup_restore_title">恢复备份</string>
     <string name="settings_backup_password">备份密码</string>
@@ -878,17 +885,18 @@
     <string name="settings_backup_section_settings">应用设置</string>
     <string name="settings_backup_section_settings_desc">主题、强调色、播放器和布局偏好设置</string>
     <string name="settings_backup_device_settings">另一台设备的硬件设置</string>
-    <string name="settings_backup_device_settings_desc">播放器引擎、硬件解码、帧率、HDR 和环绕声。仅当两台设备硬件相同时才恢复。</string>
+    <string name="settings_backup_device_settings_desc">播放器引擎、硬件解码、帧率、HDR、环绕声、音视频同步、最高视频画质、电影缓冲和暂停直播。仅当两台设备硬件相同时才恢复。</string>
     <string name="settings_backup_saved_to">已保存到 <xliff:g id="path">%1$s</xliff:g>。</string>
-    <string name="settings_backup_saved_to_without_passwords">已保存到 <xliff:g id="path">%1$s</xliff:g>。未包含密码和 PIN 码。</string>
+    <string name="settings_backup_saved_to_without_passwords">已保存到 <xliff:g id="path">%1$s</xliff:g>。未包含密码、PIN 码和地址中的登录信息。</string>
     <plurals name="settings_backup_restored">
         <item quantity="other">已恢复 <xliff:g id="items">%1$d</xliff:g> 个项目。</item>
     </plurals>
     <string name="settings_backup_restore_resync">请重新同步您的源以加载内容。</string>
-    <string name="settings_backup_restore_password_note">请在“源/代理”中重新输入所有已保存的密码，以及各用户档案的 PIN 码。</string>
+    <string name="settings_backup_restore_password_note">请在“源/代理”中重新输入所有已保存的密码、所有显示 *** 的地址，以及各用户档案的 PIN 码。</string>
     <plurals name="settings_backup_skipped_sources">
         <item quantity="other">由于播放列表类型不受支持，已跳过 <xliff:g id="count">%1$d</xliff:g> 个源。</item>
     </plurals>
+    <string name="settings_backup_skipped_profiles">部分用户档案已跳过，因为此设备上没有匹配的用户档案。</string>
     <string name="settings_backup_export_error">导出失败。</string>
     <string name="settings_backup_no_file_app">这部手机上没有可以保存文件的应用。请改用“分享”。</string>
     <string name="settings_backup_read_error">无法读取备份文件。</string>
@@ -985,6 +993,10 @@
     <string name="settings_move_category_new">＋ 新建分类…</string>
     <string name="settings_move_category_keep">同时保留在“<xliff:g id="name">%1$s</xliff:g>”中</string>
     <string name="settings_move_category_action">移动</string>
+    <string name="settings_linked_folders">已关联的文件夹</string>
+    <string name="settings_linked_folders_description">勾选的文件夹中的所有内容也会显示在“<xliff:g id="name">%1$s</xliff:g>”中，包括提供商以后添加的内容。锁定的文件夹仍会保持锁定。</string>
+    <string name="settings_link_folder">添加到我的分类</string>
+    <string name="settings_link_folder_description">“<xliff:g id="name">%1$s</xliff:g>”会保留在原处。文件夹中的所有内容也会显示在你选择的分类中，包括提供商以后添加的内容。</string>
     <string name="settings_dns_description">使用自定义 DNS 服务器进行域名查询</string>
     <string name="settings_dns_toggle_description">OwnTV 和 ExoPlayer 使用自定义 DNS。mpv 使用系统 DNS。</string>
     <string name="settings_dns_use_custom">使用自定义 DNS</string>
@@ -1168,6 +1180,8 @@
     <string name="settings_swipe_sideways_live_description">在回看中倒回，或切换到上一个或下一个频道</string>
     <string name="settings_swipe_sideways_seek">快退和快进</string>
     <string name="settings_swipe_sideways_channel">上一个或下一个频道</string>
+    <string name="settings_swipe_seek_vod">在电影和剧集中左右滑动</string>
+    <string name="settings_swipe_seek_vod_description">滑动即可快退和快进电影、单集和回看</string>
     <string name="settings_swipe_down">向下滑动</string>
     <string name="settings_swipe_down_description">缩小播放器，或在直播电视中打开频道列表</string>
     <string name="settings_swipe_down_mini_player">迷你播放器</string>
@@ -1466,8 +1480,8 @@
     <string name="settings_line_quick_live_preview">在直播电视中播放焦点频道</string>
     <string name="settings_line_preview_sound">直播预览中的声音</string>
     <string name="settings_line_preview_on_ok">先预览，再全屏</string>
-    <string name="settings_line_quick_channel_numbers">在遥控器上输入数字换台</string>
     <string name="settings_line_prefer_sdr">流同时提供两种时用 SDR</string>
+    <string name="settings_line_prefer_sdr_mobile">流同时提供两种时用 SDR。从下一个频道或电影起生效。</string>
     <string name="settings_line_quick_autoplay">自动开始下一集</string>
     <string name="settings_line_live_engine">由哪个引擎打开频道，以及备用引擎</string>
     <string name="settings_line_saved_live_choices">你手动切换过的频道</string>
@@ -1493,6 +1507,7 @@
     <string name="settings_line_audio_sync">让音频提前或延后</string>
     <string name="settings_line_output_audio_delay">当前输出的额外延迟</string>
     <string name="settings_line_saved_audio_sync">所有个人资料共用</string>
+    <string name="settings_line_saved_tracks">你在播放器里选过的音轨和字幕</string>
     <string name="settings_line_audio_lang">流里有这条音轨时就播放它</string>
     <string name="settings_line_sub_lang">开启此语言的字幕</string>
     <string name="settings_line_sub_style">大小、颜色、位置、背景</string>
@@ -1503,6 +1518,7 @@
     <string name="settings_title_saved_zoom">已保存的缩放</string>
     <string name="settings_title_saved_volume">已保存的音量</string>
     <string name="settings_title_saved_audio_sync">已保存的音频同步</string>
+    <string name="settings_title_saved_tracks">已保存的音轨和字幕选择</string>
     <string name="settings_line_channel_numbers">名称旁显示提供商的频道号</string>
     <string name="settings_line_live_preview">播放焦点所在的频道</string>
     <string name="settings_line_timeshift">无回看的频道在观看时保存</string>
@@ -1550,10 +1566,10 @@
     <string name="settings_help_auto_start_boot">电视启动完成后自动打开 OwnTV，并显示应用启动中选择的界面。Android 只允许能显示在其他应用上层的应用自行打开，因此开启此项会打开该权限的设置页面。有些电视没有这项权限，在这些电视上无法自动启动。</string>
     <string name="settings_help_auto_start_wake">每次电视从待机唤醒时打开 OwnTV，即使您是为了使用其他应用而唤醒电视。如果应用启动设置为打开某个频道，每次唤醒都会开始播放该直播流。开启期间，OwnTV 会保持一个带静默通知的小型后台服务。与开机时自动启动一样，它需要显示在其他应用上层的权限。</string>
     <string name="settings_help_dns">使用你选择的 DNS 服务器（而不是网络自带的）解析提供商的地址——当你的网络屏蔽或重定向这些地址时很有用。</string>
-    <string name="settings_help_live_engine">ExoPlayer 打开频道快得多，也是唯一支持直播字幕的播放器。mpv 能播放 ExoPlayer 无法播放的频道，包括一些特殊音频。组合选项会在第一个播放器失败时尝试另一个。</string>
+    <string name="settings_help_live_engine">ExoPlayer 打开频道快得多。mpv 能播放 ExoPlayer 无法播放的频道，包括一些特殊音频。两者都能显示直播字幕；但隐藏字幕（CC）在 mpv 上通常最高仅支持 1080p。组合选项会在第一个播放器失败时尝试另一个。此设置将在您下次打开频道时生效。</string>
     <string name="settings_help_hw">使用电视的硬件解码器：4K 流畅、发热更少。只有在部分流卡顿或出现马赛克时才关闭，届时由软件解码器处理。</string>
     <string name="settings_help_volume">每个频道、电影和剧集开始播放时的音量。超过 100%% 时会放大音量小的流。你在播放器中调整的音量会为该作品保留，直到重置。</string>
-    <string name="settings_help_channel_numbers">在直播电视列表、频道列表浮层和播放器中，于名称旁显示提供商的频道号；全屏时可在遥控器上输入数字直接跳到该频道。</string>
+    <string name="settings_help_channel_numbers">在直播电视列表、频道列表浮层和播放器中，于名称旁显示提供商的频道号。用遥控器输入编号有单独的开关：遥控器快捷键中的“数字键切换频道”。</string>
     <string name="settings_help_seek_step">在电影或剧集中，每按一次快退和快进跳多远。按住按键会持续跳转。</string>
     <string name="settings_help_zoom_mode">开始播放时画面如何填满屏幕。适应显示完整画面；其他选项会填满、拉伸或强制比例。在播放器中改过的缩放会为该作品保留。</string>
     <string name="settings_help_sub_lang">流中有此语言的字幕时会自动开启；否则字幕保持关闭，直到你在播放器中选择字幕轨。</string>
@@ -1723,7 +1739,6 @@
         <item quantity="other"><xliff:g id="count">%1$d</xliff:g> 个分类</item>
     </plurals>
     <string name="settings_customize_hold_note_mobile">长按一行：重命名 · 移动 · 隐藏 · 或开始一个范围以一次更改多项。</string>
-    <string name="settings_line_quick_channel_numbers_mobile">输入号码切换频道</string>
     <string name="settings_line_playlists_mobile">添加、重新同步或删除 M3U / Xtream / Stalker / Jellyfin</string>
     <string name="settings_line_accent_mobile">为各处的按钮、高亮和栏着色</string>
     <string name="settings_line_glass_bg_mobile">磨砂栏与面板，背景图片</string>
@@ -1785,4 +1800,6 @@
     <string name="settings_theintrodb_root_description">跳过片头、前情提要和片尾</string>
     <string name="settings_theintrodb_contribute">TheIntroDB 并未收录所有电影和剧集：时间由观众添加。如有缺失，你也可以自己添加——登录 theintrodb.org 并提交时间，所有人都能用上跳过按钮。</string>
     <string name="settings_verify_mpv_certificates">在 mpv 中验证证书</string>
+    <string name="settings_verify_mpv_certificates_description">从下一个流起生效。开启后，使用自有（自签名）证书的提供商将无法在 mpv 中播放。</string>
+    <string name="settings_line_verify_mpv_certificates">拒绝证书不受信任的服务器</string>
 </resources>

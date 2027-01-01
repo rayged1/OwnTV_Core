@@ -473,4 +473,52 @@ class StalkerClientTest {
         val body = """{"js":{"total_items":0,"max_page_items":14,"data":[]}}"""
         assertEquals(StalkerClient.VodFileLookup(null, listsOtherTitles = false), lookup(body, "340945"))
     }
+
+    // ---- a portal address that redirects ----
+
+    /** Asks a portal at http://front whose bare address is answered by [root]; returns the result and every URL asked. */
+    private fun handshakeAt(frontAnswers: Boolean, root: (okhttp3.Response.Builder) -> okhttp3.Response.Builder): Pair<Result<StalkerClient.Handshake>, List<String>> {
+        val asked = mutableListOf<String>()
+        val client = StalkerClient(
+            okhttp3.OkHttpClient.Builder().addInterceptor { chain ->
+                val url = chain.request().url
+                asked += url.newBuilder().query(null).build().toString()
+                val answer = okhttp3.Response.Builder().request(chain.request()).protocol(okhttp3.Protocol.HTTP_1_1)
+                when {
+                    url.encodedPath == "/" -> root(answer.message("root").body("".toResponseBody())).build()
+                    url.host == "front" && !frontAnswers -> throw java.net.UnknownHostException("backportal.php")
+                    else -> answer.code(200).message("OK")
+                        .body("""{"js":{"token":"abc"}}""".toResponseBody("application/json".toMediaType())).build()
+                }
+            }.build(),
+        )
+        return runBlocking { runCatching { client.resolveHandshake("http://front/c/", "00:1A:79:AA:BB:CC") } } to asked
+    }
+
+    @Test
+    fun handshake_brokenRedirectIsFollowedFromTheBareAddress() {
+        val (result, asked) = handshakeAt(frontAnswers = false) { it.code(301).header("Location", "http://back") }
+        assertEquals(StalkerClient.Handshake("http://back/portal.php", "abc"), result.getOrThrow())
+        assertEquals(1, asked.count { it == "http://front/" })
+    }
+
+    @Test
+    fun handshake_aPortalThatAnswersGetsNoExtraRequest() {
+        val (result, asked) = handshakeAt(frontAnswers = true) { it.code(301).header("Location", "http://back") }
+        assertEquals("http://front/portal.php", result.getOrThrow().apiBase)
+        assertEquals(listOf("http://front/portal.php"), asked)
+    }
+
+    @Test
+    fun handshake_withoutARedirectTheFirstErrorStays() {
+        val answers: List<(okhttp3.Response.Builder) -> okhttp3.Response.Builder> = listOf(
+            { it.code(200) },
+            { it.code(301).header("Location", "http://front/c/") }, // back to itself
+        )
+        answers.forEach { root ->
+            val (result, asked) = handshakeAt(frontAnswers = false, root)
+            assertTrue(result.exceptionOrNull() is java.net.UnknownHostException)
+            assertEquals(4, asked.size)
+        }
+    }
 }

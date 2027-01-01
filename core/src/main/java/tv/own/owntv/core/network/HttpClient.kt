@@ -2,13 +2,16 @@ package tv.own.owntv.core.network
 
 import android.os.SystemClock
 import android.util.Log
-import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.Job
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
+import okhttp3.Call
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import java.io.FilterInputStream
@@ -23,7 +26,7 @@ import java.io.InputStream
 class HttpClient(private val client: OkHttpClient) {
 
     /** Non-2xx response. Thrown before the body block runs, so retrying it never re-emits parsed items. */
-    class HttpStatusException(val code: Int, message: String) : IOException(message)
+    class HttpStatusException(val code: Int, message: String, val retryAfterSecs: Long? = null) : IOException(message)
 
     suspend fun <T> get(
         url: String,
@@ -50,16 +53,17 @@ class HttpClient(private val client: OkHttpClient) {
         while (attempt <= attempts) {
             coroutineContext.ensureActive()
             val call = client.newCall(request)
-            val cancellationHook = coroutineContext[Job]?.invokeOnCompletion { cause ->
-                if (cause is CancellationException) call.cancel()
-            }
             var responseReceived = false
             Log.d(TAG, "GET start url=$safeUrl ua=${ua.take(48)} attempt=$attempt/$attempts")
             try {
-                call.execute().use { response ->
+                return@withContext call.cancelledWithCaller { call.execute().use { response ->
                     responseReceived = true
                     val headersAt = SystemClock.elapsedRealtime()
-                    if (!response.isSuccessful) throw HttpStatusException(response.code, "HTTP ${response.code} for ${redactUrl(url)}")
+                    if (!response.isSuccessful) throw HttpStatusException(
+                        response.code,
+                        "HTTP ${response.code} for ${redactUrl(url)}",
+                        response.header("Retry-After")?.trim()?.toLongOrNull(),
+                    )
                     val body = response.body
                     val totalBytes = body.contentLength().takeIf { it >= 0 }
                     // Info, not debug, and deliberately so: release builds strip Log.d, and this one
@@ -81,11 +85,11 @@ class HttpClient(private val client: OkHttpClient) {
                     )
                     onProgress?.invoke(0, totalBytes)
                     body.byteStream().withProgress(totalBytes, onProgress, safeUrl).use { input ->
-                        return@withContext block(input).also {
+                        block(input).also {
                             Log.d(TAG, "GET body done url=$safeUrl totalMs=${SystemClock.elapsedRealtime() - startedAt}")
                         }
                     }
-                }
+                } }
             } catch (e: IOException) {
                 coroutineContext.ensureActive()
                 // Retry only when the body block never ran: no response at all, or a 5xx/429 status
@@ -100,8 +104,6 @@ class HttpClient(private val client: OkHttpClient) {
                     e,
                 )
                 if (!retrying) throw e
-            } finally {
-                cancellationHook?.dispose()
             }
             delay((RETRY_DELAY_MS * attempt).coerceAtMost(MAX_RETRY_DELAY_MS))
             attempt++
@@ -159,8 +161,9 @@ class HttpClient(private val client: OkHttpClient) {
         // `mac` is a Stalker portal's credential (`…/play/live.php?mac=…`).
         private val QUERY_CREDENTIALS = Regex("(?i)(username|password|user|pass|token|data|auth|signature|sig|key|mac)=[^&]*")
         // `timeshift` is the catch-up/archive form (/timeshift/user/pass/duration/start/id.ts) — it embeds
-        // the same credentials as a live URL, so it must be masked here too.
-        private val PATH_CREDENTIALS = Regex("(?i)(://[^/]+/(?:live|movie|series|vod|timeshift)/)([^/]+)/([^/]+)/")
+        // the same credentials as a live URL, so it must be masked here too. `playlist` is the short form
+        // some panels give the M3U itself (/playlist/user/pass/m3u_plus).
+        private val PATH_CREDENTIALS = Regex("(?i)(://[^/]+/(?:live|movie|series|vod|timeshift|playlist)/)([^/]+)/([^/]+)/")
         // Userinfo credentials in a `scheme://user:pass@host` URL (e.g. a proxy URL handed to mpv, or any
         // source URL with embedded creds).
         private val USERINFO = Regex("(?i)(://)([^/@:]+)(:[^/@]*)?@")
@@ -171,6 +174,27 @@ class HttpClient(private val client: OkHttpClient) {
 
         private val SHORT_XTREAM_PATH =
             Regex("(://[^/\\s]+/)[^/\\s?#]+/[^/\\s?#]+/(\\d+(?:\\.[A-Za-z0-9]+)?)(?=$|[?#:\\s\"'),;\\]>])")
+    }
+}
+
+/**
+ * Runs [block], which executes this call and reads its body on the current thread, and cancels the
+ * call the moment the coroutine is cancelled, so a blocked connect or read returns at once. The caller
+ * then sees the cancellation, not the IOException it caused.
+ */
+internal suspend fun <T> Call.cancelledWithCaller(block: suspend () -> T): T = coroutineScope {
+    var finished = false
+    val watcher = launch(start = CoroutineStart.UNDISPATCHED) {
+        suspendCancellableCoroutine<Unit> { it.invokeOnCancellation { if (!finished) cancel() } }
+    }
+    try {
+        block()
+    } catch (e: IOException) {
+        currentCoroutineContext().ensureActive()
+        throw e
+    } finally {
+        finished = true
+        watcher.cancel()
     }
 }
 

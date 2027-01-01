@@ -179,6 +179,8 @@
     <string name="content_storage_chosen_folder">Valgt mappe</string>
     <string name="content_storage_folder_lost">Den mappe er ikke længere tilgængelig. Vælg den igen, eller vælg en anden.</string>
     <string name="content_storage_folder_fallback">Din downloadmappe er ikke tilgængelig lige nu, så downloads gemmes i OwnTV\'s egen mappe, indtil den er tilbage.</string>
+    <string name="content_storage_app_folder_used">På denne Android-version kan OwnTV kun gemme i sin egen mappe på dette drev. Hvis du afinstallerer OwnTV, slettes mappen og alt i den.</string>
+    <string name="content_storage_folder_not_writable">OwnTV kan ikke gemme filer i denne mappe. Vælg en anden.</string>
     <string name="content_downloads_queued">I kø…</string>
     <string name="content_downloads_failed_group">Mislykkede</string>
     <string name="content_downloads_play">Afspil</string>

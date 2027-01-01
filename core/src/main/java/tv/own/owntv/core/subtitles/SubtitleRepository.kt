@@ -1,18 +1,22 @@
 package tv.own.owntv.core.subtitles
 
 import android.content.Context
+import android.net.Uri
 import android.util.Log
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import org.json.JSONObject
+import tv.own.owntv.core.database.dao.DownloadedTitle
 import tv.own.owntv.core.database.dao.LinkedSubtitle
 import tv.own.owntv.core.database.dao.SubtitleDao
 import tv.own.owntv.core.database.entity.SubtitleCacheEntity
 import tv.own.owntv.core.database.entity.SubtitleLinkEntity
 import tv.own.owntv.core.database.entity.SubtitleSelectionEntity
 import tv.own.owntv.core.database.entity.SubtitleTimingEntity
+import tv.own.owntv.core.model.MediaType
+import tv.own.owntv.core.storage.StorageAccess
 import java.io.File
 import java.io.IOException
 
@@ -206,8 +210,11 @@ class SubtitleRepository(
     suspend fun restoreForContent(profileId: Long, contentKey: String): List<ResolvedSubtitle> =
         withContext(Dispatchers.IO) {
             dao.linksForContent(profileId, contentKey).mapNotNull { link ->
-                if (File(link.cachedPath).exists()) link.toResolved()
-                else { dao.deleteCache(link.cacheId); null }
+                if (File(link.cachedPath).exists()) {
+                    // Offered with its film again: that is what keeps it from the clean-up below.
+                    dao.touchCache(link.cacheId, now())
+                    link.toResolved()
+                } else { dao.deleteCache(link.cacheId); null }
             }
         }
 
@@ -253,6 +260,39 @@ class SubtitleRepository(
                 }
             }
         }
+    }
+
+    /**
+     * Deletes the subtitles whose film or episode was not played for [UNUSED_FOR_MS], rows and files, and
+     * files no row knows any more. A subtitle of a downloaded film stays however old it is: the film was
+     * kept to be watched offline, where nothing could fetch its subtitles again.
+     */
+    suspend fun deleteUnused(): Int = withContext(Dispatchers.IO) {
+        val cutoff = now() - UNUSED_FOR_MS
+        var deleted = 0
+        val unused = dao.unusedSince(cutoff)
+        if (unused.isNotEmpty()) {
+            val downloads = dao.downloadedTitles()
+            val linked = dao.allLinksOnce().groupBy { it.cacheId }
+            unused.filter { cached -> linked[cached.id].orEmpty().none { link -> downloads.any { it.isOf(link) } } }.forEach {
+                if (dao.deleteUnused(it.id, cutoff) > 0) {
+                    runCatching { File(it.cachedPath).delete() }
+                    deleted++
+                }
+            }
+        }
+        val known = dao.allCacheOnce().mapTo(HashSet()) { File(it.cachedPath).name }
+        cacheDir.listFiles()?.filter { it.isFile && it.lastModified() < cutoff && it.name !in known }?.forEach { it.delete() }
+        deleted
+    }
+
+    /** By key, or by name once the playlist is gone: a film's own title, a show's name in the title or its folder. */
+    private fun DownloadedTitle.isOf(link: SubtitleLinkEntity): Boolean = when {
+        contentKey == link.contentKey -> true
+        mediaType == MediaType.MOVIE -> link.mediaType == "MOVIE" && title == link.contentTitle
+        else -> link.mediaType == "SERIES" &&
+            (title.contains(link.contentTitle, ignoreCase = true) ||
+                filePath?.let { Uri.decode(it) }?.contains(StorageAccess.sanitize(link.contentTitle), ignoreCase = true) == true)
     }
 
     // --- timing ---
@@ -319,6 +359,9 @@ class SubtitleRepository(
         private const val TAG = "OpenSubtitles"
         const val SOURCE_OPENSUB = "OPENSUB"
         const val SOURCE_LOCAL = "LOCAL"
+        /** Half a year: longer than the pause between two seasons most shows are picked up again after. */
+        private const val UNUSED_FOR_MS = 180L * 24 * 60 * 60 * 1000
+
         /** Ceiling for a downloaded subtitle. Subtitles are tens of kilobytes; the body used to be read
          *  whole with no limit, so a wrong or hostile link could pull an arbitrary file into memory on a
          *  2 GB TV. Generous enough for the largest real SRT/ASS. */

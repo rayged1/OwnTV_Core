@@ -129,11 +129,15 @@ object EpgMatcher {
     /** A number on only one side ("MTV" vs "MTV 2") stays below auto-apply — review at best. */
     private const val DIGIT_MISSING_CAP = 0.90
 
+    /** A different word on each side ("Fox Sports West" vs "Fox Sports East") stays below auto-apply too. */
+    private const val WORD_MISMATCH_CAP = 0.90
+
     /**
      * Similarity of two already-normalized names (0..1): the better of Jaro-Winkler (typos,
      * concatenated ids like "fusstv3") and token overlap (reordered words, "MTV France HD" vs
      * "France MTV"), then capped when the embedded channel numbers disagree — string similarity
-     * alone happily matches "Sky Sports 2" to "Sky Sports 3", which is always wrong.
+     * alone happily matches "Sky Sports 2" to "Sky Sports 3", which is always wrong. Words are held
+     * to the same rule: "Fox Sports West" scores 0.97 against "Fox Sports East".
      */
     fun scoreNormalized(a: String, b: String): Double =
         scoreNormalized(a, b, digitRuns(a), digitRuns(b))
@@ -153,8 +157,38 @@ object EpgMatcher {
             val cap = if (da.isNotEmpty() && db.isNotEmpty()) DIGIT_MISMATCH_CAP else DIGIT_MISSING_CAP
             score = minOf(score, cap)
         }
+        // Asked only of a score that would be applied unseen, so the scan costs the same as before.
+        if (score >= AUTO_THRESHOLD && wordsDisagree(a, b)) score = WORD_MISMATCH_CAP
         return score
     }
+
+    /**
+     * Whether each name has a word the other one lacks. A word on one side only ("MTV Hits Europe") is
+     * no disagreement, and neither are spacing, accents, "TV" for "Television" or the way a number is
+     * written: "BabyTV" and "Baby TV", "Ação" and "Acao", "MTV 02" and "mtv2" are the same words.
+     */
+    private fun wordsDisagree(a: String, b: String): Boolean {
+        val wordsA = foldForWords(a).split(' ')
+        val wordsB = foldForWords(b).split(' ')
+        val onlyA = wordsA.filter { it !in wordsB }
+        val onlyB = wordsB.filter { it !in wordsA }
+        return onlyA.isNotEmpty() && onlyB.isNotEmpty() && !spelledIn(onlyA, onlyB) && !spelledIn(onlyB, onlyA)
+    }
+
+    /** Whether [words], written as one, are neighbouring words of [other]: "dunya tv" in "dunyatv az". */
+    private fun spelledIn(words: List<String>, other: List<String>): Boolean {
+        val joined = words.joinToString("")
+        return other.indices.any { from ->
+            other.drop(from).runningReduce { soFar, word -> soFar + word }.any { it == joined }
+        }
+    }
+
+    private val ACCENTS = Regex("\\p{Mn}+")
+
+    /** Without accents, and with every number alike: [digitRuns] has compared those by value already. */
+    private fun foldForWords(s: String): String =
+        java.text.Normalizer.normalize(s, java.text.Normalizer.Form.NFD)
+            .replace(ACCENTS, "").replace(DIGIT_RUN, "0").replace("television", "tv")
 
     /** Sørensen–Dice over the two token sets — order-insensitive word overlap. */
     private fun tokenDice(a: String, b: String): Double {

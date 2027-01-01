@@ -118,6 +118,7 @@
     <string name="sync_error_portal">Das Portal war nicht erreichbar. Prüfen Sie die Portal-URL — sie endet normalerweise auf /c/.</string>
     <string name="sync_error_session">Die Portal-Sitzung ist abgelaufen. Bitte versuchen Sie es erneut.</string>
     <string name="sync_error_auth">Der Server hat Ihre Anmeldedaten abgelehnt. Prüfen Sie Ihren Benutzernamen und Ihr Passwort.</string>
+    <string name="sync_error_address_incomplete">In dieser Adresse fehlen die Anmeldedaten (***), weil die Sicherung kein Kennwort hatte. Bearbeiten Sie sie und geben Sie die vollständige Adresse ein.</string>
     <string name="sync_error_not_found">Auf dem Server nicht gefunden. Prüfen Sie die URL.</string>
     <string name="sync_error_server">Beim Server ist ein Problem aufgetreten. Bitte versuchen Sie es später erneut.</string>
     <string name="sync_error_secure">Sichere Verbindung fehlgeschlagen — das Zertifikat des Servers ist möglicherweise ungültig.</string>

@@ -66,6 +66,7 @@
     <string name="player_subtitle_folder_auto_description">En film eller episode uten egen undertekst får den ene filen herfra som samsvarer med navnet. Hvis flere samsvarer, lastes ingen inn.</string>
     <string name="player_no_tracks">Ingen tilgjengelige spor.</string>
     <string name="player_image_track"><xliff:g id="label">%1$s</xliff:g> · bilde</string>
+    <string name="player_teletext_track"><xliff:g id="label">%1$s</xliff:g> · tekst-TV</string>
     <string name="player_av_sync">A/V-synkronisering</string>
     <string name="player_av_sync_remember">Husk denne forsinkelsen</string>
     <string name="player_av_sync_tunneled">Lydforsinkelsen på <xliff:g id="delay">%1$s</xliff:g> brukes ikke når tunnelering er aktiv.</string>
@@ -100,7 +101,9 @@
     <string name="player_smoothness_hint">Denne kanalen mister bilder. Bytter du avspilleren til MPV, kan den gå jevnere.</string>
     <string name="player_error_image_subtitle_audio">Bildebaserte undertekster er ikke tilgjengelige for lydformatet i denne videoen.</string>
     <string name="player_error_both_engines_exo_first">Avspillingen mislyktes med begge videomotorene (først ExoPlayer, deretter mpv). Filen kan være skadet eller bruke et format denne TV-en ikke kan spille av.</string>
+    <string name="player_error_both_engines_exo_first_mobile">Avspillingen mislyktes med begge videomotorene (først ExoPlayer, deretter mpv). Filen kan være skadet eller bruke et format denne enheten ikke kan spille av.</string>
     <string name="player_error_both_engines_mpv_first">Avspillingen mislyktes med begge videomotorene (mpv og ExoPlayer). Filen kan være skadet eller bruke et format denne TV-en ikke kan spille av. (<xliff:g id="error">%1$s</xliff:g>)</string>
+    <string name="player_error_both_engines_mpv_first_mobile">Avspillingen mislyktes med begge videomotorene (mpv og ExoPlayer). Filen kan være skadet eller bruke et format denne enheten ikke kan spille av. (<xliff:g id="error">%1$s</xliff:g>)</string>
     <string name="player_error_stream_link">Kunne ikke hente en strømlenke fra portalen. Kontroller tilkoblingen og prøv igjen.</string>
     <string name="player_error_not_streaming">Denne videoen er ikke formatert for strømming. Be leverandøren kode den på nytt med hurtigstart, eller last den ned først.</string>
     <string name="player_error_lost_connection">Mistet tilkoblingen til denne kanalen.</string>
@@ -115,6 +118,7 @@
     <string name="player_error_file_corrupt">Videofilen er feilformatert eller skadet og kan ikke spilles av.</string>
     <string name="player_error_multiple_videos">Flere videoer kunne ikke spilles av. Kilden kan være utilgjengelig, eller filene kan være skadet.</string>
     <string name="player_error_decoder_busy">Videodekoderen på denne TV-en er opptatt. Prøv igjen om litt.</string>
+    <string name="player_error_decoder_busy_mobile">Videodekoderen på denne enheten er opptatt. Prøv igjen om litt.</string>
     <string name="player_error_no_internet">Ingen internettilkobling. Kontroller nettverket og prøv igjen.</string>
     <string name="player_error_stream_unavailable">Kunne ikke spille av denne strømmen. Kilden kan være uten nett eller bruke et format som ikke støttes. <xliff:g id="hint">%1$s</xliff:g></string>
     <string name="player_error_account_in_use">Denne kontoen spiller allerede på en annen enhet eller app. Stopp den der, og trykk deretter på Prøv igjen.</string>
@@ -123,6 +127,7 @@
     <string name="player_error_fairplay">Denne strømmen er beskyttet med Apple FairPlay, som Android-enheter ikke kan spille av. Spillelisten er laget for Apple-enheter.</string>
     <string name="player_error_surround">Denne lydutgangen støtter ikke surroundlyd – byttet til stereo.</string>
     <string name="player_error_hardware_fallback">Formatet til denne strømmen kunne ikke maskinvaredekodes på denne TV-en, så den gikk over til programvaredekoding – som ikke kan håndtere <xliff:g id="resolution">%1$s</xliff:g> uten å overbelaste TV-en. TV-en kan fortsatt spille av annet 4K-innhold uten problemer. Det er formatet til akkurat denne strømmen som er problemet.</string>
+    <string name="player_error_hardware_fallback_mobile">Formatet til denne strømmen kunne ikke maskinvaredekodes på denne enheten, så den gikk over til programvaredekoding – som ikke kan håndtere <xliff:g id="resolution">%1$s</xliff:g> uten å overbelaste enheten. Enheten kan fortsatt spille av annet 4K-innhold uten problemer. Det er formatet til akkurat denne strømmen som er problemet.</string>
     <string name="player_error_hardware_disabled">Maskinvaredekoding er slått av – programvaredekoding kan ikke håndtere video i <xliff:g id="resolution">%1$s</xliff:g>. Slå det på under Innstillinger → Videoavspiller.</string>
     <string name="player_error_custom_user_agent">Denne leverandøren kan kreve en egendefinert User-Agent i kildeinnstillingene.</string>
     <string name="player_reason_decoder_busy">Maskinvaredekoderen for video er opptatt eller kan ikke håndtere denne strømmen</string>
@@ -274,6 +279,7 @@
     <string name="player_stream_readahead">forhåndslesing <xliff:g id="seconds">%1$s</xliff:g>s</string>
     <string name="player_stream_playlist_override">spilleliste-overstyring</string>
     <string name="player_error_hardware_format">TV-ens videomaskinvare kan ikke dekode <xliff:g id="resolution">%1$s</xliff:g> <xliff:g id="codec">%2$s</xliff:g>. Filen er i orden, men TV-en kan ikke spille av dette formatet i denne oppløsningen.</string>
+    <string name="player_error_hardware_format_mobile">Enhetens videomaskinvare kan ikke dekode <xliff:g id="resolution">%1$s</xliff:g> <xliff:g id="codec">%2$s</xliff:g>. Filen er i orden, men enheten kan ikke spille av dette formatet i denne oppløsningen.</string>
     <string name="player_report_saved">Strømrapporten ble lagret i avspillingsloggen</string>
     <string name="player_subtitles_filter_title">Filtrer etter språk</string>
     <string name="player_subtitles_filter_description">Av viser alle språkene OpenSubtitles har for en tittel, så du kan velge fra hele listen. På viser bare språket du har valgt.</string>

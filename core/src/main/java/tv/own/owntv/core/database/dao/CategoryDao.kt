@@ -21,13 +21,13 @@ interface CategoryDao {
     @Update
     suspend fun updateAll(categories: List<CategoryEntity>)
 
-    /** Grouped by provider (source creation order) first, so multi-source lists don't interleave two
+    /** Grouped by provider (in the playlists' own order) first, so multi-source lists don't interleave two
      *  providers' categories. */
     @Query(
         "SELECT categories.* FROM categories " +
             "JOIN sources ON sources.id = categories.sourceId " +
             "WHERE categories.sourceId IN (:sourceIds) AND categories.mediaType = :type " +
-            "ORDER BY sources.createdAt ASC, categories.sortOrder ASC, categories.name ASC",
+            "ORDER BY sources.sortOrder ASC, sources.createdAt ASC, sources.id ASC, categories.sortOrder ASC, categories.name ASC",
     )
     fun observe(sourceIds: List<Long>, type: MediaType): Flow<List<CategoryEntity>>
 

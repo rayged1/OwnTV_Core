@@ -56,6 +56,7 @@ class SportsRepositoryTest {
 
         override suspend fun summary(match: Match) = call("summary:${match.key}") { MatchSummary(match, emptyList(), emptyList(), emptyList()) }
         override suspend fun standings(league: League) = call("table:${league.key}") { StandingsTable(league.key, emptyList()) }
+        override suspend fun leagues(sport: tv.own.owntv.core.sports.model.Sport): List<League> = emptyList()
         override suspend fun teams(league: League): List<Team> = emptyList()
         override suspend fun month(league: League, month: YearMonth) = MonthBoard(emptyList(), null)
         override suspend fun rankings(league: League) = call("ranking:${league.key}") { Ranking(league.key, emptyList()) }

@@ -159,6 +159,8 @@
     <string name="content_storage_chosen_folder">Aukeratutako karpeta</string>
     <string name="content_storage_folder_lost">Karpeta hori ez dago eskuragarri jada. Aukeratu berriro, edo hautatu beste bat.</string>
     <string name="content_storage_folder_fallback">Zure deskarga-karpeta ez dago eskuragarri oraintxe, beraz deskargak OwnTVren karpeta propioan gordetzen ari dira berriro eskuragarri egon arte.</string>
+    <string name="content_storage_app_folder_used">Android bertsio honetan, OwnTVk bere karpeta propioan bakarrik gorde dezake unitate honetan. OwnTV desinstalatzean, karpeta hori eta bertan dagoen guztia ezabatzen dira.</string>
+    <string name="content_storage_folder_not_writable">OwnTVk ezin du fitxategirik gorde karpeta honetan. Aukeratu beste bat.</string>
     <string name="content_downloads_queued">Ilaran…</string>
     <string name="content_downloads_failed_group">Huts egin dutenak</string>
     <string name="content_downloads_play">Erreproduzitu</string>

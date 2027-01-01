@@ -21,9 +21,22 @@ data class HlsMediaPlaylist(
     val endList: Boolean,
     /** The `METHOD` of `#EXT-X-KEY`, or null when the playlist is in the clear. */
     val encryptionMethod: String?,
+    /** The segments are fragmented MP4: the playlist names an init segment (`#EXT-X-MAP`). */
+    val fragmented: Boolean = false,
 ) {
-    /** [key] is the AES-128 key in force where the segment is listed; null when it is in the clear. */
-    data class Segment(val uri: String, val durationSecs: Double, val sequence: Long, val key: Key? = null)
+    /**
+     * [key] is the AES-128 key in force where the segment is listed; null when it is in the clear.
+     * [map] is the address of the init segment it needs in front of it, null for MPEG-TS.
+     * [discontinuity] is set when the stream's clock or format may change right before it.
+     */
+    data class Segment(
+        val uri: String,
+        val durationSecs: Double,
+        val sequence: Long,
+        val key: Key? = null,
+        val map: String? = null,
+        val discontinuity: Boolean = false,
+    )
 
     /** An `#EXT-X-KEY:METHOD=AES-128`: where the key is, and the IV when the playlist states one. */
     data class Key(val uri: String, val iv: String?)
@@ -64,35 +77,6 @@ data class HlsMediaPlaylist(
                 } == true
 
         /**
-         * Is this a **master** playlist — a list of qualities, each its own media playlist — rather
-         * than a list of segments? Read as segments, its quality lines were fetched and written into
-         * the recording as text.
-         */
-        fun isMaster(text: String): Boolean = text.lineSequence().any { it.trim().startsWith(STREAM_INF) }
-
-        /**
-         * The media playlist to record from a master: the highest `BANDWIDTH`, as the player picks
-         * by default. With no bandwidths stated, the first listed. Null for a media playlist.
-         */
-        fun bestVariant(text: String): String? {
-            var best: Pair<Long, String>? = null
-            var pendingBandwidth: Long? = null
-            text.lineSequence().forEach { raw ->
-                val line = raw.trim()
-                when {
-                    line.startsWith(STREAM_INF) ->
-                        pendingBandwidth = attribute(line.substringAfter(':'), "BANDWIDTH")?.toLongOrNull() ?: 0L
-                    line.isEmpty() || line.startsWith("#") -> Unit
-                    else -> pendingBandwidth?.let { bw ->
-                        if (best == null || bw > best!!.first) best = bw to line
-                        pendingBandwidth = null
-                    }
-                }
-            }
-            return best?.second
-        }
-
-        /**
          * Does a downloaded "segment" start with `#EXTM3U`? Then it is a playlist, and writing it into
          * a `.ts` file makes a recording that can never play. A UTF-8 BOM and leading blanks are skipped.
          */
@@ -110,6 +94,8 @@ data class HlsMediaPlaylist(
             var endList = false
             var encryption: String? = null
             var key: Key? = null
+            var map: String? = null
+            var discontinuity = false
             var pendingDuration = 0.0
             val segments = mutableListOf<Segment>()
 
@@ -133,13 +119,16 @@ data class HlsMediaPlaylist(
                             null
                         }
                     }
+                    line.startsWith("#EXT-X-MAP:") -> map = attribute(line.substringAfter(':'), "URI") ?: map
+                    line == "#EXT-X-DISCONTINUITY" -> discontinuity = true
                     line.startsWith("#EXTINF:") ->
                         pendingDuration = line.substringAfter(':').substringBefore(',').trim().toDoubleOrNull() ?: 0.0
                     // Any other tag is somebody else's business.
                     line.startsWith("#") -> Unit
                     else -> {
-                        segments += Segment(line, pendingDuration, mediaSequence + segments.size, key)
+                        segments += Segment(line, pendingDuration, mediaSequence + segments.size, key, map, discontinuity)
                         pendingDuration = 0.0
+                        discontinuity = false
                     }
                 }
             }
@@ -149,6 +138,7 @@ data class HlsMediaPlaylist(
                 targetDurationSecs = targetDuration,
                 endList = endList,
                 encryptionMethod = encryption,
+                fragmented = map != null,
             )
         }
 
@@ -178,7 +168,5 @@ data class HlsMediaPlaylist(
 
         /** What to assume when the playlist does not say. Six seconds is the usual live segment. */
         private const val DEFAULT_TARGET_SECS = 6.0
-
-        private const val STREAM_INF = "#EXT-X-STREAM-INF"
     }
 }

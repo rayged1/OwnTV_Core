@@ -79,8 +79,8 @@
         <item quantity="one"><xliff:g id="items">%1$d</xliff:g> öğe geri yüklendi. İçeriği yüklemek için kaynaklarınızı yeniden eşitleyin.</item>
         <item quantity="other"><xliff:g id="items">%1$d</xliff:g> öğe geri yüklendi. İçeriği yüklemek için kaynaklarınızı yeniden eşitleyin.</item>
     </plurals>
-    <string name="setup_passwords_omitted">Kayıtlı parolaları daha sonra yeniden girin.</string>
-    <string name="setup_need_password">Kayıtlı parola yok, bu yüzden henüz yüklenmedi: <xliff:g id="names">%1$s</xliff:g>. Oynatma listesini Ayarlar\'da açın ve parolasını girin.</string>
+    <string name="setup_passwords_omitted">Kayıtlı parolaları ve *** gösteren adresleri daha sonra yeniden girin.</string>
+    <string name="setup_need_password">Giriş bilgileri eksik, bu yüzden henüz yüklenmedi: <xliff:g id="names">%1$s</xliff:g>. Oynatma listesini Ayarlar’da açın ve parolasını, *** gösteriyorsa adresinin tamamını girin.</string>
     <string name="setup_name_numbered"><xliff:g id="name">%1$s</xliff:g> <xliff:g id="number">%2$d</xliff:g></string>
     <plurals name="setup_skipped_sources">
         <item quantity="one">Bu sürüm oynatma listesi türünü desteklemediği için <xliff:g id="count">%1$d</xliff:g> kaynak atlandı.</item>

@@ -79,8 +79,8 @@
         <item quantity="one"><xliff:g id="items">%1$d</xliff:g>টি আইটেম পুনরুদ্ধার করা হয়েছে। কনটেন্ট লোড করতে আপনার উৎসগুলো পুনরায় সিঙ্ক করুন।</item>
         <item quantity="other"><xliff:g id="items">%1$d</xliff:g>টি আইটেম পুনরুদ্ধার করা হয়েছে। কনটেন্ট লোড করতে আপনার উৎসগুলো পুনরায় সিঙ্ক করুন।</item>
     </plurals>
-    <string name="setup_passwords_omitted">এরপর সংরক্ষিত পাসওয়ার্ডগুলো আবার লিখুন।</string>
-    <string name="setup_need_password">কোনো পাসওয়ার্ড সংরক্ষিত নেই, তাই এখনও লোড হয়নি: <xliff:g id="names">%1$s</xliff:g>। সেটিংসে প্লেলিস্টটি খুলে তার পাসওয়ার্ড লিখুন।</string>
+    <string name="setup_passwords_omitted">এরপর সংরক্ষিত পাসওয়ার্ডগুলো এবং যেসব ঠিকানায় *** দেখা যায় সেগুলো আবার লিখুন।</string>
+    <string name="setup_need_password">লগইন নেই, তাই এখনও লোড হয়নি: <xliff:g id="names">%1$s</xliff:g>। সেটিংসে প্লেলিস্টটি খুলে তার পাসওয়ার্ড লিখুন, অথবা *** দেখা গেলে পুরো ঠিকানা লিখুন।</string>
     <string name="setup_name_numbered"><xliff:g id="name">%1$s</xliff:g> <xliff:g id="number">%2$d</xliff:g></string>
     <plurals name="setup_skipped_sources">
         <item quantity="one">এই সংস্করণে প্লেলিস্টের ধরনটি সমর্থিত নয় বলে <xliff:g id="count">%1$d</xliff:g>টি উৎস এড়িয়ে যাওয়া হয়েছে।</item>

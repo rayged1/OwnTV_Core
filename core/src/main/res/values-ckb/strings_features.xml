@@ -153,6 +153,12 @@
     <string name="home_trending_pause">ڕاگرتن</string>
     <string name="home_trending_unavailable">ئەم وەشانە چیتر بەردەست نییە</string>
     <string name="home_row_continue_movies_description">فیلمەکانی خاوەن خاڵی پەخشی پاشەکەوتکراو</string>
+    <string name="home_row_popular">باوترینەکان</string>
+    <string name="home_row_popular_description">ئەو ناونیشانانەی لیستەکانی پەخشت کە بەپێی TMDB زۆرترین بینەریان هەیە</string>
+    <string name="home_row_top_rated">بەرزترین هەڵسەنگاندن</string>
+    <string name="home_row_top_rated_description">ئەو فیلم و زنجیرانەی لیستەکانی پەخشت کە لە TMDB بەرزترین هەڵسەنگاندنیان هەیە</string>
+    <string name="home_row_new">تازەکانی سینەما و تەلەفزیۆن</string>
+    <string name="home_row_new_description">لە لیستەکانی پەخشتەوە، ئەو فیلمانەی ئێستا لە سینەمادان و ئەو زنجیرانەی ئەڵقەی نوێیان هەیە</string>
     <string name="home_row_continue_series_description">ئەڵقەکان بۆ بەردەوامبوون یان پەخشکردنی دواتر</string>
     <string name="home_row_recent_description">کەناڵە ڕاستەوخۆکان کە بەم دواییە سەیرت کردوون</string>
     <string name="home_row_favorite_description">کەناڵە ڕاستەوخۆ دڵخوازەکانت</string>
@@ -181,6 +187,20 @@
     <string name="update_damaged_download">نوێکردنەوەکە نە\'کرا بە تەواوی دابگیرێت. پەیوەندییەکەت بپشکنە و دووبارە هەوڵ بدەرەوە.</string>
     <string name="update_install_rejected">دامەزرێنەری سیستەم نوێکردنەوەکەی ڕەت کردەوە: <xliff:g id="reason">%1$s</xliff:g></string>
     <string name="update_ready">OwnTV v<xliff:g id="available">%1$s</xliff:g> ئامادەیە (وەشانی ئێستات v<xliff:g id="current">%2$s</xliff:g>ـە).</string>
+    <string name="goback_title">گەڕانەوە بۆ وەشانی پێشوو</string>
+    <string name="goback_button">بگەڕێوە</string>
+    <string name="goback_looking">بەدوای وەشانی پێشوودا دەگەڕێت…</string>
+    <string name="goback_not_offered">بۆ ئەم وەشانە هیچ وەشانێکی پێشوو نییە بۆی بگەڕێیتەوە.</string>
+    <string name="goback_no_room">ناتوانیت بگەڕێیتەوە. نوێکردنەوەکە بنکەدراوەکەی گۆڕی و بۆ هەڵگرتنی کۆپییەک لە بنکەدراوە کۆنەکە بۆشایی پێویست نەبوو.</string>
+    <string name="goback_body">OwnTV دەگەڕێتەوە بۆ وەشانی <xliff:g id="version">%1$s</xliff:g>. لیستە پەخشەکان، دڵخوازەکان، مێژوو و ڕێکخستنەکانت دەمێننەوە، لەگەڵ هەموو ئەو گۆڕانکارییانەی لە کاتی نوێکردنەوەکەوە کردووتە. کاتێک داگرتنەکە تەواو بوو، سیستەم داوات لێ دەکات ئەو وەشانە دابمەزرێنیت.</string>
+    <string name="goback_downloading">داگرتنی وەشانی پێشوو… <xliff:g id="percent">%1$d</xliff:g>%%</string>
+    <string name="goback_saving">داتاکانت پاشەکەوت دەکرێن…</string>
+    <string name="goback_not_saved">نەتوانرا داتاکانت پاشەکەوت بکرێن، بۆیە OwnTV نەگەڕایەوە بۆ وەشانی پێشوو. هیچ شتێک نەگۆڕدرا.</string>
+    <string name="goback_failed">نەتوانرا وەشانی پێشوو دابگیرێت یان دابمەزرێنرێت. پەیوەندییەکەت و بۆشایی بەردەست بپشکنە، پاشان دووبارە هەوڵ بدەرەوە.</string>
+    <string name="goback_rescue_title">OwnTV دەست پێ ناکات</string>
+    <string name="goback_rescue_body">OwnTV سێ جار لەسەر یەک لە کاتی دەستپێکردندا داخرا. دەتوانیت بگەڕێیتەوە بۆ وەشانی پێشوو یان دووبارە هەوڵ بدەیتەوە.</string>
+    <string name="goback_rescue_not_saved">نەتوانرا داتاکانت پاشەکەوت بکرێن. ئەگەر هەر بگەڕێیتەوە، لیستە پەخشەکان، دڵخوازەکان، مێژوو و ڕێکخستنەکانت دەگەڕێنەوە بۆ دۆخی پێش نوێکردنەوەکە. هەموو ئەو گۆڕانکارییانەی لەو کاتەوە کردووتە لەدەست دەدەیت.</string>
+    <string name="goback_anyway">هەر بگەڕێوە</string>
     <string name="recovery_title">OwnTV نەیتوانی بنکەدراوەکەی بکاتەوە</string>
     <string name="recovery_data_safe_full">پرۆفایلەکانت, لیستەکانی لێدانت, دڵخوازەکان و مێژوو نەسڕاونەتەوە — ئەمە شکستی بەرزکردنەوەی وەشانی بنکەدراوەیە, و داتاکان هێشتا لەسەر ئەم ئامێرەن.\n\nتکایە ڕاپۆرتی ئەمە بنێرە تا چاک بکرێت, و پەیامی خوارەوەش لەگەڵیدا بنێرە.</string>
     <string name="recovery_retry">دووبارە هەوڵ بدەرەوە</string>
@@ -218,7 +238,7 @@
     <string name="recording_schedule_next_day">ڕۆژی دواتر</string>
     <string name="recording_schedule_past">ئەو کاتە تێپەڕیوە</string>
     <string name="recording_scheduled_for">تۆمار دەکرێت <xliff:g id="time">%1$s</xliff:g></string>
-    <string name="recording_badge">REC</string>
+    <string name="recording_badge">تۆمار</string>
     <string name="recording_pill_line">لە تۆمارکردندایە <xliff:g id="title">%1$s</xliff:g></string>
     <string name="recording_stopped_named">تۆمارکردن وەستا: <xliff:g id="title">%1$s</xliff:g></string>
     <string name="recording_pill_line_locked">لە پۆلێکی قوفڵکراوەوە تۆمار دەکرێت</string>
@@ -237,6 +257,7 @@
     </plurals>
     <string name="recording_failed_encrypted">ئەم کەناڵە کۆدکراوە و ناتوانرێت تۆمار بکرێت</string>
     <string name="recording_failed_drm">ئەم کەناڵە بە DRM-پارێزراوە, بۆیە دەکرێت سەیر بکرێت بەڵام تۆمار ناکرێت. ئەم پاراستنە لەلایەن دابینکەرەکەتەوەیە, نەک OwnTV.</string>
+    <string name="recording_failed_separate_sound">ئەم کەناڵە دەنگەکەی بە جیا دەنێرێت، بە شێوازێک کە ناتوانرێت تۆمار بکرێت</string>
     <string name="recording_failed_metered">بە داتای مۆبایل تۆمار نەکرا</string>
     <string name="recording_card_empty_title">هێشتا هیچ تۆمار نەکراوە</string>
     <string name="recording_card_body">لە ڕێبەری تەلەڤیزیۆن بەرنامەیەک هەڵبژێرە و تۆمار بکە هەڵبژێرە, یان لەسەر کەناڵێک پەنجە-ڕابگرە و کاتێک دیاری بکە. تۆمارەکە لێرە دەردەکەوێت, تەنانەت کاتێک شتێکی تر سەیر دەکەیت.</string>
@@ -536,6 +557,7 @@
     <string name="sports_auto_rebuild_app_start">لە هەر دەستپێکردنێکی ئەپدا</string>
     <string name="sports_calendar_refresh">نوێکردنەوەی ڕۆژژمێر</string>
     <string name="sports_calendar_refresh_description">مانگە پاشەکەوتکراوەکان هەر چەند جارێک دووبارە وەردەگیرێن</string>
+    <string name="sports_watch_on">لە <xliff:g id="channel">%1$s</xliff:g> سەیر بکە</string>
     <plurals name="sports_calendar_refresh_days">
         <item quantity="one">هەر <xliff:g id="count">%1$d</xliff:g> ڕۆژ</item>
         <item quantity="other">هەر <xliff:g id="count">%1$d</xliff:g> ڕۆژ</item>
@@ -549,7 +571,20 @@
     <string name="sports_rebuild_failed">نە’توانرا داتای وەرزشی نوێ بکرێتەوە</string>
     <string name="sports_refresh_data_now">داتای وەرزشی ئێستا نوێ بکەرەوە</string>
     <string name="sports_last_updated">دوا نوێکردنەوە <xliff:g id="time">%1$s</xliff:g></string>
-    <string name="sports_find_channels_from">کەناڵەکان دەدۆزرێنەوە لە <xliff:g id="time">%1$s</xliff:g>, 30 خولەک پێش دەست-پێکی یاری.</string>
+    <string name="sports_find_channels_from">کەناڵەکان دەدۆزرێنەوە لە <xliff:g id="time">%1$s</xliff:g>.</string>
+    <string name="sports_find_channels_time">دۆزینەوەی کەناڵ پێش دەستپێکی یاری</string>
+    <string name="sports_find_channels_time_description">چەند زوو دەتوانیت بەدوای ئەو کەناڵانەدا بگەڕێیت کە یارییەک پیشان دەدەن. زۆر پێش دەستپێک، لەوانەیە هێشتا لە ڕێبەردا نەبێت.</string>
+    <plurals name="sports_find_channels_hours">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> کاتژمێر</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> کاتژمێر</item>
+    </plurals>
+    <string name="sports_add_league">زیادکردنی خول</string>
+    <string name="sports_add_league_description">لە ESPN بەدوای خولێکدا بگەڕێ کە لە لیستەکەدا نییە</string>
+    <string name="sports_add_league_search">ناوی خول، بۆ نموونە EPL</string>
+    <string name="sports_add_league_none">ESPN هیچ خولێکی بەم ناوەی نییە.</string>
+    <string name="sports_add_league_empty">ESPN ئێستا هیچ یاری یان خشتەیەکی بۆ <xliff:g id="league">%1$s</xliff:g> نییە، بۆیە زیاد نەکرا.</string>
+    <string name="sports_add_league_failed">پەیوەندی بە ESPN نەکرا. دوای کەمێک هەوڵ بدەرەوە.</string>
+    <string name="sports_added_leagues">خولە زیادکراوەکان</string>
     <string name="sports_find_channels_ended">ئەم یارییە تەواو بووە, بۆیە هیچ کەناڵێک نییە بۆ دۆزینەوە.</string>
     <string name="sports_tab_broadcasts">پەخشەکان</string>
     <string name="sports_broadcasts_guide">لە ڕێبەری پەخشی تۆدا</string>

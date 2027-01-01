@@ -88,7 +88,12 @@ class PlaybackPrefsStore(
         runCatching { dao.clearVolume(settings.activeProfileId.first()) }
     }
 
-    /** How many items currently remember a zoom / a volume — the two Settings rows' chips. */
+    /** Settings escape hatch: forget every remembered audio and subtitle language, "off" included, on this profile. */
+    suspend fun clearTracks() {
+        runCatching { dao.clearTracks(settings.activeProfileId.first()) }
+    }
+
+    /** How many items currently remember a zoom / a volume / a track choice — the Settings rows' chips. */
     @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
     fun observeZoomCount(): kotlinx.coroutines.flow.Flow<Int> =
         settings.activeProfileId.flatMapLatest(dao::observeZoomCount)
@@ -96,6 +101,10 @@ class PlaybackPrefsStore(
     @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
     fun observeVolumeCount(): kotlinx.coroutines.flow.Flow<Int> =
         settings.activeProfileId.flatMapLatest(dao::observeVolumeCount)
+
+    @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
+    fun observeTrackCount(): kotlinx.coroutines.flow.Flow<Int> =
+        settings.activeProfileId.flatMapLatest(dao::observeTrackCount)
 
     /** Settings escape hatch: forget every item's audio delay (shared by every profile). */
     suspend fun clearAudioDelay() {

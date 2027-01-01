@@ -1,5 +1,7 @@
 package tv.own.owntv.core.live
 
+import tv.own.owntv.core.customize.SectionCustomizations
+
 /** Which set of channels a Live TV list is showing. */
 sealed interface LiveKey {
     data object Favorites : LiveKey
@@ -18,6 +20,10 @@ sealed interface LiveKey {
  * or last watched — whatever the section's sort is set to, so both apps show the sort as fixed there.
  */
 val LiveKey.hasFixedOrder: Boolean get() = this == LiveKey.Favorites || this == LiveKey.History
+
+/** Whether this is a user-created category that [customizations] no longer has: deleted, or another profile's. */
+fun LiveKey.isDeletedFrom(customizations: SectionCustomizations): Boolean =
+    this is LiveKey.Custom && customizations.customCategories.none { it.id == id }
 
 // Persistence for the "remember last category" toggles. Both apps read and write the same stored
 // string, so the encoding lives here: a second copy is a typo away from an app forgetting where the

@@ -104,6 +104,12 @@
     <string name="home_row_on_now">Most megy</string>
     <string name="home_row_hero_description">A nagy előnézeti sor legfelül</string>
     <string name="home_row_continue_movies_description">Filmek mentett lejátszási pozícióval</string>
+    <string name="home_row_popular">Népszerű</string>
+    <string name="home_row_popular_description">A lejátszási listáidon szereplő címek közül a TMDB szerint a legnézettebbek</string>
+    <string name="home_row_top_rated">Legjobbra értékelt</string>
+    <string name="home_row_top_rated_description">A lejátszási listáidon szereplő filmek és sorozatok közül a TMDB-n legmagasabbra értékeltek</string>
+    <string name="home_row_new">Újdonságok a mozikban és a tévében</string>
+    <string name="home_row_new_description">A lejátszási listáidról a most vetített mozifilmek és az új részekkel jelentkező sorozatok</string>
     <string name="home_row_continue_series_description">Folytatható vagy következő epizódok</string>
     <string name="home_row_recent_description">Nemrég nézett élő csatornák</string>
     <string name="home_row_favorite_description">A kedvencekhez adott élő csatornáid</string>
@@ -132,6 +138,20 @@
     <string name="update_damaged_download">A frissítés nem töltődött le teljesen. Ellenőrizd a kapcsolatot, és próbáld újra.</string>
     <string name="update_install_rejected">A rendszer telepítője elutasította a frissítést: <xliff:g id="reason">%1$s</xliff:g></string>
     <string name="update_ready">Az OwnTV v<xliff:g id="available">%1$s</xliff:g> készen áll (jelenleg a v<xliff:g id="current">%2$s</xliff:g> fut).</string>
+    <string name="goback_title">Visszatérés az előző verzióra</string>
+    <string name="goback_button">Visszatérés</string>
+    <string name="goback_looking">Az előző verzió keresése…</string>
+    <string name="goback_not_offered">Ehhez a kiadáshoz nincs korábbi verzió, amelyre vissza lehetne térni.</string>
+    <string name="goback_no_room">A visszatérés nem lehetséges. A frissítés módosította az adatbázist, és nem volt elég szabad hely a régi másolatának megtartásához.</string>
+    <string name="goback_body">Az OwnTV visszatér a(z) <xliff:g id="version">%1$s</xliff:g> verzióra. A lejátszási listáid, kedvenceid, előzményeid és beállításaid megmaradnak, a frissítés óta végzett módosításokkal együtt. A letöltés végén a rendszer megkér, hogy telepítsd ezt a verziót.</string>
+    <string name="goback_downloading">Az előző verzió letöltése… <xliff:g id="percent">%1$d</xliff:g>%%</string>
+    <string name="goback_saving">Adataid mentése…</string>
+    <string name="goback_not_saved">Az adataidat nem sikerült menteni, ezért az OwnTV nem tért vissza. Semmi sem változott.</string>
+    <string name="goback_failed">Az előző verziót nem sikerült letölteni vagy telepíteni. Ellenőrizd a kapcsolatot és a szabad helyet, majd próbáld újra.</string>
+    <string name="goback_rescue_title">Az OwnTV nem indul el</string>
+    <string name="goback_rescue_body">Az OwnTV egymás után háromszor bezárult indítás közben. Visszatérhetsz az előző verzióra, vagy megpróbálhatod újra.</string>
+    <string name="goback_rescue_not_saved">Az adataidat nem sikerült menteni. Ha mégis visszatérsz, a lejátszási listáid, kedvenceid, előzményeid és beállításaid a frissítés előtti állapotba kerülnek. Az azóta végzett módosítások elvesznek.</string>
+    <string name="goback_anyway">Visszatérés mégis</string>
     <string name="recovery_title">Az OwnTV nem tudta megnyitni az adatbázisát</string>
     <string name="recovery_data_safe_full">A profiljaid, lejátszási listáid, kedvenceid és előzményeid NEM törlődtek — az adatbázis frissítése hiúsult meg, az adatok továbbra is ezen az eszközön vannak.\n\nKérjük, jelentsd ezt, hogy javíthassuk a hibát, és csatold az alábbi üzenetet.</string>
     <string name="recovery_retry">Újra</string>
@@ -238,6 +258,7 @@
     </plurals>
     <string name="recording_failed_encrypted">Ez a csatorna titkosított, nem rögzíthető</string>
     <string name="recording_failed_drm">Ez a csatorna DRM-védett, ezért megnézhető, de nem rögzíthető. A védelmet a szolgáltatója alkalmazza, nem az OwnTV.</string>
+    <string name="recording_failed_separate_sound">Ez a csatorna külön küldi a hangot, olyan formában, amely nem rögzíthető</string>
     <string name="recording_failed_metered">Nem készült felvétel mobiladaton</string>
     <string name="recording_card_empty_title">Még nincs felvétel</string>
     <string name="recording_card_body">Válassz egy műsort a műsorújságban, és válaszd a Felvételt, vagy tartsd nyomva egy csatornát, és ütemezz egy időpontot. Ide kerül, akkor is, ha közben mást nézel.</string>
@@ -537,6 +558,7 @@
     <string name="sports_auto_rebuild_app_start">Minden alkalmazásindításkor</string>
     <string name="sports_calendar_refresh">Naptár frissítése</string>
     <string name="sports_calendar_refresh_description">Milyen gyakran töltődjenek le újra a mentett hónapok</string>
+    <string name="sports_watch_on">Megtekintés ezen a csatornán: <xliff:g id="channel">%1$s</xliff:g></string>
     <plurals name="sports_calendar_refresh_days">
         <item quantity="one"><xliff:g id="count">%1$d</xliff:g> naponta</item>
         <item quantity="other"><xliff:g id="count">%1$d</xliff:g> naponta</item>
@@ -550,7 +572,20 @@
     <string name="sports_rebuild_failed">Nem sikerült frissíteni a sportadatokat</string>
     <string name="sports_refresh_data_now">Sportadatok frissítése most</string>
     <string name="sports_last_updated">Utoljára frissítve: <xliff:g id="time">%1$s</xliff:g></string>
-    <string name="sports_find_channels_from">A csatornák <xliff:g id="time">%1$s</xliff:g>-tól kereshetők, 30 perccel a kezdés előtt.</string>
+    <string name="sports_find_channels_from">A csatornák ettől kereshetők: <xliff:g id="time">%1$s</xliff:g>.</string>
+    <string name="sports_find_channels_time">Csatornakeresés a kezdés előtt</string>
+    <string name="sports_find_channels_time_description">Milyen korán kereshetsz a meccset közvetítő csatornákat. Jóval a kezdés előtt a műsorújságban még nem biztos, hogy szerepel.</string>
+    <plurals name="sports_find_channels_hours">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> óra</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> óra</item>
+    </plurals>
+    <string name="sports_add_league">Liga hozzáadása</string>
+    <string name="sports_add_league_description">A listából hiányzó liga keresése az ESPN-en</string>
+    <string name="sports_add_league_search">A liga neve, például EPL</string>
+    <string name="sports_add_league_none">Az ESPN-en nincs ilyen nevű liga.</string>
+    <string name="sports_add_league_empty">Az ESPN-en nincs aktuális meccs vagy tabella ehhez: <xliff:g id="league">%1$s</xliff:g>, ezért nem lett hozzáadva.</string>
+    <string name="sports_add_league_failed">Az ESPN nem érhető el. Próbáld újra egy kicsit később.</string>
+    <string name="sports_added_leagues">Hozzáadott ligák</string>
     <string name="sports_find_channels_ended">Ez a meccs véget ért, így nincs keresnivaló csatorna.</string>
     <string name="sports_tab_broadcasts">Közvetítések</string>
     <string name="sports_broadcasts_guide">A műsorújságodban</string>

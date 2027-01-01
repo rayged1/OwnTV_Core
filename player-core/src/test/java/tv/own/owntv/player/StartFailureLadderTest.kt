@@ -16,7 +16,8 @@ class StartFailureLadderTest {
         catchupPhp: Boolean = false,
         triedTolerant: Boolean = false,
         error: String? = null,
-    ) = StartFailureLadder.Input(live, hasUrl, autoRetries, maxRetries, altFormat, catchupPhp, triedTolerant, error)
+        playedAddress: Boolean = false,
+    ) = StartFailureLadder.Input(live, hasUrl, autoRetries, maxRetries, altFormat, catchupPhp, playedAddress, triedTolerant, error)
 
     private val notFound = "ffmpeg: https: HTTP error 404 Not Found"
     private val sessionInUse = "ffmpeg: http: HTTP error 458"
@@ -25,6 +26,13 @@ class StartFailureLadderTest {
     fun `an alternate URL form goes first`() {
         assertEquals(Rung.ALT_FORMAT, StartFailureLadder.next(input(altFormat = true, catchupPhp = true)))
         assertEquals(Rung.CATCHUP_PHP, StartFailureLadder.next(input(live = false, catchupPhp = true)))
+    }
+
+    @Test
+    fun `the address that has played comes before any repeat of the other format`() {
+        assertEquals(Rung.PLAYED_ADDRESS, StartFailureLadder.next(input(playedAddress = true)))
+        assertEquals(Rung.PLAYED_ADDRESS, StartFailureLadder.next(input(playedAddress = true, error = notFound)))
+        assertEquals(Rung.ALT_FORMAT, StartFailureLadder.next(input(altFormat = true, playedAddress = true)))
     }
 
     @Test

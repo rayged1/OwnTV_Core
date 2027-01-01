@@ -23,6 +23,7 @@ import tv.own.owntv.core.model.DownloadStatus
 import tv.own.owntv.core.model.MediaType
 import tv.own.owntv.core.storage.MediaRoot
 import tv.own.owntv.core.storage.MediaTarget
+import tv.own.owntv.core.storage.PickedFolder
 import tv.own.owntv.core.storage.StorageAccess
 import tv.own.owntv.core.settings.SettingsRepository
 
@@ -58,9 +59,21 @@ class DownloadManager(
 
     private val queueLock = Mutex()
 
-    suspend fun setDeviceRoot(path: String) {
-        settings.setDownloadRoot(path)
+    /**
+     * Make [path] the folder downloads and recordings go to, after really writing a file there. A folder
+     * that refuses it is not taken and the old choice stays: found out later, it would only show as
+     * every download quietly going somewhere else. The caller shows [PickedFolder.message].
+     */
+    suspend fun setDeviceRoot(path: String): PickedFolder = withContext(Dispatchers.IO) {
+        val appFolder = StorageAccess.appFolderFor(context, path)
+        val stored = appFolder?.absolutePath ?: path
+        if (!MediaRoot.at(context, stored).acceptsFiles()) {
+            android.util.Log.w(TAG, "picked folder refused a test file")
+            return@withContext PickedFolder.REFUSED
+        }
+        settings.setDownloadRoot(stored)
         downloadServer.useDevice()
+        if (appFolder == null) PickedFolder.USED else PickedFolder.APP_FOLDER
     }
 
     private val _serverFallback = MutableStateFlow<List<DownloadEntity>>(emptyList())
@@ -277,7 +290,7 @@ class DownloadManager(
         engine.suspendTransfer(id)
         try {
             val d = downloadDao.getById(id) ?: return
-            downloadDao.updateProgress(d.id, DownloadStatus.PAUSED, bytesOf(d), d.totalBytes, System.currentTimeMillis(), reason, null)
+            downloadDao.pause(d.id, bytesOf(d), System.currentTimeMillis(), reason)
         } finally {
             engine.release(id)
         }

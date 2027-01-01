@@ -1,6 +1,8 @@
 package tv.own.owntv.core.profile
 
 import kotlinx.coroutines.flow.first
+import tv.own.owntv.core.backup.UserDataResolver
+import tv.own.owntv.core.customize.CustomizationStore
 import tv.own.owntv.core.database.dao.ProfileDao
 import tv.own.owntv.core.database.dao.SourceDao
 import tv.own.owntv.core.database.entity.ProfileEntity
@@ -27,6 +29,8 @@ class ProfileManager(
     private val openSubtitlesAccounts: OpenSubtitlesAccountManager,
     private val avatars: ProfileAvatarStore,
     private val protection: ProfileProtection,
+    private val customize: CustomizationStore,
+    private val userData: UserDataResolver,
 ) {
 
     /** Make [id] the profile the app is showing. */
@@ -130,10 +134,9 @@ class ProfileManager(
         openSubtitlesAccounts.eraseFor(profile.id)
         // …and its picture, which nothing else would ever clean up.
         avatars.clear(profile.id)
-        settings.setStartupChannel(profile.id, null)
-        settings.forgetProfilePositions(profile.id)
-        settings.forgetProfilePins(profile.id)
-        settings.forgetProfileDisplay(profile.id)
+        settings.forgetProfile(profile.id)
+        customize.clearProfile(profile.id)
+        userData.dropPendingForProfile(profile.id)
         profileDao.delete(profile)
         if (activeProfileId == profile.id) settings.setActiveProfile(remainingProfileId ?: -1L)
     }

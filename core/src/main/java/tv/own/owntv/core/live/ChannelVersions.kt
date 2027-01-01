@@ -82,7 +82,7 @@ object ChannelVersionRules {
 /**
  * The versions of a channel among everything the active profile can see — the same reach as the
  * channel list: hidden channels, hidden and locked categories, and a Kids profile's adult categories
- * are left out. Read only when the user asks (the Sources button), and kept per channel until the
+ * are left out; a hidden folder one of the user's own categories follows is not. Read only when the user asks (the Sources button), and kept per channel until the
  * playlists or the profile's customizations change, so asking again costs nothing.
  */
 class ChannelVersions(
@@ -108,14 +108,14 @@ class ChannelVersions(
         val fingerprint = listOf(
             sources.profileId,
             sources.sources.filter { it.syncLive }.joinToString(",") { "${it.id}@${it.lastSyncAt}" },
-            cust.hiddenItems.keys.hashCode(), cust.hiddenCategories.hashCode(), cust.itemNames.hashCode(), cust.epgMatches.hashCode(),
+            cust.hiddenItems.keys.hashCode(), cust.hiddenCategories.hashCode(), cust.shownLinkedFolderIds.hashCode(), cust.itemNames.hashCode(), cust.epgMatches.hashCode(),
         ).joinToString("|")
         synchronized(cache) { cache[channel.id]?.takeIf { it.fingerprint == fingerprint }?.let { return@withContext it.versions } }
         if (ids.isEmpty()) return@withContext emptyList()
 
         val isKids = profileDao.getById(sources.profileId)?.isKids == true
         val categories = categoryDao.observe(ids, MediaType.LIVE).first()
-        val hiddenCats = AdultCategoryClassifier.hiddenCategoryIds(categories, cust.hiddenCategories, isKids)
+        val hiddenCats = AdultCategoryClassifier.hiddenCategoryIds(categories, cust.hiddenCategories, isKids) - cust.shownLinkedFolderIds
         val categoryNames = categories.associate { it.id to it.name }
         val playlistNames = sources.sources.associate { it.id to it.name }
         fun visible(ch: ChannelEntity) =

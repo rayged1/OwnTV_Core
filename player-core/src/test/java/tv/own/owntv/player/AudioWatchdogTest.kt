@@ -17,6 +17,29 @@ class AudioWatchdogTest {
 
     private val t = AnalyticsListener.EventTime(0, Timeline.EMPTY, 0, null, 0, Timeline.EMPTY, 0, null, 0, 0)
 
+    @Test
+    fun `only four underruns in settled playback raise an output fault`() {
+        val w = AudioWatchdog()
+        fun at(ms: Long) = AnalyticsListener.EventTime(ms, Timeline.EMPTY, 0, null, 0, Timeline.EMPTY, 0, null, 0, 0)
+        fun gaps(ms: Long) {
+            val event = at(ms)
+            repeat(4) { w.onAudioUnderrun(event, 4096, 100, 10) }
+        }
+        gaps(0)
+        assertTrue(w.poll(false) == null)
+        w.onIsPlayingChanged(t, true)
+        gaps(500)
+        assertTrue(w.poll(true) == null)
+        w.onIsPlayingChanged(at(1000), false)
+        gaps(1500)
+        assertTrue(w.poll(false) == null)
+        w.onIsPlayingChanged(at(2000), true)
+        gaps(2500)
+        assertTrue(w.poll(true) == null)
+        gaps(3500)
+        assertTrue(w.poll(true) != null)
+    }
+
     private fun audio(mime: String, channels: Int) =
         Format.Builder().setSampleMimeType(mime).setChannelCount(channels).setSampleRate(48_000).build()
 
@@ -72,10 +95,12 @@ class AudioWatchdogTest {
     @Test
     fun `four underruns on a player that is being fed are a sink failure`() {
         var now = 1_000L
+        fun at(ms: Long) = AnalyticsListener.EventTime(ms, Timeline.EMPTY, 0, null, 0, Timeline.EMPTY, 0, null, 0, 0)
         val w = AudioWatchdog { now }
+        w.onIsPlayingChanged(at(0), true)
         w.onPlaybackStateChanged(t, Player.STATE_READY)
         repeat(4) {
-            w.onAudioUnderrun(t, 1024, 32, 20)
+            w.onAudioUnderrun(at(now), 1024, 32, 20)
             now += 500
         }
         assertNotNull("a stable player that underruns four times is the sink's failure", w.poll(isPlaying = true))
@@ -104,13 +129,15 @@ class AudioWatchdogTest {
     @Test
     fun `the sink is judged again once the player has been stable for the settle window`() {
         var now = 1_000L
+        fun at(ms: Long) = AnalyticsListener.EventTime(ms, Timeline.EMPTY, 0, null, 0, Timeline.EMPTY, 0, null, 0, 0)
         val w = AudioWatchdog { now }
+        w.onIsPlayingChanged(at(0), true)
         w.onPlaybackStateChanged(t, Player.STATE_BUFFERING)
         now += 2_000
         w.onPlaybackStateChanged(t, Player.STATE_READY)
         now += AudioOutputPolicy.UNDERRUN_SETTLE_MS + 1
         repeat(4) {
-            w.onAudioUnderrun(t, 1024, 32, 20)
+            w.onAudioUnderrun(at(now), 1024, 32, 20)
             now += 500
         }
         assertNotNull("after a stable stretch, four underruns count again", w.poll(isPlaying = true))

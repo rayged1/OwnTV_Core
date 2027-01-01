@@ -179,6 +179,8 @@
     <string name="content_storage_chosen_folder">Kiválasztott mappa</string>
     <string name="content_storage_folder_lost">Ez a mappa már nem érhető el. Válassza ki újra, vagy válasszon másikat.</string>
     <string name="content_storage_folder_fallback">A letöltési mappa most nem érhető el, ezért a letöltések az OwnTV saját mappájába kerülnek, amíg vissza nem tér.</string>
+    <string name="content_storage_app_folder_used">Ezen az Android-verzión az OwnTV csak a saját mappájába tud menteni ezen a meghajtón. Az OwnTV eltávolítása törli ezt a mappát és annak teljes tartalmát.</string>
+    <string name="content_storage_folder_not_writable">Az OwnTV nem tud fájlokat menteni ebbe a mappába. Válasszon másikat.</string>
     <string name="content_downloads_queued">Sorban áll…</string>
     <string name="content_downloads_failed_group">Sikertelen</string>
     <string name="content_downloads_play">Lejátszás</string>

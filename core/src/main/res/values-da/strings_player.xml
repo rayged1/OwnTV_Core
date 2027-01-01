@@ -66,6 +66,7 @@
     <string name="player_subtitle_folder_auto_description">En film eller et afsnit uden egen undertekst får den ene fil herfra, der matcher navnet. Hvis flere matcher, indlæses ingen.</string>
     <string name="player_no_tracks">Ingen tilgængelige spor.</string>
     <string name="player_image_track"><xliff:g id="label">%1$s</xliff:g> · billede</string>
+    <string name="player_teletext_track"><xliff:g id="label">%1$s</xliff:g> · tekst-tv</string>
     <string name="player_av_sync">A/V-synkronisering</string>
     <string name="player_av_sync_remember">Husk denne forsinkelse</string>
     <string name="player_av_sync_tunneled">Lydforsinkelsen på <xliff:g id="delay">%1$s</xliff:g> bruges ikke, når tunneling er aktiv.</string>
@@ -100,7 +101,9 @@
     <string name="player_smoothness_hint">Denne kanal taber billeder. Skift afspilleren til MPV, så kører den måske mere jævnt.</string>
     <string name="player_error_image_subtitle_audio">Billedbaserede undertekster er ikke tilgængelige med denne videos lydformat.</string>
     <string name="player_error_both_engines_exo_first">Afspilningen mislykkedes på begge videoafspilningsmotorer (først ExoPlayer, derefter mpv). Filen kan være beskadiget eller bruge et format, som dette tv ikke kan afspille.</string>
+    <string name="player_error_both_engines_exo_first_mobile">Afspilningen mislykkedes på begge videoafspilningsmotorer (først ExoPlayer, derefter mpv). Filen kan være beskadiget eller bruge et format, som denne enhed ikke kan afspille.</string>
     <string name="player_error_both_engines_mpv_first">Afspilningen mislykkedes på begge videoafspilningsmotorer (mpv og ExoPlayer). Filen kan være beskadiget eller bruge et format, som dette tv ikke kan afspille. (<xliff:g id="error">%1$s</xliff:g>)</string>
+    <string name="player_error_both_engines_mpv_first_mobile">Afspilningen mislykkedes på begge videoafspilningsmotorer (mpv og ExoPlayer). Filen kan være beskadiget eller bruge et format, som denne enhed ikke kan afspille. (<xliff:g id="error">%1$s</xliff:g>)</string>
     <string name="player_error_stream_link">Kunne ikke hente et streamlink fra portalen. Kontrollér forbindelsen, og prøv igen.</string>
     <string name="player_error_not_streaming">Denne video er ikke formateret til streaming. Bed udbyderen om at genkode den med hurtig start, eller download den først.</string>
     <string name="player_error_lost_connection">Forbindelsen til denne kanal blev afbrudt.</string>
@@ -115,6 +118,7 @@
     <string name="player_error_file_corrupt">Denne videos fil er ugyldig eller beskadiget og kan ikke afspilles.</string>
     <string name="player_error_multiple_videos">Flere videoer kunne ikke afspilles. Kilden er muligvis utilgængelig, eller filerne er beskadigede.</string>
     <string name="player_error_decoder_busy">Dette tv\'s videodekoder er optaget. Prøv igen om et øjeblik.</string>
+    <string name="player_error_decoder_busy_mobile">Denne enheds videodekoder er optaget. Prøv igen om et øjeblik.</string>
     <string name="player_error_no_internet">Ingen internetforbindelse. Kontrollér dit netværk, og prøv igen.</string>
     <string name="player_error_stream_unavailable">Kunne ikke afspille denne stream. Kilden er muligvis offline eller bruger et format, der ikke understøttes. <xliff:g id="hint">%1$s</xliff:g></string>
     <string name="player_error_account_in_use">Denne konto afspiller allerede på en anden enhed eller app. Stop den der, og tryk derefter på Prøv igen.</string>
@@ -123,6 +127,7 @@
     <string name="player_error_fairplay">Denne stream er beskyttet med Apple FairPlay, som Android-enheder ikke kan afspille. Playlisten er lavet til Apple-enheder.</string>
     <string name="player_error_surround">Denne lydudgang understøtter ikke surroundlyd — der blev skiftet til stereo.</string>
     <string name="player_error_hardware_fallback">Denne streams format kunne ikke hardwaredekodes på dette tv, så der blev skiftet til softwaredekodning — som ikke kan håndtere <xliff:g id="resolution">%1$s</xliff:g> uden at overbelaste tv\'et. Tv\'et kan muligvis stadig afspille andet 4K-indhold uden problemer; det er formatet på netop denne stream, der er problemet.</string>
+    <string name="player_error_hardware_fallback_mobile">Denne streams format kunne ikke hardwaredekodes på denne enhed, så der blev skiftet til softwaredekodning — som ikke kan håndtere <xliff:g id="resolution">%1$s</xliff:g> uden at overbelaste enheden. Enheden kan muligvis stadig afspille andet 4K-indhold uden problemer; det er formatet på netop denne stream, der er problemet.</string>
     <string name="player_error_hardware_disabled">Hardwaredekodning er slået fra — softwaredekodning kan ikke håndtere video i <xliff:g id="resolution">%1$s</xliff:g>. Aktivér den under Indstillinger → Videoafspiller.</string>
     <string name="player_error_custom_user_agent">Denne udbyder kræver muligvis en brugerdefineret User-Agent i kildeindstillingerne.</string>
     <string name="player_reason_decoder_busy">Hardwarevideodekoderen er optaget eller kan ikke håndtere denne stream</string>
@@ -274,6 +279,7 @@
     <string name="player_stream_readahead">forudlæsning <xliff:g id="seconds">%1$s</xliff:g>s</string>
     <string name="player_stream_playlist_override">playlisteoverstyring</string>
     <string name="player_error_hardware_format">Video-hardwaren i dette TV kan ikke afkode <xliff:g id="resolution">%1$s</xliff:g> <xliff:g id="codec">%2$s</xliff:g>. Filen er i orden, men TV\'et kan ikke afspille dette format i denne opløsning.</string>
+    <string name="player_error_hardware_format_mobile">Video-hardwaren i denne enhed kan ikke afkode <xliff:g id="resolution">%1$s</xliff:g> <xliff:g id="codec">%2$s</xliff:g>. Filen er i orden, men enheden kan ikke afspille dette format i denne opløsning.</string>
     <string name="player_report_saved">Stream-rapport gemt i afspilningsloggen</string>
     <string name="player_subtitles_filter_title">Filtrér efter sprog</string>
     <string name="player_subtitles_filter_description">Fra viser alle sprog, som OpenSubtitles har for en titel, så du kan vælge fra hele listen. Til viser kun dit valgte sprog.</string>

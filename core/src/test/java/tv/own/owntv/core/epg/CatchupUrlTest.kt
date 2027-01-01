@@ -217,6 +217,15 @@ class CatchupUrlTest {
     }
 
     @Test
+    fun forM3u_xcEncodesTheSignInForTheQuery() {
+        // In a path `+` and `&` stand for themselves; in a query they mean a space and the next value.
+        assertEquals(
+            "http://x:8080/streaming/timeshift.php?username=me%2Btv%40home&password=a%26b%2Bc&stream=1234&start=2021-01-01:00-00&duration=60",
+            CatchupUrl.forM3u("http://x:8080/live/me+tv%40home/a&b+c/1234.ts", "xc", null, start, end, TimeZone.getTimeZone("UTC")),
+        )
+    }
+
+    @Test
     fun timeshiftPhpAlternate_convertsPathToPhpForm() {
         val path = "http://gaming8k.top/timeshift/user1/pass1/15/2026-06-16:09-15/544435.ts"
         assertEquals(
@@ -317,5 +326,20 @@ class CatchupUrlTest {
                 tz = TimeZone.getTimeZone("Asia/Shanghai"),
             ),
         )
+    }
+
+    @Test
+    fun `an archive address is moved on by whole minutes, whatever its shape`() {
+        fun later(url: String, ms: Long) = CatchupUrl.startingLater(url, ms)
+        assertEquals("http://p/timeshift/u/p/20/2026-03-01:00-15/7.ts" to 2_400_000L, later("http://p/timeshift/u/p/60/2026-02-28:23-35/7.ts", 2_459_000))
+        assertEquals("http://p/ch/archive-1000120-3480.ts?token=a" to 120_000L, later("http://p/ch/archive-1000000-3600.ts?token=a", 120_000))
+        assertEquals(
+            "http://p/streaming/timeshift.php?username=u&password=p&stream=7&start=2026-01-01:21-00&duration=55" to 300_000L,
+            later("http://p/streaming/timeshift.php?username=u&password=p&stream=7&start=2026-01-01:20-55&duration=60", 300_000),
+        )
+        assertEquals("http://p/ch?utc=1000060&lutc=1003600" to 60_000L, later("http://p/ch?utc=1000000&lutc=1003600", 60_000))
+        assertEquals("under a minute", null, later("http://p/ch/archive-1000000-3600.ts", 59_000))
+        assertEquals("past its end", null, later("http://p/ch/archive-1000000-3600.ts", 3_600_000))
+        assertEquals("nobody knows", null, later("http://p/ch/42.ts?start=5", 600_000))
     }
 }

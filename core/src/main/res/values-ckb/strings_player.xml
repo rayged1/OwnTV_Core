@@ -49,7 +49,7 @@
     <string name="player_multiple_channels">چەند کەناڵێک</string>
     <string name="player_tune_failed">گۆڕینی کەناڵ سەرکەوتوو نەبوو</string>
     <string name="player_playback_error">هەڵەی لێدان</string>
-    <string name="player_raw_error">err: <xliff:g id="error">%1$s</xliff:g></string>
+    <string name="player_raw_error">هەڵە: <xliff:g id="error">%1$s</xliff:g></string>
     <string name="player_provider_retry_after">HTTP <xliff:g id="code">%1$d</xliff:g>: <xliff:g id="reason">%2$s</xliff:g> هەوڵدانەوە دوای <xliff:g id="seconds">%3$d</xliff:g> چرکە.</string>
     <string name="player_provider_busy">دابینکەر سەرقاڵە.</string>
     <string name="player_reconnecting">پەخش پچڕا. پەیوەستبوونەوە…</string>
@@ -69,6 +69,7 @@
     <string name="player_subtitle_folder_auto_description">فیلم یان ئەڵقەیەک کە ژێرنووسی خۆی نییە، ئەو تاکە فایلەی ئێرە وەردەگرێت کە لەگەڵ ناوەکەی دەگونجێت. ئەگەر زیاتر لە یەک فایل گونجا، هیچیان بار ناکرێت.</string>
     <string name="player_no_tracks">هیچ تراکێک بەردەست نییە.</string>
     <string name="player_image_track"><xliff:g id="label">%1$s</xliff:g> · وێنە</string>
+    <string name="player_teletext_track"><xliff:g id="label">%1$s</xliff:g> · تێلەتێکست</string>
     <string name="player_av_sync">هاوکاتکردنی A/V</string>
     <string name="player_av_sync_remember">ئەم دواخستنە لەبیر بهێڵە</string>
     <string name="player_av_sync_tunneled">کاتێک تونێلکردن چالاکە، دواکەوتنی دەنگی <xliff:g id="delay">%1$s</xliff:g> جێبەجێ ناکرێت.</string>
@@ -90,7 +91,7 @@
     <string name="player_duration_minutes"><xliff:g id="minutes">%1$d</xliff:g> خولەک</string>
     <string name="player_season_number">وەرزی <xliff:g id="season">%1$d</xliff:g></string>
     <string name="player_episode_number">ئەڵقەی <xliff:g id="episode">%1$d</xliff:g></string>
-    <string name="player_episode_context_title"><xliff:g id="title">%1$s</xliff:g> · S<xliff:g id="season">%2$d</xliff:g>E<xliff:g id="episode">%3$d</xliff:g></string>
+    <string name="player_episode_context_title"><xliff:g id="title">%1$s</xliff:g> · وەرزی <xliff:g id="season">%2$d</xliff:g> · ئەڵقەی <xliff:g id="episode">%3$d</xliff:g></string>
     <string name="player_channel_number">#<xliff:g id="number">%1$s</xliff:g></string>
     <string name="player_live">ڕاستەوخۆ</string>
     <string name="player_subtitle_delay_zero">0.0 چرکە</string>
@@ -103,7 +104,9 @@
     <string name="player_smoothness_hint">ئەم کەناڵە هەندێک فرەیم لەدەست دەدات. گۆڕینی پەخشکەر بۆ MPV لەوانەیە پەخشەکە ڕەوانتر بکات.</string>
     <string name="player_error_image_subtitle_audio">ژێرنووسی وێنەیی بەردەست نییە\' بۆ فۆرماتی دەنگی ئەم ڤیدیۆیە\'.</string>
     <string name="player_error_both_engines_exo_first">پەخش لە هەردوو بزوێنەری ڤیدیۆدا شکستی هێنا (ExoPlayer, پاشان mpv). لەوانەیە فایلەکە تێکچووبێت یان فۆرماتێکی هەبێت کە ئەم تەلەڤیزیۆنە ناتوانێت\' پەخشی بکات.</string>
+    <string name="player_error_both_engines_exo_first_mobile">پەخش لە هەردوو بزوێنەری ڤیدیۆدا شکستی هێنا (ExoPlayer, پاشان mpv). لەوانەیە فایلەکە تێکچووبێت یان فۆرماتێکی هەبێت کە ئەم ئامێرە ناتوانێت\' پەخشی بکات.</string>
     <string name="player_error_both_engines_mpv_first">پەخش لە هەردوو بزوێنەری ڤیدیۆدا شکستی هێنا (mpv و ExoPlayer). لەوانەیە فایلەکە تێکچووبێت یان فۆرماتێکی هەبێت کە ئەم تەلەڤیزیۆنە ناتوانێت\' پەخشی بکات. (<xliff:g id="error">%1$s</xliff:g>)</string>
+    <string name="player_error_both_engines_mpv_first_mobile">پەخش لە هەردوو بزوێنەری ڤیدیۆدا شکستی هێنا (mpv و ExoPlayer). لەوانەیە فایلەکە تێکچووبێت یان فۆرماتێکی هەبێت کە ئەم ئامێرە ناتوانێت\' پەخشی بکات. (<xliff:g id="error">%1$s</xliff:g>)</string>
     <string name="player_error_stream_link">نەتوانرا بەستەری پەخش لە پۆرتاڵەکە وەربگیرێت. پەیوەندییەکە بپشکنە و دووبارە هەوڵ بدەوە.</string>
     <string name="player_error_not_streaming">ئەم ڤیدیۆیە ئامادە نەکراوە\' بۆ پەخشی ڕاستەوخۆ. داوا لە دابینکەر بکە دووبارە- کۆدی بکاتەوە بە دەستپێکی- خێرا, یان سەرەتا دایبگرە.</string>
     <string name="player_error_lost_connection">پەیوەندی بە ئەم کەناڵەوە پچڕا.</string>
@@ -118,6 +121,7 @@
     <string name="player_error_file_corrupt">فایلی ئەم ڤیدیۆیە\' پێکهاتەکەی هەڵەیە یان تێکچووە و ناتوانرێت\' پەخش بکرێت.</string>
     <string name="player_error_multiple_videos">پەخشکردنی چەند ڤیدیۆیەک شکستی هێنا. لەوانەیە سەرچاوەکە بەردەست نەبێت یان فایلەکان تێکچووبن.</string>
     <string name="player_error_decoder_busy">کۆدکەرەوەی ڤیدیۆی ئەم تەلەڤیزیۆنە\' سەرقاڵە. کەمێکی تر دووبارە هەوڵ بدەوە.</string>
+    <string name="player_error_decoder_busy_mobile">کۆدکەرەوەی ڤیدیۆی ئەم ئامێرە سەرقاڵە. کەمێکی تر دووبارە هەوڵ بدەوە.</string>
     <string name="player_error_no_internet">پەیوەندی ئینتەرنێت نییە. تۆڕەکەت بپشکنە و دووبارە هەوڵ بدەوە.</string>
     <string name="player_error_stream_unavailable">نەتوانرا\' ئەم پەخشە بکرێت. لەوانەیە سەرچاوەکە ئۆفلاین بێت یان فۆرماتەکەی پشتگیری نەکرێت. <xliff:g id="hint">%1$s</xliff:g></string>
     <string name="player_error_account_in_use">ئەم هەژمارە ئێستا لە ئامێرێک یان ئەپێکی تردا پەخش دەکات. لەوێ پەخشەکە بوەستێنە, پاشان دووبارە هەوڵدانەوە دابگرە.</string>
@@ -126,6 +130,7 @@
     <string name="player_error_fairplay">ئەم پەخشە بە Apple FairPlay پارێزراوە, کە ئامێرەکانی Android ناتوانن\' پەخشی بکەن. لیستی پەخشەکە بۆ ئامێرەکانی Apple دروست کراوە.</string>
     <string name="player_error_surround">ئەم دەرچوونەی دەنگ ناتوانێت\' دەنگی دەوروبەر پەخش بکات — گۆڕدرا بۆ ستێریۆ.</string>
     <string name="player_error_hardware_fallback">فۆرماتی ئەم پەخشە\' نەتوانرا\' بە ڕەقەکاڵا- لەسەر ئەم تەلەڤیزیۆنە کۆد بکرێتەوە, بۆیە گەڕایەوە بۆ کۆدکردنەوەی نەرمەکاڵایی — کە ناتوانێت\' بەردەوام بێت لە پەخشی <xliff:g id="resolution">%1$s</xliff:g> بەبێ بارگرانی لەسەر تەلەڤیزیۆنەکە. لەوانەیە تەلەڤیزیۆنەکە هێشتا ناوەڕۆکی تری 4K بەباشی پەخش بکات; کێشەکە فۆرماتی ئەم پەخشەیە\'.</string>
+    <string name="player_error_hardware_fallback_mobile">فۆرماتی ئەم پەخشە\' نەتوانرا\' بە ڕەقەکاڵا- لەسەر ئەم ئامێرە کۆد بکرێتەوە, بۆیە گەڕایەوە بۆ کۆدکردنەوەی نەرمەکاڵایی — کە ناتوانێت\' بەردەوام بێت لە پەخشی <xliff:g id="resolution">%1$s</xliff:g> بەبێ بارگرانی لەسەر ئامێرەکە. لەوانەیە ئامێرەکە هێشتا ناوەڕۆکی تری 4K بەباشی پەخش بکات; کێشەکە فۆرماتی ئەم پەخشەیە\'.</string>
     <string name="player_error_hardware_disabled">کۆدکردنەوەی ڕەقەکاڵایی ناچالاکە — کۆدکردنەوەی نەرمەکاڵایی ناتوانێت\' ڤیدیۆی <xliff:g id="resolution">%1$s</xliff:g> پەخش بکات. چالاکی بکە لە ڕێکخستنەکان → پەخشکەری ڤیدیۆ.</string>
     <string name="player_error_custom_user_agent">لەوانەیە ئەم دابینکەرە پێویستی بە User-Agentی تایبەت هەبێت لە ڕێکخستنەکانی سەرچاوەدا.</string>
     <string name="player_reason_decoder_busy">کۆدکەرەوەی ڕەقەکاڵایی ڤیدیۆ سەرقاڵە یان ناتوانێت\' ئەم پەخشە بکات</string>
@@ -279,6 +284,7 @@
     <string name="player_stream_readahead">پێشوەختە خوێندنەوە <xliff:g id="seconds">%1$s</xliff:g>چرکە</string>
     <string name="player_stream_playlist_override">جێگرتنەوەی ڕێکخستنی لیستی پەخش</string>
     <string name="player_error_hardware_format">هاردوێری ڤیدیۆی ئەم تەلەڤیزیۆنە\' ناتوانێت\' کۆدی <xliff:g id="resolution">%1$s</xliff:g> <xliff:g id="codec">%2$s</xliff:g>. بخوێنێتەوە فایلەکە دروستە, بەڵام تەلەڤیزیۆنەکە ناتوانێت\' ئەم فۆرماتە بەم وردییە پەخش بکات.</string>
+    <string name="player_error_hardware_format_mobile">هاردوێری ڤیدیۆی ئەم ئامێرە\' ناتوانێت\' کۆدی <xliff:g id="resolution">%1$s</xliff:g> <xliff:g id="codec">%2$s</xliff:g>. بخوێنێتەوە فایلەکە دروستە, بەڵام ئامێرەکە ناتوانێت\' ئەم فۆرماتە بەم وردییە پەخش بکات.</string>
     <string name="player_report_saved">ڕاپۆرتی ستریم لە تۆماری پەخشدا پاشەکەوت کرا</string>
     <string name="player_subtitles_filter_title">پاڵاوتن بەپێی زمان</string>
     <string name="player_subtitles_filter_description">کاتێک ناچالاکە هەموو ئەو زمانانە پیشان دەدات کە OpenSubtitles بۆ ناونیشانێک هەیەتی, بۆ ئەوەی لە لیستە تەواوەکە هەڵبژێریت. کاتێک چالاکە تەنها زمانی هەڵبژێردراوت پیشان دەدات.</string>

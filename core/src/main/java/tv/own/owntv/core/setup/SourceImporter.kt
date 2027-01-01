@@ -9,6 +9,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
+import tv.own.owntv.core.backup.AddressSecrets
 import tv.own.owntv.core.R
 import tv.own.owntv.core.backup.BackupManager
 import tv.own.owntv.core.database.dao.ProfileDao
@@ -87,6 +88,7 @@ class SourceImporter(
             /** Restored Xtream playlists with no saved password, by name — not synced until one is entered. */
             val needPassword: List<String> = emptyList(),
             val skippedSources: Int = 0,
+            val skippedProfiles: Int = 0,
             val invalidLocale: Boolean = false,
             /** The source as it stands after the sync — the host uses it to offer a guide sync. */
             val source: SourceEntity? = null,
@@ -489,12 +491,17 @@ class SourceImporter(
             holdBack = protection.heldBack(activeId = createdProfileId),
         ).fold(
             onSuccess = { summary ->
-                val needPassword = if (BackupManager.Section.SOURCES in sections) syncRestoredSources() else emptyList()
+                val needPassword = if (BackupManager.Section.SOURCES in sections) {
+                    fetchEmptyPlaylists(sourceDao, importFinalizer, catalogSyncScheduler)
+                } else {
+                    emptyList()
+                }
                 _state.value = ImportState.Success(
                     restoredItems = summary.items,
                     passwordsOmitted = password.isNullOrBlank(),
                     needPassword = needPassword,
                     skippedSources = summary.skippedSources,
+                    skippedProfiles = summary.skippedProfiles,
                     invalidLocale = summary.invalidLocale,
                     // A backup usually brings its guide feeds; the row stays for one that did not.
                     offerGuide = needsGuide(hasLive = true),
@@ -510,37 +517,6 @@ class SourceImporter(
                 false
             },
         )
-
-    /**
-     * A restore brings back playlists, not their catalogues, and favourites and history only show once
-     * a catalogue is there to relink to. So every playlist with nothing in it yet is fetched now, as an
-     * ordinary background sync — instead of an app that opens empty until someone thinks to re-sync.
-     * Playlists that already hold content (a restore onto a set-up device) are left alone.
-     *
-     * An Xtream playlist, or a Stalker playlist with a portal login, restored without its password (a
-     * backup made with no backup password) is not fetched: the panel would refuse it. Returns those
-     * playlists' names so the result can say which ones wait for a password; entering it in the
-     * playlist's edit form fetches it.
-     */
-    private suspend fun syncRestoredSources(): List<String> {
-        val needPassword = mutableListOf<String>()
-        sourceDao.getAllOnce().forEach { source ->
-            val counts = importFinalizer.contentCounts(source.id)
-            if (counts.channels + counts.movies + counts.series > 0) return@forEach
-            val needsLogin = source.type in setOf(SourceType.XTREAM, SourceType.JELLYFIN) ||
-                (source.type == SourceType.STALKER && !source.username.isNullOrBlank())
-            if (needsLogin && source.password.isNullOrBlank()) {
-                needPassword += source.name
-                return@forEach
-            }
-            catalogSyncScheduler.enqueueSync(
-                source.id,
-                reason = "restore",
-                contentTypes = tv.own.owntv.core.sync.SyncContentTypes.enabledOf(source),
-            )
-        }
-        return needPassword
-    }
 
     /** [name] trimmed, numbered ("My IPTV 2") when another playlist already carries it. */
     private suspend fun uniqueName(name: String): String {
@@ -606,4 +582,41 @@ class SourceImporter(
             return numbered(base, n)
         }
     }
+}
+
+/**
+ * A restore, or a first sync from another device, brings back playlists, not their catalogues, and
+ * favourites and history only show once a catalogue is there to relink to. So every playlist with
+ * nothing in it yet is fetched now, as an ordinary background sync — instead of an app that opens
+ * empty until someone thinks to re-sync.
+ * Playlists that already hold content (a restore onto a set-up device) are left alone.
+ *
+ * An Xtream playlist, or a Stalker playlist with a portal login, restored without its password (a
+ * backup made with no backup password) is not fetched: the panel would refuse it. Nor is one whose
+ * address was saved without the login in it (see [AddressSecrets]). Returns those
+ * playlists' names so the result can say which ones wait for a password; entering it in the
+ * playlist's edit form fetches it.
+ */
+internal suspend fun fetchEmptyPlaylists(
+    sourceDao: SourceDao,
+    importFinalizer: ImportFinalizer,
+    catalogSyncScheduler: CatalogSyncScheduler,
+): List<String> {
+    val needPassword = mutableListOf<String>()
+    sourceDao.getAllOnce().forEach { source ->
+        val counts = importFinalizer.contentCounts(source.id)
+        if (counts.channels + counts.movies + counts.series > 0) return@forEach
+        val needsLogin = source.type in setOf(SourceType.XTREAM, SourceType.JELLYFIN) ||
+            (source.type == SourceType.STALKER && !source.username.isNullOrBlank())
+        if ((needsLogin && source.password.isNullOrBlank()) || AddressSecrets.isMasked(source.url)) {
+            needPassword += source.name
+            return@forEach
+        }
+        catalogSyncScheduler.enqueueSync(
+            source.id,
+            reason = "restore",
+            contentTypes = tv.own.owntv.core.sync.SyncContentTypes.enabledOf(source),
+        )
+    }
+    return needPassword
 }

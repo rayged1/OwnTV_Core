@@ -166,7 +166,7 @@
     <!-- Translators: One-line description under the "Number keys tune channels" setting. -->
     <string name="settings_player_number_keys_tune_description">Type a channel number in the live player</string>
     <!-- Translators: Explanation shown in the panel beside the Settings rows while "Number keys tune channels" has focus. -->
-    <string name="settings_help_player_number_keys_tune">Type a channel number on the remote in the full-screen live player to jump to that channel. Turn this off to leave the number buttons free for your remote shortcuts. Typing a number also needs Channel numbers on in the Live TV settings.</string>
+    <string name="settings_help_player_number_keys_tune">Type a channel number on the remote in the full-screen live player to jump to that channel. Turn this off to leave the number buttons free for your remote shortcuts. OK tunes at once, Back cancels. It works with Channel numbers hidden too.</string>
     <!-- Translators: Setting label: what the D-pad Up and Down buttons do in the full-screen live player. -->
     <string name="settings_player_dpad_up_down">D-pad Up/Down</string>
     <!-- Translators: One-line description under the "D-pad Up/Down" setting. -->
@@ -281,10 +281,15 @@
         <item quantity="other"><xliff:g id="remaining">%1$d</xliff:g> / <xliff:g id="limit">%2$d</xliff:g> left</item>
     </plurals>
     <string name="settings_metadata_active_source">Active source</string>
-    <string name="settings_metadata_shared_worker_description">OwnTV Worker · no setup</string>
+    <!-- Translators: Settings › Metadata, under "Built-in service": the app asks TMDB itself, the user has nothing to set up. -->
+    <string name="settings_metadata_direct_description">Straight from TMDB · no setup</string>
+    <!-- Translators: Settings › Metadata, under "Built-in service": TMDB is blocked or unreachable on this network, so OwnTV's own relay server is asked instead. -->
+    <string name="settings_metadata_worker_description">TMDB can\'t be reached directly · using OwnTV\'s relay</string>
+    <!-- Translators: Short value on a settings row: TMDB details come from the service built into the app (not the user's own key or server). -->
+    <string name="settings_metadata_built_in">Built-in</string>
     <string name="settings_metadata_connection">Connection</string>
     <string name="settings_metadata_remote_advanced">Get advanced TMDB info</string>
-    <string name="settings_metadata_remote_advanced_description">Use your own TMDB API key or self-hosted Worker instead of the shared default.</string>
+    <string name="settings_metadata_remote_advanced_description">Use your own TMDB API key or your own server instead of the built-in service.</string>
     <string name="settings_open_subtitles_advanced">Advanced options</string>
     <string name="settings_open_subtitles_advanced_description">Use your own application API key or self-hosted OpenSubtitles Worker.</string>
     <!-- Translators: Title of the dialog that offers Remote or Enter here before OpenSubtitles sign-in. -->
@@ -314,17 +319,17 @@
     <!-- Translators: Title of the dialog shown when switching off Advanced options while a key is saved. -->
     <string name="settings_metadata_clear_advanced_title">Stop using your own key?</string>
     <!-- Translators: Body of that dialog. Explains the saved key and server address are deleted. -->
-    <string name="settings_metadata_clear_advanced_message">Your TMDB API key and self-hosted server address will be deleted from this device, and OwnTV will go back to the built-in shared service with its daily share.</string>
-    <!-- Translators: Explains why the shared metadata service has a per-device limit. -->
-    <string name="settings_metadata_fair_share">The built-in service is shared by everyone using OwnTV. If any minute, hourly or daily allowance is used up, TMDB details pause until that window resets; playlist information keeps working. Your own key or Worker removes this allowance.</string>
-    <!-- Translators: Shown once per app start when the device's daily metadata share is used up. -->
-    <string name="settings_metadata_limit_reached">Daily metadata share used up — add your own TMDB key in Settings → Metadata to remove this limit.</string>
+    <string name="settings_metadata_clear_advanced_message">Your TMDB API key and self-hosted server address will be deleted from this device, and OwnTV will go back to its built-in service.</string>
+    <!-- Translators: Shown only while TMDB cannot be reached on this network and OwnTV's relay server is used. Explains the per-device limit. -->
+    <string name="settings_metadata_fair_share">TMDB can\'t be reached directly on this network, so OwnTV\'s relay is used. Everyone shares it, so each device has a limit per minute, hour and day. When it is used up, TMDB details pause until it refills; playlist information keeps working. The Popular, Top rated and New rows on Home are updated again once TMDB can be reached directly.</string>
+    <!-- Translators: Shown once per app start when TMDB can only be reached through OwnTV's relay server and this device's share of it is used up. -->
+    <string name="settings_metadata_limit_reached">TMDB details are paused: this device\'s share of OwnTV\'s relay is used up. Playlist information keeps working.</string>
     <!-- Translators: Setting label for the metadata language. -->
     <string name="settings_metadata_language">Metadata language</string>
     <!-- Translators: Description of the metadata language setting. 'TMDB' is a brand name. -->
     <string name="settings_metadata_language_description">Language for plots, genres &amp; titles from TMDB. Fields TMDB hasn\'t translated stay in English. Details are cached per language, so switching back is instant.</string>
     <!-- Translators: Description of the TMDB server configuration options. -->
-    <string name="settings_metadata_server_description">Leave both blank to use the built-in shared server (no setup). Enter your own TMDB API key to call TMDB directly, or a self-hosted server URL to use your own proxy/mirror. A URL takes priority over a key.</string>
+    <string name="settings_metadata_server_description">Leave both blank to use the built-in service (no setup). Enter your own TMDB API key to call TMDB directly, or a self-hosted server URL to use your own proxy/mirror. A URL takes priority over a key.</string>
     <!-- Translators: Row that opens the remote hand-over, so the key need not be typed with the remote. -->
     <string name="settings_metadata_key_from_phone">Get key from another device</string>
     <!-- Translators: Description of that row. -->
@@ -359,7 +364,7 @@
     <!-- Translators: Metadata source option: prefer TMDB for all metadata. -->
     <string name="settings_metadata_tmdb_only">TMDB only</string>
     <!-- Translators: TMDB tier option: the built-in shared API key. -->
-    <string name="settings_tier_default">Default shared service</string>
+    <string name="settings_tier_default">Built-in service</string>
     <!-- Translators: TMDB tier option: user's own TMDB API key. -->
     <string name="settings_tier_key">Your TMDB key</string>
     <!-- Translators: TMDB tier option: user's self-hosted TMDB proxy. -->
@@ -539,7 +544,7 @@
     <!-- Translators: Description of the Mini-player settings group. -->
     <string name="settings_mini_player_root_description">Size and position of the docked mini-player</string>
     <!-- Translators: Description of the Prefer SDR setting. 'ExoPlayer' is an engine brand name. -->
-    <string name="settings_prefer_sdr_description">When a stream offers both an SDR and an HDR picture, play the SDR one: for a TV whose HDR looks washed out or too dark. A stream with HDR only stays HDR. Works with ExoPlayer and mpv.</string>
+    <string name="settings_prefer_sdr_description">When a stream offers both an SDR and an HDR picture, play the SDR one: for a TV whose HDR looks washed out or too dark. A stream with HDR only stays HDR. Works with ExoPlayer and mpv. Applies from the next channel or film.</string>
     <!-- Translators: Name of the Video player setting that keeps a playing video in a small floating window (Android picture-in-picture) when the user leaves the app with Home. -->
     <string name="settings_pip_on_leave">Picture-in-picture when leaving the app</string>
     <!-- Translators: Description of the picture-in-picture setting. -->
@@ -563,7 +568,7 @@
     <!-- Translators: Settings › Frame rate. Toggle that stops ExoPlayer (one of the two players) lining frames up with the screen refresh rate Android reports. -->
     <string name="settings_free_frame_timing">Free frame timing</string>
     <!-- Translators: Description of settings_free_frame_timing. mpv is the other player; Hz = refresh rate. -->
-    <string name="settings_free_frame_timing_description">For pictures that look jerky on ExoPlayer but smooth on mpv. ExoPlayer normally lines each frame up with the refresh rate Android reports for the screen. Some TVs show video at another rate — 50 Hz while Android reports 60 Hz — and there frames stay on screen for uneven times, so motion stutters. On: ExoPlayer shows each frame at its own time instead. If nothing changes, leave it off. Applies from the next channel or film.</string>
+    <string name="settings_free_frame_timing_description">For pictures that look jerky on ExoPlayer but smooth on mpv. ExoPlayer normally lines each frame up with the refresh rate Android reports for the screen. Some TVs show video at another rate — 50 Hz while Android reports 60 Hz — and there frames stay on screen for uneven times, so motion stutters. On: ExoPlayer shows each frame at its own time instead. If nothing changes, leave it off. On live TV it applies at once, for films from the next one.</string>
     <!-- Translators: Extra warning appended to Auto frame rate on devices older than Android 12. -->
     <string name="settings_auto_frame_rate_warning_suffix">Not recommended on this TV: below Android 12 the rate can\'t be changed smoothly.</string>
     <!-- Translators: Title warning that Auto frame rate may blank the display on this older TV. -->
@@ -581,7 +586,7 @@
     <!-- Translators: Setting label for surround sound decoding. -->
     <string name="settings_surround_sound">Surround sound</string>
     <!-- Translators: Phone/tablet wording of settings_surround_description. -->
-    <string name="settings_surround_description_mobile">Decode Dolby/DTS to surround (5.1/7.1) for a real 5.1/7.1 receiver connected to this device. Leave OFF for the built-in speaker, headphones or a stereo soundbar — multichannel can lag audio behind video. If it drifts, nudge the player\'s Audio menu → A/V sync.</string>
+    <string name="settings_surround_description_mobile">Decode Dolby/DTS to surround (5.1/7.1) for a real 5.1/7.1 receiver connected to this device. Auto is recommended: it goes back to stereo when surround does not play. Choose “Stereo only” if the sound lags behind the picture on the built-in speaker, headphones or a stereo soundbar. If it drifts, nudge the player\'s Audio menu → A/V sync.</string>
     <!-- Translators: Settings › Sound & subtitles. Toggle: send Dolby/DTS audio undecoded ("bitstream") to the TV or receiver. -->
     <string name="settings_audio_passthrough">Dolby and DTS passthrough</string>
     <!-- Translators: Description of settings_audio_passthrough. "Surround sound", "Night mode" and "Volume leveling" are the names of other settings rows. -->
@@ -1021,6 +1026,14 @@
     <string name="settings_reset_saved_audio_delay_confirm">Reset saved audio sync?</string>
     <!-- Translators: Body of the confirmation dialog for resetting saved audio sync. -->
     <string name="settings_reset_saved_audio_delay_confirm_description">Shared by all profiles. Every channel, movie and episode goes back to the audio sync above. Saved zoom and volume settings are kept. You can always set an individual one again from the player.</string>
+    <!-- Translators: Name of a Settings row that forgets the audio and subtitle tracks picked in the player; shown in search and Quick. Beside "Reset saved zoom". -->
+    <string name="settings_reset_saved_tracks">Reset saved track choices</string>
+    <!-- Translators: Explains "Reset saved track choices". -->
+    <string name="settings_reset_saved_tracks_description">Picking an audio track or subtitles in the player saves that language for the channel, movie or whole show. Turning subtitles off is saved too. Reset makes everything follow the preferred languages again.</string>
+    <!-- Translators: Title of the question asked before the reset. -->
+    <string name="settings_reset_saved_tracks_confirm">Reset saved track choices?</string>
+    <!-- Translators: Text of the question asked before the reset. -->
+    <string name="settings_reset_saved_tracks_confirm_description">Every channel, movie and show goes back to the preferred audio and subtitle languages, also where you turned subtitles off. Saved zoom, volume and audio sync are kept.</string>
     <!-- Translators: Setting label for how far rewind/forward jumps in a movie or episode. -->
     <string name="settings_seek_step">Seek step</string>
     <!-- Translators: Description of the seek step setting. -->
@@ -1028,11 +1041,11 @@
     <!-- Translators: Setting (Settings › Player › Streaming). How much of a film is loaded ahead of the picture. -->
     <string name="settings_vod_buffer">Film buffer</string>
     <!-- Translators: Description of settings_vod_buffer. -->
-    <string name="settings_vod_buffer_description">How far ahead films, episodes and catch-up are loaded. Auto uses what suits this device. A longer buffer rides out a bad connection better; this device’s memory still sets the limit, so a high-bitrate film may hold less than chosen.</string>
+    <string name="settings_vod_buffer_description">How far ahead films, episodes and catch-up are loaded. Auto uses what suits this device. A longer buffer rides out a bad connection better; this device’s memory still sets the limit, so a high-bitrate film may hold less than chosen. Applies from the next film or episode.</string>
     <!-- Translators: Setting (Settings › Player › Streaming). How long a film waits on a server that sends nothing. -->
     <string name="settings_vod_network_timeout">Network timeout</string>
     <!-- Translators: Description of settings_vod_network_timeout. mpv and ExoPlayer are the two player engines; keep the names. -->
-    <string name="settings_vod_network_timeout_description">How long films, episodes and catch-up wait on a silent server before the connection counts as lost. Auto keeps each player’s own wait: 60 seconds on mpv, 20 on ExoPlayer.</string>
+    <string name="settings_vod_network_timeout_description">How long films, episodes and catch-up wait on a silent server before the connection counts as lost. Auto keeps each player’s own wait: 60 seconds on mpv, 20 on ExoPlayer. Applies from the next film or episode.</string>
     <!-- Translators: Setting (Settings › Player › Streaming). How often a film that lost its connection is reopened. -->
     <string name="settings_vod_reconnects">Reconnect attempts</string>
     <!-- Translators: Description of settings_vod_reconnects. -->
@@ -1084,13 +1097,13 @@
     <!-- Translators: Used as a Settings group title, its first sub-heading, and a Customize-screen section chip. -->
     <string name="settings_live_tv">Live TV</string>
     <!-- Translators: Description of the live latency setting. -->
-    <string name="settings_live_latency_description">How close to the live broadcast to play. Lower means closer to live but a smaller buffer, so weak streams may stutter or reconnect more. Applies to the next channel you open.</string>
+    <string name="settings_live_latency_description">How close to the live broadcast to play. Lower means closer to live but a smaller buffer, so weak streams may stutter or reconnect more. Applies at once, also to the channel playing now; a playlist’s own value applies from the next channel you open.</string>
     <!-- Translators: Extra note under the live latency setting, explaining why a very high-bitrate (4K) channel may buffer less time than the user asked for. -->
     <string name="settings_live_latency_bitrate_note">On a very high-bitrate channel — 4K especially — the buffer may hold less time than you asked for, because there is a limit on how much video can be kept in memory at once.</string>
     <!-- Translators: Setting label for showing channel numbers. -->
     <string name="settings_channel_numbers">Channel numbers</string>
     <!-- Translators: Description of the channel numbers setting. -->
-    <string name="settings_channel_numbers_description">Show your provider\'s channel number beside the name in the Live TV list, the channel-list overlay and the player — and type a number on the remote during full-screen playback to jump straight to that channel (OK tunes at once, Back cancels). Off hides every number and ignores the number keys; nothing is lost, and turning it back on restores them.</string>
+    <string name="settings_channel_numbers_description">Show your provider\'s channel number beside the name in the Live TV list, the channel-list overlay and the player. Off only hides the numbers; typing one on the remote still works.</string>
     <!-- Translators: TV setting (Settings › Live TV). Left/Right on the remote while the player's controls are hidden. -->
     <string name="settings_live_left_right_rewinds">Left and right rewind live TV</string>
     <!-- Translators: Description of settings_live_left_right_rewinds. "Catch-up" = channels whose provider keeps an archive. -->
@@ -1152,11 +1165,11 @@
     <!-- Translators: Formatted audio delay value in the settings. 'delay' is the delay in milliseconds. -->
     <string name="settings_audio_delay_value"><xliff:g id="delay">%1$d</xliff:g> ms</string>
     <!-- Translators: Description of the Movies & Series player engine choice. 'mpv' and 'ExoPlayer' are engine brand names. -->
-    <string name="settings_movies_player_description">mpv (recommended) has the widest format support — DTS/TrueHD audio, unusual files. ExoPlayer plays some streams mpv can\'t on certain TVs, but can\'t decode DTS/TrueHD audio. The combined options try the other player automatically when the first one fails; the single-player options never do, which saves a few seconds of black screen if the second player never works on your TV.</string>
+    <string name="settings_movies_player_description">mpv (recommended) has the widest format support — DTS/TrueHD audio, unusual files. ExoPlayer plays some streams mpv can\'t on certain TVs, but for DTS/TrueHD audio it may need “FFmpeg audio for ExoPlayer” turned on, or a receiver that decodes it. The combined options try the other player automatically when the first one fails; the single-player options never do, which saves a few seconds of black screen if the second player never works on your TV. Applies from the next film or episode.</string>
     <!-- Translators: Phone/tablet wording of settings_movies_player_description. 'mpv' and 'ExoPlayer' are engine brand names. -->
-    <string name="settings_movies_player_description_mobile">mpv (recommended) has the widest format support — DTS/TrueHD audio, unusual files. ExoPlayer plays some streams mpv can\'t on certain devices, but can\'t decode DTS/TrueHD audio. The combined options try the other player automatically when the first one fails; the single-player options never do, which saves a few seconds of black screen if the second player never works on your device.</string>
+    <string name="settings_movies_player_description_mobile">mpv (recommended) has the widest format support — DTS/TrueHD audio, unusual files. ExoPlayer plays some streams mpv can\'t on certain devices, but for DTS/TrueHD audio it may need “FFmpeg audio for ExoPlayer” turned on, or a receiver that decodes it. The combined options try the other player automatically when the first one fails; the single-player options never do, which saves a few seconds of black screen if the second player never works on your device. Applies from the next film or episode.</string>
     <!-- Translators: Description of the Live TV player engine choice. 'mpv' and 'ExoPlayer' are engine brand names. -->
-    <string name="settings_live_player_description">ExoPlayer (recommended) opens channels much faster and is the only one with live subtitles. mpv plays channels ExoPlayer can\'t, including some with unusual audio. The combined options try the other player automatically when the first one fails; the single-player options never do, which saves a few seconds of black screen if the second player never works on your TV. A channel you switch by hand in the player keeps your choice either way.</string>
+    <string name="settings_live_player_description">ExoPlayer (recommended) opens channels much faster. mpv plays channels ExoPlayer can\'t, including some with unusual audio. Both show live subtitles; closed captions on mpv usually only up to 1080p. The combined options try the other player automatically when the first one fails; the single-player options never do, which saves a few seconds of black screen if the second player never works on your TV. A channel you switch by hand in the player keeps your choice either way. Applies to the next channel you open.</string>
     <!-- Translators: Description of the row that forgets per-movie/per-episode player choices. 'mpv' and 'ExoPlayer' are engine brand names. -->
     <string name="settings_reset_player_choices_description">Switching a single movie or episode between mpv and ExoPlayer in the player saves that choice for next time. Reset makes everything follow the setting above again. Saved choices for live channels are kept.</string>
     <!-- Translators: Chip on the reset row when no movie or episode has its own saved player. -->
@@ -1244,8 +1257,8 @@
     <string name="settings_ui_zoom_range">Scale the whole interface (<xliff:g id="min">%1$d</xliff:g>%%–<xliff:g id="max">%2$d</xliff:g>%%).</string>
     <!-- Translators: Warning header for the low zoom setting. The warning emoji is part of the display. -->
     <string name="settings_low_zoom_warning_title">⚠️ Low zoom warning</string>
-    <!-- Translators: Warning about low zoom levels causing instability. 'zoom' is the zoom percentage, 'safe_zoom' is the recommended safe level. -->
-    <string name="settings_low_zoom_warning"><xliff:g id="zoom">%1$d</xliff:g>%% zoom shows many more items on screen at once. On devices with limited memory (for example, 2 GB TV sticks) this can make the app unstable or crash, especially with large playlists and EPG data.\n\nPress OK to continue, or Back to stay at <xliff:g id="safe_zoom">%2$d</xliff:g>%%.</string>
+    <!-- Translators: Warning about low zoom levels causing instability. 'zoom' is the zoom percentage. The buttons below it are Cancel and an accept button. -->
+    <string name="settings_low_zoom_warning"><xliff:g id="zoom">%1$d</xliff:g>%% zoom shows many more items on screen at once. On devices with limited memory (for example, 2 GB TV sticks) this can make the app unstable or crash, especially with large playlists and EPG data.</string>
     <!-- Translators: Phone/tablet wording of settings_low_zoom_warning. 'zoom' is the chosen zoom percentage, 'safe_zoom' the recommended level. Cancel is the dialog button common_cancel. -->
     <string name="settings_low_zoom_warning_mobile"><xliff:g id="zoom">%1$d</xliff:g>%% zoom shows many more items on screen at once. On devices with limited memory this can make the app unstable or crash, especially with large playlists and EPG data.\n\nChoose Cancel to stay at <xliff:g id="safe_zoom">%2$d</xliff:g>%%.</string>
     <!-- Translators: Button to acknowledge the low zoom warning. -->
@@ -1486,8 +1499,10 @@
     <string name="settings_sources_resync">Re-sync</string>
     <!-- Translators: Dialog title for source deletion confirmation. 'name' is the source name. -->
     <string name="settings_sources_delete_title">Delete “<xliff:g id="name">%1$s</xliff:g>”?</string>
+    <!-- Translators: Line in a playlist's panel giving its place in the list. 'position' is this playlist's place (1 = top), 'total' is how many playlists there are. -->
+    <string name="settings_sources_place">Playlist <xliff:g id="position">%1$d</xliff:g> of <xliff:g id="total">%2$d</xliff:g>. Lists that show several playlists follow this order.</string>
     <!-- Translators: Description of what deleting a source does. -->
-    <string name="settings_sources_delete_message">This removes the source and all its channels, movies and series from every profile.</string>
+    <string name="settings_sources_delete_message">This removes the source and all its channels, movies and series from every profile. Their favorites, watch history and resume positions go too. Downloads and recordings stay.</string>
     <!-- Translators: Source type display for M3U sources. 'url' is the playlist URL. -->
     <string name="settings_sources_type_m3u">M3U · <xliff:g id="url">%1$s</xliff:g></string>
     <!-- Translators: Source type display for Xtream sources. 'url' is the server URL. -->
@@ -1715,7 +1730,7 @@
     <!-- Translators: Dialog title for the backup encryption prompt. -->
     <string name="settings_backup_encrypt_title">Encrypt this backup?</string>
     <!-- Translators: Description explaining backup encryption options. -->
-    <string name="settings_backup_encrypt_message">With a backup password, the whole file is encrypted — playlists, profiles and saved passwords included — and nothing in it can be read without that password. Keep it safe: if you lose it, the backup cannot be opened at all. Without a password the file is not encrypted, and saved passwords and PINs are left out of it.</string>
+    <string name="settings_backup_encrypt_message">With a backup password, the whole file is encrypted — playlists, profiles and saved passwords included — and nothing in it can be read without that password. Keep it safe: if you lose it, the backup cannot be opened at all. Without a password the file is not encrypted. Saved passwords and PINs are left out of it, and the login inside a playlist or guide address is replaced by ***.</string>
     <!-- Translators: Section header for the backup export flow. -->
     <string name="settings_backup_export_title">Export a backup</string>
     <!-- Translators: Section header for the backup restore flow. -->
@@ -1803,11 +1818,11 @@
     <!-- Translators: Restore option, shown only for a backup made on another device (or first-run setup). The settings describing that device's hardware; left unticked by default. -->
     <string name="settings_backup_device_settings">Hardware settings from the other device</string>
     <!-- Translators: Description of the option above: which settings it covers, and when to take them. -->
-    <string name="settings_backup_device_settings_desc">Player engine, hardware decoding, frame rate, HDR and surround. Only take them if both devices have the same hardware.</string>
+    <string name="settings_backup_device_settings_desc">Player engine, hardware decoding, frame rate, HDR, surround, audio sync, maximum video quality, film buffer and pausing live TV. Only take them if both devices have the same hardware.</string>
     <!-- Translators: Status text when backup is saved. 'path' is the file path. -->
     <string name="settings_backup_saved_to">Saved to <xliff:g id="path">%1$s</xliff:g>.</string>
     <!-- Translators: Status text when backup is saved without passwords. 'path' is the file path. -->
-    <string name="settings_backup_saved_to_without_passwords">Saved to <xliff:g id="path">%1$s</xliff:g>. Passwords and PINs were not included.</string>
+    <string name="settings_backup_saved_to_without_passwords">Saved to <xliff:g id="path">%1$s</xliff:g>. Passwords, PINs and logins in addresses were not included.</string>
     <!-- Translators: Plural text when restore completes. 'items' is the number of restored items. -->
     <plurals name="settings_backup_restored">
         <item quantity="one"><xliff:g id="items">%1$d</xliff:g> item restored.</item>
@@ -1816,12 +1831,14 @@
     <!-- Translators: Instruction after restore to re-sync sources. -->
     <string name="settings_backup_restore_resync">Re-sync your sources to load content.</string>
     <!-- Translators: Note after restore about re-entering passwords. -->
-    <string name="settings_backup_restore_password_note">Re-enter any saved passwords in Sources/Proxy, and any profile PINs.</string>
+    <string name="settings_backup_restore_password_note">Re-enter any saved passwords in Sources/Proxy, any address that shows ***, and any profile PINs.</string>
     <!-- Translators: Plural warning when sources are skipped due to unsupported types. 'count' is the number. -->
     <plurals name="settings_backup_skipped_sources">
         <item quantity="one"><xliff:g id="count">%1$d</xliff:g> source was skipped because its playlist type is not supported.</item>
         <item quantity="other"><xliff:g id="count">%1$d</xliff:g> sources were skipped because their playlist types are not supported.</item>
     </plurals>
+    <!-- Translators: Note after a restore. The backup held data of profiles that this device does not have, and that data was not restored. -->
+    <string name="settings_backup_skipped_profiles">Some profiles were left out because this device has no matching profile.</string>
     <!-- Translators: Error text when backup export fails. -->
     <string name="settings_backup_export_error">Export failed.</string>
     <!-- Translators: Shown instead of the file picker when no app on the phone can save a file (some phones have the system Files app disabled or removed). "Share" is the backup page's Share button. -->
@@ -2012,6 +2029,14 @@
     <string name="settings_move_category_keep">Keep in “<xliff:g id="name">%1$s</xliff:g>” as well</string>
     <!-- Translators: Action moving an item into the selected category. -->
     <string name="settings_move_category_action">Move</string>
+    <!-- Translators: Action on a category the user created, and the title of its list: the provider's folders whose whole content appears in that category. -->
+    <string name="settings_linked_folders">Linked folders</string>
+    <!-- Translators: Explains the list of provider folders with check marks. 'name' is the category the user created. "Locked" means locked with the category PIN. -->
+    <string name="settings_linked_folders_description">Everything in a ticked folder also shows in “<xliff:g id="name">%1$s</xliff:g>”, including what the provider adds later. A locked folder stays locked.</string>
+    <!-- Translators: Long-press menu action on a provider's folder, and the title of the list that opens: shows everything in the folder in one of the categories the user created. -->
+    <string name="settings_link_folder">Add to a category of mine</string>
+    <!-- Translators: Explains what adding a provider's folder to the user's own category does. 'name' is the folder. -->
+    <string name="settings_link_folder_description">“<xliff:g id="name">%1$s</xliff:g>” stays where it is. Everything in it also shows in the category you pick, including what the provider adds later.</string>
 
     <!-- Translators: Settings row description for custom DNS. -->
     <string name="settings_dns_description">Use a custom DNS server for domain lookups</string>
@@ -2265,6 +2290,10 @@
     <string name="settings_swipe_sideways_seek">Rewind and fast-forward</string>
     <!-- Translators: Option for the row above. Swipe left for the next channel, right for the previous one. -->
     <string name="settings_swipe_sideways_channel">Previous or next channel</string>
+    <!-- Translators: Phone settings switch. Swiping left or right on the player rewinds and fast-forwards a movie, an episode or a catch-up programme. -->
+    <string name="settings_swipe_seek_vod">Swipe left or right in movies and series</string>
+    <!-- Translators: Description under the switch above. "Catch-up" is a past programme from the provider's archive. -->
+    <string name="settings_swipe_seek_vod_description">Rewind and fast-forward movies, episodes and catch-up by swiping</string>
     <!-- Translators: Phone settings row. What swiping down on the player does. -->
     <string name="settings_swipe_down">Swipe down</string>
     <!-- Translators: Description under the row above. -->
@@ -2852,10 +2881,10 @@
     <string name="settings_line_preview_sound">Sound in the Live preview</string>
     <!-- Translators: One-line description under a setting's name on a Settings page; keep it short, it is cut to one line. -->
     <string name="settings_line_preview_on_ok">Preview first, then full screen</string>
-    <!-- Translators: One-line description under a setting's name on a Settings page; keep it short, it is cut to one line. -->
-    <string name="settings_line_quick_channel_numbers">Type a number on the remote to tune</string>
     <!-- Translators: One-line description under the Prefer SDR setting's name; keep it short, it is cut to one line. -->
     <string name="settings_line_prefer_sdr">SDR when a stream offers both</string>
+    <!-- Translators: Line under "Prefer SDR" on a phone, which has no separate help text. -->
+    <string name="settings_line_prefer_sdr_mobile">SDR when a stream offers both. Applies from the next channel or film.</string>
     <!-- Translators: One-line description under a setting's name on a Settings page; keep it short, it is cut to one line. -->
     <string name="settings_line_quick_autoplay">Start the next episode by itself</string>
     <!-- Translators: One-line description under a setting's name on a Settings page; keep it short, it is cut to one line. -->
@@ -2906,6 +2935,8 @@
     <string name="settings_line_output_audio_delay">Extra delay for the output playing now</string>
     <!-- Translators: One-line description under a setting's name on a Settings page; keep it short, it is cut to one line. -->
     <string name="settings_line_saved_audio_sync">Shared by all profiles</string>
+    <!-- Translators: One line under "Saved track choices"; keep it short, it is cut to one line. -->
+    <string name="settings_line_saved_tracks">Audio and subtitles you picked in the player</string>
     <!-- Translators: One-line description under a setting's name on a Settings page; keep it short, it is cut to one line. -->
     <string name="settings_line_audio_lang">Plays this track when the stream has it</string>
     <!-- Translators: One-line description under a setting's name on a Settings page; keep it short, it is cut to one line. -->
@@ -2926,6 +2957,8 @@
     <string name="settings_title_saved_volume">Saved volume</string>
     <!-- Translators: Name of a setting on a Settings page. -->
     <string name="settings_title_saved_audio_sync">Saved audio sync</string>
+    <!-- Translators: The same row's name on its Settings page, beside "Saved zoom" and "Saved volume". Keep it short. -->
+    <string name="settings_title_saved_tracks">Saved track choices</string>
     <!-- Translators: One-line description under a setting's name on a Settings page; keep it short, it is cut to one line. -->
     <string name="settings_line_channel_numbers">The provider’s number beside the name</string>
     <!-- Translators: One-line description under a setting's name on a Settings page; keep it short, it is cut to one line. -->
@@ -3021,13 +3054,13 @@
     <!-- Translators: Explanation shown in the panel beside the Settings rows while this setting has focus. -->
     <string name="settings_help_dns">Looks up your provider’s addresses with a DNS server of your choice instead of your network’s own — useful when your network blocks or redirects them.</string>
     <!-- Translators: Explanation shown in the panel beside the Settings rows while this setting has focus. -->
-    <string name="settings_help_live_engine">ExoPlayer opens channels much faster and is the only one with live subtitles. mpv plays channels ExoPlayer can’t, including some unusual audio. The combined options try the other player when the first one fails.</string>
+    <string name="settings_help_live_engine">ExoPlayer opens channels much faster. mpv plays channels ExoPlayer can’t, including some unusual audio. Both show live subtitles; closed captions on mpv usually only up to 1080p. The combined options try the other player when the first one fails. Applies to the next channel you open.</string>
     <!-- Translators: Explanation shown in the panel beside the Settings rows while this setting has focus. -->
     <string name="settings_help_hw">Uses the TV’s hardware decoder: smooth 4K and less heat. Turn it off only if some streams stutter or show blocks; the software decoder then does the work.</string>
     <!-- Translators: Explanation shown in the panel beside the Settings rows while this setting has focus. -->
     <string name="settings_help_volume">The volume every channel, film and episode starts at. Above 100%% quiet streams are amplified. A volume you change in the player is kept for that title until you reset it.</string>
     <!-- Translators: Explanation shown in the panel beside the Settings rows while this setting has focus. -->
-    <string name="settings_help_channel_numbers">Shows your provider’s channel number beside the name in the Live TV list, the channel-list overlay and the player, and lets you type a number on the remote in full screen to jump to that channel.</string>
+    <string name="settings_help_channel_numbers">Shows your provider’s channel number beside the name in the Live TV list, the channel-list overlay and the player. Typing a number on the remote is a switch of its own: Remote shortcuts, “Number keys tune channels”.</string>
     <!-- Translators: Explanation shown in the panel beside the Settings rows while this setting has focus. -->
     <string name="settings_help_seek_step">How far rewind and forward jump in a film or episode with one press. Holding the key keeps jumping.</string>
     <!-- Translators: Explanation shown in the panel beside the Settings rows while this setting has focus. -->
@@ -3356,8 +3389,6 @@
         <item quantity="one"><xliff:g id="count">%1$d</xliff:g> hidden</item>
         <item quantity="other"><xliff:g id="count">%1$d</xliff:g> hidden</item>
     </plurals>
-    <!-- Translators: Phone version of settings_line_quick_channel_numbers: line under Channel numbers in Quick (typing a channel number tunes to it). -->
-    <string name="settings_line_quick_channel_numbers_mobile">Type a number to tune</string>
     <!-- Translators: Line under the Playlists setting on a phone. -->
     <string name="settings_line_playlists_mobile">Add, re-sync or remove M3U / Xtream / Stalker / Jellyfin</string>
     <!-- Translators: Phone version of settings_line_accent: line under Accent color. -->
@@ -3478,4 +3509,8 @@
     <string name="settings_theintrodb_contribute">TheIntroDB doesn’t have every film and series: its times are added by viewers. If one is missing, you can add it yourself — sign in at theintrodb.org and submit the times, and everyone watching it gets the skip button.</string>
     <!-- Translators: Switch in Settings › Network. When on, the mpv player refuses HTTPS streams whose security certificate the device does not trust. mpv is a player name: keep it. -->
     <string name="settings_verify_mpv_certificates">Check certificates on mpv</string>
+    <!-- Translators: Explains "Check certificates on mpv". Self-signed: the server made its certificate itself, no authority vouches for it. -->
+    <string name="settings_verify_mpv_certificates_description">Applies from the next stream. When on, a provider with its own (self-signed) certificate stops playing on mpv.</string>
+    <!-- Translators: One line under "Check certificates on mpv" on the TV; keep it short, it is cut to one line. -->
+    <string name="settings_line_verify_mpv_certificates">Refuses servers without a trusted certificate</string>
 </resources>

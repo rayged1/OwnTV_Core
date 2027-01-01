@@ -84,6 +84,14 @@ interface RecordingDao {
     )
     suspend fun forProgramme(profileId: Long, channelId: Long, programmeStartMs: Long): RecordingEntity?
 
+    /** Every place something was recorded to, for finding temp files whose recording is over. */
+    @Query("SELECT DISTINCT filePath FROM recordings WHERE filePath IS NOT NULL")
+    suspend fun filePaths(): List<String>
+
+    /** The row a file already belongs to, so that the later files of one recording are not listed twice. */
+    @Query("SELECT * FROM recordings WHERE filePath = :path LIMIT 1")
+    suspend fun forFile(path: String): RecordingEntity?
+
     @Query(
         "UPDATE recordings SET status = :status, failure = :failure, bytes = :bytes, " +
             "filePath = :filePath, startedAt = :startedAt, endedAt = :endedAt, updatedAt = :timestamp WHERE id = :id",
@@ -96,6 +104,48 @@ interface RecordingDao {
         filePath: String?,
         startedAt: Long?,
         endedAt: Long?,
+        timestamp: Long,
+    )
+
+    /** Move a timer to the showing's new time; details the new guide entry leaves out are kept. Zero when it has started or gone meanwhile: a running row is not moved. */
+    @Query(
+        "UPDATE recordings SET title = :title, description = :description, programmeStartMs = :programmeStartMs, " +
+            "categories = COALESCE(:categories, categories), year = COALESCE(:year, year), " +
+            "rating = COALESCE(:rating, rating), lengthMin = COALESCE(:lengthMin, lengthMin), episode = COALESCE(:episode, episode), " +
+            "programmeStopMs = :programmeStopMs, startMs = :startMs, stopMs = :stopMs, streamUrl = :streamUrl, " +
+            "httpHeaders = :httpHeaders, filePath = :filePath, updatedAt = :timestamp " +
+            "WHERE id = :id AND status = 'SCHEDULED'",
+    )
+    suspend fun moveScheduled(
+        id: Long,
+        title: String,
+        description: String?,
+        categories: String?,
+        year: Int?,
+        rating: String?,
+        lengthMin: Int?,
+        episode: String?,
+        programmeStartMs: Long,
+        programmeStopMs: Long,
+        startMs: Long,
+        stopMs: Long,
+        streamUrl: String,
+        httpHeaders: String?,
+        filePath: String?,
+        timestamp: Long,
+    ): Int
+
+    /** Let a running recording go on until [stopMs], because its programme now ends later. */
+    @Query(
+        "UPDATE recordings SET programmeStopMs = :programmeStopMs, " +
+            "categories = COALESCE(:categories, categories), year = COALESCE(:year, year), " +
+            "rating = COALESCE(:rating, rating), lengthMin = COALESCE(:lengthMin, lengthMin), episode = COALESCE(:episode, episode), " +
+            "stopMs = MAX(stopMs, :stopMs), updatedAt = :timestamp " +
+            "WHERE id = :id AND status = 'RECORDING'",
+    )
+    suspend fun extendRunning(
+        id: Long, programmeStopMs: Long, stopMs: Long,
+        categories: String?, year: Int?, rating: String?, lengthMin: Int?, episode: String?,
         timestamp: Long,
     )
 

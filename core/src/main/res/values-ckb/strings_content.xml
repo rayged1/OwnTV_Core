@@ -116,12 +116,12 @@
     <string name="content_duration_minutes"><xliff:g id="minutes">%1$d</xliff:g> خولەک</string>
     <string name="content_rating">★ <xliff:g id="rating">%1$.1f</xliff:g></string>
     <string name="content_metadata_separator">"  •  "</string>
-    <string name="content_season_episode">S<xliff:g id="season">%1$d</xliff:g> · E<xliff:g id="episode">%2$d</xliff:g></string>
-    <string name="content_season_episode_title">S<xliff:g id="season">%1$d</xliff:g> · E<xliff:g id="episode">%2$d</xliff:g> <xliff:g id="title">%3$s</xliff:g></string>
+    <string name="content_season_episode">وەرزی <xliff:g id="season">%1$d</xliff:g> · ئەڵقەی <xliff:g id="episode">%2$d</xliff:g></string>
+    <string name="content_season_episode_title">وەرزی <xliff:g id="season">%1$d</xliff:g> · ئەڵقەی <xliff:g id="episode">%2$d</xliff:g> <xliff:g id="title">%3$s</xliff:g></string>
     <string name="content_season">وەرزی <xliff:g id="season">%1$d</xliff:g></string>
     <string name="content_no_epg">EPG نییە</string>
     <string name="content_live_day_time_range"><xliff:g id="day">%1$s</xliff:g> <xliff:g id="start">%2$s</xliff:g> – <xliff:g id="stop">%3$s</xliff:g></string>
-    <string name="content_catchup">Catch-up</string>
+    <string name="content_catchup">پەخشی-پێشوو</string>
     <string name="content_channel_archive">ئەرشیف</string>
     <string name="content_play_external_short">پەخشکردن لە لێدەری دەرەکی</string>
     <string name="content_rename">ناوگۆڕین</string>
@@ -132,7 +132,7 @@
     <string name="content_no_channels_here">هیچ کەناڵێک لێرە نییە.</string>
     <string name="content_no_channels_found">هیچ کەناڵێک نەدۆزرایەوە بۆ “<xliff:g id="query">%1$s</xliff:g>”</string>
     <string name="content_match_epg">هاوتاکردنی EPG</string>
-    <string name="content_catchup_title">Catch-up · <xliff:g id="channel">%1$s</xliff:g></string>
+    <string name="content_catchup_title">پەخشی-پێشوو · <xliff:g id="channel">%1$s</xliff:g></string>
     <string name="content_rewind_at">گەڕانەوە · <xliff:g id="time">%1$s</xliff:g></string>
     <string name="content_catchup_prompt">بەرنامەیەکی تازە هەڵبژێرە بۆ دووبارە پەخشکردنەوە لە سەرەتاوە.</string>
     <string name="content_catchup_empty">هێشتا داتای ڕێنمای تازە بۆ ئەم کەناڵە نییە — دڵنیابەرەوە EPGـەکەی هاوتا کراوە (درێژ دابگرە لەسەری، یان هاوتاکردنی EPG بەکاربهێنە).</string>
@@ -179,6 +179,8 @@
     <string name="content_storage_chosen_folder">بوخچەی هەڵبژێردراو</string>
     <string name="content_storage_folder_lost">ئەو بوخچەیە چیتر بەردەست نییە. دووبارە هەڵیبژێرەوە، یان یەکێکی تر هەڵبژێرە.</string>
     <string name="content_storage_folder_fallback">بوخچەی داگرتنەکەت ئێستا بەردەست نییە، بۆیە داگرتنەکان لە بوخچەی تایبەتی OwnTV پاشەکەوت دەکرێن تا دەگەڕێتەوە.</string>
+    <string name="content_storage_app_folder_used">لەم وەشانەی ئەندرۆیددا، OwnTV تەنها دەتوانێت لە بوخچەکەی خۆیدا لەسەر ئەم هەڵگرە پاشەکەوت بکات. سڕینەوەی OwnTV ئەو بوخچەیە و هەموو ناوەڕۆکەکەی دەسڕێتەوە.</string>
+    <string name="content_storage_folder_not_writable">OwnTV ناتوانێت پەڕگە لەم بوخچەیەدا پاشەکەوت بکات. یەکێکی تر هەڵبژێرە.</string>
     <string name="content_downloads_queued">لە ڕیزدا…</string>
     <string name="content_downloads_failed_group">شکستخواردوو</string>
     <string name="content_downloads_play">پەخشکردن</string>
@@ -262,9 +264,9 @@
     <string name="content_epg_pick_manually">هەڵبژاردنی EPG بە دەستی</string>
     <string name="content_epg_time_range"><xliff:g id="start">%1$s</xliff:g> – <xliff:g id="end">%2$s</xliff:g></string>
     <string name="content_epg_all">هەموو</string>
-    <string name="content_epg_sort_alpha">A–Z</string>
+    <string name="content_epg_sort_alpha">ئەلفوبێ</string>
     <string name="content_epg_sort_provider">دابینکەر</string>
-    <string name="content_epg_sort_catchup">Catch-up</string>
+    <string name="content_epg_sort_catchup">پەخشی-پێشوو</string>
     <string name="content_epg_sort_favorites">دڵخوازەکان</string>
     <string name="content_epg_sort_button">ڕیزبەندی: <xliff:g id="label">%1$s</xliff:g></string>
     <string name="content_epg_match_button">هاوتاکردنی خۆکاری EPG</string>

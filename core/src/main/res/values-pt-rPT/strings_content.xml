@@ -187,6 +187,8 @@
     <string name="content_storage_chosen_folder">Pasta escolhida</string>
     <string name="content_storage_folder_lost">Essa pasta já não está disponível. Escolha-a novamente ou selecione outra.</string>
     <string name="content_storage_folder_fallback">A sua pasta de transferências não está disponível de momento, por isso as transferências estão a ser guardadas na pasta do OwnTV até ela voltar.</string>
+    <string name="content_storage_app_folder_used">Nesta versão do Android, o OwnTV só pode guardar na sua própria pasta nesta unidade. Desinstalar o OwnTV elimina essa pasta e tudo o que ela contém.</string>
+    <string name="content_storage_folder_not_writable">O OwnTV não consegue guardar ficheiros nesta pasta. Escolha outra.</string>
     <string name="content_downloads_queued">Em fila…</string>
     <string name="content_downloads_failed_group">Falhadas</string>
     <string name="content_downloads_play">Reproduzir</string>

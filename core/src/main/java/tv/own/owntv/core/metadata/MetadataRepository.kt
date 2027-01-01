@@ -66,6 +66,16 @@ class MetadataRepository(
      */
     private fun MetadataCacheEntity.isUsable(): Boolean = !MetadataCast.isLegacyFormat(castJson)
 
+    /** A stored row that may still be shown: TMDB allows its data to be kept for six months at most. */
+    private suspend fun stored(key: String): MetadataCacheEntity? = dao.getCache(key)?.takeIf { it.mayBeShown() }
+
+    /** How long "TMDB does not have it" stands: shorter when asking again does not go through the shared Worker. */
+    private suspend fun negativeTtl(): Long = if (provider.canLoadExtraRows()) NEGATIVE_TTL_DIRECT_MS else NEGATIVE_TTL_MS
+
+    /** A stored row that need not be fetched again. */
+    private suspend fun fresh(key: String): MetadataCacheEntity? =
+        dao.getCache(key)?.takeIf { System.currentTimeMillis() - it.updatedAt < POSITIVE_TTL_MS && it.isUsable() }
+
     /**
      * Resolve TMDB metadata for a movie. Returns the cached row (fresh or freshly fetched), or null when
      * enrichment is off, no confident match exists, or the network failed. Cheap on repeat calls.
@@ -84,16 +94,16 @@ class MetadataRepository(
         if (tv.own.owntv.core.jellyfin.isJellyfinCatalogItem(movie.streamUrl) && overrideStore.get(localKey) == null) {
             val id = dao.getMatch(matchKey)?.tmdbId
                 ?: jellyfinTmdbId(movie.sourceId, movie.remoteId, matchKey, TYPE_MOVIE) ?: return null
-            dao.getCache(cacheKey(id, lang))?.takeIf { it.isUsable() }?.let { return it }
+            fresh(cacheKey(id, lang))?.let { return it }
             return fetchAndCache(id, lang, matchKey)
         }
 
         // 1. Consult the local→tmdb mapping (incl. negative cache) before hitting the network.
         dao.getMatch(matchKey)?.let { match ->
-            val ttl = if (match.tmdbId == null) NEGATIVE_TTL_MS else POSITIVE_TTL_MS
+            val ttl = if (match.tmdbId == null) negativeTtl() else POSITIVE_TTL_MS
             if (now - match.updatedAt < ttl) {
                 val tmdbId = match.tmdbId ?: return null // fresh negative cache
-                dao.getCache(cacheKey(tmdbId, lang))?.takeIf { it.isUsable() }?.let { return it }
+                fresh(cacheKey(tmdbId, lang))?.let { return it }
                 // Match known but cache row missing/evicted → re-fetch details below.
                 return fetchAndCache(tmdbId, lang, matchKey, match.confidence)
             }
@@ -140,15 +150,15 @@ class MetadataRepository(
         ) {
             val id = dao.getMatch(matchKey)?.tmdbId
                 ?: jellyfinTmdbId(series.sourceId, series.remoteId, matchKey, TYPE_TV) ?: return null
-            dao.getCache(tvCacheKey(id, lang))?.takeIf { it.isUsable() }?.let { return it }
+            fresh(tvCacheKey(id, lang))?.let { return it }
             return fetchAndCacheTv(id, lang, null)
         }
 
         dao.getMatch(matchKey)?.let { match ->
-            val ttl = if (match.tmdbId == null) NEGATIVE_TTL_MS else POSITIVE_TTL_MS
+            val ttl = if (match.tmdbId == null) negativeTtl() else POSITIVE_TTL_MS
             if (now - match.updatedAt < ttl) {
                 val tmdbId = match.tmdbId ?: return null
-                dao.getCache(tvCacheKey(tmdbId, lang))?.takeIf { it.isUsable() }?.let { return it }
+                fresh(tvCacheKey(tmdbId, lang))?.let { return it }
                 return fetchAndCacheTv(tmdbId, lang, null)
             }
         }
@@ -179,9 +189,7 @@ class MetadataRepository(
         val lang = currentLang()
         val now = System.currentTimeMillis()
         dao.upsertMatch(MetadataMatchEntity(matchKey, TYPE_MOVIE, tmdbId, confidence = 1.0, updatedAt = now))
-        dao.getCache(cacheKey(tmdbId, lang))?.let { cached ->
-            if (now - cached.updatedAt < POSITIVE_TTL_MS && cached.isUsable()) return cached
-        }
+        fresh(cacheKey(tmdbId, lang))?.let { return it }
         return fetchAndCache(tmdbId, lang, matchKey, confidence = 1.0)
     }
 
@@ -196,9 +204,7 @@ class MetadataRepository(
         val lang = currentLang()
         val now = System.currentTimeMillis()
         dao.upsertMatch(MetadataMatchEntity(matchKey, TYPE_TV, tmdbId, confidence = 1.0, updatedAt = now))
-        dao.getCache(tvCacheKey(tmdbId, lang))?.let { cached ->
-            if (now - cached.updatedAt < POSITIVE_TTL_MS && cached.isUsable()) return cached
-        }
+        fresh(tvCacheKey(tmdbId, lang))?.let { return it }
         return fetchAndCacheTv(tmdbId, lang, fallback = null)
     }
 
@@ -213,9 +219,7 @@ class MetadataRepository(
         // show already has them. IPTV catalogs list the same show in several categories routinely, and
         // without this each duplicate paid for an identical download. Still bypassed for a row that is
         // not usable, so the legacy-cast refresh keeps working.
-        if (!force) dao.getCache(tvCacheKey(tmdbId, lang))?.let {
-            if (now - it.updatedAt < POSITIVE_TTL_MS && it.isUsable()) return it
-        }
+        if (!force) fresh(tvCacheKey(tmdbId, lang))?.let { return it }
         val details = provider.tvDetails(tmdbId)
         val entity = when {
             details != null -> MetadataCacheEntity(
@@ -237,7 +241,7 @@ class MetadataRepository(
                 posterPath = fallback.posterPath, backdropPath = null, rating = null,
                 genresJson = null, castJson = null, trailerKey = null, logoPath = null, updatedAt = now,
             )
-            else -> return dao.getCache(tvCacheKey(tmdbId, lang))
+            else -> return stored(tvCacheKey(tmdbId, lang))
         }
         dao.upsertCache(entity)
         return entity
@@ -264,9 +268,7 @@ class MetadataRepository(
             MetadataType.TV -> tvCacheKey(tmdbId, lang)
             MetadataType.EPISODE -> return null
         }
-        dao.getCache(key)?.let {
-            if (System.currentTimeMillis() - it.updatedAt < POSITIVE_TTL_MS && it.isUsable()) return it
-        }
+        fresh(key)?.let { return it }
         if (!allowNetwork) return null
         return when (type) {
             MetadataType.MOVIE -> fetchAndCache(tmdbId, lang)
@@ -311,7 +313,7 @@ class MetadataRepository(
         val show = resolveSeries(series) ?: return@withContext null // no show match → no episode lookup
         val lang = currentLang()
         ensureSeasonBundle(show.tmdbId, episode.seasonNumber, lang)
-        dao.getCache(episodeCacheKey(show.tmdbId, episode.seasonNumber, episode.episodeNumber, lang))
+        stored(episodeCacheKey(show.tmdbId, episode.seasonNumber, episode.episodeNumber, lang))
     }
 
     /**
@@ -427,6 +429,7 @@ class MetadataRepository(
             .mapValues { (_, localKeys) -> localKeys.flatMap { matchKeyToIds[it].orEmpty() } }
         if (cacheKeyToIds.isEmpty()) return@withContext emptyMap()
         dao.getCaches(cacheKeyToIds.keys.toList())
+            .filter { it.mayBeShown() }
             .flatMap { row ->
                 val url = MetadataImages.poster(row.posterPath) ?: return@flatMap emptyList()
                 cacheKeyToIds[row.key].orEmpty().map { it to url }
@@ -442,6 +445,7 @@ class MetadataRepository(
     ): Map<Long, MetadataCacheEntity> {
         val keyToEpisodeId = episodes.associate { episodeCacheKey(tvId, it.seasonNumber, it.episodeNumber, lang) to it.id }
         return dao.getCaches(keyToEpisodeId.keys.toList())
+            .filter { it.mayBeShown() }
             .mapNotNull { row -> keyToEpisodeId[row.key]?.let { it to row } }
             .toMap()
     }
@@ -648,9 +652,7 @@ class MetadataRepository(
     ): MetadataCacheEntity? {
         val now = System.currentTimeMillis()
         // Same as fetchAndCacheTv: two local entries for one film share its TMDB details.
-        if (!force) dao.getCache(cacheKey(tmdbId, lang))?.let {
-            if (now - it.updatedAt < POSITIVE_TTL_MS && it.isUsable()) return it
-        }
+        if (!force) fresh(cacheKey(tmdbId, lang))?.let { return it }
         val details = provider.movieDetails(tmdbId)
         val entity = when {
             details != null -> MetadataCacheEntity(
@@ -677,7 +679,7 @@ class MetadataRepository(
                 posterPath = fallback.posterPath, backdropPath = null, rating = null,
                 genresJson = null, castJson = null, trailerKey = null, logoPath = null, updatedAt = now,
             )
-            else -> return dao.getCache(cacheKey(tmdbId, lang)) // nothing to write; return existing if any
+            else -> return stored(cacheKey(tmdbId, lang)) // nothing to write; return existing if any
         }
         dao.upsertCache(entity)
         return entity
@@ -736,10 +738,16 @@ class MetadataRepository(
          */
         const val FOCUS_DEBOUNCE_MS = 700L
 
-        // 180 days, not 60: TMDB details for a released title barely change, and a shorter TTL just buys
-        // a re-download of identical JSON. Negative stays at 7 days — a miss is worth retrying sooner.
-        private const val POSITIVE_TTL_MS = 180L * 24 * 3600 * 1000 // 180 days
+        // Five months: details for a released title barely change, and a shorter time only re-downloads the
+        // same JSON. Past MAX_AGE_MS a row is neither shown nor kept, even when TMDB cannot be reached:
+        // TMDB's terms allow six months, and up to three days of them may have passed in the Worker.
+        private const val POSITIVE_TTL_MS = 150L * 24 * 3600 * 1000
+        const val MAX_AGE_MS = 175L * 24 * 3600 * 1000
+
+        internal fun MetadataCacheEntity.mayBeShown(now: Long = System.currentTimeMillis()): Boolean = now - updatedAt < MAX_AGE_MS
+
         private const val NEGATIVE_TTL_MS = 7L * 24 * 3600 * 1000   // 7 days
+        private const val NEGATIVE_TTL_DIRECT_MS = 24L * 3600 * 1000 // asking again costs the shared Worker nothing
 
         /** Stable, re-sync-proof local key (mirrors CustomizeKeys): sourceId + remoteId, or name fallback. */
         fun movieLocalKey(movie: MovieEntity): String = "$TYPE_MOVIE:${movie.sourceId}:${movie.remoteId ?: movie.name}"

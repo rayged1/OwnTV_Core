@@ -118,6 +118,7 @@
     <string name="sync_error_portal">Portala ulaşılamadı. Portal URL\'sini kontrol edin — genellikle /c/ ile biter.</string>
     <string name="sync_error_session">Portal oturumunun süresi doldu. Lütfen tekrar deneyin.</string>
     <string name="sync_error_auth">Sunucu giriş bilgilerinizi reddetti. Kullanıcı adınızı ve parolanızı kontrol edin.</string>
+    <string name="sync_error_address_incomplete">Yedeğin parolası olmadığından bu adreste giriş bilgileri eksik (***). Adresi düzenleyip tamamını girin.</string>
     <string name="sync_error_not_found">Sunucuda bulunamadı. URL\'yi kontrol edin.</string>
     <string name="sync_error_server">Sunucuda bir sorun oluştu. Lütfen daha sonra tekrar deneyin.</string>
     <string name="sync_error_secure">Güvenli bağlantı kurulamadı — sunucunun sertifikası geçersiz olabilir.</string>

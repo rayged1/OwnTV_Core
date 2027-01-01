@@ -163,18 +163,6 @@ interface ProgressDao {
             "WHERE p.profileId = :profileId AND p.mediaType = 'EPISODE' GROUP BY e.seriesId",
     )
     fun observeLatestEpisodeProgressPerSeries(profileId: Long): Flow<List<SeriesProgressRow>>
-
-    /**
-     * Drops resume positions orphaned by a re-sync (see FavoriteDao.purgeOrphans). Episodes are
-     * excluded — they load lazily, so episode progress is kept and re-attached when the show opens.
-     */
-    @Query(
-        "DELETE FROM playback_progress WHERE " +
-            "(mediaType = 'LIVE'   AND itemId NOT IN (SELECT id FROM channels)) OR " +
-            "(mediaType = 'MOVIE'  AND itemId NOT IN (SELECT id FROM movies))   OR " +
-            "(mediaType = 'SERIES' AND itemId NOT IN (SELECT id FROM series))",
-    )
-    suspend fun purgeOrphans()
 }
 
 /** One row of [ProgressDao.observeLatestEpisodeProgressPerSeries]. */

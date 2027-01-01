@@ -129,7 +129,19 @@ class SubtitleController(
         )
     }
 
+    /**
+     * Adds the TMDB id to [item], the [current] read when it started. The lookup ends after playback has
+     * begun, so nothing happens when another item is playing by then, or none.
+     */
+    fun addTmdbId(item: Context?, tmdbId: Long?) {
+        if (item != null && tmdbId != null) _current.compareAndSet(item, item.copy(tmdbId = tmdbId))
+    }
+
     fun clear() { _current.value = null }
+
+    /** The TMDB id may arrive in between; it is still the same item. */
+    private fun isStillCurrent(ctx: Context): Boolean =
+        _current.value?.let { it.profileId == ctx.profileId && it.contentKey == ctx.contentKey } == true
 
     /** True when the active profile can search/download (signed in to OpenSubtitles). */
     fun isSignedIn(): Boolean {
@@ -267,6 +279,10 @@ class SubtitleController(
             hearingImpaired = hearingImpaired,
             onQuota = onQuota,
         )
+        // The download is paid for, so it is kept with its own item even when another is playing by now.
+        // Persist raw provider title only; episode wording is resolved by the Compose delete screen.
+        repository.linkDownload(ctx.profileId, ctx.contentKey, resolved.cacheId, ctx.mediaType, ctx.title)
+        if (!isStillCurrent(ctx)) throw NoCurrentItemException()
         pathToKey[resolved.path] = resolved.subtitleKey // timing identity, before the attach fires
         player.addExternalSubtitle(
             path = resolved.path,
@@ -275,8 +291,6 @@ class SubtitleController(
             source = resolved.playerSource(),
         )
         repository.rememberSelection(ctx.profileId, ctx.contentKey, resolved.cacheId)
-        // Persist raw provider title only; episode wording is resolved by the Compose delete screen.
-        repository.linkDownload(ctx.profileId, ctx.contentKey, resolved.cacheId, ctx.mediaType, ctx.title)
     }
 
     /**
@@ -302,7 +316,7 @@ class SubtitleController(
         val ctx = _current.value ?: throw NoCurrentItemException()
         val resolved = import()
         // Another item may have started while the file was read; it is not this one's subtitle.
-        if (_current.value != ctx) throw NoCurrentItemException()
+        if (!isStillCurrent(ctx)) throw NoCurrentItemException()
         pathToKey[resolved.path] = resolved.subtitleKey // timing identity, before the attach fires
         player.addExternalSubtitle(
             path = resolved.path,
@@ -361,6 +375,7 @@ class SubtitleController(
                 autoLoadFromFolder(ctx)
                 return@launch
             }
+            if (!isStillCurrent(ctx)) return@launch
             subs.forEach { pathToKey[it.path] = it.subtitleKey } // timing identities
             // Labels accumulate across the batch, not just against the player: these are all attached
             // in one pass, so the player's list can't yet tell the second Korean sub about the first.
@@ -390,7 +405,7 @@ class SubtitleController(
         val match = runCatching { folder.list(location) }.getOrNull()
             ?.filter { SubtitleFolderMatch.isExact(target, it.name) }
             ?.singleOrNull() ?: return
-        if (_current.value != ctx) return
+        if (!isStillCurrent(ctx)) return
         runCatching { applyFromFolder(match) }
             .onFailure { android.util.Log.w(TAG, "folder subtitle not loaded", it) }
     }

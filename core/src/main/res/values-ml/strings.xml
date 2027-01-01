@@ -118,6 +118,7 @@
     <string name="sync_error_portal">പോർട്ടലിലെത്താനായില്ല. പോർട്ടൽ URL പരിശോധിക്കുക — സാധാരണയായി അത് /c/ എന്നതിൽ അവസാനിക്കും.</string>
     <string name="sync_error_session">പോർട്ടൽ സെഷൻ കാലഹരണപ്പെട്ടു. വീണ്ടും ശ്രമിക്കുക.</string>
     <string name="sync_error_auth">സെർവർ നിങ്ങളുടെ ലോഗിൻ നിരസിച്ചു. ഉപയോക്തൃനാമവും പാസ്‌വേഡും പരിശോധിക്കുക.</string>
+    <string name="sync_error_address_incomplete">ബാക്കപ്പിന് പാസ്‌വേഡ് ഇല്ലാതിരുന്നതിനാൽ ഈ വിലാസത്തിൽ ലോഗിൻ വിവരങ്ങളില്ല (***). അത് തിരുത്തി പൂർണ്ണ വിലാസം നൽകുക.</string>
     <string name="sync_error_not_found">സെർവറിൽ കണ്ടെത്താനായില്ല. URL പരിശോധിക്കുക.</string>
     <string name="sync_error_server">സെർവറിൽ ഒരു പ്രശ്നമുണ്ടായി. പിന്നീട് വീണ്ടും ശ്രമിക്കുക.</string>
     <string name="sync_error_secure">സുരക്ഷിത കണക്ഷൻ പരാജയപ്പെട്ടു — സെർവറിന്റെ സർട്ടിഫിക്കറ്റ് അസാധുവായിരിക്കാം.</string>

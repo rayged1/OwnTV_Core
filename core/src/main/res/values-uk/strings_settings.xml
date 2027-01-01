@@ -86,7 +86,7 @@
     <string name="settings_help_player_swap_channel_keys">Зазвичай CH+ і D-pad «Вгору» переходять до наступного каналу, а CH− і «Вниз» — до попереднього. Увімкніть, щоб поміняти їх місцями під час перегляду, на весь екран і в мініплеєрі. Перегляд списків це не стосується.</string>
     <string name="settings_player_number_keys_tune">Цифрові кнопки перемикають канали</string>
     <string name="settings_player_number_keys_tune_description">Вводьте номер каналу в плеєрі наживо</string>
-    <string name="settings_help_player_number_keys_tune">Введіть номер каналу на пульті в повноекранному плеєрі наживо, щоб перейти до цього каналу. Вимкніть, щоб цифрові кнопки лишалися вільними для ваших швидких команд пульта. Для введення номера також має бути ввімкнено «Номери каналів» у налаштуваннях ТБ наживо.</string>
+    <string name="settings_help_player_number_keys_tune">Введіть номер каналу на пульті в повноекранному плеєрі наживо, щоб перейти до цього каналу. Вимкніть, щоб цифрові кнопки лишалися вільними для ваших швидких команд пульта. OK перемикає одразу, «Назад» скасовує. Працює й тоді, коли номери каналів приховано.</string>
     <string name="settings_player_dpad_up_down">Вгору/вниз на D-pad</string>
     <string name="settings_player_dpad_up_down_description">Що роблять «Вгору» і «Вниз» у плеєрі ефіру</string>
     <string name="settings_help_player_dpad_up_down">У повноекранному плеєрі ефіру кнопки «Вгору» і «Вниз» перемикають канал. Виберіть «Керування й нещодавно переглянуті», щоб «Вниз» показувала керування, а «Вгору» відкривала нещодавно переглянуті канали, або «Вимк.», щоб обидві кнопки нічого не робили. CH+ і CH− завжди перемикають канал.</string>
@@ -152,10 +152,12 @@
         <item quantity="other">Залишилося <xliff:g id="remaining">%1$d</xliff:g> / <xliff:g id="limit">%2$d</xliff:g></item>
     </plurals>
     <string name="settings_metadata_active_source">Активне джерело</string>
-    <string name="settings_metadata_shared_worker_description">OwnTV Worker · без налаштування</string>
+    <string name="settings_metadata_direct_description">Напряму з TMDB · без налаштування</string>
+    <string name="settings_metadata_worker_description">Немає прямого доступу до TMDB · підключення через сервер OwnTV</string>
+    <string name="settings_metadata_built_in">Вбудована</string>
     <string name="settings_metadata_connection">З’єднання</string>
     <string name="settings_metadata_remote_advanced">Отримати розширену інформацію TMDB</string>
-    <string name="settings_metadata_remote_advanced_description">Використовуйте власний ключ API TMDB або власний Worker замість спільного типового.</string>
+    <string name="settings_metadata_remote_advanced_description">Замість вбудованої служби використовуйте власний ключ API TMDB або власний сервер.</string>
     <string name="settings_open_subtitles_advanced">Додаткові параметри</string>
     <string name="settings_open_subtitles_advanced_description">Використовуйте власний ключ API застосунку або власний Worker OpenSubtitles.</string>
     <string name="settings_open_subtitles_setup_title">Налаштування OpenSubtitles</string>
@@ -172,12 +174,12 @@
     <string name="settings_metadata_key_label">Ключ</string>
     <string name="settings_metadata_server_label">Сервер</string>
     <string name="settings_metadata_clear_advanced_title">Припинити використовувати власний ключ?</string>
-    <string name="settings_metadata_clear_advanced_message">Ваш ключ API TMDB і адресу власного сервера буде видалено з цього пристрою, а OwnTV повернеться до вбудованої спільної служби з її добовою часткою.</string>
-    <string name="settings_metadata_fair_share">Вбудованою службою користуються всі, хто використовує OwnTV. Якщо вичерпано будь-яку хвилинну, годинну чи добову квоту, подробиці TMDB призупиняються до скидання цього вікна; інформація плейлиста продовжує працювати. Власний ключ або Worker знімає цю квоту.</string>
-    <string name="settings_metadata_limit_reached">Добову частку метаданих вичерпано — додайте власний ключ TMDB у «Налаштування → Метадані», щоб зняти це обмеження.</string>
+    <string name="settings_metadata_clear_advanced_message">З цього пристрою буде видалено ваш ключ API TMDB та адресу власного сервера. OwnTV повернеться до вбудованої служби.</string>
+    <string name="settings_metadata_fair_share">У цій мережі немає прямого доступу до TMDB, тому запити передає сервер OwnTV. Сервер спільний, тож для кожного пристрою діють ліміти на хвилину, годину й добу. Коли один із лімітів вичерпано, завантаження відомостей із TMDB призупиняється до його поновлення. Дані з плейлистів залишаються доступними. Рядки «Популярне», «З найвищим рейтингом» і «Новинки кіно й ТБ» на головному екрані знову оновлюватимуться, щойно відновиться прямий доступ до TMDB.</string>
+    <string name="settings_metadata_limit_reached">Завантаження відомостей із TMDB призупинено. Цей пристрій вичерпав свій ліміт на сервері OwnTV. Дані з плейлистів і далі доступні.</string>
     <string name="settings_metadata_language">Мова метаданих</string>
     <string name="settings_metadata_language_description">Мова сюжетів, жанрів і назв із TMDB. Поля, які TMDB не переклав, залишаються англійською. Подробиці кешуються для кожної мови, тож повернення назад миттєве.</string>
-    <string name="settings_metadata_server_description">Залиште обидва порожніми, щоб використовувати вбудований спільний сервер (без налаштування). Введіть власний ключ API TMDB, щоб звертатися до TMDB напряму, або URL власного сервера, щоб користуватися власним проксі чи дзеркалом. URL має пріоритет над ключем.</string>
+    <string name="settings_metadata_server_description">Залиште обидва порожніми, щоб використовувати вбудовану службу (без налаштування). Введіть власний ключ API TMDB, щоб звертатися до TMDB напряму, або URL власного сервера, щоб користуватися власним проксі чи дзеркалом. URL має пріоритет над ключем.</string>
     <string name="settings_metadata_key_from_phone">Отримати ключ з іншого пристрою</string>
     <string name="settings_metadata_key_from_phone_desc">Відкрийте адресу в браузері на будь-якому пристрої — телефоні, комп’ютері чи іншому телевізорі, — увійдіть там у TMDB і надішліть ключ сюди. Нічого вводити пультом не потрібно.</string>
     <string name="settings_metadata_key_received">Ключ TMDB отримано</string>
@@ -195,7 +197,7 @@
     <string name="settings_metadata_provider_only">Лише провайдер</string>
     <string name="settings_metadata_provider_plus_tmdb">Провайдер + TMDB</string>
     <string name="settings_metadata_tmdb_only">Лише TMDB</string>
-    <string name="settings_tier_default">Типова спільна служба</string>
+    <string name="settings_tier_default">Вбудована служба</string>
     <string name="settings_tier_key">Ваш ключ TMDB</string>
     <string name="settings_tier_self_host">Власний сервер</string>
     <string name="settings_title">Налаштування</string>
@@ -296,7 +298,7 @@
     <string name="settings_preview_on_ok_description">OK відтворює канал у перегляді, повторне OK відкриває його на весь екран</string>
     <string name="settings_mini_player_root">Мініплеєр</string>
     <string name="settings_mini_player_root_description">Розмір і позиція закріпленого мініплеєра</string>
-    <string name="settings_prefer_sdr_description">Коли потік пропонує і SDR, і HDR, відтворювати SDR: для телевізора, де HDR виглядає вицвілим або надто темним. Потік лише з HDR залишається HDR. Працює в ExoPlayer та mpv.</string>
+    <string name="settings_prefer_sdr_description">Коли потік пропонує і SDR, і HDR, відтворювати SDR: для телевізора, де HDR виглядає вицвілим або надто темним. Потік лише з HDR залишається HDR. Працює в ExoPlayer та mpv. Діє з наступного каналу чи фільму.</string>
     <string name="settings_pip_on_leave">Картинка в картинці при виході із застосунку</string>
     <string name="settings_pip_on_leave_description">Продовжувати відео в невеликому вікні, коли ви натискаєте «Додому»</string>
     <string name="settings_auto_frame_rate_films">Автоматична частота кадрів для фільмів і серіалів</string>
@@ -308,7 +310,7 @@
     <string name="settings_afr_resolution">Підлаштовувати роздільну здатність</string>
     <string name="settings_afr_resolution_description">Лише для фільмів. Коли режим екрана змінюється для фільму, телевізор також перемикається на його роздільну здатність — 1080p для HD-фільму на 4K-телевізорі — але ніколи не вище за ту, з якої почав. Вимкнено: роздільна здатність не змінюється, а телевізор її масштабує, що зазвичай дає кращу картинку.</string>
     <string name="settings_free_frame_timing">Вільна подача кадрів</string>
-    <string name="settings_free_frame_timing_description">Для зображення, яке смикається в ExoPlayer, але плавне в mpv. Зазвичай ExoPlayer підлаштовує кожен кадр під частоту оновлення, яку Android повідомляє для екрана. Деякі телевізори показують відео з іншою частотою — 50 Гц, коли Android повідомляє 60 Гц, — і там кадри тримаються на екрані нерівний час, тож рух смикається. Увімкнено: ExoPlayer показує кожен кадр у його власний час. Якщо нічого не змінюється, залиште вимкненим. Діє з наступного каналу чи фільму.</string>
+    <string name="settings_free_frame_timing_description">Для зображення, яке смикається в ExoPlayer, але плавне в mpv. Зазвичай ExoPlayer підлаштовує кожен кадр під частоту оновлення, яку Android повідомляє для екрана. Деякі телевізори показують відео з іншою частотою — 50 Гц, коли Android повідомляє 60 Гц, — і там кадри тримаються на екрані нерівний час, тож рух смикається. Увімкнено: ExoPlayer показує кожен кадр у його власний час. Якщо нічого не змінюється, залиште вимкненим. Для ТБ наживо діє одразу, для фільмів — з наступного фільму.</string>
     <string name="settings_auto_frame_rate_warning_suffix">Не рекомендується на цьому телевізорі: до Android 12 частоту не можна змінити плавно.</string>
     <string name="settings_auto_frame_rate_warning_title">Не рекомендується на цьому телевізорі</string>
     <string name="settings_auto_frame_rate_warning_title_mobile">Не рекомендується на цьому пристрої</string>
@@ -317,7 +319,7 @@
     <string name="settings_auto_frame_rate_keep_off">Залишити вимкненим</string>
     <string name="settings_auto_frame_rate_turn_on_anyway">Усе одно ввімкнути</string>
     <string name="settings_surround_sound">Об’ємний звук</string>
-    <string name="settings_surround_description_mobile">Декодувати Dolby/DTS в об’ємний звук (5.1/7.1) для справжнього ресивера 5.1/7.1, підключеного до цього пристрою. Залиште вимкненим для вбудованого динаміка, навушників або стереосаундбара — багатоканальний звук може відставати від відео. Якщо звук «пливе», підлаштуйте його в меню «Аудіо» плеєра → Синхронізація A/V.</string>
+    <string name="settings_surround_description_mobile">Декодувати Dolby/DTS в об’ємний звук (5.1/7.1) для справжнього ресивера 5.1/7.1, підключеного до цього пристрою. Рекомендовано «Авто»: коли об’ємний звук не відтворюється, воно повертається до стерео. «Лише стерео» вибирайте, лише якщо звук вбудованого динаміка, навушників або стереосаундбара відстає від зображення. Якщо звук «пливе», підлаштуйте його в меню «Аудіо» плеєра → Синхронізація A/V.</string>
     <string name="settings_audio_passthrough">Наскрізна передача Dolby і DTS</string>
     <string name="settings_audio_passthrough_description">Увімкнено: Dolby і DTS надсилаються на телевізор, саундбар чи ресивер недекодованими, якщо він повідомляє, що може їх відтворити (ExoPlayer). Вимкнено: застосунок декодує їх, і досі як об’ємний звук, якщо «Об’ємний звук» це дозволяє. mpv завжди декодує. Не використовується, поки ввімкнено «Нічний режим» або «Вирівнювання гучності».</string>
     <string name="settings_ffmpeg_audio">Аудіо FFmpeg для ExoPlayer</string>
@@ -540,12 +542,16 @@
     <string name="settings_reset_saved_audio_delay_description">Спільне для всіх профілів. Вибір «Запам’ятати цю затримку» в плеєрі зберігає синхронізацію звуку для цього каналу, фільму чи епізоду. Скидання змушує все знову дотримуватися налаштування вище.</string>
     <string name="settings_reset_saved_audio_delay_confirm">Скинути збережену синхронізацію звуку?</string>
     <string name="settings_reset_saved_audio_delay_confirm_description">Спільне для всіх профілів. Кожен канал, фільм і епізод повернеться до синхронізації звуку вище. Збережені масштаб і гучність зберігаються. Окремі значення завжди можна задати знову з плеєра.</string>
+    <string name="settings_reset_saved_tracks">Скинути збережений вибір доріжок</string>
+    <string name="settings_reset_saved_tracks_description">Вибір звукової доріжки або субтитрів у плеєрі зберігає цю мову для каналу, фільму чи всього серіалу. Вимкнення субтитрів теж зберігається. Скидання повертає все до бажаних мов.</string>
+    <string name="settings_reset_saved_tracks_confirm">Скинути збережений вибір доріжок?</string>
+    <string name="settings_reset_saved_tracks_confirm_description">Кожен канал, фільм і серіал повернеться до бажаних мов звуку й субтитрів, навіть там, де ви вимкнули субтитри. Збережені масштаб, гучність і синхронізація звуку залишаться.</string>
     <string name="settings_seek_step">Крок перемотки</string>
     <string name="settings_seek_step_description">На скільки перемотка вперед і назад стрибає у фільмі чи епізоді.</string>
     <string name="settings_vod_buffer">Буфер фільмів</string>
-    <string name="settings_vod_buffer_description">Наскільки наперед завантажуються фільми, епізоди й архів. «Авто» використовує те, що підходить цьому пристрою. Довший буфер краще переживає погане з’єднання; пам’ять цього пристрою все одно обмежує його, тож фільм з високим бітрейтом може вміщати менше, ніж вибрано.</string>
+    <string name="settings_vod_buffer_description">Наскільки наперед завантажуються фільми, епізоди й архів. «Авто» використовує те, що підходить цьому пристрою. Довший буфер краще переживає погане з’єднання; пам’ять цього пристрою все одно обмежує його, тож фільм з високим бітрейтом може вміщати менше, ніж вибрано. Діє з наступного фільму чи епізоду.</string>
     <string name="settings_vod_network_timeout">Тайм-аут мережі</string>
-    <string name="settings_vod_network_timeout_description">Як довго фільми, епізоди й архів чекають на мовчазний сервер, перш ніж з’єднання вважається втраченим. «Авто» зберігає власне очікування кожного плеєра: 60 секунд у mpv, 20 в ExoPlayer.</string>
+    <string name="settings_vod_network_timeout_description">Як довго фільми, епізоди й архів чекають на мовчазний сервер, перш ніж з’єднання вважається втраченим. «Авто» зберігає власне очікування кожного плеєра: 60 секунд у mpv, 20 в ExoPlayer. Діє з наступного фільму чи епізоду.</string>
     <string name="settings_vod_reconnects">Спроби повторного підключення</string>
     <string name="settings_vod_reconnects_description">Скільки разів фільм чи епізод, що втратив з’єднання, повторно відкривається з місця зупинки, перш ніж показується помилка. Хвилина стабільного відтворення повертає спроби.</string>
     <string name="settings_vod_network_auto">Авто</string>
@@ -572,10 +578,10 @@
     <string name="settings_audio_output_speaker">Вбудовані динаміки</string>
     <string name="settings_audio_output_other">Навушники або USB</string>
     <string name="settings_live_tv">ТБ наживо</string>
-    <string name="settings_live_latency_description">Наскільки близько до прямого ефіру відтворювати. Менше означає ближче до ефіру, але менший буфер, тож слабкі потоки можуть гальмувати чи частіше перепідключатися. Застосовується до наступного каналу, який ви відкриєте.</string>
+    <string name="settings_live_latency_description">Наскільки близько до прямого ефіру відтворювати. Менше означає ближче до ефіру, але менший буфер, тож слабкі потоки можуть гальмувати чи частіше перепідключатися. Діє одразу, зокрема на каналі, що відтворюється зараз; власне значення плейлиста діє з наступного каналу, який ви відкриєте.</string>
     <string name="settings_live_latency_bitrate_note">На каналі з дуже високим бітрейтом — особливо 4K — буфер може вміщати менше часу, ніж ви просили, бо кількість відео, яку можна одночасно тримати в пам’яті, обмежена.</string>
     <string name="settings_channel_numbers">Номери каналів</string>
-    <string name="settings_channel_numbers_description">Показувати номер каналу від провайдера поруч з назвою в списку ТБ наживо, накладці списку каналів і плеєрі — а також вводити номер на пульті під час повноекранного відтворення, щоб одразу перейти на цей канал (OK перемикає одразу, «Назад» скасовує). Вимкнено: усі номери приховано, а цифрові кнопки ігноруються; нічого не втрачається, а повторне ввімкнення повертає їх.</string>
+    <string name="settings_channel_numbers_description">Показувати номер каналу від провайдера поруч з назвою в списку ТБ наживо, накладці списку каналів і плеєрі. Якщо вимкнути, номери лише приховуються; введення номера на пульті й далі працює.</string>
     <string name="settings_live_left_right_rewinds">«Ліворуч» і «праворуч» перемотують ТБ наживо</string>
     <string name="settings_live_left_right_rewinds_description">З прихованим керуванням «Ліворуч» і «Праворуч» перемотують назад і вперед на каналах, які можна перемотувати (архів або збережені функцією «Пауза й перемотка ТБ наживо»), замість відкриття списку каналів та історії.</string>
     <string name="settings_timeshift">Пауза й перемотка ТБ наживо</string>
@@ -606,9 +612,9 @@
     <string name="settings_audio_delay"><xliff:g id="delay">%1$d</xliff:g> мс</string>
     <string name="settings_external_player_description">Виберіть, які розділи відкриваються у зовнішньому застосунку.</string>
     <string name="settings_audio_delay_value"><xliff:g id="delay">%1$d</xliff:g> мс</string>
-    <string name="settings_movies_player_description">mpv (рекомендовано) підтримує найширший набір форматів — звук DTS/TrueHD, незвичні файли. ExoPlayer відтворює деякі потоки, які mpv не може, на певних телевізорах, але не може декодувати звук DTS/TrueHD. Комбіновані варіанти автоматично пробують інший плеєр, коли перший не спрацював; варіанти з одним плеєром цього ніколи не роблять, що заощаджує кілька секунд чорного екрана, якщо другий плеєр на вашому телевізорі ніколи не працює.</string>
-    <string name="settings_movies_player_description_mobile">mpv (рекомендовано) підтримує найширший набір форматів — звук DTS/TrueHD, незвичні файли. ExoPlayer відтворює деякі потоки, які mpv не може, на певних пристроях, але не може декодувати звук DTS/TrueHD. Комбіновані варіанти автоматично пробують інший плеєр, коли перший не спрацював; варіанти з одним плеєром цього ніколи не роблять, що заощаджує кілька секунд чорного екрана, якщо другий плеєр на вашому пристрої ніколи не працює.</string>
-    <string name="settings_live_player_description">ExoPlayer (рекомендовано) відкриває канали значно швидше й єдиний має субтитри наживо. mpv відтворює канали, які ExoPlayer не може, зокрема деякі з незвичним звуком. Комбіновані варіанти автоматично пробують інший плеєр, коли перший не спрацював; варіанти з одним плеєром цього ніколи не роблять, що заощаджує кілька секунд чорного екрана, якщо другий плеєр на вашому телевізорі ніколи не працює. Канал, який ви перемикаєте вручну в плеєрі, у будь-якому разі зберігає ваш вибір.</string>
+    <string name="settings_movies_player_description">mpv (рекомендовано) підтримує найширший набір форматів — звук DTS/TrueHD, незвичні файли. ExoPlayer відтворює деякі потоки, які mpv не може, на певних телевізорах, але для звуку DTS/TrueHD йому може знадобитися ввімкнене «Аудіо FFmpeg для ExoPlayer» або ресивер, який його декодує. Комбіновані варіанти автоматично пробують інший плеєр, коли перший не спрацював; варіанти з одним плеєром цього ніколи не роблять, що заощаджує кілька секунд чорного екрана, якщо другий плеєр на вашому телевізорі ніколи не працює. Діє з наступного фільму чи епізоду.</string>
+    <string name="settings_movies_player_description_mobile">mpv (рекомендовано) підтримує найширший набір форматів — звук DTS/TrueHD, незвичні файли. ExoPlayer відтворює деякі потоки, які mpv не може, на певних пристроях, але для звуку DTS/TrueHD йому може знадобитися ввімкнене «Аудіо FFmpeg для ExoPlayer» або ресивер, який його декодує. Комбіновані варіанти автоматично пробують інший плеєр, коли перший не спрацював; варіанти з одним плеєром цього ніколи не роблять, що заощаджує кілька секунд чорного екрана, якщо другий плеєр на вашому пристрої ніколи не працює. Діє з наступного фільму чи епізоду.</string>
+    <string name="settings_live_player_description">ExoPlayer (рекомендовано) відкриває канали значно швидше. mpv відтворює канали, які ExoPlayer не може, зокрема деякі з незвичним звуком. Обидва показують субтитри наживо; приховані субтитри (CC) mpv зазвичай показує лише до 1080p. Комбіновані варіанти автоматично пробують інший плеєр, коли перший не спрацював; варіанти з одним плеєром цього ніколи не роблять, що заощаджує кілька секунд чорного екрана, якщо другий плеєр на вашому телевізорі ніколи не працює. Канал, який ви перемикаєте вручну в плеєрі, у будь-якому разі зберігає ваш вибір. Застосовується до наступного каналу, який ви відкриєте.</string>
     <string name="settings_reset_player_choices_description">Перемикання окремого фільму чи епізоду між mpv і ExoPlayer у плеєрі зберігає цей вибір на наступний раз. Скидання змушує все знову дотримуватися налаштування вище. Збережені вибори для каналів наживо зберігаються.</string>
     <string name="settings_reset_player_choices_none">Нічого не збережено</string>
     <plurals name="settings_reset_player_choices_count">
@@ -656,7 +662,7 @@
     <string name="settings_preparing_backup">Підготовка резервної копії…</string>
     <string name="settings_ui_zoom_range">Масштабувати весь інтерфейс (<xliff:g id="min">%1$d</xliff:g>%%–<xliff:g id="max">%2$d</xliff:g>%%).</string>
     <string name="settings_low_zoom_warning_title">⚠️ Попередження про малий масштаб</string>
-    <string name="settings_low_zoom_warning">Масштаб <xliff:g id="zoom">%1$d</xliff:g>%% показує на екрані значно більше елементів одночасно. На пристроях з обмеженою пам’яттю (наприклад, 2-гігабайтних ТВ-стіках) це може зробити застосунок нестабільним або призвести до збоїв, особливо з великими плейлистами й даними EPG.\n\nНатисніть OK, щоб продовжити, або «Назад», щоб залишитися на <xliff:g id="safe_zoom">%2$d</xliff:g>%%.</string>
+    <string name="settings_low_zoom_warning">Масштаб <xliff:g id="zoom">%1$d</xliff:g>%% показує на екрані значно більше елементів одночасно. На пристроях з обмеженою пам’яттю (наприклад, 2-гігабайтних ТВ-стіках) це може зробити застосунок нестабільним або призвести до збоїв, особливо з великими плейлистами й даними EPG.</string>
     <string name="settings_low_zoom_warning_mobile">Масштаб <xliff:g id="zoom">%1$d</xliff:g>%% показує на екрані значно більше елементів одночасно. На пристроях з обмеженою пам’яттю це може зробити застосунок нестабільним або призвести до збоїв, особливо з великими плейлистами й даними EPG.\n\nВиберіть «Скасувати», щоб залишитися на <xliff:g id="safe_zoom">%2$d</xliff:g>%%.</string>
     <string name="settings_low_zoom_accept">Я розумію й приймаю ризик</string>
     <string name="settings_surface_transparency"><xliff:g id="percent">%1$d</xliff:g>%%</string>
@@ -782,7 +788,8 @@
     <string name="settings_sources_deleting">ВИДАЛЕННЯ…</string>
     <string name="settings_sources_resync">Синхронізувати знову</string>
     <string name="settings_sources_delete_title">Видалити «<xliff:g id="name">%1$s</xliff:g>»?</string>
-    <string name="settings_sources_delete_message">Це видаляє джерело та всі його канали, фільми й серіали з кожного профілю.</string>
+    <string name="settings_sources_place">Плейлист <xliff:g id="position">%1$d</xliff:g> із <xliff:g id="total">%2$d</xliff:g>. Якщо кілька плейлистів показано разом, вони йдуть у цьому порядку.</string>
+    <string name="settings_sources_delete_message">Це видаляє джерело та всі його канали, фільми й серіали з кожного профілю. Їхні записи в обраному, історію перегляду та збережені позиції теж буде видалено. Завантаження й записи залишаться.</string>
     <string name="settings_sources_type_m3u">M3U · <xliff:g id="url">%1$s</xliff:g></string>
     <string name="settings_sources_type_xtream">Xtream · <xliff:g id="url">%1$s</xliff:g></string>
     <string name="settings_sources_type_stalker">Stalker · <xliff:g id="url">%1$s</xliff:g></string>
@@ -909,7 +916,7 @@
     <string name="settings_backup_what_backup">Що копіювати</string>
     <string name="settings_backup_what_restore">Що відновлювати</string>
     <string name="settings_backup_encrypt_title">Зашифрувати цю копію?</string>
-    <string name="settings_backup_encrypt_message">З паролем резервної копії весь файл шифрується — разом із плейлистами, профілями та збереженими паролями — і нічого в ньому не можна прочитати без цього пароля. Бережіть його: якщо ви його втратите, копію не можна буде відкрити зовсім. Без пароля файл не шифрується, а збережені паролі й PIN-коди в нього не включаються.</string>
+    <string name="settings_backup_encrypt_message">З паролем резервної копії весь файл шифрується — разом із плейлистами, профілями та збереженими паролями — і нічого в ньому не можна прочитати без цього пароля. Бережіть його: якщо ви його втратите, копію не можна буде відкрити зовсім. Без пароля файл не шифрується. Збережені паролі й PIN-коди в нього не включаються, а дані для входу в адресі плейлиста чи телепрограми замінюються на ***.</string>
     <string name="settings_backup_export_title">Експортувати резервну копію</string>
     <string name="settings_backup_restore_title">Відновити резервну копію</string>
     <string name="settings_backup_password">Пароль резервної копії</string>
@@ -952,9 +959,9 @@
     <string name="settings_backup_section_settings">Налаштування застосунку</string>
     <string name="settings_backup_section_settings_desc">Тема, акцент, плеєр і параметри макета</string>
     <string name="settings_backup_device_settings">Налаштування обладнання з іншого пристрою</string>
-    <string name="settings_backup_device_settings_desc">Рушій плеєра, апаратне декодування, частота кадрів, HDR і об’ємний звук. Беріть їх, лише якщо на обох пристроях однакове обладнання.</string>
+    <string name="settings_backup_device_settings_desc">Рушій плеєра, апаратне декодування, частота кадрів, HDR, об’ємний звук, синхронізація звуку, максимальна якість відео, буфер фільмів і пауза ТБ наживо. Беріть їх, лише якщо на обох пристроях однакове обладнання.</string>
     <string name="settings_backup_saved_to">Збережено в <xliff:g id="path">%1$s</xliff:g>.</string>
-    <string name="settings_backup_saved_to_without_passwords">Збережено в <xliff:g id="path">%1$s</xliff:g>. Паролі й PIN-коди не включено.</string>
+    <string name="settings_backup_saved_to_without_passwords">Збережено в <xliff:g id="path">%1$s</xliff:g>. Паролі, PIN-коди й дані для входу в адресах не включено.</string>
     <plurals name="settings_backup_restored">
         <item quantity="one">Відновлено <xliff:g id="items">%1$d</xliff:g> елемент.</item>
         <item quantity="few">Відновлено <xliff:g id="items">%1$d</xliff:g> елементи.</item>
@@ -962,13 +969,14 @@
         <item quantity="other">Відновлено <xliff:g id="items">%1$d</xliff:g> елементів.</item>
     </plurals>
     <string name="settings_backup_restore_resync">Синхронізуйте джерела знову, щоб завантажити вміст.</string>
-    <string name="settings_backup_restore_password_note">Введіть знову всі збережені паролі в «Джерелах» або «Проксі» та всі PIN-коди профілів.</string>
+    <string name="settings_backup_restore_password_note">Введіть знову всі збережені паролі в «Джерелах» або «Проксі», усі адреси, де видно ***, та всі PIN-коди профілів.</string>
     <plurals name="settings_backup_skipped_sources">
         <item quantity="one"><xliff:g id="count">%1$d</xliff:g> джерело пропущено, бо тип його плейлиста не підтримується.</item>
         <item quantity="few"><xliff:g id="count">%1$d</xliff:g> джерела пропущено, бо типи їхніх плейлистів не підтримуються.</item>
         <item quantity="many"><xliff:g id="count">%1$d</xliff:g> джерел пропущено, бо типи їхніх плейлистів не підтримуються.</item>
         <item quantity="other"><xliff:g id="count">%1$d</xliff:g> джерел пропущено, бо типи їхніх плейлистів не підтримуються.</item>
     </plurals>
+    <string name="settings_backup_skipped_profiles">Деякі профілі пропущено, бо на цьому пристрої немає відповідного профілю.</string>
     <string name="settings_backup_export_error">Не вдалося експортувати.</string>
     <string name="settings_backup_no_file_app">На цьому телефоні немає застосунку, який може зберегти файл. Скористайтеся «Поділитися».</string>
     <string name="settings_backup_read_error">Не вдалося прочитати файл резервної копії.</string>
@@ -1083,6 +1091,10 @@
     <string name="settings_move_category_new">＋ Нова категорія…</string>
     <string name="settings_move_category_keep">Залишити також у «<xliff:g id="name">%1$s</xliff:g>»</string>
     <string name="settings_move_category_action">Перемістити</string>
+    <string name="settings_linked_folders">Пов’язані папки</string>
+    <string name="settings_linked_folders_description">У категорії «<xliff:g id="name">%1$s</xliff:g>» також з’явиться весь вміст позначених папок, зокрема й те, що провайдер додасть пізніше. Заблоковані папки залишаться заблокованими.</string>
+    <string name="settings_link_folder">Додати до своєї категорії</string>
+    <string name="settings_link_folder_description">Папка «<xliff:g id="name">%1$s</xliff:g>» залишиться на місці. Увесь її вміст також з’явиться у вибраній категорії, зокрема й те, що провайдер додасть пізніше.</string>
     <string name="settings_dns_description">Використовувати власний DNS-сервер для пошуку доменів</string>
     <string name="settings_dns_toggle_description">Використовувати власний DNS для OwnTV і ExoPlayer. mpv використовує системний DNS.</string>
     <string name="settings_dns_use_custom">Використовувати власний DNS</string>
@@ -1232,6 +1244,8 @@
     <string name="settings_swipe_sideways_live_description">Перемотування архівом або перехід на попередній чи наступний канал</string>
     <string name="settings_swipe_sideways_seek">Перемотування назад і вперед</string>
     <string name="settings_swipe_sideways_channel">Попередній або наступний канал</string>
+    <string name="settings_swipe_seek_vod">Проведення вліво чи вправо у фільмах і серіалах</string>
+    <string name="settings_swipe_seek_vod_description">Перемотування фільмів, епізодів та архіву назад і вперед проведенням</string>
     <string name="settings_swipe_down">Проведення вниз</string>
     <string name="settings_swipe_down_description">Зменшити плеєр або відкрити список каналів у ТБ наживо</string>
     <string name="settings_swipe_down_mini_player">Мініплеєр</string>
@@ -1550,8 +1564,8 @@
     <string name="settings_line_quick_live_preview">Відтворювати канал у фокусі в ТБ наживо</string>
     <string name="settings_line_preview_sound">Звук у перегляді наживо</string>
     <string name="settings_line_preview_on_ok">Спершу перегляд, потім на весь екран</string>
-    <string name="settings_line_quick_channel_numbers">Введіть номер на пульті, щоб перемкнути</string>
     <string name="settings_line_prefer_sdr">SDR, коли потік пропонує обидва</string>
+    <string name="settings_line_prefer_sdr_mobile">SDR, коли потік пропонує обидва. Діє з наступного каналу чи фільму.</string>
     <string name="settings_line_quick_autoplay">Запускати наступний епізод самостійно</string>
     <string name="settings_line_live_engine">Який рушій відкриває канали та резервний</string>
     <string name="settings_line_saved_live_choices">Канали, які ви перемкнули вручну</string>
@@ -1577,6 +1591,7 @@
     <string name="settings_line_audio_sync">Зсув звуку раніше чи пізніше</string>
     <string name="settings_line_output_audio_delay">Додаткова затримка для виходу, що відтворює зараз</string>
     <string name="settings_line_saved_audio_sync">Спільне для всіх профілів</string>
+    <string name="settings_line_saved_tracks">Звук і субтитри, які ви вибрали в плеєрі</string>
     <string name="settings_line_audio_lang">Відтворює цю доріжку, коли вона є в потоці</string>
     <string name="settings_line_sub_lang">Вмикати субтитри цією мовою</string>
     <string name="settings_line_sub_style">Розмір, колір, позиція, фон</string>
@@ -1587,6 +1602,7 @@
     <string name="settings_title_saved_zoom">Збережений масштаб</string>
     <string name="settings_title_saved_volume">Збережена гучність</string>
     <string name="settings_title_saved_audio_sync">Збережена синхронізація звуку</string>
+    <string name="settings_title_saved_tracks">Збережений вибір доріжок</string>
     <string name="settings_line_channel_numbers">Номер від провайдера поряд з назвою</string>
     <string name="settings_line_live_preview">Відтворювати канал у фокусі</string>
     <string name="settings_line_timeshift">Канали без архіву, збережені під час перегляду</string>
@@ -1634,10 +1650,10 @@
     <string name="settings_help_auto_start_boot">Відкриває OwnTV самостійно, коли телевізор завантажився, на екрані, вибраному в «Запуску застосунку». Android дозволяє застосунку відкриватися самостійно лише коли йому дозволено показуватися поверх інших застосунків, тож ввімкнення відкриває екран цього дозволу. Деякі телевізори його не пропонують, і тоді автозапуск там не працює.</string>
     <string name="settings_help_auto_start_wake">Відкриває OwnTV щоразу, коли телевізор прокидається зі сну, також коли ви розбудили його для іншого застосунку. Якщо «Запуск застосунку» відкриває канал, кожне пробудження запускає цей потік. Поки це ввімкнено, OwnTV тримає невелику фонову службу з беззвучним сповіщенням. Як і автозапуск під час завантаження, потребує дозволу показуватися поверх інших застосунків.</string>
     <string name="settings_help_dns">Розв’язує адреси вашого провайдера за допомогою вибраного вами DNS-сервера замість власного сервера вашої мережі — корисно, коли ваша мережа блокує чи перенаправляє їх.</string>
-    <string name="settings_help_live_engine">ExoPlayer відкриває канали значно швидше й єдиний має субтитри наживо. mpv відтворює канали, які ExoPlayer не може, зокрема з незвичним звуком. Комбіновані варіанти пробують інший плеєр, коли перший не спрацював.</string>
+    <string name="settings_help_live_engine">ExoPlayer відкриває канали значно швидше. mpv відтворює канали, які ExoPlayer не може, зокрема з незвичним звуком. Обидва показують субтитри наживо; приховані субтитри mpv зазвичай показує лише до 1080p. Комбіновані варіанти пробують інший плеєр, коли перший не спрацював. Застосовується до наступного каналу, який ви відкриєте.</string>
     <string name="settings_help_hw">Використовує апаратний декодер телевізора: плавне 4K і менше нагрівання. Вимикайте, лише якщо деякі потоки гальмують або показують блоки; тоді працює програмний декодер.</string>
     <string name="settings_help_volume">Гучність, з якої починає кожен канал, фільм і епізод. Понад 100%% тихі потоки підсилюються. Гучність, змінена в плеєрі, зберігається для цієї назви, доки ви її не скинете.</string>
-    <string name="settings_help_channel_numbers">Показує номер каналу від провайдера поряд з назвою в списку ТБ наживо, накладці списку каналів і плеєрі та дозволяє вводити номер на пульті на весь екран, щоб перейти на цей канал.</string>
+    <string name="settings_help_channel_numbers">Показує номер каналу від провайдера поряд з назвою в списку ТБ наживо, накладці списку каналів і плеєрі. Введення номера на пульті має окремий перемикач: Швидкі команди пульта, «Цифрові кнопки перемикають канали».</string>
     <string name="settings_help_seek_step">На скільки перемотка вперед і назад стрибає у фільмі чи епізоді одним натисканням. Утримання клавіші продовжує стрибати.</string>
     <string name="settings_help_zoom_mode">Як зображення заповнює екран на початку відтворення. «За розміром» показує все зображення; інші варіанти заповнюють, розтягують або примушують форму. Масштаб, змінений у плеєрі, зберігається для цієї назви.</string>
     <string name="settings_help_sub_lang">Субтитри цією мовою вмикаються самі, коли вони є в потоці. Інакше субтитри залишаються вимкненими, доки ви не виберете доріжку в плеєрі.</string>
@@ -1837,7 +1853,6 @@
         <item quantity="many"><xliff:g id="count">%1$d</xliff:g> приховано</item>
         <item quantity="other"><xliff:g id="count">%1$d</xliff:g> приховано</item>
     </plurals>
-    <string name="settings_line_quick_channel_numbers_mobile">Введіть номер, щоб перемкнути</string>
     <string name="settings_line_playlists_mobile">Додавайте, синхронізуйте знову чи видаляйте M3U / Xtream / Stalker / Jellyfin</string>
     <string name="settings_line_accent_mobile">Тонує кнопки, виділення й панелі всюди</string>
     <string name="settings_line_glass_bg_mobile">Матові панелі й аркуші, фонове зображення</string>
@@ -1905,4 +1920,6 @@
     <string name="settings_theintrodb_root_description">Пропуск заставки, переказу й титрів</string>
     <string name="settings_theintrodb_contribute">У TheIntroDB є не всі фільми й серіали: час додають глядачі. Якщо чогось бракує, ви можете додати самі — увійдіть на theintrodb.org і надішліть час, і кнопка пропуску з’явиться в усіх.</string>
     <string name="settings_verify_mpv_certificates">Перевіряти сертифікати в mpv</string>
+    <string name="settings_verify_mpv_certificates_description">Діє з наступного потоку. Якщо ввімкнено, провайдер із власним (самопідписаним) сертифікатом більше не відтворюється в mpv.</string>
+    <string name="settings_line_verify_mpv_certificates">Відхиляє сервери без надійного сертифіката</string>
 </resources>

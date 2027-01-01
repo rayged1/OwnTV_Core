@@ -107,7 +107,7 @@ def attempt(staging, keep, token):
     summary = ", ".join(f"{a} {' '.join(vs)}" for a, vs in new.items())
     git("checkout", "-q", "--orphan", "publish", cwd=work)
     git("add", "-A", cwd=work)
-    git("-c", "user.name=OwnTV", "-c", "user.email=xiannero@gmail.com",
+    git("-c", "user.name=Ashiq Hasan", "-c", "user.email=ashiq.hasan@hotmail.com",
         "commit", "-q", "-m", f"Maven repository: {summary}", cwd=work)
     push = subprocess.run(
         ["git", "push", "-q", f"--force-with-lease={BRANCH}:{base_sha}", "origin", f"publish:{BRANCH}"], cwd=work)

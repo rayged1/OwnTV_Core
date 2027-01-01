@@ -5,7 +5,6 @@ import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
-import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import tv.own.owntv.core.database.entity.SourceEntity
@@ -116,33 +115,22 @@ class BackupMergeRemappingTest {
         assertNull(matchSourceForRestore(device, incoming.copy(username = "other")))
     }
 
-    // --- remapKeys: profile-id-keyed and source-id-keyed settings maps ---
+    // --- remapProfileKeys: profile-id-keyed and source-id-keyed settings maps ---
 
     @Test
-    fun `remapKeys rewrites mapped ids and passes unmapped keys through untouched`() {
-        val file = JSONObject().put("1", "a").put("2", "b").put("9", "c")
-        val out = remapKeys(file, mapOf(1L to 40L, 2L to 41L))
-
+    fun `mapped ids are rewritten and other keys stay`() {
+        val file = JSONObject().put("1", "a").put("2", "b").put("theme", "dark")
+        val out = remapProfileKeys(file, mapOf(1L to 40L, 2L to 41L))
         assertEquals("a", out.getString("40"))
         assertEquals("b", out.getString("41"))
-        // 9 had no match on this device — kept as-is so a later profile-id filter can drop it,
-        // rather than being silently rewritten onto someone else.
-        assertEquals("c", out.getString("9"))
+        assertEquals("dark", out.getString("theme"))
         assertEquals(3, out.length())
     }
 
     @Test
-    fun `remapKeys leaves non-numeric keys alone and short-circuits on an empty map`() {
-        val file = JSONObject().put("theme", "dark").put("3", "x")
-        assertEquals("dark", remapKeys(file, mapOf(3L to 7L)).getString("theme"))
-        // Empty map: the same instance back, no copying.
-        assertSame(file, remapKeys(file, emptyMap()))
-    }
-
-    @Test
-    fun `remapKeys collapsing two file ids onto one device id keeps a single entry`() {
+    fun `collapsing two file ids onto one device id keeps a single entry`() {
         // Two profiles in the file whose names both match the same device profile.
-        val out = remapKeys(JSONObject().put("1", "first").put("2", "second"), mapOf(1L to 5L, 2L to 5L))
+        val out = remapProfileKeys(JSONObject().put("1", "first").put("2", "second"), mapOf(1L to 5L, 2L to 5L))
         assertEquals(1, out.length())
         assertNotNull(out.opt("5"))
     }
@@ -207,6 +195,20 @@ class BackupMergeRemappingTest {
         val out = JSONObject(remapCustomizationValue(raw, mapOf(10L to 200L))).getJSONArray("lockedCats")
         assertEquals("200:live:adult", out.getString(0))
         assertEquals("custom:abc", out.getString(1))
+    }
+
+    @Test
+    fun `the folders a custom category follows move with their playlist`() {
+        val raw = JSONObject().put(
+            "customCats",
+            JSONArray()
+                .put(JSONObject().put("id", "custom:abc").put("name", "Mine").put("folders", JSONArray(listOf("10:5", "11:6"))))
+                .put(JSONObject().put("id", "custom:old").put("name", "Before links")),
+        ).toString()
+        val cats = JSONObject(remapCustomizationValue(raw, mapOf(10L to 200L))).getJSONArray("customCats")
+        assertEquals("""["200:5","11:6"]""", cats.getJSONObject(0).getJSONArray("folders").toString())
+        assertEquals("custom:abc", cats.getJSONObject(0).getString("id"))
+        assertNull("still said to be from before links", cats.getJSONObject(1).opt("folders"))
     }
 
     @Test
@@ -296,10 +298,10 @@ class BackupMergeRemappingTest {
         val profileIdMap = mapOf(1L to 77L)
         val deviceProfileIds = setOf("77")
 
-        val correct = filterByProfile(remapKeys(file, profileIdMap), deviceProfileIds)
+        val correct = filterByProfile(remapProfileKeys(file, profileIdMap), deviceProfileIds)
         assertEquals("kids-config", correct.getString("77"))
 
-        val wrongOrder = remapKeys(filterByProfile(file, deviceProfileIds), profileIdMap)
+        val wrongOrder = remapProfileKeys(filterByProfile(file, deviceProfileIds), profileIdMap)
         assertEquals(0, wrongOrder.length())
     }
 

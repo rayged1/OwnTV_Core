@@ -180,6 +180,7 @@
     <string name="sync_error_portal">Не вдалося зв’язатися з порталом. Перевірте URL порталу — зазвичай він закінчується на /c/.</string>
     <string name="sync_error_session">Сесія порталу завершилася. Спробуйте ще раз.</string>
     <string name="sync_error_auth">Сервер відхилив ваші дані для входу. Перевірте ім’я користувача та пароль.</string>
+    <string name="sync_error_address_incomplete">У цій адресі немає даних для входу (***), бо резервна копія була без пароля. Відредагуйте її та введіть повну адресу.</string>
     <string name="sync_error_not_found">Не знайдено на сервері. Перевірте URL.</string>
     <string name="sync_error_server">Помилка сервера. Будь ласка, спробуйте ще раз пізніше.</string>
     <string name="sync_error_secure">Не вдалося встановити безпечне з\'єднання — сертифікат сервера може бути недійсним.</string>

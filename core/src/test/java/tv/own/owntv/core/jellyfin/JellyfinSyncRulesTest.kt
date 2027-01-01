@@ -27,6 +27,18 @@ class JellyfinSyncRulesTest {
     }
 
     @Test
+    fun aPausedTitleKeepsTheTimeItWasLastPlayed() {
+        fun event(position: Long, at: Long, watched: Boolean = false) =
+            JellyfinProgressEvent(JellyfinProgressKind.PROGRESS, position, null, null, transcode = false, paused = true, watched = watched, at = at)
+        val first = event(600_000, at = 10)
+        val still = event(600_000, at = 20).keepingTimeOf(first)
+        assertEquals(10, still.at)
+        assertEquals(10, event(600_000, at = 30).keepingTimeOf(still).at)
+        assertEquals("a seek counts", 40, event(900_000, at = 40).keepingTimeOf(still).at)
+        assertEquals("so does finishing", 50, event(600_000, at = 50, watched = true).keepingTimeOf(still).at)
+    }
+
+    @Test
     fun somethingDeletedOnThisDeviceAfterTheServerPlayStaysDeleted() = runTest {
         val deleted = mapOf(("prog" to 1L) to 300L, ("his" to 1L) to 300L, ("his" to 2L) to 50L)
         val (progress, history) = planPull(

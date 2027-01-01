@@ -304,7 +304,7 @@ _PLURAL_RULES = {
     "bn": ["one", "other"],
     "bg": ["one", "other"], "hr": ["one", "few", "other"],
     "et": ["one", "other"], "fa": ["one", "other"], "fi": ["one", "other"],
-    "el": ["one", "other"], "he": ["one", "two", "many", "other"],
+    "el": ["one", "other"], "he": ["one", "two", "other"],
     "hu": ["one", "other"], "id": ["other"], "lv": ["zero", "one", "other"],
     "lt": ["one", "few", "many", "other"], "ms": ["other"],
     "ro": ["one", "few", "other"], "sr": ["one", "few", "other"],

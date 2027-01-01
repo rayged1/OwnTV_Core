@@ -66,6 +66,7 @@
     <string name="player_subtitle_folder_auto_description">자체 자막이 없는 영화나 에피소드에는 이름이 일치하는 이 폴더의 파일 하나를 불러옵니다. 여러 파일이 일치하면 아무것도 불러오지 않습니다.</string>
     <string name="player_no_tracks">사용 가능한 트랙이 없습니다.</string>
     <string name="player_image_track"><xliff:g id="label">%1$s</xliff:g> · 이미지</string>
+    <string name="player_teletext_track"><xliff:g id="label">%1$s</xliff:g> · 텔레텍스트</string>
     <string name="player_av_sync">A/V 동기화</string>
     <string name="player_av_sync_remember">이 지연 시간 기억</string>
     <string name="player_av_sync_tunneled">터널링 중에는 오디오 지연 <xliff:g id="delay">%1$s</xliff:g>이 적용되지 않습니다.</string>
@@ -100,7 +101,9 @@
     <string name="player_smoothness_hint">이 채널에서 프레임이 누락되고 있습니다. 플레이어를 mpv로 전환하면 더 부드럽게 재생될 수 있습니다.</string>
     <string name="player_error_image_subtitle_audio">이 동영상의 오디오 형식에서는 이미지 자막을 사용할 수 없습니다.</string>
     <string name="player_error_both_engines_exo_first">두 비디오 엔진 모두에서 재생하지 못했습니다(ExoPlayer, mpv 순서). 파일이 손상되었거나 이 TV에서 재생할 수 없는 형식일 수 있습니다.</string>
+    <string name="player_error_both_engines_exo_first_mobile">두 비디오 엔진 모두에서 재생하지 못했습니다(ExoPlayer, mpv 순서). 파일이 손상되었거나 이 기기에서 재생할 수 없는 형식일 수 있습니다.</string>
     <string name="player_error_both_engines_mpv_first">두 비디오 엔진 모두에서 재생하지 못했습니다(mpv, ExoPlayer 순서). 파일이 손상되었거나 이 TV에서 재생할 수 없는 형식일 수 있습니다. (<xliff:g id="error">%1$s</xliff:g>)</string>
+    <string name="player_error_both_engines_mpv_first_mobile">두 비디오 엔진 모두에서 재생하지 못했습니다(mpv, ExoPlayer 순서). 파일이 손상되었거나 이 기기에서 재생할 수 없는 형식일 수 있습니다. (<xliff:g id="error">%1$s</xliff:g>)</string>
     <string name="player_error_stream_link">포털에서 스트림 링크를 가져오지 못했습니다. 연결을 확인하고 다시 시도하세요.</string>
     <string name="player_error_not_streaming">이 동영상은 스트리밍용으로 형식이 지정되지 않았습니다. 제공업체에 빠른 시작 방식으로 다시 인코딩해 달라고 요청하거나 먼저 다운로드하세요.</string>
     <string name="player_error_lost_connection">이 채널과의 연결이 끊어졌습니다.</string>
@@ -115,6 +118,7 @@
     <string name="player_error_file_corrupt">이 동영상 파일은 형식이 잘못되었거나 손상되어 재생할 수 없습니다.</string>
     <string name="player_error_multiple_videos">여러 동영상을 재생하지 못했습니다. 소스를 사용할 수 없거나 파일이 손상되었을 수 있습니다.</string>
     <string name="player_error_decoder_busy">이 TV의 비디오 디코더가 사용 중입니다. 잠시 후 다시 시도하세요.</string>
+    <string name="player_error_decoder_busy_mobile">이 기기의 비디오 디코더가 사용 중입니다. 잠시 후 다시 시도하세요.</string>
     <string name="player_error_no_internet">인터넷에 연결되어 있지 않습니다. 네트워크를 확인하고 다시 시도하세요.</string>
     <string name="player_error_stream_unavailable">이 스트림을 재생하지 못했습니다. 소스가 오프라인 상태이거나 지원되지 않는 형식을 사용할 수 있습니다. <xliff:g id="hint">%1$s</xliff:g></string>
     <string name="player_error_account_in_use">이 계정은 이미 다른 기기나 앱에서 재생 중입니다. 그곳에서 중지한 다음 다시 시도를 누르세요.</string>
@@ -123,6 +127,7 @@
     <string name="player_error_fairplay">이 스트림은 Apple FairPlay로 보호되어 있어 Android 기기에서 재생할 수 없습니다. 이 재생목록은 Apple 기기용입니다.</string>
     <string name="player_error_surround">이 오디오 출력은 서라운드를 지원하지 않아 스테레오로 전환했습니다.</string>
     <string name="player_error_hardware_fallback">이 TV에서 이 스트림 형식을 하드웨어로 디코딩하지 못해 소프트웨어 디코딩으로 전환했습니다. 하지만 TV에 과부하를 주지 않고 <xliff:g id="resolution">%1$s</xliff:g> 해상도를 처리할 수 없습니다. 이 TV에서 다른 4K 콘텐츠는 정상적으로 재생될 수 있으며, 문제는 이 스트림의 특정 형식입니다.</string>
+    <string name="player_error_hardware_fallback_mobile">이 기기에서 이 스트림 형식을 하드웨어로 디코딩하지 못해 소프트웨어 디코딩으로 전환했습니다. 하지만 기기에 과부하를 주지 않고 <xliff:g id="resolution">%1$s</xliff:g> 해상도를 처리할 수 없습니다. 이 기기에서 다른 4K 콘텐츠는 정상적으로 재생될 수 있으며, 문제는 이 스트림의 특정 형식입니다.</string>
     <string name="player_error_hardware_disabled">하드웨어 디코딩이 꺼져 있어 소프트웨어 디코딩으로는 <xliff:g id="resolution">%1$s</xliff:g> 동영상을 처리할 수 없습니다. 설정 → 비디오 플레이어에서 하드웨어 디코딩을 사용 설정하세요.</string>
     <string name="player_error_custom_user_agent">이 제공업체는 소스 설정에 사용자 지정 User-Agent가 필요할 수 있습니다.</string>
     <string name="player_reason_decoder_busy">하드웨어 비디오 디코더가 사용 중이거나 이 스트림을 처리할 수 없음</string>
@@ -267,6 +272,7 @@
     <string name="player_stream_readahead">리드어헤드 <xliff:g id="seconds">%1$s</xliff:g>초</string>
     <string name="player_stream_playlist_override">재생목록 재정의</string>
     <string name="player_error_hardware_format">이 TV의 비디오 하드웨어는 <xliff:g id="resolution">%1$s</xliff:g> <xliff:g id="codec">%2$s</xliff:g> 디코딩을 지원하지 않습니다. 파일은 문제없지만, 이 TV는 이 해상도에서 이 형식을 재생할 수 없습니다.</string>
+    <string name="player_error_hardware_format_mobile">이 기기의 비디오 하드웨어는 <xliff:g id="resolution">%1$s</xliff:g> <xliff:g id="codec">%2$s</xliff:g> 디코딩을 지원하지 않습니다. 파일은 문제없지만, 이 기기는 이 해상도에서 이 형식을 재생할 수 없습니다.</string>
     <string name="player_report_saved">스트림 보고서가 재생 로그에 저장되었습니다.</string>
     <string name="player_subtitles_filter_title">언어별 필터</string>
     <string name="player_subtitles_filter_description">끄면 해당 타이틀에 대해 OpenSubtitles가 제공하는 모든 언어가 표시되어 전체 목록에서 선택할 수 있습니다. 켜면 선택한 언어만 표시됩니다.</string>

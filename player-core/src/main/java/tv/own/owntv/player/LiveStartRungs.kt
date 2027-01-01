@@ -52,7 +52,8 @@ internal object LiveStartRungs {
         val fallbackUserAgentAvailable: Boolean,
         /** Decoder rebuilds this load has already spent. */
         val decoderRebuildsDone: Int,
-        val altFormatRetryDone: Boolean,
+        /** The channel has another endpoint form and this load has not tried it yet. */
+        val altFormatAvailable: Boolean,
         /** [LivePreviewEngine.shouldTryDirectSource] for this failure. */
         val directSourceUseful: Boolean,
     )
@@ -75,7 +76,7 @@ internal object LiveStartRungs {
         // Checked before the rebuild, which is for a decoder that *died*, not for one that was never free.
         i.decoderExhausted -> Rung.DECODER_EXHAUSTED
         i.decoderFailure && decoderRebuildDelayMs(i.decoderRebuildsDone) != null -> Rung.REBUILD_DECODER
-        !i.altFormatRetryDone && i.formatFailure -> Rung.ALT_FORMAT
+        i.altFormatAvailable && i.formatFailure -> Rung.ALT_FORMAT
         i.directSourceUseful -> Rung.DIRECT_SOURCE
         else -> Rung.FAIL
     }

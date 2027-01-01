@@ -78,4 +78,27 @@ class CustomizationJsonTest {
         val unlocked = CustomizationJson.serialize(SectionCustomizations(hiddenCategories = setOf("1:news")))
         assertEquals(incoming, CustomizationJson.keepingLocks(unlocked, incoming))
     }
+
+    private fun mine(vararg folders: String) =
+        SectionCustomizations(customCategories = listOf(CustomCategory(id = "custom:a", name = "Mine", folders = folders.toSet())))
+
+    @Test
+    fun `linked folders survive a save, and a save from before them loads without`() {
+        val back = CustomizationJson.parse(CustomizationJson.serialize(mine("1:5", "2:6")))
+        assertEquals(setOf("1:5", "2:6"), back.customCategories.single().folders)
+        val old = CustomizationJson.parse("""{"customCats":[{"id":"custom:a","name":"Mine"}]}""")
+        assertEquals("Mine", old.customCategories.single().name)
+        assertTrue(old.customCategories.single().folders.isEmpty())
+    }
+
+    @Test
+    fun `a merge keeps the links a file from before them says nothing about, and follows one that does`() {
+        val here = CustomizationJson.serialize(mine("1:5"))
+        val old = """{"customCats":[{"id":"custom:a","name":"Renamed"}]}"""
+        val merged = CustomizationJson.parse(CustomizationJson.keepingLocks(here, old)).customCategories.single()
+        assertEquals("Renamed", merged.name)
+        assertEquals(setOf("1:5"), merged.folders)
+        val unlinked = CustomizationJson.serialize(mine())
+        assertEquals(unlinked, CustomizationJson.keepingLocks(here, unlinked))
+    }
 }

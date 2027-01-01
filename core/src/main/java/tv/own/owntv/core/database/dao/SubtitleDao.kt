@@ -8,6 +8,7 @@ import tv.own.owntv.core.database.entity.SubtitleCacheEntity
 import tv.own.owntv.core.database.entity.SubtitleLinkEntity
 import tv.own.owntv.core.database.entity.SubtitleSelectionEntity
 import tv.own.owntv.core.database.entity.SubtitleTimingEntity
+import tv.own.owntv.core.model.MediaType
 
 /** A cached subtitle joined with the content it's linked to — for restore-on-replay and delete lists. */
 data class LinkedSubtitle(
@@ -23,6 +24,15 @@ data class LinkedSubtitle(
     val cachedPath: String,
     val openSubFileId: Long?,
     val addedAt: Long,
+)
+
+/** A downloaded film or episode, as the clean-up of unused subtitles recognises it. */
+data class DownloadedTitle(
+    val mediaType: MediaType,
+    val title: String,
+    val filePath: String?,
+    /** Its [LinkedSubtitle.contentKey]; null once the film or show is no longer in a playlist. */
+    val contentKey: String?,
 )
 
 /** Data access for the external-subtitle tables. */
@@ -41,16 +51,31 @@ interface SubtitleDao {
     @Query("SELECT * FROM subtitle_cache WHERE id = :id LIMIT 1")
     suspend fun cacheById(id: Long): SubtitleCacheEntity?
 
-    /** Local-file dedupe: re-importing the same file reuses the managed copy. */
-    @Query("SELECT * FROM subtitle_cache WHERE source = 'LOCAL' AND fileName = :fileName LIMIT 1")
-    suspend fun findLocalByFileName(fileName: String): SubtitleCacheEntity?
-
     /** Every local copy made from a file of this name — two different files may share one. */
     @Query("SELECT * FROM subtitle_cache WHERE source = 'LOCAL' AND fileName = :fileName")
     suspend fun localsByFileName(fileName: String): List<SubtitleCacheEntity>
 
     @Query("UPDATE subtitle_cache SET lastUsedAt = :now WHERE id = :id")
     suspend fun touchCache(id: Long, now: Long)
+
+    @Query("SELECT * FROM subtitle_cache WHERE lastUsedAt < :cutoff")
+    suspend fun unusedSince(cutoff: Long): List<SubtitleCacheEntity>
+
+    /** Deletes one only if it is still unused, so one picked up again a moment ago stays; returns the rows gone. */
+    @Query("DELETE FROM subtitle_cache WHERE id = :id AND lastUsedAt < :cutoff")
+    suspend fun deleteUnused(id: Long, cutoff: Long): Int
+
+    /** The keys are put together exactly as `SubtitleController` does when a subtitle is linked. */
+    @Query(
+        "SELECT d.mediaType AS mediaType, d.title AS title, d.filePath AS filePath, " +
+            "CASE d.mediaType WHEN 'MOVIE' THEN 'movie:' || m.sourceId || ':' || COALESCE(m.remoteId, m.name) " +
+            "ELSE 'episode:' || s.sourceId || ':' || COALESCE(s.remoteId, s.name) || ':S' || e.seasonNumber || 'E' || e.episodeNumber END " +
+            "AS contentKey FROM downloads d " +
+            "LEFT JOIN movies m ON d.mediaType = 'MOVIE' AND m.id = d.itemId " +
+            "LEFT JOIN episodes e ON d.mediaType = 'EPISODE' AND e.id = d.itemId " +
+            "LEFT JOIN series s ON s.id = e.seriesId",
+    )
+    suspend fun downloadedTitles(): List<DownloadedTitle>
 
     @Query("DELETE FROM subtitle_cache WHERE id = :id")
     suspend fun deleteCache(id: Long)

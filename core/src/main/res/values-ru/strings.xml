@@ -136,6 +136,7 @@
     <string name="sync_error_portal">Не удалось связаться с порталом. Проверьте URL портала — обычно он заканчивается на /c/.</string>
     <string name="sync_error_session">Сеанс портала истёк. Повторите попытку.</string>
     <string name="sync_error_auth">Сервер отклонил данные для входа. Проверьте имя пользователя и пароль.</string>
+    <string name="sync_error_address_incomplete">В этом адресе нет данных для входа (***), потому что резервная копия была без пароля. Измените его и введите полный адрес.</string>
     <string name="sync_error_not_found">На сервере ничего не найдено. Проверьте URL.</string>
     <string name="sync_error_server">На сервере произошла ошибка. Повторите попытку позже.</string>
     <string name="sync_error_secure">Не удалось установить защищённое соединение — возможно, сертификат сервера недействителен.</string>

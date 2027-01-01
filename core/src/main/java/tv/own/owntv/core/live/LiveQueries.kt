@@ -2,6 +2,9 @@ package tv.own.owntv.core.live
 
 import androidx.paging.PagingSource
 import kotlinx.coroutines.flow.Flow
+import tv.own.owntv.core.content.countItems
+import tv.own.owntv.core.content.findChannels
+import tv.own.owntv.core.content.pageChannels
 import tv.own.owntv.core.customize.CustomizeKeys
 import tv.own.owntv.core.customize.SectionCustomizations
 import tv.own.owntv.core.customize.seals
@@ -23,7 +26,8 @@ import tv.own.owntv.core.settings.SettingsRepository
  */
 
 /** The paging query for one rail selection. [contextKey] is the folder's stable customization key and
- *  [hasManualOrder] says whether that folder actually carries manual-order rows — see the fast path. */
+ *  [hasManualOrder] says whether that folder actually carries manual-order rows — see the fast path.
+ *  [linkedFolders] is `SectionCustomizations.foldersOf`: the provider folders a custom category follows. */
 fun livePagingSource(
     key: LiveKey,
     profileId: Long,
@@ -34,6 +38,7 @@ fun livePagingSource(
     customCategoryDao: CustomCategoryDao,
     contextKey: (Long) -> String?,
     hasManualOrder: (String) -> Boolean,
+    linkedFolders: (String) -> List<Long>,
 ): PagingSource<Int, ChannelEntity> {
     val ids = sourceIds.ifEmpty { listOf(-1L) }
     val playlist = sort == SettingsRepository.SortMode.PLAYLIST
@@ -43,7 +48,7 @@ fun livePagingSource(
             LiveKey.Favorites -> channelDao.pagingFavoritesManual(profileId, ContentOrderEntity.FAV_CONTEXT, ids)
             LiveKey.History -> channelDao.pagingHistory(profileId, ids)
             LiveKey.Catchup -> if (playlist) channelDao.pagingCatchupOriginal(ids) else channelDao.pagingCatchup(ids)
-            is LiveKey.Custom -> customCategoryDao.pagingChannels(profileId, key.id, ids, alpha = !playlist)
+            is LiveKey.Custom -> customCategoryDao.pageChannels(profileId, key.id, ids, linkedFolders(key.id), sort)
             is LiveKey.Folder -> {
                 val ctxKey = contextKey(key.id) ?: ""
                 // Fast path: no manual order in this folder → the plain indexed query has
@@ -61,7 +66,7 @@ fun livePagingSource(
             LiveKey.Favorites -> channelDao.searchFavorites(nameKeyOf(query), profileId, ids)
             LiveKey.History -> channelDao.searchHistory(nameKeyOf(query), profileId, ids)
             LiveKey.Catchup -> channelDao.searchCatchup(nameKeyOf(query), ids)
-            is LiveKey.Custom -> customCategoryDao.searchChannels(nameKeyOf(query), profileId, key.id, ids)
+            is LiveKey.Custom -> customCategoryDao.findChannels(query, profileId, key.id, ids, linkedFolders(key.id))
             is LiveKey.Folder -> channelDao.searchInCategory(nameKeyOf(query), key.id)
         }
     }
@@ -78,6 +83,7 @@ fun liveCountFlow(
     hiddenCats: Set<Long>,
     channelDao: ChannelDao,
     customCategoryDao: CustomCategoryDao,
+    linkedFolders: (String) -> List<Long>,
     sealedCats: Set<Long> = emptySet(),
 ): Flow<Int> {
     val ids = sourceIds.ifEmpty { listOf(-1L) }
@@ -90,8 +96,7 @@ fun liveCountFlow(
             else channelDao.countHistoryExcluding(profileId, ids, sealed)
         LiveKey.Catchup -> if (sealed.isEmpty()) channelDao.observeCatchupCount(ids)
             else channelDao.observeCatchupCountExcluding(ids, sealed)
-        is LiveKey.Custom -> if (sealed.isEmpty()) customCategoryDao.countMembers(profileId, MediaType.LIVE, key.id, ids)
-            else customCategoryDao.countMembersExcluding(profileId, MediaType.LIVE, key.id, ids, sealed)
+        is LiveKey.Custom -> customCategoryDao.countItems(profileId, MediaType.LIVE, key.id, ids, linkedFolders(key.id), sealed)
         is LiveKey.Folder -> channelDao.countByCategory(key.id)
     }
 }

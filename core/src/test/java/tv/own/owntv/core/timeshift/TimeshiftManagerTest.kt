@@ -1,11 +1,14 @@
 package tv.own.owntv.core.timeshift
 
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import okhttp3.OkHttpClient
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNotSame
 import org.junit.Assert.assertNull
@@ -17,6 +20,8 @@ import java.net.HttpURLConnection
 import java.net.ServerSocket
 import java.net.URL
 import java.nio.file.Files
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
 import java.util.concurrent.atomic.AtomicLong
 import kotlin.concurrent.thread
@@ -31,6 +36,9 @@ class TimeshiftManagerTest {
     private val provider = ServerSocket(0)
     private val connections = AtomicInteger(0)
     @Volatile private var providerOpen = true
+    @Volatile private var providerRai = true
+    /** Closed: the provider accepts a connection and sends nothing yet. */
+    @Volatile private var providerHeld = CountDownLatch(0)
 
     init {
         // Endless TS: PAT, PMT, then a keyframe every 10 video packets, 100 ms of PCR per packet.
@@ -43,13 +51,14 @@ class TimeshiftManagerTest {
                         socket.use { s ->
                             val input = s.getInputStream().bufferedReader()
                             while (input.readLine()?.isNotEmpty() == true) {}
+                            providerHeld.await()
                             val out = s.getOutputStream()
                             out.write("HTTP/1.1 200 OK\r\nContent-Type: video/mp2t\r\nConnection: close\r\n\r\n".toByteArray())
                             out.write(TsCutterTest.packet(0, true, payload = TsCutterTest.patPayload()))
                             out.write(TsCutterTest.packet(TsCutterTest.PMT_PID, true, payload = TsCutterTest.pmtPayload()))
                             var i = 0L
                             while (providerOpen) {
-                                out.write(TsCutterTest.packet(TsCutterTest.VIDEO_PID, true, rai = i % 10 == 0L, pcrMs = i * 100))
+                                out.write(TsCutterTest.packet(TsCutterTest.VIDEO_PID, true, rai = providerRai && i % 10 == 0L, pcrMs = i * 100))
                                 out.flush()
                                 i++
                                 Thread.sleep(2)
@@ -97,7 +106,8 @@ class TimeshiftManagerTest {
             val opened = patient.open("ch1", target(), windowMinutes = 15, firstPieceTimeoutMs = 5_000)
             assertNotNull(opened)
             val session = opened!!.session
-            assertTrue("several pieces", eventually { (session.livePieceIndex() ?: 0) >= 2 })
+            assertTrue("several pieces", eventually { (session.pieceAt(Long.MAX_VALUE) ?: 0) >= 2 })
+            assertTrue("saved copy records keyframe flags", session.savedStreamFlaggedRandomAccess)
             val conn = readSome(session, 0, 188 * 20)
             assertEquals(1, session.readerCount)
             conn.disconnect()
@@ -121,6 +131,27 @@ class TimeshiftManagerTest {
         assertTrue("reconnected once", connections.get() == before + 1)
     }
 
+    @Test
+    fun `a parked buffer from a stream without random-access flags wakes and serves new pieces`() = runBlocking {
+        providerRai = false
+        val manager = TimeshiftManager(OkHttpClient(), { dir }, idleParkMs = 300)
+        try {
+            val session = manager.open("no-rai", target(), 15, 5_000)!!.session
+            assertTrue("saved something", eventually { !session.isEmpty && session.pieceAt(Long.MAX_VALUE) != null })
+            assertFalse("no keyframe flags remembered", session.savedStreamFlaggedRandomAccess)
+            assertTrue("parked", eventually { !manager.isSaving(-1) })
+
+            val back = manager.open("no-rai", target(), 15, 5_000)!!
+            assertSame(session, back.session)
+            // Without the picture-start fallback this blocks on a flag the stream never sets.
+            val conn = readSome(session, null, 188 * 20)
+            conn.disconnect()
+            assertFalse(session.savedStreamFlaggedRandomAccess)
+        } finally {
+            manager.closeAll()
+        }
+    }
+
     /**
      * A television in standby: the wall clock runs on, but the CPU sleeps and the manager's own timers
      * barely move, so the parked buffer is still there when the screen comes back.
@@ -135,7 +166,7 @@ class TimeshiftManagerTest {
         val sleeping = sleepingManager(now, idleParkMs = 2_000)
         try {
             val session = sleeping.open("ch1", target(), 15, 5_000)!!.session
-            assertTrue("saving", eventually { (session.livePieceIndex() ?: 0) >= 2 })
+            assertTrue("saving", eventually { (session.pieceAt(Long.MAX_VALUE) ?: 0) >= 2 })
             assertTrue("parked", eventually { !sleeping.isSaving(-1) })
             now.addAndGet(TimeshiftRules.PARKED_GRACE_MS + 60_000)
 
@@ -229,6 +260,72 @@ class TimeshiftManagerTest {
         silent.close()
     }
 
+    /** A buffer folder whose free-space question is answered only when [answer] opens, for the first [held] askers. */
+    private inner class SlowDisk(held: Int) : File(dir.path) {
+        val asked = AtomicInteger(0)
+        val answer = CountDownLatch(1)
+        private val toHold = AtomicInteger(held)
+        override fun getUsableSpace(): Long {
+            val hold = toHold.getAndDecrement() > 0
+            asked.incrementAndGet()
+            if (hold) answer.await(10, TimeUnit.SECONDS)
+            return super.getUsableSpace()
+        }
+    }
+
+    @Test
+    fun `two opens of one channel at the same moment share one buffer and one connection`() = runBlocking {
+        val disk = SlowDisk(held = 2)
+        val manager = TimeshiftManager(OkHttpClient(), { disk }, idleParkMs = 10_000)
+        try {
+            val first = async(Dispatchers.Default) { manager.open("ch1", target(), 15, 5_000) }
+            val second = async(Dispatchers.Default) { manager.open("ch1", target(), 15, 5_000) }
+            assertTrue("both wait for the disk", eventually { disk.asked.get() == 2 })
+            disk.answer.countDown()
+            assertSame(first.await()!!.session, second.await()!!.session)
+            Thread.sleep(200)
+            assertEquals("one connection", 1, connections.get())
+        } finally {
+            manager.closeAll()
+        }
+    }
+
+    @Test
+    fun `an open that waited for the disk does not push out the channel chosen since`() = runBlocking {
+        val disk = SlowDisk(held = 1)
+        val manager = TimeshiftManager(OkHttpClient(), { disk }, idleParkMs = 10_000)
+        try {
+            val late = async(Dispatchers.Default) { manager.open("ch1", target(sourceId = 1), 15, 5_000) }
+            assertTrue(eventually { disk.asked.get() == 1 })
+            assertNotNull(manager.open("ch2", target(sourceId = 2), 15, 5_000))
+            disk.answer.countDown()
+            assertNull("no longer the channel being watched", late.await())
+            assertTrue(manager.isSaving(2))
+            assertEquals("one connection", 1, connections.get())
+        } finally {
+            manager.closeAll()
+        }
+    }
+
+    @Test
+    fun `an open given up during the wait leaves the buffer to the other open of the channel`() = runBlocking {
+        providerHeld = CountDownLatch(1)
+        val manager = TimeshiftManager(OkHttpClient(), { dir }, idleParkMs = 10_000)
+        try {
+            val first = async(Dispatchers.Default) { manager.open("ch1", target(sourceId = 1), 15, 10_000) }
+            assertTrue(eventually { manager.isSaving(1) })
+            val second = async(Dispatchers.Default) { manager.open("ch1", target(sourceId = 1), 15, 10_000) }
+            Thread.sleep(200)
+            first.cancelAndJoin()
+            assertTrue("still downloading for the second", manager.isSaving(1))
+            providerHeld.countDown()
+            assertFalse(second.await()!!.session.isClosed)
+            assertEquals(1, connections.get())
+        } finally {
+            manager.closeAll()
+        }
+    }
+
     /**
      * Polls [condition] until it holds or [timeoutMs] passes. The manager closes and parks on its own
      * threads, so a fixed sleep made these tests fail whenever the machine was busy.
@@ -240,5 +337,41 @@ class TimeshiftManagerTest {
             Thread.sleep(20)
         }
         return condition()
+    }
+
+    /** Both write into the same copy, and the first one's last words would be taken for the second one's. */
+    @Test
+    fun `a woken buffer waits for the download it was parked with to end`() = runBlocking {
+        val running = AtomicInteger(0)
+        val most = AtomicInteger(0)
+        val slow = CountDownLatch(1)
+        val polls = AtomicInteger(0)
+        val client = OkHttpClient.Builder().addInterceptor { chain ->
+            most.accumulateAndGet(running.incrementAndGet(), ::maxOf)
+            try {
+                val path = chain.request().url.encodedPath
+                if (path.endsWith("m3u8") && polls.incrementAndGet() == 2) {
+                    slow.countDown()
+                    Thread.sleep(700) // a read that takes no notice of being cancelled
+                }
+                val body = if (path.endsWith("m3u8")) "#EXTM3U\n#EXT-X-TARGETDURATION:1\n#EXT-X-MAP:URI=\"i\"\n#EXTINF:1,\na\n#EXTINF:1,\nb\n" else path
+                okhttp3.Response.Builder().request(chain.request()).protocol(okhttp3.Protocol.HTTP_1_1).code(200).message("")
+                    .body(okhttp3.ResponseBody.create(null, body)).build()
+            } finally {
+                running.decrementAndGet()
+            }
+        }.build()
+        val manager = TimeshiftManager(client, { dir }, idleParkMs = 10_000)
+        val target = TimeshiftDownloader.Target({ "http://provider.test/live.m3u8" }, "test", emptyMap(), null)
+        try {
+            val session = manager.open("ch1", target, 15, 5_000)!!.session
+            assertTrue(slow.await(10, TimeUnit.SECONDS))
+            manager.park(session, null)
+            assertSame(session, manager.open("ch1", target, 15, 5_000)!!.session)
+            assertTrue("downloading again", eventually { polls.get() > 2 })
+            assertEquals(1, most.get())
+        } finally {
+            manager.closeAll()
+        }
     }
 }

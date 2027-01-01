@@ -1,12 +1,10 @@
 package tv.own.owntv.core.sports
 
-import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
 import okhttp3.Request
+import tv.own.owntv.core.network.cancelledWithCaller
 import tv.own.owntv.core.sports.model.League
 import tv.own.owntv.core.sports.model.Match
 import tv.own.owntv.core.sports.model.MatchSummary
@@ -27,6 +25,9 @@ interface SportsSource {
     suspend fun summary(match: Match): MatchSummary
     suspend fun standings(league: League): StandingsTable
     suspend fun teams(league: League): List<Team>
+
+    /** Every league the source files under [sport], running or not. */
+    suspend fun leagues(sport: Sport): List<League>
 
     /** A league's whole [month] in one call. Not for cricket, whose feed answers one day at a time. */
     suspend fun month(league: League, month: YearMonth): MonthBoard
@@ -92,16 +93,16 @@ class EspnSportsSource(client: OkHttpClient) : SportsSource {
     override suspend fun teams(league: League): List<Team> =
         EspnParser.teams(get(teamsUrl(league)))
 
+    override suspend fun leagues(sport: Sport): List<League> =
+        EspnParser.leagues(sport, get("$SITE/apis/site/v2/leagues/dropdown?sport=${sport.path}&limit=$MONTH_LIMIT"))
+
     private suspend fun get(url: String): String = withContext(Dispatchers.IO) {
         val call = http.newCall(Request.Builder().url(url).build())
-        val hook = currentCoroutineContext()[Job]?.invokeOnCompletion { if (it is CancellationException) call.cancel() }
-        try {
+        call.cancelledWithCaller {
             call.execute().use { response ->
                 if (!response.isSuccessful) throw SportsHttpException(response.code)
                 response.body.string()
             }
-        } finally {
-            hook?.dispose()
         }
     }
 

@@ -104,6 +104,12 @@
     <string name="home_row_on_now">Vises nå</string>
     <string name="home_row_hero_description">Den store forhåndsvisningsraden øverst</string>
     <string name="home_row_continue_movies_description">Filmer med lagret avspillingsposisjon</string>
+    <string name="home_row_popular">Populære</string>
+    <string name="home_row_popular_description">Titlene fra spillelistene dine som flest ser ifølge TMDB</string>
+    <string name="home_row_top_rated">Best vurdert</string>
+    <string name="home_row_top_rated_description">Filmene og seriene fra spillelistene dine med høyest vurdering på TMDB</string>
+    <string name="home_row_new">Nytt på kino og TV</string>
+    <string name="home_row_new_description">Kinofilmer som vises nå og serier med nye episoder fra spillelistene dine</string>
     <string name="home_row_continue_series_description">Episoder du kan fortsette med eller spille av som neste</string>
     <string name="home_row_recent_description">Direktekanaler du nylig har sett på</string>
     <string name="home_row_favorite_description">Direktekanalene du har merket som favoritter</string>
@@ -132,6 +138,20 @@
     <string name="update_damaged_download">Oppdateringen ble ikke lastet ned fullstendig. Sjekk tilkoblingen, og prøv igjen.</string>
     <string name="update_install_rejected">Systemets installasjonsprogram avviste oppdateringen: <xliff:g id="reason">%1$s</xliff:g></string>
     <string name="update_ready">OwnTV v<xliff:g id="available">%1$s</xliff:g> er klar (du har v<xliff:g id="current">%2$s</xliff:g>).</string>
+    <string name="goback_title">Gå tilbake til forrige versjon</string>
+    <string name="goback_button">Gå tilbake</string>
+    <string name="goback_looking">Ser etter forrige versjon…</string>
+    <string name="goback_not_offered">Det finnes ingen tidligere versjon å gå tilbake til for denne utgivelsen.</string>
+    <string name="goback_no_room">Det er ikke mulig å gå tilbake. Oppdateringen endret databasen, og det var ikke nok ledig lagring til å beholde en kopi av den gamle.</string>
+    <string name="goback_body">OwnTV går tilbake til versjon <xliff:g id="version">%1$s</xliff:g>. Spillelistene, favorittene, historikken og innstillingene dine beholdes, også det du har endret siden oppdateringen. Når nedlastingen er ferdig, ber systemet deg om å installere den versjonen.</string>
+    <string name="goback_downloading">Laster ned forrige versjon… <xliff:g id="percent">%1$d</xliff:g>%%</string>
+    <string name="goback_saving">Lagrer dataene dine…</string>
+    <string name="goback_not_saved">Dataene dine kunne ikke lagres, så OwnTV gikk ikke tilbake. Ingenting ble endret.</string>
+    <string name="goback_failed">Forrige versjon kunne ikke lastes ned eller installeres. Kontroller tilkoblingen og ledig lagring, og prøv igjen.</string>
+    <string name="goback_rescue_title">OwnTV starter ikke</string>
+    <string name="goback_rescue_body">OwnTV ble lukket tre ganger på rad under oppstart. Du kan gå tilbake til forrige versjon eller prøve igjen.</string>
+    <string name="goback_rescue_not_saved">Dataene dine kunne ikke lagres. Hvis du går tilbake likevel, blir spillelistene, favorittene, historikken og innstillingene dine slik de var før oppdateringen. Det du har endret siden da, går tapt.</string>
+    <string name="goback_anyway">Gå tilbake likevel</string>
     <string name="recovery_title">OwnTV kunne ikke åpne databasen sin</string>
     <string name="recovery_data_safe_full">Profilene, spillelistene, favorittene og historikken din er IKKE slettet – dette er en mislykket databaseoppgradering, og dataene finnes fortsatt på denne enheten.\n\nRapporter dette, slik at feilen kan rettes, og ta med meldingen nedenfor.</string>
     <string name="recovery_retry">Prøv igjen</string>
@@ -238,6 +258,7 @@
     </plurals>
     <string name="recording_failed_encrypted">Denne kanalen er kryptert og kan ikke tas opp</string>
     <string name="recording_failed_drm">Denne kanalen er DRM-beskyttet, så den kan ses, men ikke tas opp. Beskyttelsen kommer fra leverandøren din, ikke fra OwnTV.</string>
+    <string name="recording_failed_separate_sound">Denne kanalen sender lyden separat, i en form som ikke kan tas opp</string>
     <string name="recording_failed_metered">Ikke tatt opp på mobildata</string>
     <string name="recording_card_empty_title">Ingenting tatt opp ennå</string>
     <string name="recording_card_body">Velg et program i TV-guiden og velg Ta opp, eller hold inne en kanal og planlegg et tidspunkt. Det havner her, også mens du ser på noe annet.</string>
@@ -537,6 +558,7 @@
     <string name="sports_auto_rebuild_app_start">Ved hver oppstart av appen</string>
     <string name="sports_calendar_refresh">Kalenderoppdatering</string>
     <string name="sports_calendar_refresh_description">Hvor ofte lagrede måneder hentes på nytt</string>
+    <string name="sports_watch_on">Se på <xliff:g id="channel">%1$s</xliff:g></string>
     <plurals name="sports_calendar_refresh_days">
         <item quantity="one">Hver <xliff:g id="count">%1$d</xliff:g>. dag</item>
         <item quantity="other">Hver <xliff:g id="count">%1$d</xliff:g>. dag</item>
@@ -550,7 +572,20 @@
     <string name="sports_rebuild_failed">Kunne ikke oppdatere sportsdata</string>
     <string name="sports_refresh_data_now">Oppdater sportsdata nå</string>
     <string name="sports_last_updated">Sist oppdatert <xliff:g id="time">%1$s</xliff:g></string>
-    <string name="sports_find_channels_from">Kanaler kan søkes fra <xliff:g id="time">%1$s</xliff:g>, 30 minutter før avspark.</string>
+    <string name="sports_find_channels_from">Kanaler kan søkes fra <xliff:g id="time">%1$s</xliff:g>.</string>
+    <string name="sports_find_channels_time">Finn kanaler før avspark</string>
+    <string name="sports_find_channels_time_description">Hvor tidlig du kan søke etter kanaler som viser en kamp. Lenge før avspark er den kanskje ikke i guiden ennå.</string>
+    <plurals name="sports_find_channels_hours">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> time</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> timer</item>
+    </plurals>
+    <string name="sports_add_league">Legg til liga</string>
+    <string name="sports_add_league_description">Søk på ESPN etter en liga som mangler i listen</string>
+    <string name="sports_add_league_search">Navn på ligaen, for eksempel EPL</string>
+    <string name="sports_add_league_none">ESPN har ingen liga med dette navnet.</string>
+    <string name="sports_add_league_empty">ESPN har ingen aktuelle kamper eller tabell for <xliff:g id="league">%1$s</xliff:g>, så den ble ikke lagt til.</string>
+    <string name="sports_add_league_failed">Fikk ikke kontakt med ESPN. Prøv igjen om litt.</string>
+    <string name="sports_added_leagues">Ligaer du har lagt til</string>
     <string name="sports_find_channels_ended">Kampen er over, så det finnes ingen kanaler å finne.</string>
     <string name="sports_tab_broadcasts">Sendinger</string>
     <string name="sports_broadcasts_guide">I guiden din</string>

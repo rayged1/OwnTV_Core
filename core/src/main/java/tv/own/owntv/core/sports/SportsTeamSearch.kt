@@ -30,7 +30,7 @@ class SportsTeamSearch(
         val q = query.trim().lowercase(Locale.ROOT)
         if (q.length < 2) return emptyList()
         val sports = config.followedLeagues().mapNotNullTo(HashSet()) { SportsCatalog.league(it)?.sport }
-        val leagues = SportsCatalog.leagues.filter { it.sport in sports }
+        val leagues = (SportsCatalog.leagues + config.addedLeagues).filter { it.sport in sports }
         lock.withLock {
             val now = clock()
             val missing = leagues.filter { !teams.containsKey(it.key) && failedAt[it.key]?.let { t -> now - t < RETRY_MS } != true }

@@ -11,6 +11,8 @@ internal object StartFailureLadder {
     enum class Rung {
         /** The live channel's other format (`.ts` ⇄ `.m3u8`). */
         ALT_FORMAT,
+        /** Back from an [ALT_FORMAT] that did not open to the address this channel has played on. */
+        PLAYED_ADDRESS,
         /** The catch-up archive's `timeshift.php` form. */
         CATCHUP_PHP,
         /** The same request again, after a backoff. */
@@ -28,6 +30,8 @@ internal object StartFailureLadder {
         val altFormatAvailable: Boolean,
         /** The catch-up archive has an untried `timeshift.php` form. */
         val catchupPhpAvailable: Boolean,
+        /** The other format is on trial for a channel that had played on its own ([ItemState.playedUrl]). */
+        val playedAddressWaits: Boolean,
         val triedTolerantDemux: Boolean,
         val lastMpvError: String?,
     )
@@ -36,6 +40,9 @@ internal object StartFailureLadder {
     fun next(i: Input): Rung? = when {
         i.altFormatAvailable -> Rung.ALT_FORMAT
         i.catchupPhpAvailable -> Rung.CATCHUP_PHP
+        // Before any repeat: a channel that has played most likely failed because the line was down, and an
+        // address never seen working must not use up the tries that are left.
+        i.playedAddressWaits -> Rung.PLAYED_ADDRESS
         // A panel that answered with an HTTP refusal will answer the identical request the same way; cut the
         // repeats short so the fallbacks that DO change the request run instead of a storm — for a film as
         // much as a channel: a dead film link took six opens before its error. A *busy* answer (458/429/408)

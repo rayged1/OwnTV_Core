@@ -106,17 +106,4 @@ interface ContentOrderDao {
             ")",
     )
     suspend fun purgeSnapshotOrphans(profileId: Long, type: MediaType, itemIds: List<Long>)
-
-    /**
-     * Drops order rows whose content row no longer exists — content is clear-then-insert on every sync,
-     * so an item's itemId goes stale. Called after a re-sync's relink (UserDataResolver), mirroring
-     * FavoriteDao.purgeOrphans. Episodes never appear here (items only — LIVE/MOVIE/SERIES).
-     */
-    @Query(
-        "DELETE FROM content_order WHERE " +
-            "(mediaType = 'LIVE'   AND itemId NOT IN (SELECT id FROM channels)) OR " +
-            "(mediaType = 'MOVIE'  AND itemId NOT IN (SELECT id FROM movies))   OR " +
-            "(mediaType = 'SERIES' AND itemId NOT IN (SELECT id FROM series))",
-    )
-    suspend fun purgeOrphans()
 }

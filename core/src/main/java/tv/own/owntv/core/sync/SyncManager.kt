@@ -5,6 +5,7 @@ import android.util.Log
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import tv.own.owntv.core.backup.AddressSecrets
 import tv.own.owntv.core.database.BulkInsertHelper
 import tv.own.owntv.core.database.dao.CategoryDao
 import tv.own.owntv.core.database.dao.ChannelDao
@@ -133,6 +134,9 @@ class SyncManager(
                     progress.completeAll()
                     result = SyncResult.Success()
                 } else {
+                    // Restored from a backup without a password: the login in the address is missing, and
+                    // asking the provider with "***" would only bring back a puzzling refusal.
+                    if (AddressSecrets.isMasked(source.url)) throw java.io.IOException(AddressSecrets.INCOMPLETE)
                     // Concurrent catalog syncs are safe without an app-wide lock: the only cross-source
                     // race was BulkInsertHelper's pre-lock tableIsEmpty bypass (a second source writing
                     // into a half-indexed table while the first restored it). That is now closed inside

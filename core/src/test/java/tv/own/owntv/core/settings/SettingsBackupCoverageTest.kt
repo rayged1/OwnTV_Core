@@ -97,6 +97,9 @@ class SettingsBackupCoverageTest {
 
         assertTrue(BackupKeys.exports(Keys.RESUME_LAST_CHANNEL, mutablePreferencesOf(Keys.RESUME_LAST_CHANNEL to true)))
         assertFalse(BackupKeys.exports(Keys.RESUME_LAST_CHANNEL, mutablePreferencesOf(Keys.RESUME_LAST_CHANNEL to false)))
+        assertTrue(BackupKeys.exports(Keys.PLAYER_NUMBER_KEYS_TUNE, mutablePreferencesOf(Keys.PLAYER_NUMBER_KEYS_TUNE to false)))
+        assertFalse(BackupKeys.exports(Keys.PLAYER_NUMBER_KEYS_TUNE, mutablePreferencesOf(Keys.PLAYER_NUMBER_KEYS_TUNE to false, Keys.TYPE_CHANNEL_NUMBERS to true)))
+
         // Current keys are always exported.
         assertTrue(BackupKeys.exports(Keys.MULTIVIEW_ENABLED, mutablePreferencesOf()))
     }

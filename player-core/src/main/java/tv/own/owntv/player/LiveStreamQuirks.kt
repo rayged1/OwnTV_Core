@@ -6,6 +6,8 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import tv.own.owntv.core.network.HttpClient
+import tv.own.owntv.core.network.LearnedUserAgent
 
 /**
  * Per-provider live-stream quirks learned at runtime, shared by both engines.
@@ -179,6 +181,12 @@ object LiveStreamQuirks {
     fun startPersisting(scope: CoroutineScope, read: suspend () -> String, write: suspend (String) -> Unit) {
         val done = CompletableDeferred<Unit>()
         loaded = done
+        // The recorder asks from core, also when an alarm starts it with no player built: it waits here for
+        // the stored lessons, because its first request is the one a refusing panel answers with an error.
+        LearnedUserAgent.forUrl = { url ->
+            awaitPersisted()
+            HttpClient.FALLBACK_USER_AGENT.takeIf { blocksDefaultUserAgent(url) }
+        }
         val writing = Mutex()
         saveLessons = {
             scope.launch {
@@ -590,6 +598,7 @@ object LiveStreamQuirks {
         uaBlockingHosts.clear(); providerMessages.clear()
         untrustedCertificateHosts.clear(); learnedAt.clear()
         saveLessons = null
+        LearnedUserAgent.forUrl = { null }
         loaded = CompletableDeferred(Unit)
         clock = System::currentTimeMillis
     }

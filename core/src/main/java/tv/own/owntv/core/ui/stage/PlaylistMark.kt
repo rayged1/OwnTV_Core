@@ -1,6 +1,7 @@
 package tv.own.owntv.core.ui.stage
 
 import java.util.Locale
+import tv.own.owntv.core.database.entity.SourceEntity
 
 /**
  * The short outlined mark that says which playlist a row comes from ("GOLD"), and its colour as an
@@ -14,10 +15,17 @@ data class PlaylistMark(val text: String, val argb: Long) {
          * prefix only counts as a whole word, so "Tvoli" keeps its T; a name that is nothing but the
          * prefix keeps it.
          *
-         * The colour comes from [Palette] by [index] (the playlist's position), so marks
-         * stay distinct and never change while the playlists do not.
+         * The colour comes from [Palette] by [index]: the playlist's place by age (see [forSources]).
          */
-        fun of(name: String, index: Int): PlaylistMark = PlaylistMark(textOf(name), Palette[Math.floorMod(index, Palette.size)])
+        internal fun of(name: String, index: Int): PlaylistMark = PlaylistMark(textOf(name), Palette[Math.floorMod(index, Palette.size)])
+
+        /**
+         * The marks of a list of playlists, by id. The colours go by the playlists' age, not by their place
+         * in the list, so they stay distinct and moving a playlist never recolours one.
+         */
+        fun forSources(sources: List<SourceEntity>, nameOf: (SourceEntity) -> String = { it.name }): Map<Long, PlaylistMark> =
+            sources.sortedWith(compareBy({ it.createdAt }, { it.id }))
+                .withIndex().associate { (i, s) -> s.id to of(nameOf(s), i) }
 
         internal fun textOf(name: String): String {
             val words = name.split(Regex("[^\\p{L}\\p{N}]+")).filter { it.isNotEmpty() }

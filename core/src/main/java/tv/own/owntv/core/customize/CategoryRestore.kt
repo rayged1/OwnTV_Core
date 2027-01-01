@@ -42,6 +42,7 @@ suspend fun planCategoryRestore(
     memberKeys: suspend () -> Set<String>,
 ): CategoryRestorePlan {
     val cust = customize.observe(profileId, type).first()
+    val linked = cust.customCategories.any { it.id == contextKey && it.folders.isNotEmpty() }
     val hidden = if (cust.hiddenItems.isEmpty()) emptyMap() else {
         val members = memberKeys()
         cust.hiddenItems.filterKeys { it in members }
@@ -50,7 +51,7 @@ suspend fun planCategoryRestore(
         hidden = hidden,
         movedOut = cust.movedFromOrigin.filterValues { it == contextKey }.keys,
         hasOrder = contextKey in contentOrderDao.observeContextKeys(profileId, type).first() &&
-            (!CustomizeKeys.isCustom(contextKey) || combinedOrderDiffers(contentOrderDao, customCategoryDao, profileId, type, contextKey)),
+            (!CustomizeKeys.isCustom(contextKey) || combinedOrderDiffers(contentOrderDao, customCategoryDao, profileId, type, contextKey, linked)),
     )
 }
 
@@ -62,6 +63,7 @@ private suspend fun combinedOrderDiffers(
     profileId: Long,
     type: MediaType,
     contextKey: String,
+    linked: Boolean,
 ): Boolean {
     val added = customCategoryDao.getAllOnce()
         .filter { it.profileId == profileId && it.mediaType == type && it.contextKey == contextKey }
@@ -70,7 +72,8 @@ private suspend fun combinedOrderDiffers(
     val saved = contentOrderDao.getAllOnce()
         .filter { it.profileId == profileId && it.mediaType == type && it.contextKey == contextKey }
         .associate { it.itemId to it.position }
-    return savedOrderDiffers(added, saved)
+    // An item of a linked folder is no member, and only a move gives it a position.
+    return savedOrderDiffers(added, saved) || (linked && !added.containsAll(saved.keys))
 }
 
 /** Items with a saved position come first, in that order; the rest follow in the order added. */

@@ -7,6 +7,7 @@ import java.util.Objects
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
+import tv.own.owntv.core.backup.AddressSecrets
 import tv.own.owntv.core.database.BulkInsertHelper
 import tv.own.owntv.core.database.dao.CategoryDao
 import tv.own.owntv.core.database.dao.ChannelDao
@@ -511,7 +512,8 @@ internal class M3uSyncer(
             header
         }
         // Persist the playlist's EPG url (url-tvg) for the EPG engine if the source didn't have one.
-        if (!header.urlTvg.isNullOrBlank() && s.epgUrl.isNullOrBlank()) {
+        // An address restored without its login is no use either, so the playlist's own takes its place.
+        if (!header.urlTvg.isNullOrBlank() && (s.epgUrl.isNullOrBlank() || AddressSecrets.isMasked(s.epgUrl))) {
             sourceDao.update(s.copy(epgUrl = header.urlTvg))
         }
         progress.update(SyncPhase.LIVE, processed)

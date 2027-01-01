@@ -77,6 +77,15 @@ class TimeshiftDownloader(
     @Volatile var started = false
         private set
 
+    /** Where the last HLS cycle got to, kept across a reconnect so a failed poll repeats nothing. */
+    private var hlsLastSequence = -1L
+
+    /** The same for a DASH channel, by segment number. */
+    private var dashLastNumber = -1L
+
+    /** The stream-clock length of the open HLS TS piece, for a drop that closes it. */
+    private var hlsPieceMs: Long? = null
+
     private class Failure(val why: String, val code: Int? = null) : Exception(why)
     private class NotSupported(val why: String) : Exception(why)
 
@@ -94,9 +103,12 @@ class TimeshiftDownloader(
                 current?.cancel()
             }
         }
+        session.reconnecting = false
+        session.downloading = true
         try {
             withContext(Dispatchers.IO) { loop() }
         } finally {
+            session.downloading = false
             watcher.cancel()
         }
     }
@@ -165,7 +177,7 @@ class TimeshiftDownloader(
             }
             if (offline) {
                 // Torn: the tail is whatever bytes were in flight, so no reader may start here.
-                session.endTornPiece()
+                breakOff()
                 log("timeshift: no network ($why) — waiting")
                 delay(TimeshiftRules.reconnectDelayMs(TimeshiftRules.MAX_RECONNECTS))
                 continue
@@ -178,7 +190,7 @@ class TimeshiftDownloader(
             failures++
             // The piece the drop cut short is closed on the wall clock and marked torn: its head plays for
             // anyone already inside it, but a rewind must not land on its half-packet tail.
-            session.endTornPiece()
+            breakOff()
             if (failures > TimeshiftRules.MAX_RECONNECTS) {
                 log("timeshift: giving up after $failures drops — $why")
                 return Result.GaveUp(why)
@@ -189,19 +201,35 @@ class TimeshiftDownloader(
         }
     }
 
+    /** A dropped connection: close what was open with its stream-clock length, if that is known. */
+    private fun breakOff() {
+        session.reconnecting = true
+        val pieceMs = hlsPieceMs
+        if (pieceMs != null) {
+            session.endPiece(pieceMs)
+            hlsPieceMs = null
+            session.markGap()
+        } else {
+            session.endTornPiece()
+        }
+    }
+
     private suspend fun attempt() {
         val url = request.url() ?: throw Failure("no stream address")
-        call(url).use { response ->
+        // A playlist's own answer is closed before its segments are fetched: held open for as long as the
+        // channel is saved, it can be the account's only connection.
+        val follow: suspend () -> Unit = call(url).use { response ->
             if (!response.isSuccessful) throw Failure("HTTP ${response.code}", response.code)
             val peek = response.peekBody(PEEK_BYTES).string()
             val type = response.header("Content-Type")
             val finalUrl = response.request.url.toString()
             when {
-                HlsMediaPlaylist.looksLikePlaylist(type, peek) -> hls(finalUrl, text(response))
-                DashManifest.looksLikeDashManifest(type, peek) -> dash(finalUrl, text(response))
-                else -> transportStream(response.body.byteStream())
+                HlsMediaPlaylist.looksLikePlaylist(type, peek) -> text(response).let { { hls(finalUrl, it) } }
+                DashManifest.looksLikeDashManifest(type, peek) -> text(response).let { { dash(finalUrl, it) } }
+                else -> return transportStream(response.body.byteStream())
             }
         }
+        follow()
     }
 
     // --- MPEG-TS ------------------------------------------------------------------------------------
@@ -222,7 +250,11 @@ class TimeshiftDownloader(
     private suspend fun transportStream(input: InputStream) {
         session.setContainer(TimeshiftSession.Container.TS)
         val resumeAfter = session.savedPcrMs
-        val cutter = TsCutter(wallClock = clock, resumeAfterPcrMs = resumeAfter)
+        val cutter = TsCutter(
+            resumeAfterPcrMs = resumeAfter,
+            savedStreamFlaggedRandomAccess = session.savedStreamFlaggedRandomAccess,
+            wallClock = clock,
+        )
         val sink = PieceSink()
         val buffer = ByteArray(READ_BYTES)
         var joinLogged = false
@@ -242,6 +274,7 @@ class TimeshiftDownloader(
                     }
                     session.flush()
                     cutter.writtenPcrMs.takeIf { it >= 0 }?.let { session.savedPcrMs = it }
+                    session.savedStreamFlaggedRandomAccess = cutter.flaggedRandomAccess
                     started = true
                 }
             }
@@ -254,21 +287,25 @@ class TimeshiftDownloader(
         var playlistUrl = url
         var text = firstText
         if (HlsMaster.isMaster(text)) {
-            val variant = HlsMaster.choose(text, request.maxVideoHeight)
+            val choice = HlsMaster.chooseForRewind(text, request.maxVideoHeight)
                 ?: throw NotSupported("every HLS variant has separate sound")
-            playlistUrl = absolute(url, variant.uri) ?: throw NotSupported("unreadable HLS variant address")
+            playlistUrl = absolute(url, choice.variant.uri) ?: throw NotSupported("unreadable HLS variant address")
             text = fetchText(playlistUrl)
         }
-        val cutter = TsCutter(wallClock = clock, resumeAfterPcrMs = session.savedPcrMs)
+        val cutter = TsCutter(
+            resumeAfterPcrMs = session.savedPcrMs,
+            savedStreamFlaggedRandomAccess = session.savedStreamFlaggedRandomAccess,
+            wallClock = clock,
+        )
         val sink = PieceSink()
-        var lastSequence = -1L
+        var lastSequence = hlsLastSequence
         var mapKey: String? = null
         val keys = HashMap<String, ByteArray>()
         while (true) {
             currentCoroutineContext().ensureActive()
             val playlist = HlsMediaPlaylist.parse(text)
             if (playlist.isEncrypted) throw NotSupported("encrypted HLS")
-            val map = HlsMaster.mapUri(text)
+            val map = playlist.segments.firstOrNull()?.map
             if (map != null) {
                 // The init URI may be re-signed every cycle; only its path says whether it changed.
                 val key = map.substringBefore('?')
@@ -308,6 +345,7 @@ class TimeshiftDownloader(
                 // One refused segment is a hole, not a failure — the recorder's judgement.
                 if (!ok) log("timeshift: segment ${segment.sequence} refused")
                 lastSequence = segment.sequence
+                hlsLastSequence = lastSequence
             }
             if (playlist.endList) throw Failure("the playlist ended")
             delay(playlist.pollIntervalMs)
@@ -332,6 +370,8 @@ class TimeshiftDownloader(
                     if (sink.open) {
                         session.flush()
                         cutter.writtenPcrMs.takeIf { it >= 0 }?.let { session.savedPcrMs = it }
+                        session.savedStreamFlaggedRandomAccess = cutter.flaggedRandomAccess
+                        hlsPieceMs = cutter.pieceDurationMs()
                         started = true
                     }
                 }
@@ -367,7 +407,7 @@ class TimeshiftDownloader(
     private suspend fun dash(url: String, firstText: String) {
         var text = firstText
         var representationId: String? = null
-        var lastNumber = -1L
+        var lastNumber = dashLastNumber
         while (true) {
             currentCoroutineContext().ensureActive()
             val manifest = DashManifest.parse(text) ?: throw NotSupported("unreadable DASH manifest")
@@ -399,6 +439,7 @@ class TimeshiftDownloader(
                 if (!fmp4Piece(segmentUrl, segment.durationMs)) log("timeshift: DASH segment ${segment.number} refused")
             }
             lastNumber = plan.lastNumber
+            dashLastNumber = lastNumber
             if (!manifest.dynamic) throw Failure("the DASH manifest is not live")
             delay(DashRecordingPlan.pollIntervalMs(manifest, representation))
             text = fetchText(url)

@@ -176,19 +176,6 @@ interface CustomCategoryDao {
     )
     suspend fun purgeSnapshotOrphans(profileId: Long, type: MediaType, itemIds: List<Long>)
 
-    /**
-     * Drops membership rows whose content row no longer exists — content is clear-then-insert on
-     * every sync, so an item's itemId goes stale. Called after a re-sync's relink
-     * (UserDataResolver), mirroring FavoriteDao.purgeOrphans.
-     */
-    @Query(
-        "DELETE FROM custom_category_members WHERE " +
-            "(mediaType = 'LIVE'   AND itemId NOT IN (SELECT id FROM channels)) OR " +
-            "(mediaType = 'MOVIE'  AND itemId NOT IN (SELECT id FROM movies))   OR " +
-            "(mediaType = 'SERIES' AND itemId NOT IN (SELECT id FROM series))",
-    )
-    suspend fun purgeOrphans()
-
     // --- browse side: paging / count / search (mirrors the ChannelDao manual-order joins) ---
 
     /**
@@ -328,7 +315,207 @@ interface CustomCategoryDao {
             "ORDER BY m.position, s.sortOrder, s.name",
     )
     fun searchSeries(key: String, profileId: Long, contextKey: String, sourceIds: List<Long>): PagingSource<Int, SeriesEntity>
+
+    // --- linked provider folders: read through the functions in content/LinkedFolders.kt ---
+
+    /**
+     * The items of a custom category with linked [folders], in list order: the ones added singly first, in
+     * the order they were added, then each folder's in the provider's order, folders by playlist and place.
+     * An item that is both is listed once, as a single one.
+     */
+    @Query(CHANNEL_ORDER)
+    suspend fun linkedChannels(profileId: Long, contextKey: String, sourceIds: List<Long>, folders: List<Long>): List<PlacedItem>
+
+    @Query(MOVIE_ORDER)
+    suspend fun linkedMovies(profileId: Long, contextKey: String, sourceIds: List<Long>, folders: List<Long>): List<PlacedItem>
+
+    @Query(SERIES_ORDER)
+    suspend fun linkedSeries(profileId: Long, contextKey: String, sourceIds: List<Long>, folders: List<Long>): List<PlacedItem>
+
+    /** [linkedChannels] in A–Z order across all of them when [alpha], narrowed by name to [key] ('' = everything). */
+    @Query(CHANNEL_SORTED)
+    suspend fun linkedChannelsSorted(profileId: Long, contextKey: String, sourceIds: List<Long>, folders: List<Long>, key: String, alpha: Boolean): List<PlacedItem>
+
+    /** [linkedChannelsSorted] for films; [sort] is a `SettingsRepository.SortMode` name. */
+    @Query(MOVIE_SORTED)
+    suspend fun linkedMoviesSorted(profileId: Long, contextKey: String, sourceIds: List<Long>, folders: List<Long>, key: String, sort: String): List<PlacedItem>
+
+    @Query(SERIES_SORTED)
+    suspend fun linkedSeriesSorted(profileId: Long, contextKey: String, sourceIds: List<Long>, folders: List<Long>, key: String, sort: String): List<PlacedItem>
+
+    /** Never has a row: Room invalidates it when a table behind the lists above changes, which is all it is for. */
+    @Query("SELECT c.id AS id, m.position AS position FROM channels c, custom_category_members m, content_order o, categories f, sources s WHERE 0")
+    fun channelChanges(): PagingSource<Int, PlacedItem>
+
+    @Query("SELECT c.id AS id, m.position AS position FROM movies c, custom_category_members m, content_order o, categories f, sources s WHERE 0")
+    fun movieChanges(): PagingSource<Int, PlacedItem>
+
+    @Query("SELECT c.id AS id, m.position AS position FROM series c, custom_category_members m, content_order o, categories f, sources s WHERE 0")
+    fun seriesChanges(): PagingSource<Int, PlacedItem>
+
+    @Query("SELECT * FROM channels WHERE id IN (:ids)")
+    suspend fun channelsByIds(ids: List<Long>): List<ChannelEntity>
+
+    @Query("SELECT * FROM movies WHERE id IN (:ids)")
+    suspend fun moviesByIds(ids: List<Long>): List<MovieEntity>
+
+    @Query("SELECT * FROM series WHERE id IN (:ids)")
+    suspend fun seriesByIds(ids: List<Long>): List<SeriesEntity>
+
+    /** How many items the provider [folders] of the playlists [sourceIds] hold. */
+    @Query(
+        "SELECT CASE :type " +
+            "WHEN 'LIVE' THEN (SELECT COUNT(*) FROM channels WHERE categoryId IN (SELECT id FROM categories WHERE id IN (:folders) AND sourceId IN (:sourceIds))) " +
+            "WHEN 'MOVIE' THEN (SELECT COUNT(*) FROM movies WHERE categoryId IN (SELECT id FROM categories WHERE id IN (:folders) AND sourceId IN (:sourceIds))) " +
+            "ELSE (SELECT COUNT(*) FROM series WHERE categoryId IN (SELECT id FROM categories WHERE id IN (:folders) AND sourceId IN (:sourceIds))) END",
+    )
+    fun countInFolders(type: MediaType, sourceIds: List<Long>, folders: List<Long>): Flow<Int>
+
+    @Query(
+        "SELECT id FROM channels WHERE :type = 'LIVE' AND categoryId IN (:folders) " +
+            "UNION ALL SELECT id FROM movies WHERE :type = 'MOVIE' AND categoryId IN (:folders) " +
+            "UNION ALL SELECT id FROM series WHERE :type = 'SERIES' AND categoryId IN (:folders)",
+    )
+    suspend fun idsInFolders(type: MediaType, folders: List<Long>): List<Long>
+
+    /** [stableItemKeys] for the items of provider [folders]. */
+    @Query(
+        "SELECT CAST(sourceId AS TEXT) || ':' || COALESCE(remoteId, name) FROM channels WHERE :type = 'LIVE' AND categoryId IN (:folders) " +
+            "UNION ALL SELECT CAST(sourceId AS TEXT) || ':' || COALESCE(remoteId, name) FROM movies WHERE :type = 'MOVIE' AND categoryId IN (:folders) " +
+            "UNION ALL SELECT CAST(sourceId AS TEXT) || ':' || COALESCE(remoteId, name) FROM series WHERE :type = 'SERIES' AND categoryId IN (:folders)",
+    )
+    suspend fun keysInFolders(type: MediaType, folders: List<Long>): List<String>
 }
+
+/** One item of a list and the position the user moved it to, if any. */
+data class PlacedItem(val id: Long, val position: Int?)
+
+// The playlist-order query names only columns of the (categoryId, sortOrder, name) index, so a large folder
+// is read from that index alone. The other one also sorts and searches by name, rating or date. Manual
+// positions are looked up row by row only where the category has any.
+private const val CHANNEL_ORDER =
+    "SELECT id, position FROM (" +
+        "SELECT c.id AS id, CASE WHEN (SELECT COUNT(*) FROM content_order WHERE profileId = :profileId AND mediaType = 'LIVE' AND contextKey = :contextKey) > 0 " +
+        "THEN (SELECT o.position FROM content_order o WHERE o.profileId = :profileId AND o.mediaType = 'LIVE' " +
+        "AND o.contextKey = :contextKey AND o.itemId = c.id) END AS position, " +
+        "0 AS linked, m.position AS a, 0 AS b, 0 AS d, 0 AS e, " +
+        "c.sortOrder AS so, c.name AS nm " +
+        "FROM custom_category_members m INNER JOIN channels c ON c.id = m.itemId " +
+        "WHERE m.profileId = :profileId AND m.mediaType = 'LIVE' AND m.contextKey = :contextKey AND c.sourceId IN (:sourceIds) " +
+        "UNION ALL " +
+        "SELECT c.id AS id, CASE WHEN (SELECT COUNT(*) FROM content_order WHERE profileId = :profileId AND mediaType = 'LIVE' AND contextKey = :contextKey) > 0 " +
+        "THEN (SELECT o.position FROM content_order o WHERE o.profileId = :profileId AND o.mediaType = 'LIVE' " +
+        "AND o.contextKey = :contextKey AND o.itemId = c.id) END AS position, " +
+        "1 AS linked, s.sortOrder AS a, s.createdAt AS b, f.sortOrder AS d, f.id AS e, " +
+        "c.sortOrder AS so, c.name AS nm " +
+        "FROM categories f INNER JOIN sources s ON s.id = f.sourceId INNER JOIN channels c ON c.categoryId = f.id " +
+        "WHERE f.id IN (:folders) AND f.sourceId IN (:sourceIds) " +
+        "AND c.id NOT IN (SELECT itemId FROM custom_category_members WHERE profileId = :profileId AND mediaType = 'LIVE' AND contextKey = :contextKey)" +
+        ") ORDER BY linked, a, b, d, e, so, nm, id"
+
+private const val CHANNEL_SORTED =
+    "SELECT id, position FROM (" +
+        "SELECT c.id AS id, CASE WHEN (SELECT COUNT(*) FROM content_order WHERE profileId = :profileId AND mediaType = 'LIVE' AND contextKey = :contextKey) > 0 " +
+        "THEN (SELECT o.position FROM content_order o WHERE o.profileId = :profileId AND o.mediaType = 'LIVE' " +
+        "AND o.contextKey = :contextKey AND o.itemId = c.id) END AS position, " +
+        "0 AS linked, m.position AS a, 0 AS b, 0 AS d, 0 AS e, " +
+        "c.sortOrder AS so, c.name AS nm, CASE WHEN :alpha THEN c.nameKey END AS nk " +
+        "FROM custom_category_members m INNER JOIN channels c ON c.id = m.itemId " +
+        "WHERE m.profileId = :profileId AND m.mediaType = 'LIVE' AND m.contextKey = :contextKey AND c.sourceId IN (:sourceIds) AND (:key = '' OR c.nameKey LIKE '%' || :key || '%') " +
+        "UNION ALL " +
+        "SELECT c.id AS id, CASE WHEN (SELECT COUNT(*) FROM content_order WHERE profileId = :profileId AND mediaType = 'LIVE' AND contextKey = :contextKey) > 0 " +
+        "THEN (SELECT o.position FROM content_order o WHERE o.profileId = :profileId AND o.mediaType = 'LIVE' " +
+        "AND o.contextKey = :contextKey AND o.itemId = c.id) END AS position, " +
+        "1 AS linked, s.sortOrder AS a, s.createdAt AS b, f.sortOrder AS d, f.id AS e, " +
+        "c.sortOrder AS so, c.name AS nm, CASE WHEN :alpha THEN c.nameKey END AS nk " +
+        "FROM categories f INNER JOIN sources s ON s.id = f.sourceId INNER JOIN channels c ON c.categoryId = f.id " +
+        "WHERE f.id IN (:folders) AND f.sourceId IN (:sourceIds) " +
+        "AND c.id NOT IN (SELECT itemId FROM custom_category_members WHERE profileId = :profileId AND mediaType = 'LIVE' AND contextKey = :contextKey) AND (:key = '' OR c.nameKey LIKE '%' || :key || '%')" +
+        ") ORDER BY nk, linked, a, b, d, e, so, nm, id"
+
+private const val MOVIE_ORDER =
+    "SELECT id, position FROM (" +
+        "SELECT c.id AS id, CASE WHEN (SELECT COUNT(*) FROM content_order WHERE profileId = :profileId AND mediaType = 'MOVIE' AND contextKey = :contextKey) > 0 " +
+        "THEN (SELECT o.position FROM content_order o WHERE o.profileId = :profileId AND o.mediaType = 'MOVIE' " +
+        "AND o.contextKey = :contextKey AND o.itemId = c.id) END AS position, " +
+        "0 AS linked, m.position AS a, 0 AS b, 0 AS d, 0 AS e, " +
+        "c.sortOrder AS so, c.name AS nm " +
+        "FROM custom_category_members m INNER JOIN movies c ON c.id = m.itemId " +
+        "WHERE m.profileId = :profileId AND m.mediaType = 'MOVIE' AND m.contextKey = :contextKey AND c.sourceId IN (:sourceIds) " +
+        "UNION ALL " +
+        "SELECT c.id AS id, CASE WHEN (SELECT COUNT(*) FROM content_order WHERE profileId = :profileId AND mediaType = 'MOVIE' AND contextKey = :contextKey) > 0 " +
+        "THEN (SELECT o.position FROM content_order o WHERE o.profileId = :profileId AND o.mediaType = 'MOVIE' " +
+        "AND o.contextKey = :contextKey AND o.itemId = c.id) END AS position, " +
+        "1 AS linked, s.sortOrder AS a, s.createdAt AS b, f.sortOrder AS d, f.id AS e, " +
+        "c.sortOrder AS so, c.name AS nm " +
+        "FROM categories f INNER JOIN sources s ON s.id = f.sourceId INNER JOIN movies c ON c.categoryId = f.id " +
+        "WHERE f.id IN (:folders) AND f.sourceId IN (:sourceIds) " +
+        "AND c.id NOT IN (SELECT itemId FROM custom_category_members WHERE profileId = :profileId AND mediaType = 'MOVIE' AND contextKey = :contextKey)" +
+        ") ORDER BY linked, a, b, d, e, so, nm, id"
+
+private const val MOVIE_SORTED =
+    "SELECT id, position FROM (" +
+        "SELECT c.id AS id, CASE WHEN (SELECT COUNT(*) FROM content_order WHERE profileId = :profileId AND mediaType = 'MOVIE' AND contextKey = :contextKey) > 0 " +
+        "THEN (SELECT o.position FROM content_order o WHERE o.profileId = :profileId AND o.mediaType = 'MOVIE' " +
+        "AND o.contextKey = :contextKey AND o.itemId = c.id) END AS position, " +
+        "0 AS linked, m.position AS a, 0 AS b, 0 AS d, 0 AS e, " +
+        "c.sortOrder AS so, c.name AS nm, CASE WHEN :sort IN ('ALPHA', 'RATING') THEN c.nameKey END AS nk, " +
+        "CASE WHEN :sort = 'RATING' THEN c.rating WHEN :sort = 'DATE_ADDED' THEN c.addedAt END AS top " +
+        "FROM custom_category_members m INNER JOIN movies c ON c.id = m.itemId " +
+        "WHERE m.profileId = :profileId AND m.mediaType = 'MOVIE' AND m.contextKey = :contextKey AND c.sourceId IN (:sourceIds) AND (:key = '' OR c.nameKey LIKE '%' || :key || '%') " +
+        "UNION ALL " +
+        "SELECT c.id AS id, CASE WHEN (SELECT COUNT(*) FROM content_order WHERE profileId = :profileId AND mediaType = 'MOVIE' AND contextKey = :contextKey) > 0 " +
+        "THEN (SELECT o.position FROM content_order o WHERE o.profileId = :profileId AND o.mediaType = 'MOVIE' " +
+        "AND o.contextKey = :contextKey AND o.itemId = c.id) END AS position, " +
+        "1 AS linked, s.sortOrder AS a, s.createdAt AS b, f.sortOrder AS d, f.id AS e, " +
+        "c.sortOrder AS so, c.name AS nm, CASE WHEN :sort IN ('ALPHA', 'RATING') THEN c.nameKey END AS nk, " +
+        "CASE WHEN :sort = 'RATING' THEN c.rating WHEN :sort = 'DATE_ADDED' THEN c.addedAt END AS top " +
+        "FROM categories f INNER JOIN sources s ON s.id = f.sourceId INNER JOIN movies c ON c.categoryId = f.id " +
+        "WHERE f.id IN (:folders) AND f.sourceId IN (:sourceIds) " +
+        "AND c.id NOT IN (SELECT itemId FROM custom_category_members WHERE profileId = :profileId AND mediaType = 'MOVIE' AND contextKey = :contextKey) AND (:key = '' OR c.nameKey LIKE '%' || :key || '%')" +
+        ") ORDER BY top DESC, nk, linked, a, b, d, e, so, nm, id"
+
+private const val SERIES_ORDER =
+    "SELECT id, position FROM (" +
+        "SELECT c.id AS id, CASE WHEN (SELECT COUNT(*) FROM content_order WHERE profileId = :profileId AND mediaType = 'SERIES' AND contextKey = :contextKey) > 0 " +
+        "THEN (SELECT o.position FROM content_order o WHERE o.profileId = :profileId AND o.mediaType = 'SERIES' " +
+        "AND o.contextKey = :contextKey AND o.itemId = c.id) END AS position, " +
+        "0 AS linked, m.position AS a, 0 AS b, 0 AS d, 0 AS e, " +
+        "c.sortOrder AS so, c.name AS nm " +
+        "FROM custom_category_members m INNER JOIN series c ON c.id = m.itemId " +
+        "WHERE m.profileId = :profileId AND m.mediaType = 'SERIES' AND m.contextKey = :contextKey AND c.sourceId IN (:sourceIds) " +
+        "UNION ALL " +
+        "SELECT c.id AS id, CASE WHEN (SELECT COUNT(*) FROM content_order WHERE profileId = :profileId AND mediaType = 'SERIES' AND contextKey = :contextKey) > 0 " +
+        "THEN (SELECT o.position FROM content_order o WHERE o.profileId = :profileId AND o.mediaType = 'SERIES' " +
+        "AND o.contextKey = :contextKey AND o.itemId = c.id) END AS position, " +
+        "1 AS linked, s.sortOrder AS a, s.createdAt AS b, f.sortOrder AS d, f.id AS e, " +
+        "c.sortOrder AS so, c.name AS nm " +
+        "FROM categories f INNER JOIN sources s ON s.id = f.sourceId INNER JOIN series c ON c.categoryId = f.id " +
+        "WHERE f.id IN (:folders) AND f.sourceId IN (:sourceIds) " +
+        "AND c.id NOT IN (SELECT itemId FROM custom_category_members WHERE profileId = :profileId AND mediaType = 'SERIES' AND contextKey = :contextKey)" +
+        ") ORDER BY linked, a, b, d, e, so, nm, id"
+
+private const val SERIES_SORTED =
+    "SELECT id, position FROM (" +
+        "SELECT c.id AS id, CASE WHEN (SELECT COUNT(*) FROM content_order WHERE profileId = :profileId AND mediaType = 'SERIES' AND contextKey = :contextKey) > 0 " +
+        "THEN (SELECT o.position FROM content_order o WHERE o.profileId = :profileId AND o.mediaType = 'SERIES' " +
+        "AND o.contextKey = :contextKey AND o.itemId = c.id) END AS position, " +
+        "0 AS linked, m.position AS a, 0 AS b, 0 AS d, 0 AS e, " +
+        "c.sortOrder AS so, c.name AS nm, CASE WHEN :sort IN ('ALPHA', 'RATING') THEN c.nameKey END AS nk, " +
+        "CASE WHEN :sort = 'RATING' THEN c.rating WHEN :sort = 'DATE_ADDED' THEN c.addedAt END AS top " +
+        "FROM custom_category_members m INNER JOIN series c ON c.id = m.itemId " +
+        "WHERE m.profileId = :profileId AND m.mediaType = 'SERIES' AND m.contextKey = :contextKey AND c.sourceId IN (:sourceIds) AND (:key = '' OR c.nameKey LIKE '%' || :key || '%') " +
+        "UNION ALL " +
+        "SELECT c.id AS id, CASE WHEN (SELECT COUNT(*) FROM content_order WHERE profileId = :profileId AND mediaType = 'SERIES' AND contextKey = :contextKey) > 0 " +
+        "THEN (SELECT o.position FROM content_order o WHERE o.profileId = :profileId AND o.mediaType = 'SERIES' " +
+        "AND o.contextKey = :contextKey AND o.itemId = c.id) END AS position, " +
+        "1 AS linked, s.sortOrder AS a, s.createdAt AS b, f.sortOrder AS d, f.id AS e, " +
+        "c.sortOrder AS so, c.name AS nm, CASE WHEN :sort IN ('ALPHA', 'RATING') THEN c.nameKey END AS nk, " +
+        "CASE WHEN :sort = 'RATING' THEN c.rating WHEN :sort = 'DATE_ADDED' THEN c.addedAt END AS top " +
+        "FROM categories f INNER JOIN sources s ON s.id = f.sourceId INNER JOIN series c ON c.categoryId = f.id " +
+        "WHERE f.id IN (:folders) AND f.sourceId IN (:sourceIds) " +
+        "AND c.id NOT IN (SELECT itemId FROM custom_category_members WHERE profileId = :profileId AND mediaType = 'SERIES' AND contextKey = :contextKey) AND (:key = '' OR c.nameKey LIKE '%' || :key || '%')" +
+        ") ORDER BY top DESC, nk, linked, a, b, d, e, so, nm, id"
 
 /**
  * One membership row joined to its content row's stable identity, for the per-source re-sync

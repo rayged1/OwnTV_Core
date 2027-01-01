@@ -77,8 +77,8 @@
     <plurals name="setup_restored_items">
         <item quantity="other"><xliff:g id="items">%1$d</xliff:g>개 항목을 복원했습니다. 콘텐츠를 불러오려면 소스를 다시 동기화하세요.</item>
     </plurals>
-    <string name="setup_passwords_omitted">나중에 저장된 비밀번호를 다시 입력하세요.</string>
-    <string name="setup_need_password">저장된 비밀번호가 없어 아직 불러오지 않았습니다: <xliff:g id="names">%1$s</xliff:g>. 설정에서 플레이리스트를 열고 비밀번호를 입력하세요.</string>
+    <string name="setup_passwords_omitted">나중에 저장된 비밀번호와 ***가 표시된 주소를 다시 입력하세요.</string>
+    <string name="setup_need_password">로그인 정보가 없어 아직 불러오지 않았습니다: <xliff:g id="names">%1$s</xliff:g>. 설정에서 플레이리스트를 열고 비밀번호를 입력하세요. ***가 표시되면 전체 주소를 입력하세요.</string>
     <string name="setup_name_numbered"><xliff:g id="name">%1$s</xliff:g> <xliff:g id="number">%2$d</xliff:g></string>
     <plurals name="setup_skipped_sources">
         <item quantity="other">이 버전에서 해당 플레이리스트 유형을 지원하지 않아 소스 <xliff:g id="count">%1$d</xliff:g>개를 건너뛰었습니다.</item>

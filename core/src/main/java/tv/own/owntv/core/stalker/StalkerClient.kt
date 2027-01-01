@@ -6,13 +6,13 @@ import android.util.JsonToken
 import android.util.Log
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.withContext
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import tv.own.owntv.core.content.EpisodeStills
+import tv.own.owntv.core.network.HttpClient
+import tv.own.owntv.core.network.cancelledWithCaller
 import java.io.FilterInputStream
 import java.io.IOException
 import java.io.File
@@ -155,8 +155,28 @@ open class StalkerClient(okHttpClient: OkHttpClient) {
      * A portal that redirects the handshake to another host is used at that host from then on.
      * OkHttp drops `Authorization` on a cross-host redirect, so every later call sent to the first
      * address would reach the real portal without its token and be refused.
+     *
+     * Some portals redirect with a rule that lacks its last `/`, so `/portal.php` is sent to
+     * `http://hostportal.php`, a host that does not exist. Only the bare address is redirected
+     * correctly there. So when no candidate worked, that address is asked once where it points, and
+     * the candidates are tried there. A portal that answers never gets this extra request.
      */
     open suspend fun resolveHandshake(portalUrl: String, mac: String, userAgent: String? = null): Handshake {
+        val error = try {
+            return firstHandshake(portalUrl, mac, userAgent)
+        } catch (e: IOException) {
+            e
+        }
+        val portalAnswered = error is StalkerAuthException || error is StalkerRefusedException ||
+            (error is StalkerHttpException && error.code == 429)
+        if (portalAnswered) throw error
+        val target = redirectedRoot(portalUrl, mac, userAgent) ?: throw error
+        Log.i(TAG, "handshake retry at the redirect target of the portal address")
+        return firstHandshake(target, mac, userAgent)
+    }
+
+    /** The first of [portalUrl]'s endpoint candidates that completes a handshake; else the last error. */
+    private suspend fun firstHandshake(portalUrl: String, mac: String, userAgent: String?): Handshake {
         var lastError: Exception? = null
         apiCandidates(portalUrl).forEach { apiBase ->
             try {
@@ -172,6 +192,27 @@ open class StalkerClient(okHttpClient: OkHttpClient) {
             }
         }
         throw lastError ?: IOException("No portal API endpoint candidates for $portalUrl")
+    }
+
+    /** Where the bare portal address redirects to, or null when it does not redirect anywhere else. */
+    private suspend fun redirectedRoot(portalUrl: String, mac: String, userAgent: String?): String? = withContext(Dispatchers.IO) {
+        val root = portalRoot(portalUrl)
+        val noFollow = client.newBuilder().followRedirects(false).followSslRedirects(false).build()
+        try {
+            val call = noFollow.newCall(portalRequest("$root/", mac, token = null, userAgent = userAgent))
+            call.cancelledWithCaller {
+                call.execute().use { response ->
+                    if (!response.isRedirect) return@use null
+                    response.header("Location")
+                        ?.let { response.request.url.resolve(it) }
+                        ?.let { portalRoot(it.newBuilder().query(null).fragment(null).build().toString()) }
+                        ?.takeIf { !it.equals(root, ignoreCase = true) }
+                }
+            }
+        } catch (e: IOException) {
+            Log.w(TAG, "portal address did not answer message=${e.message}")
+            null
+        }
     }
 
     /** `?type=stb&action=handshake` → the Bearer token used by every authorized call. */
@@ -770,13 +811,9 @@ open class StalkerClient(okHttpClient: OkHttpClient) {
         val raw = js["cmd"]?.takeIf { it.isNotBlank() }
             ?: throw StalkerAuthException("Portal create_link returned no cmd — token may have expired")
         val resolved = stripCmdPrefix(raw)
-        Log.i(TAG, "create_link inCmd=${redactForLog(cmd)} rawOut=${redactForLog(raw)} resolved=${redactForLog(resolved)}")
+        Log.i(TAG, "create_link inCmd=${HttpClient.redactUrl(cmd)} rawOut=${HttpClient.redactUrl(raw)} resolved=${HttpClient.redactUrl(resolved)}")
         return resolved
     }
-
-    /** Mask token-ish query params so the resolved URL can be logged for debugging without leaking creds. */
-    private fun redactForLog(s: String): String =
-        s.replace(Regex("(?i)(token|password|pass)=[^&]*"), "$1=***")
 
     private fun readChannelPage(reader: JsonReader): Page<Channel> {
         var total = 0
@@ -835,13 +872,9 @@ open class StalkerClient(okHttpClient: OkHttpClient) {
         url: String, mac: String, token: String?, userAgent: String?, dest: File,
     ): Long = withContext(Dispatchers.IO) {
         val call = client.newCall(portalRequest(url, mac, token, userAgent))
-        val coroutineContext = currentCoroutineContext()
         val startedAt = SystemClock.elapsedRealtime()
         val safeUrl = url.substringBefore('?')
-        val cancellationHook = coroutineContext[Job]?.invokeOnCompletion { cause ->
-            if (cause is CancellationException) call.cancel()
-        }
-        try {
+        call.cancelledWithCaller {
             call.execute().use { response ->
                 if (!response.isSuccessful) throw httpFailure(response.code, safeUrl)
                 dest.parentFile?.mkdirs()
@@ -863,8 +896,6 @@ open class StalkerClient(okHttpClient: OkHttpClient) {
                 Log.i(TAG, "guide download url=$safeUrl bytes=$written ms=${SystemClock.elapsedRealtime() - startedAt}")
                 written
             }
-        } finally {
-            cancellationHook?.dispose()
         }
     }
 
@@ -891,16 +922,12 @@ open class StalkerClient(okHttpClient: OkHttpClient) {
     ): T = withContext(Dispatchers.IO) {
         val httpRequest = portalRequest(url, mac, token, userAgent)
 
-        val coroutineContext = currentCoroutineContext()
         val startedAt = SystemClock.elapsedRealtime()
         val safeUrl = url.substringBefore('?')
         val action = url.substringAfter("action=", "").substringBefore('&')
         val call = client.newCall(httpRequest)
-        val cancellationHook = coroutineContext[Job]?.invokeOnCompletion { cause ->
-            if (cause is CancellationException) call.cancel()
-        }
         Log.d(TAG, "GET start url=$safeUrl action=$action")
-        try {
+        call.cancelledWithCaller {
             call.execute().use { response ->
                 if (!response.isSuccessful) throw httpFailure(response.code, safeUrl, response.header("Retry-After"))
                 onLanded(response.request.url.newBuilder().query(null).build().toString())
@@ -911,8 +938,6 @@ open class StalkerClient(okHttpClient: OkHttpClient) {
                     }
                 }
             }
-        } finally {
-            cancellationHook?.dispose()
         }
     }
 
@@ -935,7 +960,7 @@ open class StalkerClient(okHttpClient: OkHttpClient) {
             reader.isLenient = true // some portals prefix/pad the JSON
             if (reader.peek() != JsonToken.BEGIN_OBJECT) {
                 val got = reader.peek()
-                Log.w(TAG, "portal response is not JSON (got $got): ${redactForLog(peeking.head())}")
+                Log.w(TAG, "portal response is not JSON (got $got): ${HttpClient.redactUrl(peeking.head())}")
                 if (isRefusal(peeking.head())) throw StalkerRefusedException("Portal refused the request (Authorization failed)")
                 throw IOException("Portal response is not JSON (got $got)")
             }

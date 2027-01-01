@@ -171,6 +171,20 @@ class LiveExoWatchdog(
                 }
             }
             if (!stillOurs()) return
+            // Out of time, but a request given longer is still waiting for its server: a panel that starts
+            // streams on demand may be about to answer, and mpv would start that wait from the beginning.
+            // Once it answers, the refill below gets its own grace.
+            if (left != LivePreviewEngine.State.ERROR && recovered == null && engine.awaitingSlowServer) {
+                log("'$channelName' still stalled, but a slow server was given longer to answer — up to ${ResponseDeadline.MAX_DEADLINE_MS / 1000}s more")
+                recovered = withTimeoutOrNull(ResponseDeadline.MAX_DEADLINE_MS) {
+                    var next: LivePreviewEngine.State? = null
+                    while (next == null && engine.awaitingSlowServer) {
+                        next = withTimeoutOrNull(SLOW_SERVER_POLL_MS) { engine.state.first { it != LivePreviewEngine.State.LOADING } }
+                    }
+                    next
+                }
+                if (!stillOurs()) return
+            }
             // Out of time, but the engine's reconnect is receiving data: it is refilling, not dead, and
             // handing over now would throw away a stream about to show a picture.
             if (left != LivePreviewEngine.State.ERROR && recovered == null && engine.receivingData) {
@@ -251,6 +265,9 @@ class LiveExoWatchdog(
          * picture came back, mid-refill, so a channel that recovered by itself was reported as failed.
          */
         private const val STALL_REFILL_GRACE_MS = 3_000L
+
+        /** How often to look whether the slow server has answered. */
+        private const val SLOW_SERVER_POLL_MS = 250L
 
         /** Let the track list settle after the first frame before judging the audio. */
         private const val TRACK_SETTLE_MS = 300L

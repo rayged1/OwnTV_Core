@@ -228,7 +228,7 @@ class OwnTVDatabaseMigrationTest {
             val sqlite = openForAssertions(db)
             assertTableExists(sqlite, "trending_snapshots")
             assertTableExists(sqlite, "trending_items")
-            assertIndexExists(sqlite, "index_trending_items_sourceId_mediaType_providerItemId")
+            assertIndexExists(sqlite, "index_trending_items_sourceId_feed_mediaType_providerItemId")
             assertIndexExists(sqlite, "index_trending_items_mediaType_tmdbId")
             assertCount(sqlite, "sources", 2)
 
@@ -333,7 +333,7 @@ class OwnTVDatabaseMigrationTest {
         try {
             val sqlite = openForAssertions(db)
             assertTableExists(sqlite, "playback_prefs")
-            assertIndexExists(sqlite, "index_playback_prefs_profileId")
+            assertIndexMissing(sqlite, "index_playback_prefs_profileId")
             assertCount(sqlite, "profiles", 1)
             assertCount(sqlite, "content_order", 1)
             assertCount(sqlite, "playback_prefs", 0)

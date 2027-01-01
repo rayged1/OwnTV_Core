@@ -8,6 +8,20 @@ import tv.own.owntv.core.player.PlayerBudget
 /** Films' buffer, timeout and reconnects; every Auto must be what the engines did before. */
 class FilmNetworkTest {
 
+    @Test
+    fun `a missing picture while reconnecting keeps the network cause`() {
+        val missing = PlaybackFailure.AudioNoVideo
+        val reset = "connection reset by peer"
+        assertEquals(PlaybackFailure.Network, FilmNetwork.terminalFailure(missing, reset, true))
+        assertEquals(PlaybackFailure.Network, FilmNetwork.terminalFailure(PlaybackFailure.Network, null, false))
+        assertEquals(PlaybackFailure.Network, FilmNetwork.terminalFailure(PlaybackFailure.MpvOpenDecode, reset, exoFirst = true))
+        val video = PlaybackFailure.BothEnginesMpvFirst(missing)
+        assertEquals(video, FilmNetwork.terminalFailure(missing, reset, false))
+        assertEquals(video, FilmNetwork.terminalFailure(missing, "video decoder failed", true))
+        val decode = PlaybackFailure.ExoDecode("decoder init")
+        assertEquals(PlaybackFailure.BothEnginesMpvFirst(decode), FilmNetwork.terminalFailure(decode, reset, true))
+    }
+
     private val lowSpec = PlayerBudget("48MiB", "16MiB", readaheadSecs = "10", cacheSecs = "30", lowSpec = true)
 
     @Test

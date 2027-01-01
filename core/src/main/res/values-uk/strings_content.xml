@@ -198,6 +198,8 @@
     <string name="content_storage_chosen_folder">Вибрана папка</string>
     <string name="content_storage_folder_lost">Ця папка більше недоступна. Виберіть її знову або іншу.</string>
     <string name="content_storage_folder_fallback">Ваша папка для завантажень зараз недоступна, тому завантаження зберігаються у власну папку OwnTV, доки вона не повернеться.</string>
+    <string name="content_storage_app_folder_used">У цій версії Android OwnTV може зберігати на цей накопичувач лише у власну папку. Видалення OwnTV видаляє цю папку та весь її вміст.</string>
+    <string name="content_storage_folder_not_writable">OwnTV не може зберігати файли в цій папці. Виберіть іншу.</string>
     <string name="content_downloads_queued">У черзі…</string>
     <string name="content_downloads_failed_group">Невдалі</string>
     <string name="content_downloads_play">Відтворити</string>

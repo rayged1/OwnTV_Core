@@ -8,6 +8,7 @@ import android.os.Environment
 import android.provider.MediaStore
 import org.json.JSONArray
 import org.json.JSONObject
+import tv.own.owntv.core.CoreBuildInfo
 import tv.own.owntv.core.network.HttpClient
 import java.io.File
 import java.util.concurrent.Executors
@@ -327,6 +328,7 @@ object PlaybackErrorLog {
         // characters of a timestamp stop at the hour.
         val text = buildString {
             appendLine("OwnTV playback report")
+            appendLine("OwnTV ${CoreBuildInfo.versionName} (${CoreBuildInfo.versionCode})")
             appendLine("${Build.MANUFACTURER} ${Build.MODEL} · Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})")
             // Whose report this is, before what happened on it: the name the person gave when they
             // last sent one, and the code the relay's header carries. Absent on a build that sets
@@ -369,6 +371,11 @@ object PlaybackErrorLog {
                     appendLine("none on this build ($running) — the recorded one is from an older install: $header")
                     appendLine()
                 }
+            }
+            tv.own.owntv.core.util.AppExitReport.read(appContext)?.let {
+                appendLine("--- why the app was closed (newest first) ---")
+                appendLine(it)
+                appendLine()
             }
             read(appContext).forEach { e ->
                 appendLine("[${stamp.format(java.util.Date(e.atMs))}] ${e.kind} · ${e.engine} · ${if (e.live) "live" else "vod"}")

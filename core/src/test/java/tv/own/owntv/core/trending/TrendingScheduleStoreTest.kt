@@ -8,6 +8,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import tv.own.owntv.core.metadata.MetadataType
 import tv.own.owntv.core.metadata.TrendingCandidate
+import tv.own.owntv.core.trending.TrendingScheduleStore.Companion.Fetch
 
 class TrendingScheduleStoreTest {
 
@@ -28,6 +29,22 @@ class TrendingScheduleStoreTest {
         val random = Random(7)
         val seen = (1..400).map { TrendingScheduleStore.spanDaysFor(previous = 0, random = random) }.toSet()
         assertEquals(setOf(5, 6, 7, 8), seen)
+    }
+
+    @Test
+    fun theWaitCountsOnlyForTheWorker() {
+        val now = 1_800_000_000_000L
+        val hour = 3_600_000L
+        fun fetch(due: Boolean, ageHours: Long?, direct: Boolean) =
+            TrendingScheduleStore.mayFetch(due, ageHours?.let { now - it * hour }, now, direct)
+
+        assertEquals("through the Worker, before the deadline", Fetch.STORED, fetch(due = false, ageHours = 72, direct = false))
+        assertEquals("through the Worker, due", Fetch.ANY_ROUTE, fetch(due = true, ageHours = 72, direct = false))
+        assertEquals("due, but another playlist loaded it today", Fetch.STORED, fetch(due = true, ageHours = 5, direct = false))
+        assertEquals("direct, before the deadline", Fetch.DIRECT, fetch(due = false, ageHours = 5, direct = true))
+        assertEquals("direct, playlists refreshed together", Fetch.STORED, fetch(due = false, ageHours = 0, direct = true))
+        assertEquals("direct, the clock was set back", Fetch.DIRECT, fetch(due = false, ageHours = -48, direct = true))
+        assertEquals("no list yet", Fetch.ANY_ROUTE, fetch(due = false, ageHours = null, direct = false))
     }
 
     @Test

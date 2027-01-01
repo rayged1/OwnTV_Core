@@ -179,6 +179,8 @@
     <string name="content_storage_chosen_folder">Seçilen klasör</string>
     <string name="content_storage_folder_lost">Bu klasör artık kullanılamıyor. Yeniden seçin ya da başka bir klasör seçin.</string>
     <string name="content_storage_folder_fallback">İndirme klasörünüz şu anda kullanılamıyor; geri gelene kadar indirmeler OwnTV\'nin kendi klasörüne kaydediliyor.</string>
+    <string name="content_storage_app_folder_used">Bu Android sürümünde OwnTV bu sürücüde yalnızca kendi klasörüne kaydedebilir. OwnTV kaldırıldığında bu klasör ve içindeki her şey silinir.</string>
+    <string name="content_storage_folder_not_writable">OwnTV bu klasöre dosya kaydedemiyor. Başka bir klasör seçin.</string>
     <string name="content_downloads_queued">Kuyrukta…</string>
     <string name="content_downloads_failed_group">Başarısız</string>
     <string name="content_downloads_play">Oynat</string>

@@ -66,6 +66,7 @@
     <string name="player_subtitle_folder_auto_description">സ്വന്തമായി സബ്‌ടൈറ്റിൽ ഇല്ലാത്ത സിനിമയ്‌ക്കോ എപ്പിസോഡിനോ അതിന്റെ പേരുമായി പൊരുത്തപ്പെടുന്ന ഇവിടത്തെ ഏക ഫയൽ ലഭിക്കും. ഒന്നിലധികം ഫയലുകൾ പൊരുത്തപ്പെട്ടാൽ ഒന്നും ലോഡ് ചെയ്യില്ല.</string>
     <string name="player_no_tracks">ട്രാക്കുകളൊന്നും ലഭ്യമല്ല.</string>
     <string name="player_image_track"><xliff:g id="label">%1$s</xliff:g> · ചിത്രം</string>
+    <string name="player_teletext_track"><xliff:g id="label">%1$s</xliff:g> · ടെലിടെക്സ്റ്റ്</string>
     <string name="player_av_sync">A/V സമന്വയിപ്പിക്കൽ</string>
     <string name="player_av_sync_remember">ഈ കാലതാമസം ഓർത്തുവയ്ക്കുക</string>
     <string name="player_av_sync_tunneled">ടണലിങ് സജീവമായിരിക്കുമ്പോൾ <xliff:g id="delay">%1$s</xliff:g> ഓഡിയോ കാലതാമസം ബാധകമല്ല.</string>
@@ -100,7 +101,9 @@
     <string name="player_smoothness_hint">ഈ ചാനലിൽ ഫ്രെയിമുകൾ നഷ്ടപ്പെടുന്നു. പ്ലെയർ MPV-ലേക്ക് മാറ്റിയാൽ ഇത് കൂടുതൽ സുഗമമായി പ്ലേ ചെയ്തേക്കാം.</string>
     <string name="player_error_image_subtitle_audio">ഈ വീഡിയോയുടെ ഓഡിയോ ഫോർമാറ്റിൽ ചിത്രാധിഷ്ഠിത സബ്‌ടൈറ്റിലുകൾ ലഭ്യമല്ല.</string>
     <string name="player_error_both_engines_exo_first">രണ്ട് വീഡിയോ എഞ്ചിനുകളിലും പ്ലേബാക്ക് പരാജയപ്പെട്ടു (ആദ്യം ExoPlayer, തുടർന്ന് mpv). ഫയൽ കേടായിരിക്കാം അല്ലെങ്കിൽ ഈ ടിവിക്ക് പ്ലേ ചെയ്യാനാകാത്ത ഫോർമാറ്റിലായിരിക്കാം.</string>
+    <string name="player_error_both_engines_exo_first_mobile">രണ്ട് വീഡിയോ എഞ്ചിനുകളിലും പ്ലേബാക്ക് പരാജയപ്പെട്ടു (ആദ്യം ExoPlayer, തുടർന്ന് mpv). ഫയൽ കേടായിരിക്കാം അല്ലെങ്കിൽ ഈ ഉപകരണത്തിന് പ്ലേ ചെയ്യാനാകാത്ത ഫോർമാറ്റിലായിരിക്കാം.</string>
     <string name="player_error_both_engines_mpv_first">രണ്ട് വീഡിയോ എഞ്ചിനുകളിലും പ്ലേബാക്ക് പരാജയപ്പെട്ടു (mpv, ExoPlayer). ഫയൽ കേടായിരിക്കാം അല്ലെങ്കിൽ ഈ ടിവിക്ക് പ്ലേ ചെയ്യാനാകാത്ത ഫോർമാറ്റിലായിരിക്കാം. (<xliff:g id="error">%1$s</xliff:g>)</string>
+    <string name="player_error_both_engines_mpv_first_mobile">രണ്ട് വീഡിയോ എഞ്ചിനുകളിലും പ്ലേബാക്ക് പരാജയപ്പെട്ടു (mpv, ExoPlayer). ഫയൽ കേടായിരിക്കാം അല്ലെങ്കിൽ ഈ ഉപകരണത്തിന് പ്ലേ ചെയ്യാനാകാത്ത ഫോർമാറ്റിലായിരിക്കാം. (<xliff:g id="error">%1$s</xliff:g>)</string>
     <string name="player_error_stream_link">പോർട്ടലിൽ നിന്ന് സ്ട്രീം ലിങ്ക് ലഭിച്ചില്ല. കണക്ഷൻ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.</string>
     <string name="player_error_not_streaming">ഈ വീഡിയോ സ്ട്രീമിംഗിനായി ഫോർമാറ്റ് ചെയ്തിട്ടില്ല. ഫാസ്റ്റ്-സ്റ്റാർട്ട് ഉപയോഗിച്ച് വീണ്ടും എൻകോഡ് ചെയ്യാൻ സേവനദാതാവിനോട് ആവശ്യപ്പെടുക, അല്ലെങ്കിൽ ആദ്യം ഇത് ഡൗൺലോഡ് ചെയ്യുക.</string>
     <string name="player_error_lost_connection">ഈ ചാനലിലേക്കുള്ള കണക്ഷൻ നഷ്ടപ്പെട്ടു.</string>
@@ -115,6 +118,7 @@
     <string name="player_error_file_corrupt">ഈ വീഡിയോയുടെ ഫയൽ തെറ്റായ ഘടനയിലുള്ളതോ കേടായതോ ആയതിനാൽ പ്ലേ ചെയ്യാനാകില്ല.</string>
     <string name="player_error_multiple_videos">ഒന്നിലധികം വീഡിയോകൾ പ്ലേ ചെയ്യാനായില്ല. ഉറവിടം ലഭ്യമല്ലായിരിക്കാം അല്ലെങ്കിൽ ഫയലുകൾ കേടായിരിക്കാം.</string>
     <string name="player_error_decoder_busy">ഈ ടിവിയുടെ വീഡിയോ ഡീകോഡർ തിരക്കിലാണ്. അൽപ്പസമയം കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="player_error_decoder_busy_mobile">ഈ ഉപകരണത്തിന്റെ വീഡിയോ ഡീകോഡർ തിരക്കിലാണ്. അൽപ്പസമയം കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കുക.</string>
     <string name="player_error_no_internet">ഇന്റർനെറ്റ് കണക്ഷനില്ല. നെറ്റ്‌വർക്ക് പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.</string>
     <string name="player_error_stream_unavailable">ഈ സ്ട്രീം പ്ലേ ചെയ്യാനായില്ല. ഉറവിടം ഓഫ്‌ലൈൻ ആയിരിക്കാം അല്ലെങ്കിൽ പിന്തുണയ്ക്കാത്ത ഫോർമാറ്റ് ഉപയോഗിക്കുന്നുണ്ടാകാം. <xliff:g id="hint">%1$s</xliff:g></string>
     <string name="player_error_account_in_use">ഈ അക്കൗണ്ട് ഇതിനകം മറ്റൊരു ഉപകരണത്തിലോ ആപ്പിലോ പ്ലേ ചെയ്യുന്നുണ്ട്. അവിടെ നിർത്തിയ ശേഷം വീണ്ടും ശ്രമിക്കുക അമർത്തുക.</string>
@@ -123,6 +127,7 @@
     <string name="player_error_fairplay">ഈ സ്ട്രീം Apple FairPlay ഉപയോഗിച്ച് സംരക്ഷിച്ചതാണ്, Android ഉപകരണങ്ങളിൽ ഇത് പ്ലേ ചെയ്യാനാകില്ല. ഈ പ്ലേലിസ്റ്റ് Apple ഉപകരണങ്ങൾക്കായി തയ്യാറാക്കിയതാണ്.</string>
     <string name="player_error_surround">ഈ ഓഡിയോ ഔട്ട്‌പുട്ടിൽ സറൗണ്ട് ലഭ്യമല്ല — സ്റ്റീരിയോയിലേക്ക് മാറി.</string>
     <string name="player_error_hardware_fallback">ഈ സ്ട്രീമിന്റെ ഫോർമാറ്റ് ഈ ടിവിയിൽ ഹാർഡ്‌വെയർ ഉപയോഗിച്ച് ഡീകോഡ് ചെയ്യാനായില്ല, അതിനാൽ സോഫ്റ്റ്‌വെയർ ഡീകോഡിംഗിലേക്ക് മാറി — ടിവിയിൽ അമിതഭാരം സൃഷ്ടിക്കാതെ <xliff:g id="resolution">%1$s</xliff:g> നിലനിർത്താൻ അതിന് കഴിയില്ല. മറ്റ് 4K ഉള്ളടക്കങ്ങൾ ഈ ടിവിയിൽ ഇപ്പോഴും ശരിയായി പ്ലേ ചെയ്തേക്കാം; ഈ പ്രത്യേക സ്ട്രീമിന്റെ ഫോർമാറ്റാണ് പ്രശ്നം.</string>
+    <string name="player_error_hardware_fallback_mobile">ഈ സ്ട്രീമിന്റെ ഫോർമാറ്റ് ഈ ഉപകരണത്തിൽ ഹാർഡ്‌വെയർ ഉപയോഗിച്ച് ഡീകോഡ് ചെയ്യാനായില്ല, അതിനാൽ സോഫ്റ്റ്‌വെയർ ഡീകോഡിംഗിലേക്ക് മാറി — ഉപകരണത്തിൽ അമിതഭാരം സൃഷ്ടിക്കാതെ <xliff:g id="resolution">%1$s</xliff:g> നിലനിർത്താൻ അതിന് കഴിയില്ല. മറ്റ് 4K ഉള്ളടക്കങ്ങൾ ഈ ഉപകരണത്തിൽ ഇപ്പോഴും ശരിയായി പ്ലേ ചെയ്തേക്കാം; ഈ പ്രത്യേക സ്ട്രീമിന്റെ ഫോർമാറ്റാണ് പ്രശ്നം.</string>
     <string name="player_error_hardware_disabled">ഹാർഡ്‌വെയർ ഡീകോഡിംഗ് ഓഫാണ് — <xliff:g id="resolution">%1$s</xliff:g> വീഡിയോ കൈകാര്യം ചെയ്യാൻ സോഫ്റ്റ്‌വെയർ ഡീകോഡിംഗിന് കഴിയില്ല. ക്രമീകരണങ്ങൾ → വീഡിയോ പ്ലെയർ എന്നതിൽ ഇത് പ്രവർത്തനക്ഷമമാക്കുക.</string>
     <string name="player_error_custom_user_agent">ഈ സേവനദാതാവിന് ഉറവിട ക്രമീകരണങ്ങളിൽ ഇഷ്ടാനുസൃത User-Agent ആവശ്യമായിരിക്കാം.</string>
     <string name="player_reason_decoder_busy">ഹാർഡ്‌വെയർ വീഡിയോ ഡീകോഡർ തിരക്കിലാണ് അല്ലെങ്കിൽ ഈ സ്ട്രീം കൈകാര്യം ചെയ്യാനാകില്ല</string>
@@ -274,6 +279,7 @@
     <string name="player_stream_readahead">റീഡ്അഹെഡ് <xliff:g id="seconds">%1$s</xliff:g> സെക്കൻഡ്</string>
     <string name="player_stream_playlist_override">പ്ലേലിസ്റ്റ് ഓവർറൈഡ്</string>
     <string name="player_error_hardware_format">ഈ ടിവിയുടെ വീഡിയോ ഹാർഡ്വെയറിന് <xliff:g id="resolution">%1$s</xliff:g> <xliff:g id="codec">%2$s</xliff:g> ഡീകോഡ് ചെയ്യാൻ കഴിയില്ല. ഫയൽ ശരിയാണ്, പക്ഷേ ഈ റെസലൂഷനിൽ ഈ ഫോർമാറ്റ് ടിവിക്ക് പ്ലേ ചെയ്യാൻ കഴിയില്ല.</string>
+    <string name="player_error_hardware_format_mobile">ഈ ഉപകരണത്തിന്റെ വീഡിയോ ഹാർഡ്വെയറിന് <xliff:g id="resolution">%1$s</xliff:g> <xliff:g id="codec">%2$s</xliff:g> ഡീകോഡ് ചെയ്യാൻ കഴിയില്ല. ഫയൽ ശരിയാണ്, പക്ഷേ ഈ റെസലൂഷനിൽ ഈ ഫോർമാറ്റ് ഉപകരണത്തിന് പ്ലേ ചെയ്യാൻ കഴിയില്ല.</string>
     <string name="player_report_saved">സ്ട്രീം റിപ്പോർട്ട് പ്ലേബാക്ക് ലോഗിൽ സേവ് ചെയ്തു</string>
     <string name="player_subtitles_filter_title">ഭാഷ അനുസരിച്ച് ഫിൽട്ടർ ചെയ്യുക</string>
     <string name="player_subtitles_filter_description">ഒരു ടൈറ്റിലിനായി OpenSubtitles-ൽ ഉള്ള എല്ലാ ഭാഷകളും ഓഫ് കാണിക്കും, അതിനാൽ പൂർണ്ണ പട്ടികയിൽ നിന്ന് നിങ്ങൾക്ക് തിരഞ്ഞെടുക്കാം. ഓൺ നിങ്ങൾ തിരഞ്ഞെടുത്ത ഭാഷ മാത്രം കാണിക്കും.</string>

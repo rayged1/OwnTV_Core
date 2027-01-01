@@ -195,6 +195,8 @@
     <string name="content_storage_chosen_folder">Wybrany folder</string>
     <string name="content_storage_folder_lost">Ten folder nie jest już dostępny. Wybierz go ponownie lub wskaż inny.</string>
     <string name="content_storage_folder_fallback">Folder pobierania jest teraz niedostępny, więc pobrane pliki są zapisywane we własnym folderze OwnTV, dopóki nie wróci.</string>
+    <string name="content_storage_app_folder_used">W tej wersji Androida OwnTV może zapisywać na tym nośniku tylko we własnym folderze. Odinstalowanie OwnTV usuwa ten folder wraz z całą zawartością.</string>
+    <string name="content_storage_folder_not_writable">OwnTV nie może zapisywać plików w tym folderze. Wybierz inny.</string>
     <string name="content_downloads_queued">W kolejce…</string>
     <string name="content_downloads_failed_group">Nieudane</string>
     <string name="content_downloads_play">Odtwórz</string>

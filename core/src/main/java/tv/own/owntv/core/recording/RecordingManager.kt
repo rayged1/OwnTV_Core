@@ -3,12 +3,17 @@ package tv.own.owntv.core.recording
 import android.content.Context
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.joinAll
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.CancellationException
+import tv.own.owntv.core.customize.SectionCustomizations
+import tv.own.owntv.core.live.epgKeyOf
 import tv.own.owntv.core.database.dao.ChannelDao
 import tv.own.owntv.core.database.dao.EpgDao
 import tv.own.owntv.core.database.dao.RecordingDao
@@ -24,6 +29,7 @@ import tv.own.owntv.core.live.StreamPurpose
 import tv.own.owntv.core.live.connectionBudget
 import tv.own.owntv.core.database.dao.SourceDao
 import tv.own.owntv.core.live.OpenStreamRegistry
+import tv.own.owntv.core.live.OpenStreams
 import tv.own.owntv.core.model.RecordingFailure
 import tv.own.owntv.core.model.RecordingStatus
 import tv.own.owntv.core.settings.SettingsRepository
@@ -55,6 +61,7 @@ class RecordingManager(
     private val scheduler: RecordingScheduler,
     private val channelDao: ChannelDao,
     private val epgDao: EpgDao,
+    private val liveSettings: suspend (Long) -> SectionCustomizations,
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
@@ -106,6 +113,18 @@ class RecordingManager(
         )
     }
 
+    fun recordingBlocksPreview(sourceId: Long, source: SourceEntity?, singleSession: Boolean): Boolean =
+        streams.openOn(sourceId).blocksPreview(source, singleSession)
+
+    /** The worker must wait for the pane to stop before it opens the provider connection. */
+    fun registerPreview(stopIfBusy: (Long) -> Unit): () -> Unit {
+        val callback: (Long) -> Unit = { id ->
+            kotlinx.coroutines.runBlocking(Dispatchers.Main.immediate) { stopIfBusy(id) }
+        }
+        streams.beforeRecording = callback
+        return { if (streams.beforeRecording === callback) streams.beforeRecording = null }
+    }
+
     /**
      * Would one more recording on this playlist be allowed right now? The apps ask before they offer
      * the button, so a refusal is a sentence rather than a failure.
@@ -140,18 +159,20 @@ class RecordingManager(
         // Already recording or already recorded: leave it alone. Re-scheduling a finished recording
         // from the guide would otherwise wipe the row pointing at the file on disk. A failed one is
         // tried again — that is what Retry on it asks for.
-        if (existing != null && existing.status != RecordingStatus.MISSED &&
-            existing.status != RecordingStatus.CANCELLED && existing.status != RecordingStatus.FAILED
-        ) {
+        if (existing != null && !RecordingRules.canSchedule(existing.status)) {
             return@withContext existing
         }
-        val name = RecordingRules.fileName(recording.channelName, recording.title, recording.startMs)
-        val remote = engine.server.destination()
-        val target = if (remote == null) recordingsRoot().child(MediaFolders.TV, name)?.stored
-            else engine.server.store(remote.copy(fileName = name, id = java.util.UUID.randomUUID()))
-        val row = recording.copy(
+        // What is recorded already must not be lost: a new file would leave it behind where nobody finds it.
+        // Only the archive gives the whole programme anew.
+        if (existing != null && (recording.id == existing.id || !RecordingSchedule.isCatchUp(recording))) {
+            engine.goOn(existing)?.let { kick(); return@withContext it }
+        }
+        val enriched = recording.withProgrammeDetails(epgDao) {
+            channelDao.getById(recording.channelId)?.let { epgKeyOf(it, liveSettings(recording.profileId)) }
+        }
+        val row = enriched.copy(
             id = existing?.id ?: 0,
-            filePath = target,
+            filePath = newTarget(recording.channelName, recording.title, recording.startMs),
             status = RecordingStatus.SCHEDULED,
             failure = RecordingFailure.NONE,
             bytes = 0,
@@ -166,6 +187,13 @@ class RecordingManager(
         RecordingSchedule.wakeAtFor(saved, System.currentTimeMillis())?.let { scheduler.arm(saved.id, it) }
         kick()
         saved
+    }
+
+    /** Where a recording starting at [startMs] goes; null when the folder cannot take it. */
+    private suspend fun newTarget(channelName: String, title: String, startMs: Long): String? {
+        val name = RecordingRules.fileName(channelName, title, startMs)
+        val remote = engine.server.destination() ?: return recordingsRoot().child(MediaFolders.TV, name)?.stored
+        return engine.server.store(remote.copy(fileName = name, id = java.util.UUID.randomUUID()))
     }
 
     /**
@@ -329,11 +357,12 @@ class RecordingManager(
 
     /**
      * Walk every enabled rule and schedule the showings the guide now knows about that are not
-     * already spoken for.
+     * already spoken for. A showing the guide has moved takes its timer along instead of getting a
+     * second one ([RecordingRuleMatcher.planFor]).
      *
      * **Called after a guide refresh**, which is what makes a standing rule a standing rule: a
      * programme three weeks out does not exist in the database until the EPG that mentions it is
-     * fetched. It is idempotent by construction — `showingsToSchedule` excludes anything already in
+     * fetched. It is idempotent by construction — `planFor` excludes anything already in
      * the table, and `schedule` finds an existing row rather than adding a second.
      *
      * Clashes are **not** resolved here. A clash is decided when the recording is due, by the
@@ -355,16 +384,23 @@ class RecordingManager(
                 from = now,
                 to = now + RULE_HORIZON_MS,
             )
-            val showings = RecordingRuleMatcher.showingsToSchedule(
-                titleKey = rule.titleKey,
-                channelId = rule.channelId,
+            val plan = RecordingRuleMatcher.planFor(
+                rule = rule,
                 programmes = programmes,
                 // Every row, not just the scheduled ones: a showing already recorded, failed or
                 // cancelled by hand must not come back on the next refresh.
                 existing = recordingDao.observeForProfile(rule.profileId).first(),
                 now = now,
             )
-            for (programme in showings) {
+            plan.move.forEach { (row, programme) -> move(row, programme, channel) }
+            for ((row, programme) in plan.extend) {
+                val stop = windowFor(programme.startMs, programme.stopMs).last
+                recordingDao.extendRunning(
+                    row.id, programme.stopMs, stop, programme.categories, programme.year, programme.rating,
+                    programme.lengthMin, programme.episode, System.currentTimeMillis(),
+                )
+            }
+            for (programme in plan.add) {
                 val window = windowFor(programme.startMs, programme.stopMs)
                 schedule(
                     RecordingEntity(
@@ -382,6 +418,7 @@ class RecordingManager(
                         programmeStopMs = programme.stopMs,
                         startMs = window.first,
                         stopMs = window.last,
+                        episode = programme.episode,
                         ruleId = rule.id,
                     ),
                 )
@@ -389,34 +426,79 @@ class RecordingManager(
         }
     }
 
+    /** Take the timer [row] along to [programme], the time the guide now gives its showing, and set its alarm again. */
+    private suspend fun move(row: RecordingEntity, programme: EpgProgrammeEntity, channel: ChannelEntity) {
+        val window = windowFor(programme.startMs, programme.stopMs)
+        // The start is in the file's name, and the old name must be free again for a showing at the old time.
+        val target = (if (window.first == row.startMs) null else newTarget(row.channelName, programme.title, window.first))
+            ?: row.filePath
+        val moved = row.copy(
+            title = programme.title,
+            description = programme.description ?: row.description,
+            programmeStartMs = programme.startMs,
+            programmeStopMs = programme.stopMs,
+            startMs = window.first,
+            stopMs = window.last,
+            streamUrl = channel.streamUrl,
+            httpHeaders = channel.httpHeaders,
+            filePath = target,
+        )
+        val now = System.currentTimeMillis()
+        val done = recordingDao.moveScheduled(
+            id = moved.id,
+            title = moved.title,
+            description = moved.description,
+            categories = programme.categories,
+            year = programme.year,
+            rating = programme.rating,
+            lengthMin = programme.lengthMin,
+            episode = programme.episode,
+            programmeStartMs = moved.programmeStartMs,
+            programmeStopMs = moved.programmeStopMs,
+            startMs = moved.startMs,
+            stopMs = moved.stopMs,
+            streamUrl = moved.streamUrl,
+            httpHeaders = moved.httpHeaders,
+            filePath = moved.filePath,
+            timestamp = now,
+        ) > 0
+        // In a folder picked through the system picker the empty file is made with the row; the unused one goes.
+        val unused = if (done) row.filePath else target
+        if (target != row.filePath) MediaTarget.of(context, unused)?.let { if (it.length() == 0L) it.delete() }
+        if (!done) return
+        android.util.Log.i(TAG, "recording ${row.id} moved with the guide by ${(moved.programmeStartMs - row.programmeStartMs) / 60_000} min")
+        RecordingSchedule.wakeAtFor(moved, now)?.let { scheduler.arm(moved.id, it) }
+        kick()
+    }
+
+    /** Wait for the provider connections to close before retrying playback. */
+    suspend fun stopForPlayback(ids: Collection<Long>) {
+        ids.mapNotNull { id ->
+            recordingDao.getById(id)?.takeIf { it.status == RecordingStatus.RECORDING }?.let { stop(it) }
+        }.joinAll()
+    }
 
     /**
      * Stop a recording that is running, keeping what it has captured — a `.ts` is playable to
      * whatever point it reached, so this is a finished short recording and not a failure.
+     *
+     * The returned job ends once the recording has let go of its connection. Putting the file together and
+     * sending it to its server goes on after that, by itself.
      */
-    fun stop(recording: RecordingEntity) {
+    fun stop(recording: RecordingEntity): Job {
+        val disconnected = Job()
         scope.launch {
-            engine.stop(recording.id)
             try {
+                engine.stop(recording.id) { disconnected.complete() }
                 val row = recordingDao.getById(recording.id) ?: return@launch
-                if (tv.own.owntv.core.download.RemoteFileRelay.isRemote(row.filePath) ||
-                    tv.own.owntv.core.download.isServerDownload(row.filePath)) return@launch
-                val bytes = MediaTarget.of(context, row.filePath)?.length() ?: 0L
-                val (status, failure) = RecordingRules.outcomeOf(bytes, RecordingFailure.NONE)
-                recordingDao.updateProgress(
-                    id = row.id,
-                    status = status,
-                    failure = failure,
-                    bytes = bytes,
-                    filePath = row.filePath,
-                    startedAt = row.startedAt,
-                    endedAt = System.currentTimeMillis(),
-                    timestamp = System.currentTimeMillis(),
-                )
+                // The engine has written down how it ended, and why. One the system had cut off had nobody to do so.
+                if (row.status == RecordingStatus.RECORDING) engine.finishInterrupted(row)
             } finally {
+                disconnected.complete()
                 engine.release(recording.id)
             }
         }
+        return disconnected
     }
 
     /** Drop a scheduled recording without touching anything on disk. */
@@ -443,50 +525,82 @@ class RecordingManager(
     /** Remove the row **and** the file. The only thing in the app that deletes a recording. */
     fun delete(recording: RecordingEntity) {
         scope.launch {
+            val wasRunning = recordingDao.getById(recording.id)?.status == RecordingStatus.RECORDING
             scheduler.cancel(recording.id)
             engine.stop(recording.id)
             try {
                 val current = recordingDao.getById(recording.id) ?: return@launch
-                val path = current.filePath
-                if (path != null && tv.own.owntv.core.download.RemoteFileRelay.isRemote(path)) {
-                    // A server that was removed, or whose address or account changed, can no longer be
-                    // reached for this file: the row goes and the file stays where it is. A server that
-                    // is offline or refuses keeps the row, so a second try can still remove the file.
-                    if (engine.server.resolvable(path)) {
-                        try {
-                            engine.server.deleteRecording(path, current.bytes)
-                        } catch (e: tv.own.owntv.core.download.DownloadServer.Failure) {
-                            notify(tv.own.owntv.core.download.DownloadDestination.messageOf(e))
-                            return@launch
-                        } catch (_: java.io.IOException) {
-                            notify(tv.own.owntv.core.R.string.sync_error_unreachable)
-                            return@launch
-                        }
-                    }
-                } else {
-                    engine.server.target(path)?.let { remote ->
-                        if (current.status == RecordingStatus.FAILED && engine.server.canWrite(remote)) {
-                            try {
-                                engine.server.discard(remote)
-                            } catch (e: tv.own.owntv.core.download.DownloadServer.Failure) {
-                                notify(tv.own.owntv.core.download.DownloadDestination.messageOf(e))
-                                return@launch
-                            } catch (_: java.io.IOException) {
-                                notify(tv.own.owntv.core.R.string.sync_error_unreachable)
-                                return@launch
-                            }
-                        }
-                        val file = engine.stage(remote).file
-                        file.delete()
-                        java.io.File(file.parentFile, RecordingRules.muxedNameOf(file.name)).delete()
-                    }
-                    MediaTarget.of(context, path)?.delete()
+                if (!remove(current) || !wasRunning) return@launch
+                // The stop just listed its further files as entries of their own. The user deleted the one
+                // running recording, so they go with it; those of a finished one are deleted one by one.
+                var number = 2
+                while (true) {
+                    val part = recordingDao.forProgramme(
+                        current.profileId, current.channelId, current.programmeStartMs + number - 1,
+                    ) ?: break
+                    if (part.title != "${current.title} ($number)" || !remove(part)) break
+                    number++
                 }
-                recordingDao.delete(current)
             } finally {
                 engine.release(recording.id)
             }
         }
+    }
+
+    /** False when the file could not be removed: the user is told, and the row stays for a second try. */
+    private suspend fun remove(current: RecordingEntity): Boolean {
+        val path = current.filePath
+        if (path != null && tv.own.owntv.core.download.RemoteFileRelay.isRemote(path)) {
+            // A server that was removed, or whose address or account changed, can no longer be
+            // reached for this file: the row goes and the file stays where it is. A server that
+            // is offline or refuses keeps the row, so a second try can still remove the file.
+            if (engine.server.resolvable(path) && !onServer { engine.server.deleteRecording(path, current.bytes) }) return false
+            engine.deleteLeftovers(current)
+        } else {
+            engine.server.target(path)?.let { remote ->
+                val file = engine.stage(remote).file
+                val muxed = java.io.File(file.parentFile, RecordingRules.muxedNameOf(file.name))
+                // Still RECORDING here is one the system cut off, waiting to go on.
+                val unfinished = current.status == RecordingStatus.FAILED || current.status == RecordingStatus.RECORDING
+                if (unfinished && engine.server.canWrite(remote)) {
+                    val sent = sentToServer(
+                        writesDirectly = engine.server.directStorage(remote) != null,
+                        recordedBytes = current.bytes,
+                        localBytes = file.length() + muxed.length(),
+                    )
+                    if (sent) {
+                        if (!onServer { engine.server.discard(remote) }) return false
+                    } else {
+                        // Nothing of it is only there, so an offline server must not keep the row. An upload
+                        // that broke half-way may have left its partial file: tried once, not waited for.
+                        scope.launch {
+                            try { engine.server.discard(remote) } catch (_: java.io.IOException) { /* stays there */ }
+                        }
+                    }
+                }
+                RecordingParts(context, MediaTarget.Path(file)).others().forEach { it.delete() }
+                file.delete()
+                muxed.delete()
+            }
+            // Its further files normally have entries of their own and are deleted there. One without an
+            // entry was left by a crash, and nothing else would ever remove it.
+            engine.deleteLeftovers(current)
+            MediaTarget.of(context, path)?.delete()
+        }
+        recordingDao.delete(current)
+        return true
+    }
+
+    /** Runs [action] against the recordings server; false, with the reason shown, when it fails. */
+    private suspend fun onServer(action: suspend () -> Unit): Boolean = try {
+        action()
+        true
+    } catch (e: tv.own.owntv.core.download.DownloadServer.Failure) {
+        notify(tv.own.owntv.core.download.DownloadDestination.messageOf(e))
+        false
+    } catch (_: java.io.IOException) {
+        notify(tv.own.owntv.core.R.string.sync_error_unreachable)
+        false
     }
 
     /**
@@ -532,6 +646,44 @@ class RecordingManager(
  * times are still going to change.
  */
 private const val RULE_HORIZON_MS = 14L * 24 * 60 * 60 * 1000
+
+/** Short guide entries omit facts. A missing or unreadable guide must still leave the timer usable. */
+internal suspend fun RecordingEntity.withProgrammeDetails(epgDao: EpgDao, guideKey: suspend () -> String?): RecordingEntity {
+    if (!description.isNullOrBlank() && categories != null && year != null && rating != null &&
+        lengthMin != null && episode != null
+    ) return this
+    return runCatching {
+        val key = guideKey() ?: return this
+        val programme = epgDao.programmesForChannel(key, programmeStartMs, programmeStopMs).firstOrNull {
+            kotlin.math.abs(it.startMs - programmeStartMs) <= 60_000L && it.title.equals(title, ignoreCase = true)
+        } ?: return this
+        copy(
+            description = description?.takeIf { it.isNotBlank() } ?: programme.description,
+            categories = categories ?: programme.categories,
+            year = year ?: programme.year,
+            rating = rating ?: programme.rating,
+            lengthMin = lengthMin ?: programme.lengthMin,
+            episode = episode ?: programme.episode,
+        )
+    }.getOrElse {
+        if (it is CancellationException) throw it
+        this
+    }
+}
+
+internal fun OpenStreams.blocksPreview(source: SourceEntity?, singleSession: Boolean): Boolean =
+    recording > 0 && source?.ignoreConnectionLimit != true &&
+        (singleSession || connectionBudget(source, this, StreamPurpose.WATCHING) is StreamGrant.Refused)
+
+private const val TAG = "RecordingManager"
+
+/**
+ * Whether a failed recording's only copy may be the partial file on its server. One that is kept here
+ * first and uploaded at the end never is, nor is one whose file is still here or that recorded nothing;
+ * what is left was written straight onto the share.
+ */
+internal fun sentToServer(writesDirectly: Boolean, recordedBytes: Long, localBytes: Long): Boolean =
+    writesDirectly && recordedBytes > 0 && localBytes == 0L
 
 /** Free/total space on the volume recordings are written to, and the floor they stop at. */
 data class RecordingStorageInfo(val freeBytes: Long, val totalBytes: Long, val reserveBytes: Long)

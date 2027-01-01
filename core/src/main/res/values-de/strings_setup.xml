@@ -79,8 +79,8 @@
         <item quantity="one"><xliff:g id="items">%1$d</xliff:g> Element wiederhergestellt. Synchronisiere deine Quellen erneut, um Inhalte zu laden.</item>
         <item quantity="other"><xliff:g id="items">%1$d</xliff:g> Elemente wiederhergestellt. Synchronisiere deine Quellen erneut, um Inhalte zu laden.</item>
     </plurals>
-    <string name="setup_passwords_omitted">Gib anschließend alle gespeicherten Passwörter erneut ein.</string>
-    <string name="setup_need_password">Kein Passwort gespeichert, daher noch nicht geladen: <xliff:g id="names">%1$s</xliff:g>. Öffne die Wiedergabeliste in den Einstellungen und gib ihr Passwort ein.</string>
+    <string name="setup_passwords_omitted">Gib anschließend alle gespeicherten Passwörter und alle Adressen, die *** zeigen, erneut ein.</string>
+    <string name="setup_need_password">Anmeldedaten fehlen, daher noch nicht geladen: <xliff:g id="names">%1$s</xliff:g>. Öffne die Wiedergabeliste in den Einstellungen und gib ihr Passwort ein, oder ihre vollständige Adresse, wenn sie *** zeigt.</string>
     <string name="setup_name_numbered"><xliff:g id="name">%1$s</xliff:g> <xliff:g id="number">%2$d</xliff:g></string>
     <plurals name="setup_skipped_sources">
         <item quantity="one"><xliff:g id="count">%1$d</xliff:g> Quelle wurde übersprungen, weil diese Version ihren Wiedergabelistentyp nicht unterstützt.</item>

@@ -47,6 +47,8 @@ class DownloadDestination(
     private val _message = MutableStateFlow<Message?>(null)
     val message: StateFlow<Message?> = _message.asStateFlow()
     private var work: Job? = null
+    /** The parent of the folder shown could not be read, so the next Back leaves the folders. */
+    private var parentFailed = false
 
     val servers = profiles.profiles
     val selectedServer = profiles.destinationFlow.map { it?.serverId }
@@ -90,6 +92,7 @@ class DownloadDestination(
 
     private fun go(step: Step?) {
         work?.cancel()
+        parentFailed = false
         _busy.value = false
         _message.value = null
         _step.value = step
@@ -98,7 +101,14 @@ class DownloadDestination(
     /** One step back: a folder to its parent, a form to where it was opened from, the first step closes. */
     fun back() {
         when (val step = _step.value) {
-            is Step.Browse -> if (step.path.isEmpty()) go(Step.Choose) else open(step.server, step.path.dropLast(1))
+            is Step.Browse -> if (step.path.isEmpty() || parentFailed) go(Step.Choose) else run {
+                try {
+                    openNow(step.server, step.path.dropLast(1), fallbackToRoot = false)
+                } catch (e: DownloadServer.Failure) {
+                    parentFailed = true
+                    throw e
+                }
+            }
             is Step.Edit -> go(step.from)
             Step.Choose, Step.Manage, null -> close()
         }
@@ -208,6 +218,7 @@ class DownloadDestination(
 
     private suspend fun load(profile: DownloadServerProfile, path: List<String>) {
         val folders = server.folders(profile, path)
+        parentFailed = false
         _step.value = Step.Browse(profile, path, folders)
     }
 

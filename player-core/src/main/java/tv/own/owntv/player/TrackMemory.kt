@@ -12,6 +12,14 @@ import tv.own.owntv.core.player.PlaybackPrefsStore
  */
 internal object TrackMemory {
 
+    // A teletext page can share its language with another page. Keep the role and raw page label
+    // in the existing preference. Plain languages and the subtitles-off value keep their meaning.
+    fun subtitleChoice(track: TrackOption): String? {
+        if (!track.teletext) return track.lang
+        if (track.lang.isNullOrBlank() && track.label.isBlank()) return null
+        return "ttx|${track.lang.orEmpty()}|${track.hearingImpaired}|${track.label}"
+    }
+
     /** The audio track to switch to, or null when none matches or a matching one is already playing. */
     fun audioToSelect(tracks: List<TrackOption>, lang: String?): TrackOption? {
         if (lang.isNullOrBlank()) return null
@@ -33,6 +41,17 @@ internal object TrackMemory {
         if (choice.isNullOrBlank()) return SubtitleAction.None
         if (choice == PlaybackPrefsStore.SUBTITLES_OFF) {
             return if (tracks.any { it.selected }) SubtitleAction.Off else SubtitleAction.None
+        }
+        if (choice.startsWith("ttx|")) {
+            val parts = choice.split('|', limit = 4)
+            if (parts.size != 4) return SubtitleAction.None
+            val sameRole = tracks.filter {
+                it.teletext && (allowImage || !it.image) && it.hearingImpaired.toString() == parts[2] &&
+                    (it.lang.orEmpty() == parts[1] || subtitleLanguageMatches(parts[1], it.lang))
+            }
+            val match = sameRole.firstOrNull { it.label == parts[3] }
+                ?: sameRole.singleOrNull()?.takeIf { parts[1].isNotBlank() }
+            return if (match == null || match.selected) SubtitleAction.None else SubtitleAction.Select(match)
         }
         if (tracks.any { it.selected && subtitleLanguageMatches(choice, it.lang) }) return SubtitleAction.None
         val track = tracks.firstOrNull { subtitleLanguageMatches(choice, it.lang) && (allowImage || !it.image) }

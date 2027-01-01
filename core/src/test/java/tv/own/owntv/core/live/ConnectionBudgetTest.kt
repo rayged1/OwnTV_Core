@@ -5,6 +5,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import tv.own.owntv.core.database.entity.SourceEntity
 import tv.own.owntv.core.model.SourceType
+import tv.own.owntv.core.recording.blocksPreview
 
 /**
  * The connection rules as arithmetic. Every case here is one a user can hit with a real
@@ -12,6 +13,46 @@ import tv.own.owntv.core.model.SourceType
  * tiles ask for more.
  */
 class ConnectionBudgetTest {
+
+    @Test
+    fun `the recording claim is visible to the preview before the caller can connect`() {
+        val registry = OpenStreamRegistry()
+        val calls = mutableListOf<Long>()
+        registry.beforeRecording = { id ->
+            assertEquals(1, registry.openOn(id).recording)
+            calls += id
+        }
+        registry.claim(2, StreamPurpose.WATCHING)
+        val claim = registry.claim(1, StreamPurpose.RECORDING)
+        assertEquals(listOf(1L), calls)
+        registry.release(claim)
+        assertEquals(0, registry.openOn(1).recording)
+    }
+
+    @Test
+    fun `a refused recording asks the preview again, but only while it holds its claim`() {
+        val registry = OpenStreamRegistry()
+        val calls = mutableListOf<Long>()
+        registry.beforeRecording = { calls += it }
+        val claim = registry.claim(1, StreamPurpose.RECORDING)
+        registry.recordingRefused(1)
+        assertEquals(listOf(1L, 1L), calls)
+        registry.release(claim)
+        registry.recordingRefused(1)
+        assertEquals(2, calls.size)
+    }
+
+    @Test
+    fun `a recording blocks the pane only when no connection remains`() {
+        val busy = OpenStreams(recording = 1)
+        assertTrue(busy.blocksPreview(source(1), false))
+        assertTrue(!busy.blocksPreview(source(2), false))
+        assertTrue(busy.copy(watching = 1).blocksPreview(source(2), false))
+        assertTrue(!busy.blocksPreview(null, false))
+        assertTrue(busy.blocksPreview(null, true))
+        assertTrue(!busy.blocksPreview(source(1).copy(ignoreConnectionLimit = true), true))
+        assertTrue(!OpenStreams().blocksPreview(source(1), true))
+    }
 
     private fun source(max: Int) = SourceEntity(
         id = 1,

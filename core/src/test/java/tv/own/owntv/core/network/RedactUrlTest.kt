@@ -28,6 +28,11 @@ class RedactUrlTest {
     }
 
     @Test
+    fun `the short address of a playlist is masked`() {
+        assertEquals("http://panel.invalid/playlist/•••/•••/m3u_plus", redact("http://panel.invalid/playlist/alice/s3cret/m3u_plus"))
+    }
+
+    @Test
     fun `the short get-php live form is masked`() {
         assertEquals("http://panel.invalid:8080/•••/•••/123", redact("http://panel.invalid:8080/alice/s3cret/123"))
         assertEquals("http://panel.invalid:8080/•••/•••/123.m3u8", redact("http://panel.invalid:8080/alice/s3cret/123.m3u8"))

@@ -82,7 +82,7 @@
     <string name="settings_help_player_swap_channel_keys">സാധാരണ CH+ ഉം D-pad മുകളിലേക്കും അടുത്ത ചാനലിലേക്കും CH− ഉം താഴേക്കും മുമ്പത്തേതിലേക്കും പോകും. കാണുമ്പോൾ, ഫുൾ സ്ക്രീനിലും മിനി പ്ലെയറിലും ഇവ പരസ്പരം മാറ്റാൻ ഇത് ഓണാക്കുക. ബ്രൗസ് ലിസ്റ്റുകളെ ബാധിക്കില്ല.</string>
     <string name="settings_player_number_keys_tune">നമ്പർ കീകൾ ചാനൽ മാറ്റും</string>
     <string name="settings_player_number_keys_tune_description">തത്സമയ പ്ലെയറിൽ ചാനൽ നമ്പർ ടൈപ്പ് ചെയ്യുക</string>
-    <string name="settings_help_player_number_keys_tune">ആ ചാനലിലേക്ക് പോകാൻ ഫുൾ-സ്ക്രീൻ തത്സമയ പ്ലെയറിൽ റിമോട്ടിൽ ചാനൽ നമ്പർ ടൈപ്പ് ചെയ്യുക. നമ്പർ ബട്ടണുകൾ നിങ്ങളുടെ റിമോട്ട് കുറുക്കുവഴികൾക്കായി ഒഴിച്ചിടാൻ ഇത് ഓഫാക്കുക. നമ്പർ ടൈപ്പ് ചെയ്യാൻ തത്സമയ ടിവി ക്രമീകരണങ്ങളിൽ ചാനൽ നമ്പറുകളും ഓണായിരിക്കണം.</string>
+    <string name="settings_help_player_number_keys_tune">ആ ചാനലിലേക്ക് പോകാൻ ഫുൾ-സ്ക്രീൻ തത്സമയ പ്ലെയറിൽ റിമോട്ടിൽ ചാനൽ നമ്പർ ടൈപ്പ് ചെയ്യുക. നമ്പർ ബട്ടണുകൾ നിങ്ങളുടെ റിമോട്ട് കുറുക്കുവഴികൾക്കായി ഒഴിച്ചിടാൻ ഇത് ഓഫാക്കുക. OK അമർത്തിയാൽ ഉടൻ ചാനലിലേക്ക് മാറും, Back അമർത്തിയാൽ റദ്ദാകും. ചാനൽ നമ്പറുകൾ മറച്ചിരിക്കുമ്പോഴും ഇത് പ്രവർത്തിക്കും.</string>
     <string name="settings_player_dpad_up_down">ഡി-പാഡ് മുകളിലേക്ക്/താഴേക്ക്</string>
     <string name="settings_player_dpad_up_down_description">ലൈവ് പ്ലെയറിൽ മുകളിലേക്കും താഴേക്കും എന്ത് ചെയ്യുന്നു</string>
     <string name="settings_help_player_dpad_up_down">ഫുൾ-സ്ക്രീൻ ലൈവ് പ്ലെയറിൽ മുകളിലേക്കും താഴേക്കും ചാനൽ മാറ്റുന്നു. താഴേക്ക് അമർത്തി നിയന്ത്രണങ്ങൾ കാണിക്കാനും മുകളിലേക്ക് അമർത്തി അടുത്തിടെ കണ്ട ചാനലുകൾ തുറക്കാനും നിയന്ത്രണങ്ങളും അടുത്തിടെ കണ്ടതും തിരഞ്ഞെടുക്കുക, അല്ലെങ്കിൽ രണ്ട് ബട്ടണുകളും ഒന്നും ചെയ്യാതിരിക്കാൻ ഓഫ് തിരഞ്ഞെടുക്കുക. CH+, CH− എപ്പോഴും ചാനൽ മാറ്റുന്നു.</string>
@@ -146,19 +146,21 @@
         <item quantity="other"><xliff:g id="remaining">%1$d</xliff:g> / <xliff:g id="limit">%2$d</xliff:g> ശേഷിക്കുന്നു</item>
     </plurals>
     <string name="settings_metadata_active_source">സജീവ ഉറവിടം</string>
-    <string name="settings_metadata_shared_worker_description">OwnTV Worker · സജ്ജീകരണം വേണ്ട</string>
+    <string name="settings_metadata_direct_description">TMDB-യിൽ നിന്ന് നേരിട്ട് · സജ്ജീകരണം ആവശ്യമില്ല</string>
+    <string name="settings_metadata_worker_description">TMDB-യിലേക്ക് നേരിട്ട് ബന്ധപ്പെടാനാകുന്നില്ല · OwnTV സെർവർ ഉപയോഗിക്കുന്നു</string>
+    <string name="settings_metadata_built_in">അന്തർനിർമ്മിതം</string>
     <string name="settings_metadata_connection">കണക്ഷൻ</string>
     <string name="settings_metadata_remote_advanced">വിപുലമായ TMDB വിവരങ്ങൾ നേടുക</string>
-    <string name="settings_metadata_remote_advanced_description">പങ്കിട്ട ഡിഫോൾട്ടിനു പകരം നിങ്ങളുടെ സ്വന്തം TMDB API കീ അല്ലെങ്കിൽ സ്വയം ഹോസ്റ്റ് ചെയ്ത Worker ഉപയോഗിക്കുക.</string>
+    <string name="settings_metadata_remote_advanced_description">അന്തർനിർമ്മിത സേവനത്തിന് പകരം നിങ്ങളുടെ സ്വന്തം TMDB API കീയോ സെർവറോ ഉപയോഗിക്കുക.</string>
     <string name="settings_metadata_key_label">കീ</string>
     <string name="settings_metadata_server_label">സെർവർ</string>
     <string name="settings_metadata_clear_advanced_title">സ്വന്തം കീ ഉപയോഗിക്കുന്നത് നിർത്തണോ?</string>
-    <string name="settings_metadata_clear_advanced_message">നിങ്ങളുടെ TMDB API കീയും സെർവർ വിലാസവും ഈ ഉപകരണത്തിൽ നിന്ന് ഇല്ലാതാക്കും, കൂടാതെ OwnTV ദൈനംദിന വിഹിതമുള്ള അന്തർനിർമ്മിത പങ്കിട്ട സേവനത്തിലേക്ക് മടങ്ങും.</string>
-    <string name="settings_metadata_fair_share">അന്തർനിർമ്മിത മെറ്റാഡാറ്റ സേവനം OwnTV ഉപയോഗിക്കുന്ന എല്ലാവരും പങ്കിടുന്നു, അതിനാൽ ഓരോ ഉപകരണത്തിനും ഓരോ ദിവസവും സ്വന്തം വിഹിതം ലഭിക്കും. വിഹിതം തീർന്നാൽ പോസ്റ്ററുകളും വിവരണങ്ങളും അത് വീണ്ടും നിറയുന്നതുവരെ താൽക്കാലികമായി നിർത്തും — നിങ്ങളുടെ പ്ലേലിസ്റ്റിലെ വിവരങ്ങൾ പതിവുപോലെ പ്രവർത്തിക്കും. സ്വന്തം TMDB API കീയോ സെർവറോ ചേർത്താൽ ഈ പരിധി ഇല്ലാതാകും: അത് സൗജന്യമാണ്, വ്യക്തിഗത കീയ്ക്ക് പ്രായോഗികമായി പരിധിയില്ല.</string>
-    <string name="settings_metadata_limit_reached">ഇന്നത്തെ മെറ്റാഡാറ്റ വിഹിതം തീർന്നു — ഈ പരിധി നീക്കാൻ ക്രമീകരണങ്ങൾ → മെറ്റാഡാറ്റയിൽ സ്വന്തം TMDB കീ ചേർക്കുക.</string>
+    <string name="settings_metadata_clear_advanced_message">നിങ്ങളുടെ TMDB API കീയും സ്വന്തം സെർവറിന്റെ വിലാസവും ഈ ഉപകരണത്തിൽ നിന്ന് ഇല്ലാതാക്കും. OwnTV വീണ്ടും അന്തർനിർമ്മിത സേവനം ഉപയോഗിക്കും.</string>
+    <string name="settings_metadata_fair_share">ഈ നെറ്റ്‌വർക്കിൽ TMDB-യിലേക്ക് നേരിട്ട് ബന്ധപ്പെടാനാകാത്തതിനാൽ OwnTV സെർവർ വഴി അഭ്യർഥനകൾ കൈമാറുന്നു. എല്ലാവരും ഈ സെർവർ ഉപയോഗിക്കുന്നതിനാൽ ഓരോ ഉപകരണത്തിനും ഓരോ മിനിറ്റിലും മണിക്കൂറിലും ദിവസവും ഉപയോഗപരിധിയുണ്ട്. ഏതെങ്കിലും പരിധിയിലെത്തിയാൽ ആ വിഹിതം പുതുക്കുന്നതുവരെ TMDB-യിൽ നിന്ന് വിശദാംശങ്ങൾ ലഭ്യമാക്കുന്നത് നിർത്തിവയ്ക്കും. പ്ലേലിസ്റ്റിലെ വിവരങ്ങൾ തുടർന്നും ലഭിക്കും. TMDB-യിലേക്ക് നേരിട്ട് ബന്ധപ്പെടാനാകുമ്പോൾ ഹോം സ്ക്രീനിലെ “ജനപ്രിയം”, “മികച്ച റേറ്റിങ്”, “തിയേറ്ററിലും ടിവിയിലും പുതിയത്” എന്നീ വരികൾ വീണ്ടും അപ്‌ഡേറ്റ് ചെയ്യും.</string>
+    <string name="settings_metadata_limit_reached">OwnTV സെർവറിൽ ഈ ഉപകരണത്തിന്റെ വിഹിതം തീർന്നതിനാൽ TMDB-യിൽ നിന്ന് വിശദാംശങ്ങൾ ലഭ്യമാക്കുന്നത് താൽക്കാലികമായി നിർത്തി. പ്ലേലിസ്റ്റിലെ വിവരങ്ങൾ തുടർന്നും ലഭിക്കും.</string>
     <string name="settings_metadata_language">മെറ്റാഡാറ്റ ഭാഷ</string>
     <string name="settings_metadata_language_description">TMDB-യിൽ നിന്നുള്ള കഥാസാരം, വിഭാഗം, ശീർഷകം എന്നിവയുടെ ഭാഷ. TMDB വിവർത്തനം ചെയ്യാത്ത ഫീൽഡുകൾ ഇംഗ്ലീഷിൽ തുടരും. വിശദാംശങ്ങൾ ഓരോ ഭാഷയ്ക്കും വെവ്വേറെ കാഷ് ചെയ്യുന്നു, അതിനാൽ തിരികെ മാറുന്നത് തൽക്ഷണമാണ്.</string>
-    <string name="settings_metadata_server_description">അന്തർനിർമ്മിത പങ്കിട്ട സെർവർ ഉപയോഗിക്കാൻ രണ്ടും ശൂന്യമായി വിടുക (സജ്ജീകരണം ആവശ്യമില്ല). TMDB-യെ നേരിട്ട് വിളിക്കാൻ നിങ്ങളുടെ സ്വന്തം TMDB API കീ നൽകുക, അല്ലെങ്കിൽ സ്വന്തം പ്രോക്സി/മിറർ ഉപയോഗിക്കാൻ സ്വയം ഹോസ്റ്റ് ചെയ്ത സെർവർ URL നൽകുക. കീയേക്കാൾ URL-ന് മുൻഗണന ലഭിക്കും.</string>
+    <string name="settings_metadata_server_description">അന്തർനിർമ്മിത സേവനം ഉപയോഗിക്കാൻ രണ്ടും ശൂന്യമായി വിടുക (സജ്ജീകരണം ആവശ്യമില്ല). TMDB-യെ നേരിട്ട് വിളിക്കാൻ നിങ്ങളുടെ സ്വന്തം TMDB API കീ നൽകുക, അല്ലെങ്കിൽ സ്വന്തം പ്രോക്സി/മിറർ ഉപയോഗിക്കാൻ സ്വയം ഹോസ്റ്റ് ചെയ്ത സെർവർ URL നൽകുക. കീയേക്കാൾ URL-ന് മുൻഗണന ലഭിക്കും.</string>
     <string name="settings_metadata_key_from_phone">മറ്റൊരു ഉപകരണത്തിൽ നിന്ന് കീ നേടുക</string>
     <string name="settings_metadata_key_from_phone_desc">ഏത് ഉപകരണത്തിന്റെയും — ഫോൺ, കമ്പ്യൂട്ടർ അല്ലെങ്കിൽ മറ്റൊരു ടിവി — ബ്രൗസറിൽ വിലാസം തുറന്ന്, അവിടെ TMDB-യിൽ സൈൻ ഇൻ ചെയ്ത് കീ അയയ്ക്കുക. റിമോട്ടിൽ ഒന്നും ടൈപ്പ് ചെയ്യേണ്ട.</string>
     <string name="settings_metadata_key_received">TMDB കീ ലഭിച്ചു</string>
@@ -176,7 +178,7 @@
     <string name="settings_metadata_provider_only">സേവനദാതാവ് മാത്രം</string>
     <string name="settings_metadata_provider_plus_tmdb">സേവനദാതാവ് + TMDB</string>
     <string name="settings_metadata_tmdb_only">TMDB മാത്രം</string>
-    <string name="settings_tier_default">ഡിഫോൾട്ട് (പങ്കിട്ടത്)</string>
+    <string name="settings_tier_default">അന്തർനിർമ്മിത സേവനം</string>
     <string name="settings_tier_key">നിങ്ങളുടെ TMDB കീ</string>
     <string name="settings_tier_self_host">സ്വയം ഹോസ്റ്റ് ചെയ്തത്</string>
     <string name="settings_title">ക്രമീകരണങ്ങൾ</string>
@@ -243,7 +245,7 @@
     <string name="settings_mini_player_root_description">ഡോക്ക് ചെയ്ത മിനി പ്ലെയറിന്റെ വലുപ്പവും സ്ഥാനവും</string>
     <string name="settings_pip_on_leave">ആപ്പ് വിടുമ്പോൾ പിക്ചർ-ഇൻ-പിക്ചർ</string>
     <string name="settings_pip_on_leave_description">ഹോം അമർത്തുമ്പോൾ വീഡിയോ ഒരു ചെറിയ വിൻഡോയിൽ തുടരും</string>
-    <string name="settings_prefer_sdr_description">ഒരു സ്ട്രീമിൽ SDR, HDR ചിത്രങ്ങൾ രണ്ടും ഉണ്ടെങ്കിൽ SDR പ്ലേ ചെയ്യും: HDR മങ്ങിയോ വളരെ ഇരുണ്ടോ കാണുന്ന ടിവിക്കായി. HDR മാത്രമുള്ള സ്ട്രീം HDR ആയി തുടരും. ExoPlayer-ലും mpv-യിലും പ്രവർത്തിക്കുന്നു.</string>
+    <string name="settings_prefer_sdr_description">ഒരു സ്ട്രീമിൽ SDR, HDR ചിത്രങ്ങൾ രണ്ടും ഉണ്ടെങ്കിൽ SDR പ്ലേ ചെയ്യും: HDR മങ്ങിയോ വളരെ ഇരുണ്ടോ കാണുന്ന ടിവിക്കായി. HDR മാത്രമുള്ള സ്ട്രീം HDR ആയി തുടരും. ExoPlayer-ലും mpv-യിലും പ്രവർത്തിക്കുന്നു. അടുത്ത ചാനൽ അല്ലെങ്കിൽ സിനിമ മുതൽ ബാധകമാകും.</string>
     <string name="settings_auto_frame_rate_films">സിനിമകൾക്കും സീരീസുകൾക്കും സ്വയമേവയുള്ള ഫ്രെയിം നിരക്ക്</string>
     <string name="settings_auto_frame_rate_films_description">പൂർണ്ണ സ്ക്രീനിൽ ടിവിയുടെ പുതുക്കൽ നിരക്ക് സിനിമയുമായോ എപ്പിസോഡുമായോ (24/25/50/60 fps) പൊരുത്തപ്പെടുത്തി, പുറത്തുകടക്കുമ്പോൾ പഴയ നിലയിലാക്കുക.</string>
     <string name="settings_auto_frame_rate_live">തത്സമയ ടിവിക്ക് സ്വയമേവയുള്ള ഫ്രെയിം നിരക്ക്</string>
@@ -253,9 +255,9 @@
     <string name="settings_afr_resolution">റെസല്യൂഷൻ പൊരുത്തപ്പെടുത്തുക</string>
     <string name="settings_afr_resolution_description">സിനിമകൾക്ക് മാത്രം. ഒരു സിനിമയ്ക്കായി ഡിസ്‌പ്ലേ മോഡ് മാറുമ്പോൾ, ടിവി അതിന്റെ റെസല്യൂഷനിലേക്കും മാറും — 4K ടിവിയിൽ HD സിനിമയ്ക്ക് 1080p — എന്നാൽ തുടങ്ങിയ റെസല്യൂഷനു മുകളിലേക്ക് ഒരിക്കലുമില്ല. ഓഫ് ആണെങ്കിൽ റെസല്യൂഷൻ മാറില്ല, ടിവി ചിത്രം വലുതാക്കും — സാധാരണയായി അതാണ് മികച്ചത്.</string>
     <string name="settings_free_frame_timing">ഫ്രെയിമുകളുടെ സ്വതന്ത്ര സമയക്രമം</string>
-    <string name="settings_free_frame_timing_description">ExoPlayer-ൽ തട്ടിത്തടഞ്ഞും mpv-ൽ സുഗമമായും കാണുന്ന ചിത്രത്തിനായി. സാധാരണയായി ExoPlayer ഓരോ ഫ്രെയിമിനെയും Android സ്ക്രീനിനായി അറിയിക്കുന്ന റിഫ്രഷ് റേറ്റുമായി ഒപ്പിക്കുന്നു. ചില ടിവികൾ മറ്റൊരു റേറ്റിൽ വീഡിയോ കാണിക്കുന്നു — Android 60 Hz എന്ന് അറിയിക്കുമ്പോൾ 50 Hz — അവിടെ ഫ്രെയിമുകൾ സ്ക്രീനിൽ തുല്യമല്ലാത്ത സമയം നിൽക്കുന്നു, അതിനാൽ ചലനം തടസ്സപ്പെടുന്നു. ഓൺ: ExoPlayer പകരം ഓരോ ഫ്രെയിമും അതിന്റെ സ്വന്തം സമയത്ത് കാണിക്കുന്നു. ഒന്നും മാറുന്നില്ലെങ്കിൽ ഓഫ് ആയി വിടുക. അടുത്ത ചാനൽ അല്ലെങ്കിൽ സിനിമ മുതൽ ബാധകമാകും.</string>
+    <string name="settings_free_frame_timing_description">ExoPlayer-ൽ തട്ടിത്തടഞ്ഞും mpv-ൽ സുഗമമായും കാണുന്ന ചിത്രത്തിനായി. സാധാരണയായി ExoPlayer ഓരോ ഫ്രെയിമിനെയും Android സ്ക്രീനിനായി അറിയിക്കുന്ന റിഫ്രഷ് റേറ്റുമായി ഒപ്പിക്കുന്നു. ചില ടിവികൾ മറ്റൊരു റേറ്റിൽ വീഡിയോ കാണിക്കുന്നു — Android 60 Hz എന്ന് അറിയിക്കുമ്പോൾ 50 Hz — അവിടെ ഫ്രെയിമുകൾ സ്ക്രീനിൽ തുല്യമല്ലാത്ത സമയം നിൽക്കുന്നു, അതിനാൽ ചലനം തടസ്സപ്പെടുന്നു. ഓൺ: ExoPlayer പകരം ഓരോ ഫ്രെയിമും അതിന്റെ സ്വന്തം സമയത്ത് കാണിക്കുന്നു. ഒന്നും മാറുന്നില്ലെങ്കിൽ ഓഫ് ആയി വിടുക. ലൈവ് ടിവിയിൽ ഉടൻ ബാധകമാകും, സിനിമകളിൽ അടുത്ത സിനിമ മുതൽ.</string>
     <string name="settings_surround_sound">സറൗണ്ട് സൗണ്ട്</string>
-    <string name="settings_surround_description_mobile">ഈ ഉപകരണവുമായി ബന്ധിപ്പിച്ച യഥാർഥ 5.1/7.1 റിസീവറിനായി Dolby/DTS സറൗണ്ടിലേക്ക് (5.1/7.1) ഡീകോഡ് ചെയ്യുക. ബിൽറ്റ്-ഇൻ സ്പീക്കറിനോ ഹെഡ്‌ഫോണുകൾക്കോ സ്റ്റീരിയോ സൗണ്ട്ബാറിനോ ഇത് പ്രവർത്തനരഹിതമായി വിടുക — മൾട്ടിചാനൽ ശബ്ദം വീഡിയോയെക്കാൾ വൈകാൻ ഇടയാക്കാം. സമന്വയം തെറ്റുകയാണെങ്കിൽ പ്ലെയറിലെ ഓഡിയോ മെനു → A/V സമന്വയം ക്രമീകരിക്കുക.</string>
+    <string name="settings_surround_description_mobile">ഈ ഉപകരണവുമായി ബന്ധിപ്പിച്ച യഥാർഥ 5.1/7.1 റിസീവറിനായി Dolby/DTS സറൗണ്ടിലേക്ക് (5.1/7.1) ഡീകോഡ് ചെയ്യുക. “സ്വയം” ശുപാർശ ചെയ്യുന്നു: സറൗണ്ട് പ്ലേ ചെയ്യാത്തപ്പോൾ അത് സ്റ്റീരിയോയിലേക്ക് മടങ്ങും. ബിൽറ്റ്-ഇൻ സ്പീക്കറിലോ ഹെഡ്‌ഫോണുകളിലോ സ്റ്റീരിയോ സൗണ്ട്ബാറിലോ ശബ്ദം ചിത്രത്തെക്കാൾ വൈകിയാൽ മാത്രം “സ്റ്റീരിയോ മാത്രം” തിരഞ്ഞെടുക്കുക. സമന്വയം തെറ്റുകയാണെങ്കിൽ പ്ലെയറിലെ ഓഡിയോ മെനു → A/V സമന്വയം ക്രമീകരിക്കുക.</string>
     <string name="settings_audio_passthrough">Dolby, DTS പാസ്ത്രൂ</string>
     <string name="settings_audio_passthrough_description">ഓൺ: ടിവി, സൗണ്ട്ബാർ അല്ലെങ്കിൽ റിസീവർ പ്ലേ ചെയ്യാനാകുമെന്ന് അറിയിച്ചാൽ Dolby, DTS എന്നിവ ഡീകോഡ് ചെയ്യാതെ അയയ്ക്കുന്നു (ExoPlayer). ഓഫ്: ആപ്പ് അവ ഡീകോഡ് ചെയ്യുന്നു; സറൗണ്ട് സൗണ്ട് അനുവദിക്കുന്നിടത്ത് സറൗണ്ടായി തന്നെ. mpv എപ്പോഴും ഡീകോഡ് ചെയ്യുന്നു. നൈറ്റ് മോഡ് അല്ലെങ്കിൽ വോളിയം സമീകരണം ഓണായിരിക്കുമ്പോൾ ഉപയോഗിക്കില്ല.</string>
     <string name="settings_ffmpeg_audio">ExoPlayer-നുള്ള FFmpeg ഓഡിയോ</string>
@@ -477,12 +479,16 @@
     <string name="settings_reset_saved_audio_delay_description">എല്ലാ പ്രൊഫൈലുകൾക്കും പൊതുവായത്. പ്ലെയറിൽ ‘ഈ കാലതാമസം ഓർത്തുവയ്ക്കുക’ തിരഞ്ഞെടുത്താൽ ആ ചാനലിനോ സിനിമയ്ക്കോ എപ്പിസോഡിനോ ഉള്ള ഓഡിയോ സമന്വയം സേവ് ചെയ്യും. പുനഃസജ്ജമാക്കിയാൽ എല്ലാം വീണ്ടും മുകളിലെ ക്രമീകരണം പിന്തുടരും.</string>
     <string name="settings_reset_saved_audio_delay_confirm">സേവ് ചെയ്ത A/V സമന്വയം പുനഃസജ്ജമാക്കണോ?</string>
     <string name="settings_reset_saved_audio_delay_confirm_description">എല്ലാ പ്രൊഫൈലുകൾക്കും പൊതുവായത്. എല്ലാ ചാനലും സിനിമയും എപ്പിസോഡും മുകളിലെ ഓഡിയോ സമന്വയത്തിലേക്ക് മടങ്ങും. സേവ് ചെയ്ത സൂമും വോളിയവും നിലനിർത്തും. ഒറ്റയ്ക്കുള്ളത് എപ്പോൾ വേണമെങ്കിലും പ്ലെയറിൽ നിന്ന് വീണ്ടും സജ്ജമാക്കാം.</string>
+    <string name="settings_reset_saved_tracks">സേവ് ചെയ്ത ട്രാക്കുകൾ പുനഃസജ്ജമാക്കുക</string>
+    <string name="settings_reset_saved_tracks_description">പ്ലെയറിൽ ഓഡിയോ ട്രാക്കോ സബ്ടൈറ്റിലോ തിരഞ്ഞെടുത്താൽ ആ ഭാഷ ചാനലിനോ സിനിമയ്ക്കോ മുഴുവൻ പരമ്പരയ്ക്കോ വേണ്ടി സേവ് ചെയ്യപ്പെടും. സബ്ടൈറ്റിൽ ഓഫാക്കിയതും സേവ് ചെയ്യപ്പെടും. പുനഃസജ്ജമാക്കിയാൽ എല്ലാം വീണ്ടും മുൻഗണനാ ഭാഷകൾ പിന്തുടരും.</string>
+    <string name="settings_reset_saved_tracks_confirm">സേവ് ചെയ്ത ട്രാക്കുകൾ പുനഃസജ്ജമാക്കണോ?</string>
+    <string name="settings_reset_saved_tracks_confirm_description">എല്ലാ ചാനലുകളും സിനിമകളും പരമ്പരകളും മുൻഗണനയുള്ള ഓഡിയോ, സബ്ടൈറ്റിൽ ഭാഷകളിലേക്ക് മടങ്ങും, സബ്ടൈറ്റിൽ ഓഫാക്കിയിടത്തും. സേവ് ചെയ്ത സൂമും വോളിയവും ഓഡിയോ സമന്വയവും നിലനിർത്തും.</string>
     <string name="settings_seek_step">സീക്ക് സ്റ്റെപ്പ്</string>
     <string name="settings_seek_step_description">ഒരു സിനിമയിലോ എപ്പിസോഡിലോ റിവൈൻഡും ഫോർവേഡും എത്ര ദൂരം നീങ്ങും.</string>
     <string name="settings_vod_buffer">സിനിമ ബഫർ</string>
-    <string name="settings_vod_buffer_description">സിനിമകളും എപ്പിസോഡുകളും ക്യാച്ച്-അപ്പും എത്ര മുന്നോട്ട് ലോഡ് ചെയ്യണം. ഓട്ടോ ഈ ഉപകരണത്തിന് യോജിച്ചത് ഉപയോഗിക്കുന്നു. നീളമുള്ള ബഫർ മോശം കണക്ഷൻ നന്നായി താങ്ങും; എന്നാൽ പരിധി ഉപകരണത്തിന്റെ മെമ്മറി തന്നെ, അതിനാൽ ഉയർന്ന ബിറ്റ്റേറ്റ് സിനിമ തിരഞ്ഞെടുത്തതിലും കുറവ് സൂക്ഷിച്ചേക്കാം.</string>
+    <string name="settings_vod_buffer_description">സിനിമകളും എപ്പിസോഡുകളും ക്യാച്ച്-അപ്പും എത്ര മുന്നോട്ട് ലോഡ് ചെയ്യണം. ഓട്ടോ ഈ ഉപകരണത്തിന് യോജിച്ചത് ഉപയോഗിക്കുന്നു. നീളമുള്ള ബഫർ മോശം കണക്ഷൻ നന്നായി താങ്ങും; എന്നാൽ പരിധി ഉപകരണത്തിന്റെ മെമ്മറി തന്നെ, അതിനാൽ ഉയർന്ന ബിറ്റ്റേറ്റ് സിനിമ തിരഞ്ഞെടുത്തതിലും കുറവ് സൂക്ഷിച്ചേക്കാം. അടുത്ത സിനിമ അല്ലെങ്കിൽ എപ്പിസോഡ് മുതൽ ബാധകമാകും.</string>
     <string name="settings_vod_network_timeout">നെറ്റ്‌വർക്ക് ടൈംഔട്ട്</string>
-    <string name="settings_vod_network_timeout_description">കണക്ഷൻ നഷ്ടപ്പെട്ടതായി കണക്കാക്കുന്നതിന് മുമ്പ് സിനിമകളും എപ്പിസോഡുകളും ക്യാച്ച്-അപ്പും നിശബ്ദമായ സെർവറിനായി എത്ര നേരം കാത്തിരിക്കണം. ഓട്ടോ ഓരോ പ്ലേയറിന്റെയും സ്വന്തം കാത്തിരിപ്പ് നിലനിർത്തുന്നു: mpv-യിൽ 60 സെക്കൻഡ്, ExoPlayer-ൽ 20.</string>
+    <string name="settings_vod_network_timeout_description">കണക്ഷൻ നഷ്ടപ്പെട്ടതായി കണക്കാക്കുന്നതിന് മുമ്പ് സിനിമകളും എപ്പിസോഡുകളും ക്യാച്ച്-അപ്പും നിശബ്ദമായ സെർവറിനായി എത്ര നേരം കാത്തിരിക്കണം. ഓട്ടോ ഓരോ പ്ലേയറിന്റെയും സ്വന്തം കാത്തിരിപ്പ് നിലനിർത്തുന്നു: mpv-യിൽ 60 സെക്കൻഡ്, ExoPlayer-ൽ 20. അടുത്ത സിനിമ അല്ലെങ്കിൽ എപ്പിസോഡ് മുതൽ ബാധകമാകും.</string>
     <string name="settings_vod_reconnects">വീണ്ടും കണക്റ്റ് ചെയ്യാനുള്ള ശ്രമങ്ങൾ</string>
     <string name="settings_vod_reconnects_description">കണക്ഷൻ നഷ്ടപ്പെടുന്ന സിനിമയോ എപ്പിസോഡോ പിശക് കാണിക്കുന്നതിന് മുമ്പ് നിർത്തിയിടത്തുനിന്ന് എത്ര തവണ വീണ്ടും തുറക്കണം. ഒരു മിനിറ്റ് സ്ഥിരമായ പ്ലേബാക്ക് ശ്രമങ്ങൾ തിരികെ നൽകും.</string>
     <string name="settings_vod_network_auto">ഓട്ടോ</string>
@@ -522,10 +528,10 @@
     <string name="settings_audio_output_speaker">ബിൽറ്റ്-ഇൻ സ്പീക്കറുകൾ</string>
     <string name="settings_audio_output_other">ഹെഡ്‌ഫോണുകൾ അല്ലെങ്കിൽ USB</string>
     <string name="settings_live_tv">തത്സമയ ടിവി</string>
-    <string name="settings_live_latency_description">തത്സമയ പ്രക്ഷേപണത്തോട് എത്ര അടുത്തായി പ്ലേ ചെയ്യണം. കുറഞ്ഞ മൂല്യം തത്സമയത്തോട് കൂടുതൽ അടുത്തായിരിക്കും, എന്നാൽ ബഫർ ചെറുതായതിനാൽ ദുർബലമായ സ്ട്രീമുകൾ തടസ്സപ്പെടുകയോ കൂടുതൽ തവണ വീണ്ടും കണക്റ്റ് ചെയ്യുകയോ ചെയ്‌തേക്കാം. അടുത്തതായി തുറക്കുന്ന ചാനലിന് ഇത് ബാധകമാകും.</string>
+    <string name="settings_live_latency_description">തത്സമയ പ്രക്ഷേപണത്തോട് എത്ര അടുത്തായി പ്ലേ ചെയ്യണം. കുറഞ്ഞ മൂല്യം തത്സമയത്തോട് കൂടുതൽ അടുത്തായിരിക്കും, എന്നാൽ ബഫർ ചെറുതായതിനാൽ ദുർബലമായ സ്ട്രീമുകൾ തടസ്സപ്പെടുകയോ കൂടുതൽ തവണ വീണ്ടും കണക്റ്റ് ചെയ്യുകയോ ചെയ്‌തേക്കാം. ഇത് ഉടൻ ബാധകമാകും, ഇപ്പോൾ പ്ലേ ചെയ്യുന്ന ചാനലിനും; ഒരു പ്ലേലിസ്റ്റിന്റെ സ്വന്തം മൂല്യം അടുത്തതായി തുറക്കുന്ന ചാനൽ മുതൽ ബാധകമാകും.</string>
     <string name="settings_live_latency_bitrate_note">വളരെ ഉയർന്ന ബിറ്റ്റേറ്റുള്ള ചാനലിൽ — പ്രത്യേകിച്ച് 4K-യിൽ — നിങ്ങൾ ആവശ്യപ്പെട്ടതിലും കുറഞ്ഞ സമയമേ ബഫറിന് സൂക്ഷിക്കാനാകൂ, കാരണം ഒരേസമയം മെമ്മറിയിൽ സൂക്ഷിക്കാവുന്ന വീഡിയോയ്ക്ക് പരിധിയുണ്ട്.</string>
     <string name="settings_channel_numbers">ചാനൽ നമ്പറുകൾ</string>
-    <string name="settings_channel_numbers_description">തത്സമയ ടിവി പട്ടികയിലും ചാനൽ പട്ടിക ഓവർലേയിലും പ്ലെയറിലും പേരിന് സമീപം സേവനദാതാവിന്റെ ചാനൽ നമ്പർ കാണിക്കുക — പൂർണ്ണ സ്ക്രീൻ പ്ലേബാക്കിനിടെ റിമോട്ടിൽ ഒരു നമ്പർ ടൈപ്പ് ചെയ്ത് നേരിട്ട് ആ ചാനലിലേക്ക് പോകുകയും ചെയ്യാം (OK അമർത്തിയാൽ ഉടൻ ചാനലിലേക്ക് മാറും, Back അമർത്തിയാൽ റദ്ദാകും). ഓഫാക്കിയാൽ എല്ലാ നമ്പറുകളും മറയ്ക്കുകയും നമ്പർ കീകൾ അവഗണിക്കുകയും ചെയ്യും; ഒന്നും നഷ്ടമാകില്ല, വീണ്ടും ഓണാക്കിയാൽ അവ പുനഃസ്ഥാപിക്കും.</string>
+    <string name="settings_channel_numbers_description">തത്സമയ ടിവി പട്ടികയിലും ചാനൽ പട്ടിക ഓവർലേയിലും പ്ലെയറിലും പേരിന് സമീപം സേവനദാതാവിന്റെ ചാനൽ നമ്പർ കാണിക്കുക. ഓഫാക്കിയാൽ നമ്പറുകൾ മറയ്ക്കുക മാത്രമേ ചെയ്യൂ; റിമോട്ടിൽ നമ്പർ ടൈപ്പ് ചെയ്യുന്നത് തുടർന്നും പ്രവർത്തിക്കും.</string>
     <string name="settings_live_left_right_rewinds">ഇടത്തും വലത്തും ലൈവ് ടിവി പിന്നോട്ടാക്കുന്നു</string>
     <string name="settings_live_left_right_rewinds_description">നിയന്ത്രണങ്ങൾ മറഞ്ഞിരിക്കുമ്പോൾ, പിന്നോട്ടാക്കാവുന്ന ചാനലുകളിൽ (ക്യാച്ച്-അപ്പ്, അല്ലെങ്കിൽ ലൈവ് ടിവി താൽക്കാലികമായി നിർത്തുകയും പിന്നോട്ടാക്കുകയും ചെയ്യുക സംരക്ഷിച്ചത്) ഇടത്തും വലത്തും ചാനൽ ലിസ്റ്റും ചരിത്രവും തുറക്കുന്നതിന് പകരം പിന്നോട്ടും മുന്നോട്ടും നീക്കുന്നു.</string>
     <string name="settings_timeshift">ലൈവ് ടിവി താൽക്കാലികമായി നിർത്തുകയും പിന്നോട്ടാക്കുകയും ചെയ്യുക</string>
@@ -556,9 +562,9 @@
     <string name="settings_audio_delay"><xliff:g id="delay">%1$d</xliff:g> ms</string>
     <string name="settings_external_player_description">ഏതൊക്കെ വിഭാഗങ്ങൾ ബാഹ്യ ആപ്പിൽ തുറക്കണമെന്ന് തിരഞ്ഞെടുക്കുക.</string>
     <string name="settings_audio_delay_value"><xliff:g id="delay">%1$d</xliff:g> ms</string>
-    <string name="settings_movies_player_description">mpv (ശുപാർശ ചെയ്യുന്നു) ഏറ്റവും വിശാലമായ ഫോർമാറ്റ് പിന്തുണ നൽകുന്നു — DTS/TrueHD ഓഡിയോ, അസാധാരണ ഫയലുകൾ. ചില ടിവികളിൽ mpv-ക്ക് തുറക്കാനാകാത്ത സ്ട്രീമുകൾ ExoPlayer പ്ലേ ചെയ്യും, എന്നാൽ അതിന് DTS/TrueHD ഓഡിയോ ഡീകോഡ് ചെയ്യാനാകില്ല. സംയുക്ത ഓപ്ഷനുകളിൽ ആദ്യത്തേത് പരാജയപ്പെട്ടാൽ മറ്റേ പ്ലെയർ സ്വയമേവ പരീക്ഷിക്കും; ഒറ്റ പ്ലെയർ ഓപ്ഷനുകളിൽ അത് ഒരിക്കലും സംഭവിക്കില്ല, രണ്ടാമത്തെ പ്ലെയർ നിങ്ങളുടെ ടിവിയിൽ എന്തായാലും പ്രവർത്തിക്കുന്നില്ലെങ്കിൽ ഏതാനും സെക്കൻഡ് കറുത്ത സ്ക്രീൻ ഒഴിവാകും.</string>
-    <string name="settings_movies_player_description_mobile">mpv (ശുപാർശ ചെയ്യുന്നു) ഏറ്റവും വിശാലമായ ഫോർമാറ്റ് പിന്തുണ നൽകുന്നു — DTS/TrueHD ഓഡിയോ, അസാധാരണ ഫയലുകൾ. ചില ഉപകരണങ്ങളിൽ mpv-ക്ക് തുറക്കാനാകാത്ത സ്ട്രീമുകൾ ExoPlayer പ്ലേ ചെയ്യും, എന്നാൽ അതിന് DTS/TrueHD ഓഡിയോ ഡീകോഡ് ചെയ്യാനാകില്ല. സംയുക്ത ഓപ്ഷനുകളിൽ ആദ്യത്തേത് പരാജയപ്പെട്ടാൽ മറ്റേ പ്ലെയർ സ്വയമേവ പരീക്ഷിക്കും; ഒറ്റ പ്ലെയർ ഓപ്ഷനുകളിൽ അത് ഒരിക്കലും സംഭവിക്കില്ല, രണ്ടാമത്തെ പ്ലെയർ നിങ്ങളുടെ ഉപകരണത്തിൽ എന്തായാലും പ്രവർത്തിക്കുന്നില്ലെങ്കിൽ ഏതാനും സെക്കൻഡ് കറുത്ത സ്ക്രീൻ ഒഴിവാകും.</string>
-    <string name="settings_live_player_description">ExoPlayer (ശുപാർശ ചെയ്യുന്നു) ചാനലുകൾ വളരെ വേഗത്തിൽ തുറക്കുന്നു, തത്സമയ സബ്ടൈറ്റിലുകൾ ഇതിൽ മാത്രമേയുള്ളൂ. ExoPlayer-ന് പ്ലേ ചെയ്യാനാകാത്ത ചാനലുകൾ, അസാധാരണ ഓഡിയോയുള്ള ചിലത് ഉൾപ്പെടെ, mpv പ്ലേ ചെയ്യും. സംയുക്ത ഓപ്ഷനുകളിൽ ആദ്യത്തേത് പരാജയപ്പെട്ടാൽ മറ്റേ പ്ലെയർ സ്വയമേവ പരീക്ഷിക്കും; ഒറ്റ പ്ലെയർ ഓപ്ഷനുകളിൽ അത് ഒരിക്കലും സംഭവിക്കില്ല, രണ്ടാമത്തെ പ്ലെയർ നിങ്ങളുടെ ടിവിയിൽ എന്തായാലും പ്രവർത്തിക്കുന്നില്ലെങ്കിൽ ഏതാനും സെക്കൻഡ് കറുത്ത സ്ക്രീൻ ഒഴിവാകും. പ്ലെയറിൽ സ്വയം മാറ്റിയ ചാനലിൽ നിങ്ങളുടെ തിരഞ്ഞെടുപ്പ് രണ്ട് സാഹചര്യത്തിലും നിലനിൽക്കും.</string>
+    <string name="settings_movies_player_description">mpv (ശുപാർശ ചെയ്യുന്നു) ഏറ്റവും വിശാലമായ ഫോർമാറ്റ് പിന്തുണ നൽകുന്നു — DTS/TrueHD ഓഡിയോ, അസാധാരണ ഫയലുകൾ. ചില ടിവികളിൽ mpv-ക്ക് തുറക്കാനാകാത്ത സ്ട്രീമുകൾ ExoPlayer പ്ലേ ചെയ്യും, എന്നാൽ DTS/TrueHD ഓഡിയോയ്ക്ക് “ExoPlayer-നുള്ള FFmpeg ഓഡിയോ” ഓണാക്കുകയോ അത് ഡീകോഡ് ചെയ്യുന്ന റിസീവർ ഉപയോഗിക്കുകയോ വേണ്ടിവന്നേക്കാം. സംയുക്ത ഓപ്ഷനുകളിൽ ആദ്യത്തേത് പരാജയപ്പെട്ടാൽ മറ്റേ പ്ലെയർ സ്വയമേവ പരീക്ഷിക്കും; ഒറ്റ പ്ലെയർ ഓപ്ഷനുകളിൽ അത് ഒരിക്കലും സംഭവിക്കില്ല, രണ്ടാമത്തെ പ്ലെയർ നിങ്ങളുടെ ടിവിയിൽ എന്തായാലും പ്രവർത്തിക്കുന്നില്ലെങ്കിൽ ഏതാനും സെക്കൻഡ് കറുത്ത സ്ക്രീൻ ഒഴിവാകും. അടുത്ത സിനിമ അല്ലെങ്കിൽ എപ്പിസോഡ് മുതൽ ബാധകമാകും.</string>
+    <string name="settings_movies_player_description_mobile">mpv (ശുപാർശ ചെയ്യുന്നു) ഏറ്റവും വിശാലമായ ഫോർമാറ്റ് പിന്തുണ നൽകുന്നു — DTS/TrueHD ഓഡിയോ, അസാധാരണ ഫയലുകൾ. ചില ഉപകരണങ്ങളിൽ mpv-ക്ക് തുറക്കാനാകാത്ത സ്ട്രീമുകൾ ExoPlayer പ്ലേ ചെയ്യും, എന്നാൽ DTS/TrueHD ഓഡിയോയ്ക്ക് “ExoPlayer-നുള്ള FFmpeg ഓഡിയോ” ഓണാക്കുകയോ അത് ഡീകോഡ് ചെയ്യുന്ന റിസീവർ ഉപയോഗിക്കുകയോ വേണ്ടിവന്നേക്കാം. സംയുക്ത ഓപ്ഷനുകളിൽ ആദ്യത്തേത് പരാജയപ്പെട്ടാൽ മറ്റേ പ്ലെയർ സ്വയമേവ പരീക്ഷിക്കും; ഒറ്റ പ്ലെയർ ഓപ്ഷനുകളിൽ അത് ഒരിക്കലും സംഭവിക്കില്ല, രണ്ടാമത്തെ പ്ലെയർ നിങ്ങളുടെ ഉപകരണത്തിൽ എന്തായാലും പ്രവർത്തിക്കുന്നില്ലെങ്കിൽ ഏതാനും സെക്കൻഡ് കറുത്ത സ്ക്രീൻ ഒഴിവാകും. അടുത്ത സിനിമ അല്ലെങ്കിൽ എപ്പിസോഡ് മുതൽ ബാധകമാകും.</string>
+    <string name="settings_live_player_description">ExoPlayer (ശുപാർശ ചെയ്യുന്നു) ചാനലുകൾ വളരെ വേഗത്തിൽ തുറക്കുന്നു. ExoPlayer-ന് പ്ലേ ചെയ്യാനാകാത്ത ചാനലുകൾ, അസാധാരണ ഓഡിയോയുള്ള ചിലത് ഉൾപ്പെടെ, mpv പ്ലേ ചെയ്യും. രണ്ടും തത്സമയ സബ്ടൈറ്റിലുകൾ കാണിക്കും; mpv-യിൽ ക്ലോസ്ഡ് ക്യാപ്ഷനുകൾ സാധാരണയായി 1080p വരെ മാത്രം. സംയുക്ത ഓപ്ഷനുകളിൽ ആദ്യത്തേത് പരാജയപ്പെട്ടാൽ മറ്റേ പ്ലെയർ സ്വയമേവ പരീക്ഷിക്കും; ഒറ്റ പ്ലെയർ ഓപ്ഷനുകളിൽ അത് ഒരിക്കലും സംഭവിക്കില്ല, രണ്ടാമത്തെ പ്ലെയർ നിങ്ങളുടെ ടിവിയിൽ എന്തായാലും പ്രവർത്തിക്കുന്നില്ലെങ്കിൽ ഏതാനും സെക്കൻഡ് കറുത്ത സ്ക്രീൻ ഒഴിവാകും. പ്ലെയറിൽ സ്വയം മാറ്റിയ ചാനലിൽ നിങ്ങളുടെ തിരഞ്ഞെടുപ്പ് രണ്ട് സാഹചര്യത്തിലും നിലനിൽക്കും. അടുത്തതായി തുറക്കുന്ന ചാനലിന് ഇത് ബാധകമാകും.</string>
     <string name="settings_reset_player_choices_description">പ്ലെയറിൽ ഒരു സിനിമയോ എപ്പിസോഡോ mpv-യ്ക്കും ExoPlayer-നും ഇടയിൽ മാറ്റിയാൽ ആ തിരഞ്ഞെടുപ്പ് അടുത്ത തവണത്തേക്ക് സേവ് ചെയ്യപ്പെടും. പുനഃസജ്ജമാക്കിയാൽ എല്ലാം വീണ്ടും മുകളിലുള്ള ക്രമീകരണം പിന്തുടരും. ലൈവ് ചാനലുകളുടെ സേവ് ചെയ്ത തിരഞ്ഞെടുപ്പുകൾ നിലനിർത്തും.</string>
     <string name="settings_reset_player_choices_none">ഒന്നും സേവ് ചെയ്തിട്ടില്ല</string>
     <plurals name="settings_reset_player_choices_count">
@@ -604,7 +610,7 @@
     <string name="settings_preparing_backup">ബാക്കപ്പ് തയ്യാറാക്കുന്നു…</string>
     <string name="settings_ui_zoom_range">മുഴുവൻ ഇന്റർഫേസിന്റെയും വലുപ്പം ക്രമീകരിക്കുക (<xliff:g id="min">%1$d</xliff:g>%%–<xliff:g id="max">%2$d</xliff:g>%%).</string>
     <string name="settings_low_zoom_warning_title">⚠️ കുറഞ്ഞ സൂം മുന്നറിയിപ്പ്</string>
-    <string name="settings_low_zoom_warning"><xliff:g id="zoom">%1$d</xliff:g>%% സൂം ഒരേസമയം സ്ക്രീനിൽ വളരെയധികം ഇനങ്ങൾ കാണിക്കും. പരിമിതമായ മെമ്മറിയുള്ള ഉപകരണങ്ങളിൽ (ഉദാഹരണത്തിന്, 2 GB ടിവി സ്റ്റിക്കുകൾ) ഇത് ആപ്പിനെ അസ്ഥിരമാക്കുകയോ ക്രാഷ് ചെയ്യിക്കുകയോ ചെയ്‌തേക്കാം, പ്രത്യേകിച്ച് വലിയ പ്ലേലിസ്റ്റുകളും EPG ഡാറ്റയും ഉപയോഗിക്കുമ്പോൾ.\n\nതുടരാൻ OK അമർത്തുക, അല്ലെങ്കിൽ <xliff:g id="safe_zoom">%2$d</xliff:g>%%-ൽ തുടരാൻ Back അമർത്തുക.</string>
+    <string name="settings_low_zoom_warning"><xliff:g id="zoom">%1$d</xliff:g>%% സൂം ഒരേസമയം സ്ക്രീനിൽ വളരെയധികം ഇനങ്ങൾ കാണിക്കും. പരിമിതമായ മെമ്മറിയുള്ള ഉപകരണങ്ങളിൽ (ഉദാഹരണത്തിന്, 2 GB ടിവി സ്റ്റിക്കുകൾ) ഇത് ആപ്പിനെ അസ്ഥിരമാക്കുകയോ ക്രാഷ് ചെയ്യിക്കുകയോ ചെയ്‌തേക്കാം, പ്രത്യേകിച്ച് വലിയ പ്ലേലിസ്റ്റുകളും EPG ഡാറ്റയും ഉപയോഗിക്കുമ്പോൾ.</string>
     <string name="settings_low_zoom_warning_mobile"><xliff:g id="zoom">%1$d</xliff:g>%% സൂം ഒരേസമയം സ്ക്രീനിൽ വളരെയധികം ഇനങ്ങൾ കാണിക്കും. പരിമിതമായ മെമ്മറിയുള്ള ഉപകരണങ്ങളിൽ ഇത് ആപ്പിനെ അസ്ഥിരമാക്കുകയോ ക്രാഷ് ചെയ്യിക്കുകയോ ചെയ്‌തേക്കാം, പ്രത്യേകിച്ച് വലിയ പ്ലേലിസ്റ്റുകളും EPG ഡാറ്റയും ഉപയോഗിക്കുമ്പോൾ.\n\n<xliff:g id="safe_zoom">%2$d</xliff:g>%%-ൽ തുടരാൻ റദ്ദാക്കുക തിരഞ്ഞെടുക്കുക.</string>
     <string name="settings_low_zoom_accept">എനിക്ക് മനസ്സിലായി, അപകടസാധ്യത അംഗീകരിക്കുന്നു</string>
     <string name="settings_surface_transparency"><xliff:g id="percent">%1$d</xliff:g>%%</string>
@@ -726,7 +732,8 @@
     <string name="settings_sources_deleting">ഇല്ലാതാക്കുന്നു…</string>
     <string name="settings_sources_resync">വീണ്ടും സമന്വയിപ്പിക്കുക</string>
     <string name="settings_sources_delete_title">“<xliff:g id="name">%1$s</xliff:g>” ഇല്ലാതാക്കണോ?</string>
-    <string name="settings_sources_delete_message">ഇത് എല്ലാ പ്രൊഫൈലുകളിൽ നിന്നും ഈ ഉറവിടവും അതിലെ എല്ലാ ചാനലുകളും സിനിമകളും സീരീസും നീക്കംചെയ്യും.</string>
+    <string name="settings_sources_place">ആകെ <xliff:g id="total">%2$d</xliff:g> പ്ലേലിസ്റ്റുകളിൽ <xliff:g id="position">%1$d</xliff:g>-ാമത്തെ പ്ലേലിസ്റ്റ്. ഒന്നിലധികം പ്ലേലിസ്റ്റുകൾ ഒരുമിച്ച് കാണിക്കുമ്പോൾ ഈ ക്രമം പാലിക്കും.</string>
+    <string name="settings_sources_delete_message">ഇത് എല്ലാ പ്രൊഫൈലുകളിൽ നിന്നും ഈ ഉറവിടവും അതിലെ എല്ലാ ചാനലുകളും സിനിമകളും സീരീസും നീക്കംചെയ്യും. അവയുടെ പ്രിയപ്പെട്ടവ, കണ്ടവയുടെ ചരിത്രം, നിർത്തിയ സ്ഥാനങ്ങൾ എന്നിവയും നീക്കംചെയ്യും. ഡൗൺലോഡുകളും റെക്കോർഡിംഗുകളും നിലനിൽക്കും.</string>
     <string name="settings_sources_type_m3u">M3U · <xliff:g id="url">%1$s</xliff:g></string>
     <string name="settings_sources_type_xtream">Xtream · <xliff:g id="url">%1$s</xliff:g></string>
     <string name="settings_sources_type_stalker">Stalker · <xliff:g id="url">%1$s</xliff:g></string>
@@ -844,7 +851,7 @@
     <string name="settings_backup_what_backup">ബാക്കപ്പിൽ ഉൾപ്പെടുത്തേണ്ടവ</string>
     <string name="settings_backup_what_restore">പുനഃസ്ഥാപിക്കേണ്ടവ</string>
     <string name="settings_backup_encrypt_title">ഈ ബാക്കപ്പ് എൻക്രിപ്റ്റ് ചെയ്യണോ?</string>
-    <string name="settings_backup_encrypt_message">ഒരു ബാക്കപ്പ് പാസ്‌വേഡ് ഉപയോഗിച്ചാൽ, പ്ലേലിസ്റ്റുകൾ, പ്രൊഫൈലുകൾ, സംരക്ഷിച്ച പാസ്‌വേഡുകൾ എന്നിവ ഉൾപ്പെടെ മുഴുവൻ ഫയലും എൻക്രിപ്റ്റ് ചെയ്യും — ആ പാസ്‌വേഡ് ഇല്ലാതെ അതിലെ ഒന്നും വായിക്കാനാകില്ല. അത് സുരക്ഷിതമായി സൂക്ഷിക്കുക: നഷ്ടപ്പെട്ടാൽ ബാക്കപ്പ് ഒരിക്കലും തുറക്കാനാകില്ല. പാസ്‌വേഡ് ഇല്ലെങ്കിൽ ഫയൽ എൻക്രിപ്റ്റ് ചെയ്യില്ല, സംരക്ഷിച്ച പാസ്‌വേഡുകളും പിന്നുകളും അതിൽ ഉൾപ്പെടുത്തുകയുമില്ല.</string>
+    <string name="settings_backup_encrypt_message">ഒരു ബാക്കപ്പ് പാസ്‌വേഡ് ഉപയോഗിച്ചാൽ, പ്ലേലിസ്റ്റുകൾ, പ്രൊഫൈലുകൾ, സംരക്ഷിച്ച പാസ്‌വേഡുകൾ എന്നിവ ഉൾപ്പെടെ മുഴുവൻ ഫയലും എൻക്രിപ്റ്റ് ചെയ്യും — ആ പാസ്‌വേഡ് ഇല്ലാതെ അതിലെ ഒന്നും വായിക്കാനാകില്ല. അത് സുരക്ഷിതമായി സൂക്ഷിക്കുക: നഷ്ടപ്പെട്ടാൽ ബാക്കപ്പ് ഒരിക്കലും തുറക്കാനാകില്ല. പാസ്‌വേഡ് ഇല്ലെങ്കിൽ ഫയൽ എൻക്രിപ്റ്റ് ചെയ്യില്ല. സംരക്ഷിച്ച പാസ്‌വേഡുകളും പിന്നുകളും അതിൽ ഉൾപ്പെടുത്തില്ല, പ്ലേലിസ്റ്റിന്റെയോ ഗൈഡിന്റെയോ വിലാസത്തിലുള്ള ലോഗിൻ വിവരങ്ങൾക്ക് പകരം *** ചേർക്കും.</string>
     <string name="settings_backup_export_title">ഒരു ബാക്കപ്പ് എക്സ്പോർട്ട് ചെയ്യുക</string>
     <string name="settings_backup_restore_title">ഒരു ബാക്കപ്പ് പുനഃസ്ഥാപിക്കുക</string>
     <string name="settings_backup_password">ബാക്കപ്പ് പാസ്‌വേഡ്</string>
@@ -888,19 +895,20 @@
     <string name="settings_backup_section_settings">ആപ്പ് ക്രമീകരണങ്ങൾ</string>
     <string name="settings_backup_section_settings_desc">തീം, ആക്സന്റ്, പ്ലെയർ, ലേഔട്ട് മുൻഗണനകൾ</string>
     <string name="settings_backup_device_settings">മറ്റേ ഉപകരണത്തിലെ ഹാർഡ്‌വെയർ ക്രമീകരണങ്ങൾ</string>
-    <string name="settings_backup_device_settings_desc">പ്ലെയർ എഞ്ചിൻ, ഹാർഡ്‌വെയർ ഡീകോഡിംഗ്, ഫ്രെയിം റേറ്റ്, HDR, സറൗണ്ട്. രണ്ട് ഉപകരണങ്ങൾക്കും ഒരേ ഹാർഡ്‌വെയർ ആണെങ്കിൽ മാത്രം പുനഃസ്ഥാപിക്കുക.</string>
+    <string name="settings_backup_device_settings_desc">പ്ലെയർ എഞ്ചിൻ, ഹാർഡ്‌വെയർ ഡീകോഡിംഗ്, ഫ്രെയിം റേറ്റ്, HDR, സറൗണ്ട്, ഓഡിയോ സമന്വയിപ്പിക്കൽ, പരമാവധി വീഡിയോ നിലവാരം, സിനിമ ബഫർ, ലൈവ് ടിവി താൽക്കാലികമായി നിർത്തൽ. രണ്ട് ഉപകരണങ്ങൾക്കും ഒരേ ഹാർഡ്‌വെയർ ആണെങ്കിൽ മാത്രം പുനഃസ്ഥാപിക്കുക.</string>
     <string name="settings_backup_saved_to"><xliff:g id="path">%1$s</xliff:g>-ൽ സംരക്ഷിച്ചു.</string>
-    <string name="settings_backup_saved_to_without_passwords"><xliff:g id="path">%1$s</xliff:g>-ൽ സംരക്ഷിച്ചു. പാസ്‌വേഡുകളും പിന്നുകളും ഉൾപ്പെടുത്തിയിട്ടില്ല.</string>
+    <string name="settings_backup_saved_to_without_passwords"><xliff:g id="path">%1$s</xliff:g>-ൽ സംരക്ഷിച്ചു. പാസ്‌വേഡുകളും പിന്നുകളും വിലാസങ്ങളിലെ ലോഗിൻ വിവരങ്ങളും ഉൾപ്പെടുത്തിയിട്ടില്ല.</string>
     <plurals name="settings_backup_restored">
         <item quantity="one"><xliff:g id="items">%1$d</xliff:g> ഇനം പുനഃസ്ഥാപിച്ചു.</item>
         <item quantity="other"><xliff:g id="items">%1$d</xliff:g> ഇനങ്ങൾ പുനഃസ്ഥാപിച്ചു.</item>
     </plurals>
     <string name="settings_backup_restore_resync">ഉള്ളടക്കം ലോഡ് ചെയ്യാൻ നിങ്ങളുടെ ഉറവിടങ്ങൾ വീണ്ടും സമന്വയിപ്പിക്കുക.</string>
-    <string name="settings_backup_restore_password_note">ഉറവിടങ്ങൾ/പ്രോക്സി എന്നതിൽ സംരക്ഷിച്ചിട്ടുള്ള പാസ്‌വേഡുകളും പ്രൊഫൈൽ പിന്നുകളും വീണ്ടും നൽകുക.</string>
+    <string name="settings_backup_restore_password_note">ഉറവിടങ്ങൾ/പ്രോക്സി എന്നതിൽ സംരക്ഷിച്ചിട്ടുള്ള പാസ്‌വേഡുകളും *** കാണിക്കുന്ന വിലാസങ്ങളും പ്രൊഫൈൽ പിന്നുകളും വീണ്ടും നൽകുക.</string>
     <plurals name="settings_backup_skipped_sources">
         <item quantity="one">പ്ലേലിസ്റ്റ് തരം പിന്തുണയ്‌ക്കാത്തതിനാൽ <xliff:g id="count">%1$d</xliff:g> ഉറവിടം ഒഴിവാക്കി.</item>
         <item quantity="other">പ്ലേലിസ്റ്റ് തരങ്ങൾ പിന്തുണയ്‌ക്കാത്തതിനാൽ <xliff:g id="count">%1$d</xliff:g> ഉറവിടങ്ങൾ ഒഴിവാക്കി.</item>
     </plurals>
+    <string name="settings_backup_skipped_profiles">ഈ ഉപകരണത്തിൽ പൊരുത്തപ്പെടുന്ന പ്രൊഫൈൽ ഇല്ലാത്തതിനാൽ ചില പ്രൊഫൈലുകൾ ഒഴിവാക്കി.</string>
     <string name="settings_backup_export_error">എക്സ്പോർട്ട് പരാജയപ്പെട്ടു.</string>
     <string name="settings_backup_no_file_app">ഈ ഫോണിൽ ഫയൽ സേവ് ചെയ്യാൻ കഴിയുന്ന ആപ്പ് ഇല്ല. പകരം പങ്കിടുക ഉപയോഗിക്കുക.</string>
     <string name="settings_backup_read_error">ബാക്കപ്പ് ഫയൽ വായിക്കാനായില്ല.</string>
@@ -1003,6 +1011,10 @@
     <string name="settings_move_category_new">＋ പുതിയ വിഭാഗം…</string>
     <string name="settings_move_category_keep">“<xliff:g id="name">%1$s</xliff:g>” എന്ന വിഭാഗത്തിലും നിലനിർത്തുക</string>
     <string name="settings_move_category_action">മാറ്റുക</string>
+    <string name="settings_linked_folders">ലിങ്ക് ചെയ്ത ഫോൾഡറുകൾ</string>
+    <string name="settings_linked_folders_description">ടിക്ക് ചെയ്ത ഫോൾഡറുകളിലെ എല്ലാം “<xliff:g id="name">%1$s</xliff:g>” എന്ന വിഭാഗത്തിലും കാണാം. ദാതാവ് പിന്നീട് ചേർക്കുന്നവയും ഇതിൽ ഉൾപ്പെടും. ലോക്ക് ചെയ്ത ഫോൾഡറുകൾ ലോക്ക് ചെയ്തുതന്നെ തുടരും.</string>
+    <string name="settings_link_folder">എന്റെ വിഭാഗത്തിൽ ചേർക്കുക</string>
+    <string name="settings_link_folder_description">“<xliff:g id="name">%1$s</xliff:g>” ഫോൾഡർ അതേ സ്ഥാനത്ത് തുടരും. അതിലെ എല്ലാം നിങ്ങൾ തിരഞ്ഞെടുക്കുന്ന വിഭാഗത്തിലും കാണാം. ദാതാവ് പിന്നീട് ചേർക്കുന്നവയും ഇതിൽ ഉൾപ്പെടും.</string>
     <string name="settings_dns_description">ഡൊമെയ്ൻ ലുക്കപ്പുകൾക്കായി ഇഷ്ടാനുസൃത DNS സെർവർ ഉപയോഗിക്കുക</string>
     <string name="settings_dns_toggle_description">OwnTV, ExoPlayer എന്നിവയ്ക്ക് ഇഷ്‌ടാനുസൃത DNS ഉപയോഗിക്കുക. mpv സിസ്റ്റം DNS ഉപയോഗിക്കുന്നു.</string>
     <string name="settings_dns_use_custom">ഇഷ്ടാനുസൃത DNS ഉപയോഗിക്കുക</string>
@@ -1189,6 +1201,8 @@
     <string name="settings_swipe_sideways_live_description">ക്യാച്ച്-അപ്പിൽ പിന്നോട്ട് പോകുക, അല്ലെങ്കിൽ മുമ്പത്തെയോ അടുത്തതോ ആയ ചാനലിലേക്ക് മാറുക</string>
     <string name="settings_swipe_sideways_seek">റിവൈൻഡും ഫാസ്റ്റ്-ഫോർവേഡും</string>
     <string name="settings_swipe_sideways_channel">മുമ്പത്തെ അല്ലെങ്കിൽ അടുത്ത ചാനൽ</string>
+    <string name="settings_swipe_seek_vod">സിനിമകളിലും സീരീസുകളിലും ഇടത്തോട്ടോ വലത്തോട്ടോ സ്വൈപ്പ്</string>
+    <string name="settings_swipe_seek_vod_description">സ്വൈപ്പ് ചെയ്ത് സിനിമകളും എപ്പിസോഡുകളും ക്യാച്ച്-അപ്പും റിവൈൻഡും ഫാസ്റ്റ്-ഫോർവേഡും ചെയ്യുക</string>
     <string name="settings_swipe_down">താഴേക്ക് സ്വൈപ്പ്</string>
     <string name="settings_swipe_down_description">പ്ലെയർ ചെറുതാക്കുക, അല്ലെങ്കിൽ തത്സമയ ടിവിയിൽ ചാനൽ ലിസ്റ്റ് തുറക്കുക</string>
     <string name="settings_swipe_down_mini_player">മിനി പ്ലെയർ</string>
@@ -1494,8 +1508,8 @@
     <string name="settings_line_quick_live_preview">ലൈവ് ടിവിയിൽ ഫോക്കസ് ചെയ്ത ചാനൽ പ്ലേ ചെയ്യുക</string>
     <string name="settings_line_preview_sound">ലൈവ് പ്രിവ്യൂവിൽ ശബ്ദം</string>
     <string name="settings_line_preview_on_ok">ആദ്യം പ്രിവ്യൂ, പിന്നെ ഫുൾ സ്ക്രീൻ</string>
-    <string name="settings_line_quick_channel_numbers">ചാനൽ മാറാൻ റിമോട്ടിൽ നമ്പർ അമർത്തുക</string>
     <string name="settings_line_prefer_sdr">സ്ട്രീമിൽ രണ്ടും ഉണ്ടെങ്കിൽ SDR</string>
+    <string name="settings_line_prefer_sdr_mobile">സ്ട്രീമിൽ രണ്ടും ഉണ്ടെങ്കിൽ SDR. അടുത്ത ചാനൽ അല്ലെങ്കിൽ സിനിമ മുതൽ ബാധകമാകും.</string>
     <string name="settings_line_quick_autoplay">അടുത്ത എപ്പിസോഡ് സ്വയം തുടങ്ങുക</string>
     <string name="settings_line_live_engine">ചാനലുകൾ തുറക്കുന്ന എഞ്ചിനും പകരമുള്ളതും</string>
     <string name="settings_line_saved_live_choices">നിങ്ങൾ സ്വയം മാറ്റിയ ചാനലുകൾ</string>
@@ -1521,6 +1535,7 @@
     <string name="settings_line_audio_sync">ഓഡിയോ മുമ്പോട്ടോ പിന്നോട്ടോ മാറ്റുക</string>
     <string name="settings_line_output_audio_delay">നിലവിലെ ഔട്ട്‌പുട്ടിന് അധിക കാലതാമസം</string>
     <string name="settings_line_saved_audio_sync">എല്ലാ പ്രൊഫൈലുകൾക്കും പൊതുവായത്</string>
+    <string name="settings_line_saved_tracks">പ്ലെയറിൽ തിരഞ്ഞെടുത്ത ഓഡിയോയും സബ്ടൈറ്റിലും</string>
     <string name="settings_line_audio_lang">സ്ട്രീമിൽ ഉണ്ടെങ്കിൽ ഈ ട്രാക്ക് പ്ലേ ചെയ്യും</string>
     <string name="settings_line_sub_lang">ഈ ഭാഷയിലെ സബ്ടൈറ്റിലുകൾ ഓണാക്കുക</string>
     <string name="settings_line_sub_style">വലുപ്പം, നിറം, സ്ഥാനം, പശ്ചാത്തലം</string>
@@ -1531,6 +1546,7 @@
     <string name="settings_title_saved_zoom">സേവ് ചെയ്ത സൂം</string>
     <string name="settings_title_saved_volume">സേവ് ചെയ്ത ശബ്ദം</string>
     <string name="settings_title_saved_audio_sync">സേവ് ചെയ്ത ഓഡിയോ സിങ്ക്</string>
+    <string name="settings_title_saved_tracks">സേവ് ചെയ്ത ട്രാക്കുകൾ</string>
     <string name="settings_line_channel_numbers">പേരിനരികിൽ ദാതാവിന്റെ നമ്പർ</string>
     <string name="settings_line_live_preview">ഫോക്കസ് ചെയ്ത ചാനൽ പ്ലേ ചെയ്യുക</string>
     <string name="settings_line_timeshift">ക്യാച്ച്-അപ്പ് ഇല്ലാത്ത ചാനലുകൾ, കാണുമ്പോൾ സേവ് ചെയ്യും</string>
@@ -1578,10 +1594,10 @@
     <string name="settings_help_auto_start_boot">ടിവി ആരംഭിച്ചുകഴിഞ്ഞാൽ, ആപ്പ് ആരംഭിക്കൽ ക്രമീകരണത്തിൽ തിരഞ്ഞെടുത്ത സ്ക്രീനിൽ OwnTV സ്വയം തുറക്കുന്നു. മറ്റ് ആപ്പുകൾക്ക് മുകളിൽ പ്രദർശിപ്പിക്കാൻ അനുമതിയുള്ള ആപ്പിനെ മാത്രമേ Android സ്വയം തുറക്കാൻ അനുവദിക്കൂ, അതിനാൽ ഇത് ഓണാക്കുമ്പോൾ ആ അനുമതിയുടെ സ്ക്രീൻ തുറക്കും. ചില ടിവികളിൽ ഈ അനുമതിയില്ല, അവിടെ സ്വയം തുറക്കൽ പ്രവർത്തിക്കില്ല.</string>
     <string name="settings_help_auto_start_wake">ടിവി സ്ലീപ്പിൽ നിന്ന് ഉണരുമ്പോഴെല്ലാം OwnTV തുറക്കുന്നു, മറ്റൊരു ആപ്പിനായി ഉണർത്തിയാലും. ആപ്പ് ആരംഭിക്കൽ ഒരു ചാനൽ തുറക്കുന്നതാണെങ്കിൽ, ഓരോ ഉണരലും ആ സ്ട്രീം ആരംഭിക്കും. ഇത് ഓണായിരിക്കുമ്പോൾ, ശബ്ദമില്ലാത്ത ഒരു അറിയിപ്പോടെ OwnTV ഒരു ചെറിയ പശ്ചാത്തല സേവനം നിലനിർത്തുന്നു. ഓണാകുമ്പോൾ സ്വയം തുറക്കുന്നതുപോലെ, ഇതിനും മറ്റ് ആപ്പുകൾക്ക് മുകളിൽ പ്രദർശിപ്പിക്കാനുള്ള അനുമതി വേണം.</string>
     <string name="settings_help_dns">നിങ്ങളുടെ നെറ്റ്‌വർക്കിന്റെ സ്വന്തം DNS-ന് പകരം നിങ്ങൾ തിരഞ്ഞെടുക്കുന്ന DNS സെർവർ ഉപയോഗിച്ച് ദാതാവിന്റെ വിലാസങ്ങൾ കണ്ടെത്തുന്നു — നെറ്റ്‌വർക്ക് അവ തടയുകയോ തിരിച്ചുവിടുകയോ ചെയ്യുമ്പോൾ ഉപകാരപ്പെടും.</string>
-    <string name="settings_help_live_engine">ExoPlayer ചാനലുകൾ വളരെ വേഗം തുറക്കും, ലൈവ് സബ്ടൈറ്റിലുകൾ ഉള്ളത് ഇതിൽ മാത്രം. ExoPlayer-ന് കഴിയാത്ത ചാനലുകൾ mpv പ്ലേ ചെയ്യും, ചില അസാധാരണ ഓഡിയോ ഉൾപ്പെടെ. സംയോജിത ഓപ്ഷനുകൾ ആദ്യത്തേത് പരാജയപ്പെടുമ്പോൾ മറ്റേ പ്ലെയർ പരീക്ഷിക്കും.</string>
+    <string name="settings_help_live_engine">ExoPlayer ചാനലുകൾ വളരെ വേഗം തുറക്കും. ExoPlayer-ന് കഴിയാത്ത ചാനലുകൾ mpv പ്ലേ ചെയ്യും, ചില അസാധാരണ ഓഡിയോ ഉൾപ്പെടെ. രണ്ടും തത്സമയ സബ്ടൈറ്റിലുകൾ കാണിക്കും; mpv-യിൽ ക്ലോസ്ഡ് ക്യാപ്ഷനുകൾ സാധാരണയായി 1080p വരെ മാത്രം. സംയോജിത ഓപ്ഷനുകൾ ആദ്യത്തേത് പരാജയപ്പെടുമ്പോൾ മറ്റേ പ്ലെയർ പരീക്ഷിക്കും. അടുത്തതായി തുറക്കുന്ന ചാനലിന് ഇത് ബാധകമാകും.</string>
     <string name="settings_help_hw">ടിവിയുടെ ഹാർഡ്‌വെയർ ഡീകോഡർ ഉപയോഗിക്കുന്നു: സുഗമമായ 4K, കുറഞ്ഞ ചൂട്. ചില സ്ട്രീമുകൾ ഇടറുകയോ ബ്ലോക്കുകൾ കാണിക്കുകയോ ചെയ്താൽ മാത്രം ഓഫാക്കുക; അപ്പോൾ സോഫ്റ്റ്‌വെയർ ഡീകോഡർ ജോലി ചെയ്യും.</string>
     <string name="settings_help_volume">ഓരോ ചാനലും സിനിമയും എപ്പിസോഡും തുടങ്ങുന്ന ശബ്ദനില. 100%%-ന് മുകളിൽ ശബ്ദം കുറഞ്ഞ സ്ട്രീമുകൾ കൂട്ടും. പ്ലെയറിൽ മാറ്റുന്ന ശബ്ദം നിങ്ങൾ റീസെറ്റ് ചെയ്യുന്നതുവരെ ആ ശീർഷകത്തിന് സൂക്ഷിക്കും.</string>
-    <string name="settings_help_channel_numbers">ലൈവ് ടിവി പട്ടിക, ചാനൽ-പട്ടിക ഓവർലേ, പ്ലെയർ എന്നിവയിൽ പേരിനരികിൽ ദാതാവിന്റെ ചാനൽ നമ്പർ കാണിക്കും, ഫുൾ സ്ക്രീനിൽ റിമോട്ടിൽ നമ്പർ അമർത്തി ആ ചാനലിലേക്ക് പോകാനും അനുവദിക്കും.</string>
+    <string name="settings_help_channel_numbers">ലൈവ് ടിവി പട്ടിക, ചാനൽ-പട്ടിക ഓവർലേ, പ്ലെയർ എന്നിവയിൽ പേരിനരികിൽ ദാതാവിന്റെ ചാനൽ നമ്പർ കാണിക്കും. റിമോട്ടിൽ നമ്പർ ടൈപ്പ് ചെയ്യുന്നതിന് പ്രത്യേക സ്വിച്ചുണ്ട്: റിമോട്ട് കുറുക്കുവഴികൾ, “നമ്പർ കീകൾ ചാനൽ മാറ്റും”.</string>
     <string name="settings_help_seek_step">ഒരിക്കൽ അമർത്തുമ്പോൾ സിനിമയിലോ എപ്പിസോഡിലോ പിന്നോട്ടും മുന്നോട്ടും എത്ര ചാടണം. ബട്ടൺ അമർത്തിപ്പിടിച്ചാൽ ചാട്ടം തുടരും.</string>
     <string name="settings_help_zoom_mode">പ്ലേബാക്ക് തുടങ്ങുമ്പോൾ ചിത്രം സ്ക്രീൻ എങ്ങനെ നിറയ്ക്കണം. ഫിറ്റ് മുഴുവൻ ചിത്രവും കാണിക്കും; മറ്റുള്ളവ നിറയ്ക്കുകയോ വലിച്ചുനീട്ടുകയോ ഒരു ആകൃതി ഏർപ്പെടുത്തുകയോ ചെയ്യും. പ്ലെയറിൽ മാറ്റുന്ന സൂം ആ ശീർഷകത്തിന് സൂക്ഷിക്കും.</string>
     <string name="settings_help_sub_lang">സ്ട്രീമിൽ ഈ ഭാഷയിലെ സബ്ടൈറ്റിലുകൾ ഉണ്ടെങ്കിൽ അവ സ്വയം ഓണാകും. അല്ലെങ്കിൽ പ്ലെയറിൽ ഒരു ട്രാക്ക് തിരഞ്ഞെടുക്കുന്നതുവരെ ഓഫായിരിക്കും.</string>
@@ -1761,7 +1777,6 @@
         <item quantity="other"><xliff:g id="count">%1$d</xliff:g> വിഭാഗങ്ങൾ</item>
     </plurals>
     <string name="settings_customize_hold_note_mobile">ഒരു വരി അമർത്തിപ്പിടിക്കുക: പേര് മാറ്റുക · മാറ്റുക · മറയ്ക്കുക · അല്ലെങ്കിൽ പലതും ഒരുമിച്ച് മാറ്റാൻ ഒരു ശ്രേണി ആരംഭിക്കുക.</string>
-    <string name="settings_line_quick_channel_numbers_mobile">ചാനൽ മാറാൻ ഒരു നമ്പർ ടൈപ്പ് ചെയ്യുക</string>
     <string name="settings_line_playlists_mobile">M3U / Xtream / Stalker / Jellyfin ചേർക്കുക, വീണ്ടും സിങ്ക് ചെയ്യുക അല്ലെങ്കിൽ നീക്കം ചെയ്യുക</string>
     <string name="settings_line_accent_mobile">എല്ലായിടത്തും ബട്ടണുകളും ഹൈലൈറ്റുകളും ബാറുകളും നിറം നൽകുന്നു</string>
     <string name="settings_line_glass_bg_mobile">മഞ്ഞുപോലെയുള്ള ബാറുകളും ഷീറ്റുകളും, പശ്ചാത്തല ചിത്രം</string>
@@ -1825,4 +1840,6 @@
     <string name="settings_theintrodb_root_description">ഇൻട്രോ, റീക്യാപ്പ്, ക്രെഡിറ്റുകൾ ഒഴിവാക്കുക</string>
     <string name="settings_theintrodb_contribute">TheIntroDB-ൽ എല്ലാ സിനിമകളും സീരീസുകളും ഇല്ല: സമയങ്ങൾ ചേർക്കുന്നത് പ്രേക്ഷകരാണ്. ഏതെങ്കിലും ഇല്ലെങ്കിൽ നിങ്ങൾക്കുതന്നെ ചേർക്കാം — theintrodb.org-ൽ സൈൻ ഇൻ ചെയ്ത് സമയം സമർപ്പിക്കുക, എല്ലാവർക്കും ഒഴിവാക്കൽ ബട്ടൺ ലഭിക്കും.</string>
     <string name="settings_verify_mpv_certificates">mpv-യിൽ സർട്ടിഫിക്കറ്റുകൾ പരിശോധിക്കുക</string>
+    <string name="settings_verify_mpv_certificates_description">അടുത്ത സ്ട്രീം മുതൽ ബാധകമാകും. ഓണായിരിക്കുമ്പോൾ, സ്വന്തം (സെൽഫ്-സൈൻഡ്) സർട്ടിഫിക്കറ്റുള്ള ദാതാവ് mpv-യിൽ പ്ലേ ആകില്ല.</string>
+    <string name="settings_line_verify_mpv_certificates">വിശ്വസനീയ സർട്ടിഫിക്കറ്റില്ലാത്ത സെർവറുകൾ നിരസിക്കും</string>
 </resources>

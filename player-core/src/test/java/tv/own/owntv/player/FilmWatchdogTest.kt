@@ -30,6 +30,14 @@ class FilmWatchdogTest {
     private val noBitrate: suspend () -> Boolean = { false }
 
     @Test
+    fun `a film may take as long to open as the user's own connection timeout`() {
+        assertEquals(FilmWatchdog.OPEN_TIMEOUT_MS, FilmWatchdog.openTimeoutMs(0))
+        assertEquals(FilmWatchdog.OPEN_TIMEOUT_MS, FilmWatchdog.openTimeoutMs(5))
+        assertEquals(30_000L, FilmWatchdog.openTimeoutMs(30))
+        assertEquals(FilmWatchdog.MAX_OPEN_TIMEOUT_MS, FilmWatchdog.openTimeoutMs(600))
+    }
+
+    @Test
     fun `a picture that moves past the first two seconds stands the watchdog down`() = runBlocking {
         val w = FilmWatchdog()
         assertEquals(Step.WAIT, w.step(tick(heightPx = 720, positionMs = 60_000), bitrate))

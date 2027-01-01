@@ -187,6 +187,8 @@
     <string name="content_storage_chosen_folder">Pasta escolhida</string>
     <string name="content_storage_folder_lost">Essa pasta não está mais disponível. Escolha-a novamente ou selecione outra.</string>
     <string name="content_storage_folder_fallback">Sua pasta de downloads não está disponível agora, então os downloads estão sendo salvos na pasta do próprio OwnTV até ela voltar.</string>
+    <string name="content_storage_app_folder_used">Nesta versão do Android, o OwnTV só pode salvar na própria pasta neste dispositivo de armazenamento. Desinstalar o OwnTV apaga essa pasta e tudo o que há nela.</string>
+    <string name="content_storage_folder_not_writable">O OwnTV não consegue salvar arquivos nesta pasta. Escolha outra.</string>
     <string name="content_downloads_queued">Na fila…</string>
     <string name="content_downloads_failed_group">Com falha</string>
     <string name="content_downloads_play">Reproduzir</string>

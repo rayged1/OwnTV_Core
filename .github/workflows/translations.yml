@@ -57,7 +57,7 @@ jobs:
           git config user.email "ashiq.hasan@hotmail.com"
           cat > "$RUNNER_TEMP/weblate.sh" <<'EOF'
           wl() {  # wl METHOD PATH [JSON]
-            curl -fsS -X "$1" -H "Authorization: Token $WEBLATE_TOKEN" \
+            curl -sS --fail-with-body -X "$1" -H "Authorization: Token $WEBLATE_TOKEN" \
               -H 'Content-Type: application/json' ${3:+-d "$3"} "$WEBLATE_API/$2"
           }
           components() {
@@ -67,7 +67,34 @@ jobs:
           lock_all() {  # lock_all true|false
             for c in $(components); do wl POST "components/$WEBLATE_PROJECT/$c/lock/" "{\"lock\":$1}" >/dev/null; done
           }
-          repo_op() { wl POST "projects/$WEBLATE_PROJECT/repository/" "{\"operation\":\"$1\"}" | jq -e '.result' >/dev/null; }
+          # Weblate queues these operations and answers with the address of a task; what came of it is in
+          # the task. While the repository is busy (it still reads in an earlier push) the task waits ten
+          # minutes by itself and another operation is refused with 423 and the task that is in the way.
+          # So follow the task, and ask again after a refusal or a result of false.
+          repo_op() {
+            local answer task path tries=0 end=$((SECONDS + ${WEBLATE_PATIENCE:-2700}))
+            while [ $SECONDS -lt $end ] && [ $tries -lt 10 ]; do
+              answer=$(wl POST "projects/$WEBLATE_PROJECT/repository/" "{\"operation\":\"$1\"}" 2>/dev/null) || true
+              path=$(jq -r '.task_url // empty' 2>/dev/null <<<"$answer") || path=
+              if [ -n "$path" ]; then
+                echo "Weblate $1: $(jq -r .detail <<<"$answer")"
+                task=
+                while [ $SECONDS -lt $end ]; do
+                  task=$(wl GET "${path#*/api/}" 2>/dev/null) || true
+                  jq -e '.completed' >/dev/null 2>&1 <<<"$task" && break
+                  sleep "${WEBLATE_WAIT:-15}"
+                done
+                # A task that was in the way is over: ask for ours now.
+                jq -e '.detail | test("queued")' >/dev/null <<<"$answer" || continue
+                answer=$(jq -c '.result' 2>/dev/null <<<"$task") || true
+              fi
+              jq -e '.result == true' >/dev/null 2>&1 <<<"$answer" && return 0
+              tries=$((tries + 1))
+              echo "Weblate $1, try $tries: ${answer:-no answer}"
+              sleep "${WEBLATE_WAIT:-15}"
+            done
+            return 1
+          }
           EOF
 
       - name: Lock Weblate and have it push everything

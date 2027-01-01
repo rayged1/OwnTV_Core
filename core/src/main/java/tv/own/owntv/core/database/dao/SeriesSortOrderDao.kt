@@ -67,10 +67,6 @@ interface SeriesSortOrderDao {
             "AND seriesId NOT IN (SELECT id FROM series)",
     )
     suspend fun purgeSnapshotOrphan(profileId: Long, seriesId: Long)
-
-    /** Drops rows whose series no longer exists, after a re-sync relink. Mirrors FavoriteDao.purgeOrphans. */
-    @Query("DELETE FROM series_sort_order WHERE seriesId NOT IN (SELECT id FROM series)")
-    suspend fun purgeOrphans()
 }
 
 /**

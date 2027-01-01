@@ -80,7 +80,7 @@ internal object EspnParser {
             // full text. Read it the way the cricket header feed is read, so both pages show 87/3 and 14 ov.
             if (m.sport != Sport.CRICKET) return@let m
             val raw = m.competitors.map { it.score?.text.orEmpty() }
-            val status = competition?.optJSONObject("status")?.optString("summary").orEmpty()
+            val status = competition.optJSONObject("status")?.optString("summary").orEmpty()
             m.copy(
                 competitors = m.competitors.zip(raw) { c, t -> c.copy(score = cricketScore(t)) },
                 clock = MatchClock("", m.clock?.period ?: 0, cricketOvers(raw)),
@@ -192,6 +192,14 @@ internal object EspnParser {
             ?: return emptyList()
         return objects(league.optJSONArray("teams")).mapNotNull { it.optJSONObject("team")?.let(::team) }
     }
+
+    /** A sport's league list (`leagues/dropdown`). Entries without a slug are announced events with no pages yet. */
+    fun leagues(sport: Sport, body: String): List<League> =
+        objects(JSONObject(body).optJSONArray("leagues")).mapNotNull { l ->
+            val slug = l.optString("slug").takeIf { it.isNotEmpty() } ?: return@mapNotNull null
+            val name = l.optString("name").trim().takeIf { it.isNotEmpty() } ?: return@mapNotNull null
+            League(sport, slug, name, l.optString("shortName").trim().ifEmpty { name }, hasTable = l.optBoolean("hasStandings", true))
+        }
 
     // --- events ---
 

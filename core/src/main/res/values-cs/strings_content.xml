@@ -195,6 +195,8 @@
     <string name="content_storage_chosen_folder">Zvolená složka</string>
     <string name="content_storage_folder_lost">Tato složka už není dostupná. Zvolte ji znovu, nebo vyberte jinou.</string>
     <string name="content_storage_folder_fallback">Složka pro stahování teď není dostupná, takže se stahování ukládá do vlastní složky OwnTV, dokud nebude zpět.</string>
+    <string name="content_storage_app_folder_used">V této verzi Androidu může OwnTV ukládat jen do své vlastní složky na tomto disku. Odinstalováním OwnTV se tato složka smaže i s celým obsahem.</string>
+    <string name="content_storage_folder_not_writable">OwnTV do této složky nemůže ukládat soubory. Zvolte jinou.</string>
     <string name="content_downloads_queued">Ve frontě…</string>
     <string name="content_downloads_failed_group">Nezdařené</string>
     <string name="content_downloads_play">Přehrát</string>

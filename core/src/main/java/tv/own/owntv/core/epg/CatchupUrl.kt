@@ -213,6 +213,40 @@ object CatchupUrl {
         return "${g[1]}archive-${g[2]}-${g[3]}.ts${g[4]}"
     }
 
+    private val START_MINUTE = Regex("""(?<=[/=])\d{4}-\d\d-\d\d:\d\d-\d\d(?=[/&]|$)""")
+    private val TIMESHIFT_MINUTES = Regex("""(?<=/)\d+(?=/\d{4}-\d\d-\d\d:\d\d-\d\d/)|(?<=[?&]duration=)\d+""")
+    private val ARCHIVE_SPAN = Regex("""(?<=/archive-)(\d+)-(\d+)(?=\.ts)""", RegexOption.IGNORE_CASE)
+    private val UTC_START = Regex("""(?<=[?&]utc=)\d+(?=&|$)""", RegexOption.IGNORE_CASE)
+    private val SPAN_PARAMETER = Regex("""[?&](?:duration|offset|dur)=""", RegexOption.IGNORE_CASE)
+
+    /**
+     * The archive address [url] with the programme beginning [byMs] later and ending where it did, and how much
+     * later that is exactly: whole minutes, because most addresses know nothing smaller. Null when it is less
+     * than one, when nothing is left, or when the address has none of the shapes built here.
+     */
+    fun startingLater(url: String, byMs: Long): Pair<String, Long>? {
+        val minutes = byMs / 60_000L
+        if (minutes < 1) return null
+        val seconds = minutes * 60
+        val later = START_MINUTE.find(url)?.let { start ->
+            val left = (TIMESHIFT_MINUTES.find(url)?.value?.toLongOrNull() ?: return null) - minutes
+            if (left < 1) return null
+            // Moved as plain clock time: whose time zone it is does not matter.
+            val format = java.text.SimpleDateFormat("yyyy-MM-dd:HH-mm", java.util.Locale.US).apply { timeZone = TimeZone.getTimeZone("UTC") }
+            val at = format.parse(start.value)?.time ?: return null
+            val moved = url.replaceRange(start.range, format.format(java.util.Date(at + seconds * 1000)))
+            TIMESHIFT_MINUTES.replaceFirst(moved, left.toString())
+        } ?: ARCHIVE_SPAN.find(url)?.let { span ->
+            val start = span.groupValues[1].toLongOrNull() ?: return null
+            val left = (span.groupValues[2].toLongOrNull() ?: return null) - seconds
+            if (left < 1) return null
+            url.replaceRange(span.range, "${start + seconds}-$left")
+        } ?: UTC_START.find(url)?.takeIf { !SPAN_PARAMETER.containsMatchIn(url) }?.let { start ->
+            url.replaceRange(start.range, ((start.value.toLongOrNull() ?: return null) + seconds).toString())
+        } ?: return null
+        return later to seconds * 1000
+    }
+
     private val FLUSSONIC_SLIDING = Regex("/timeshift_abs-\\d+\\.m3u8(?:\\?.*)?$", RegexOption.IGNORE_CASE)
 
     /** True for Flussonic's sliding-window archive `…/timeshift_abs-<start>.m3u8`, which has no `.ts` sibling. */
@@ -356,7 +390,7 @@ object CatchupUrl {
         val durationMin = (((endMs - startMs) / 60_000L).toInt()).coerceAtLeast(1)
         val fmt = java.text.SimpleDateFormat("yyyy-MM-dd:HH-mm", java.util.Locale.US).apply { timeZone = tz }
         val start = fmt.format(java.util.Date(startMs))
-        return "${g[1]}/streaming/timeshift.php?username=${g[2]}&password=${g[3]}&stream=${g[4]}" +
+        return "${g[1]}/streaming/timeshift.php?username=${queryValue(g[2])}&password=${queryValue(g[3])}&stream=${g[4]}" +
             "&start=$start&duration=$durationMin"
     }
 }

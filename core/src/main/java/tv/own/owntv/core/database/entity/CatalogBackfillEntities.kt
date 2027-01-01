@@ -40,7 +40,6 @@ import tv.own.owntv.core.model.MediaType
         ),
     ],
     indices = [
-        Index("sourceId"),
         // The backfill worker's only query: the next unfinished category of one phase.
         Index(value = ["sourceId", "mediaType", "done"]),
     ],

@@ -154,6 +154,7 @@
     <string name="sync_error_portal">تعذّر الوصول إلى البوابة. تحقق من عنوان URL الخاص بالبوابة — فهو ينتهي عادةً بـ /c/.</string>
     <string name="sync_error_session">انتهت صلاحية جلسة البوابة. يُرجى المحاولة مرة أخرى.</string>
     <string name="sync_error_auth">رفض الخادم بيانات تسجيل دخولك. تحقق من اسم المستخدم وكلمة المرور.</string>
+    <string name="sync_error_address_incomplete">بيانات تسجيل الدخول مفقودة من هذا العنوان (***) لأن النسخة الاحتياطية كانت بلا كلمة مرور. عدّله وأدخل العنوان الكامل.</string>
     <string name="sync_error_not_found">لم يتم العثور عليه على الخادم. تحقق من عنوان URL.</string>
     <string name="sync_error_server">واجه الخادم مشكلة. يُرجى المحاولة مرة أخرى لاحقًا.</string>
     <string name="sync_error_secure">فشل الاتصال الآمن — ربما تكون شهادة الخادم غير صالحة.</string>

@@ -5,6 +5,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.catch
@@ -48,10 +49,57 @@ class CategoryRelock(
     private var resumeAfterCheck: Job? = null
 
     /**
-     * The app left the screen. Call it before the engines free their streams: what is playing is read
-     * first, then stopped if now sealed.
+     * A system page the app itself opened for an answer (the file picker, a folder question) is on its way
+     * or in front: from [openingOwnPage] until [backInFront], or until the user left from there.
      */
-    fun leftApp() = relockFor(relockProfile.current, skipWithoutLocks = true)
+    var ownPageOpen = false
+        private set
+
+    /** Set while that page hides the app; ends the visit when the user never comes back from it. */
+    private var ownPageLimit: Job? = null
+
+    /**
+     * The app is opening a system page that hands an answer back. The user has not left the app, so the next
+     * [leftApp] closes nothing: a film from a category the PIN opened survives picking its subtitle file.
+     */
+    fun openingOwnPage() {
+        ownPageLimit?.cancel()
+        ownPageLimit = null
+        ownPageOpen = true
+    }
+
+    /** The app is on screen again: the page is gone, or it never opened. */
+    fun backInFront() {
+        ownPageLimit?.cancel()
+        ownPageLimit = null
+        ownPageOpen = false
+    }
+
+    /**
+     * The user left while the app's own page was in front: Home, the recent apps, the screen off. The app is
+     * hidden already and gets no callback of its own, so this closes what [leftApp] left open. Nothing
+     * without such a page.
+     */
+    fun leftFromOwnPage() {
+        if (!ownPageOpen) return
+        val hidden = ownPageLimit != null
+        backInFront()
+        if (hidden) leftApp()
+    }
+
+    /**
+     * The app left the screen. Call it before the engines free their streams: what is playing is read
+     * first, then stopped if now sealed. Behind the app's own page nothing is closed yet; it is after
+     * [OWN_PAGE_LIMIT_MS], because not every way out of that page is reported.
+     */
+    fun leftApp() {
+        if (!ownPageOpen) return relockFor(relockProfile.current, skipWithoutLocks = true)
+        ownPageLimit?.cancel()
+        ownPageLimit = scope.launch {
+            delay(OWN_PAGE_LIMIT_MS)
+            leftFromOwnPage()
+        }
+    }
 
     /**
      * The active profile is now [profileId]. What the PIN opened belongs to the profile that entered it.
@@ -106,7 +154,10 @@ class CategoryRelock(
         true
     }
 
-    private companion object {
-        const val TAG = "CategoryRelock"
+    internal companion object {
+        private const val TAG = "CategoryRelock"
+
+        /** Time enough to find a file, and short enough that a phone put down there does not stay open. */
+        const val OWN_PAGE_LIMIT_MS = 5 * 60_000L
     }
 }

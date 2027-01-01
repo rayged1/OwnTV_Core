@@ -21,6 +21,7 @@ import okhttp3.OkHttpClient
 import okhttp3.Request
 import org.json.JSONObject
 import tv.own.owntv.core.CoreBuildInfo
+import tv.own.owntv.core.goback.GoBack
 import java.io.File
 import java.io.IOException
 
@@ -80,15 +81,19 @@ class UpdateManager(
     private val _state = MutableStateFlow<State>(State.Idle)
     val state: StateFlow<State> = _state.asStateFlow()
 
+    /** A file of a release on GitHub. */
+    data class Asset(val name: String, val url: String)
+
     private class CheckHttpException(val code: Int) : IOException()
     private class DownloadHttpException(val code: Int) : IOException()
     private class NoCompatibleApkException : IOException()
     private class InvalidReleaseResponseException : IOException()
     private class EmptyDownloadException : IOException()
     private class NotEnoughSpaceException(val requiredBytes: Long) : IOException()
-    private class DamagedDownloadException(reason: String) : IOException(reason)
+    internal class DamagedDownloadException(reason: String) : IOException(reason)
 
-    private fun failureFor(error: Throwable, checking: Boolean): Failure = when (error) {
+    internal fun failureFor(error: Throwable, checking: Boolean): Failure = when (error) {
+        is InstallException -> Failure.Install
         is CheckHttpException -> Failure.CheckHttp(error.code)
         is DownloadHttpException -> Failure.DownloadHttp(error.code)
         is NoCompatibleApkException -> Failure.NoCompatibleApk
@@ -125,41 +130,24 @@ class UpdateManager(
                         readManifest(body)
                     }
                 } else {
-                    val request = Request.Builder()
-                        .url("https://api.github.com/repos/${CoreBuildInfo.releaseRepo}/releases/latest")
-                        .header("Accept", "application/vnd.github+json")
-                        .header("User-Agent", "OwnTV")
-                        .build()
-                    // Upstream's retry lives here, not in the call above: a 5xx from GitHub is a
-                    // moment's failure, and the manifest path is our own host, which answers or doesn't.
-                    val body = latestReleaseBody(request)
-                    if (body.isBlank()) throw InvalidReleaseResponseException()
                     run {
-                        val o = runCatching { JSONObject(body) }.getOrElse { throw InvalidReleaseResponseException() }
+                        val o = release("latest")
                         val version = o.optString("tag_name").removePrefix("v").takeIf { it.isNotBlank() }
                             ?: throw InvalidReleaseResponseException()
                         val notes = o.optString("body").take(16_000)
-                        val assets = o.optJSONArray("assets") ?: throw InvalidReleaseResponseException()
                         // Releases carry one APK per ABI flavor (arm = generic, x86_64 suffixed). Never
                         // silently install an APK for the wrong ABI.
-                        val wantX86 = android.os.Build.SUPPORTED_ABIS.firstOrNull() == "x86_64"
-                        val apkUrl = (0 until assets.length())
-                            .asSequence()
-                            .mapNotNull { assets.optJSONObject(it) }
-                            .mapNotNull { asset ->
-                                val name = asset.optString("name")
-                                val url = asset.optString("browser_download_url")
-                                if (!name.endsWith(".apk") || url.isBlank()) return@mapNotNull null
-                                val isX86 = name.contains("x86_64", ignoreCase = true)
-                                if (isX86 == wantX86) url else null
-                            }
-                            .firstOrNull()
+                        val wantX86 = wantsX86()
+                        val apkUrl = assetsOf(o)
+                            .firstOrNull { it.name.endsWith(".apk") && it.name.contains("x86_64", ignoreCase = true) == wantX86 }
+                            ?.url
                             ?: throw NoCompatibleApkException()
                         UpdateInfo(version, notes, apkUrl)
                     }
                 }
                 settings.recordUpdateCheck(System.currentTimeMillis())
-                if (isNewer(info)) _state.value = State.Available(info)
+                // The version the user went back from cannot be installed again, and was left for a reason.
+                if (isNewer(info) && info.version != GoBack.leftVersion(context)) _state.value = State.Available(info)
                 else _state.value = State.UpToDate
             }.onFailure { error ->
                 Log.w(TAG, "update check failed: ${error.message}", error)
@@ -167,6 +155,28 @@ class UpdateManager(
             }
         }
     }
+
+    /** One release of this app, by its place in GitHub's address: `latest` or `tags/v5.3.0`. */
+    private suspend fun release(which: String): JSONObject {
+        val body = latestReleaseBody(
+            Request.Builder()
+                .url("https://api.github.com/repos/${CoreBuildInfo.releaseRepo}/releases/$which")
+                .header("Accept", "application/vnd.github+json")
+                .header("User-Agent", "OwnTV")
+                .build(),
+        )
+        if (body.isBlank()) throw InvalidReleaseResponseException()
+        return runCatching { JSONObject(body) }.getOrElse { throw InvalidReleaseResponseException() }
+    }
+
+    private fun assetsOf(release: JSONObject): List<Asset> {
+        val assets = release.optJSONArray("assets") ?: throw InvalidReleaseResponseException()
+        return (0 until assets.length()).mapNotNull { assets.optJSONObject(it) }
+            .map { Asset(it.optString("name"), it.optString("browser_download_url")) }
+            .filter { it.url.isNotBlank() }
+    }
+
+    internal suspend fun releaseAssets(which: String): List<Asset> = assetsOf(release(which))
 
     /**
      * Reads a manifest update answer into [UpdateInfo], without guessing. `versionCode` decides —
@@ -224,63 +234,75 @@ class UpdateManager(
         _state.value = State.Downloading(0)
         scope.launch {
             runCatching {
-                val dir = File(context.filesDir, "updates").apply { mkdirs() }
-                val out = File(dir, "owntv-update.apk")
-                out.delete() // never build on top of a previous half-download
-                val request = Request.Builder().url(info.apkUrl).header("User-Agent", "OwnTV").build()
+                val apk = fetch(info.apkUrl) { _state.value = State.Downloading(it) }
                 try {
-                    client.newCall(request).execute().use { resp ->
-                        if (!resp.isSuccessful) throw DownloadHttpException(resp.code)
-                        val body = resp.body
-                        val total = body.contentLength()
-                        // The APK is written once here and copied again into the install session, so
-                        // the download needs room for two of it. Checking up front turns a silent short
-                        // write — which reaches the installer as "App not installed" — into a real message.
-                        if (total > 0 && dir.usableSpace < total * 2) throw NotEnoughSpaceException(total * 2)
-                        var copied = 0L
-                        body.byteStream().use { input ->
-                            out.outputStream().use { output ->
-                                val buf = ByteArray(64 * 1024)
-                                while (true) {
-                                    val n = input.read(buf)
-                                    if (n < 0) break
-                                    output.write(buf, 0, n)
-                                    copied += n
-                                    if (total > 0) _state.value = State.Downloading((copied * 100 / total).toInt())
-                                }
-                            }
-                        }
-                        if (copied == 0L) throw EmptyDownloadException()
-                        if (total > 0 && copied != total) {
-                            throw DamagedDownloadException("truncated: got $copied of $total bytes")
-                        }
-                    }
-                    verifyApk(out)
-                    install(out)
+                    install(apk) { _state.value = State.Failed(it) }
                 } catch (e: Throwable) {
-                    out.delete() // a bad file must not linger and be retried as-is
+                    apk.delete()
                     throw e
                 }
                 _state.value = State.Available(info) // dialog stays sane if the user cancels install
             }.onFailure { error ->
                 Log.w(TAG, "update download failed: ${error.message}", error)
-                val failure = if (error is InstallException) Failure.Install else failureFor(error, checking = false)
-                _state.value = State.Failed(failure, retryInfo = info)
+                _state.value = State.Failed(failureFor(error, checking = false), retryInfo = info)
             }
         }
     }
 
+    /** Downloads the package at [url] and makes sure it is one of this app's. */
+    internal fun fetch(url: String, onPercent: (Int) -> Unit): File {
+        val dir = File(context.filesDir, "updates").apply { mkdirs() }
+        val out = File(dir, "owntv-update.apk")
+        out.delete() // never build on top of a previous half-download
+        val request = Request.Builder().url(url).header("User-Agent", "OwnTV").build()
+        try {
+            client.newCall(request).execute().use { resp ->
+                if (!resp.isSuccessful) throw DownloadHttpException(resp.code)
+                val body = resp.body
+                val total = body.contentLength()
+                // The APK is written once here and copied again into the install session, so
+                // the download needs room for two of it. Checking up front turns a silent short
+                // write — which reaches the installer as "App not installed" — into a real message.
+                if (total > 0 && dir.usableSpace < total * 2) throw NotEnoughSpaceException(total * 2)
+                var copied = 0L
+                body.byteStream().use { input ->
+                    out.outputStream().use { output ->
+                        val buf = ByteArray(64 * 1024)
+                        while (true) {
+                            val n = input.read(buf)
+                            if (n < 0) break
+                            output.write(buf, 0, n)
+                            copied += n
+                            if (total > 0) onPercent((copied * 100 / total).toInt())
+                        }
+                    }
+                }
+                if (copied == 0L) throw EmptyDownloadException()
+                if (total > 0 && copied != total) {
+                    throw DamagedDownloadException("truncated: got $copied of $total bytes")
+                }
+            }
+            versionCodeOf(out)
+        } catch (e: Throwable) {
+            out.delete() // a bad file must not linger and be retried as-is
+            throw e
+        }
+        return out
+    }
+
     /**
-     * Refuses anything the system cannot read back as this app's package. A truncated or corrupted
+     * The version number of a downloaded package; refuses anything the system cannot read back as this app's package. A truncated or corrupted
      * APK is otherwise only rejected by the installer itself, which reports nothing to us and shows
      * the user a bare "App not installed" — the failure this whole guard exists to explain.
      */
-    private fun verifyApk(apk: File) {
+    internal fun versionCodeOf(apk: File): Long {
         val info = context.packageManager.getPackageArchiveInfo(apk.absolutePath, 0)
             ?: throw DamagedDownloadException("unparseable APK (${apk.length()} bytes)")
         if (info.packageName != context.packageName) {
             throw DamagedDownloadException("wrong package ${info.packageName}")
         }
+        @Suppress("DEPRECATION")
+        return if (android.os.Build.VERSION.SDK_INT >= 28) info.longVersionCode else info.versionCode.toLong()
     }
 
     /**
@@ -288,9 +310,10 @@ class UpdateManager(
      * Two reasons: the session reads the APK from our own storage (no cross-app URI grant to go wrong
      * on older TV installers), and its status broadcast carries the real reason a package was refused
      * — insufficient storage, a signature conflict, a bad file — instead of the system's silent
-     * "App not installed".
+     * "App not installed". [onFailure] hears of a refusal; the user cancelling is not one.
      */
-    private fun install(apk: File) {
+    internal fun install(apk: File, onFailure: (Failure) -> Unit) {
+        onInstallFailure = onFailure
         registerInstallReceiver()
         val installer = context.packageManager.packageInstaller
         val params = PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL)
@@ -325,6 +348,9 @@ class UpdateManager(
 
     private var installReceiverRegistered = false
 
+    @Volatile
+    private var onInstallFailure: (Failure) -> Unit = {}
+
     private val installStatusReceiver = object : BroadcastReceiver() {
         override fun onReceive(ctx: Context, intent: Intent) {
             val status = intent.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE)
@@ -340,7 +366,7 @@ class UpdateManager(
                         // the whole flow again — by then the unknown-sources grant is usually in.
                         Log.w(TAG, "install pending but the system gave no prompt intent")
                         pendingConfirmIntent = null
-                        _state.value = State.Failed(Failure.Install)
+                        onInstallFailure(Failure.Install)
                         return
                     }
                     confirm.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
@@ -350,7 +376,7 @@ class UpdateManager(
                         .onFailure { e ->
                             Log.w(TAG, "install prompt could not be shown: $e")
                             pendingConfirmIntent = null
-                            _state.value = State.Failed(Failure.Install)
+                            onInstallFailure(Failure.Install)
                         }
                 }
                 PackageInstaller.STATUS_SUCCESS -> {
@@ -364,7 +390,7 @@ class UpdateManager(
                 else -> {
                     Log.w(TAG, "install refused status=$status message=$message")
                     pendingConfirmIntent = null
-                    _state.value = State.Failed(Failure.InstallRejected(message?.takeIf { it.isNotBlank() }))
+                    onInstallFailure(Failure.InstallRejected(message?.takeIf { it.isNotBlank() }))
                 }
             }
         }
@@ -427,6 +453,9 @@ class UpdateManager(
     private class InstallException(cause: Throwable) : IOException(cause)
 
     companion object {
+        /** Whether this device needs the emulator's build; never install a package for the wrong processor. */
+        internal fun wantsX86(): Boolean = android.os.Build.SUPPORTED_ABIS.firstOrNull() == "x86_64"
+
         private const val TAG = "UpdateManager"
         private const val SESSION_ENTRY = "owntv-update"
         private const val INSTALL_STATUS_ACTION = "tv.own.owntv.UPDATE_INSTALL_STATUS"

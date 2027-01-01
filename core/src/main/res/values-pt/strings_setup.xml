@@ -81,8 +81,8 @@
         <item quantity="many"><xliff:g id="items">%1$d</xliff:g> itens restaurados. Faça a ressincronização das suas fontes para carregar o conteúdo.</item>
         <item quantity="other"><xliff:g id="items">%1$d</xliff:g> itens restaurados. Faça a ressincronização das suas fontes para carregar o conteúdo.</item>
     </plurals>
-    <string name="setup_passwords_omitted">Depois, digite novamente as senhas que estavam salvas.</string>
-    <string name="setup_need_password">Nenhuma senha salva, então ainda não foi carregada: <xliff:g id="names">%1$s</xliff:g>. Abra a lista de reprodução em Configurações e digite a senha dela.</string>
+    <string name="setup_passwords_omitted">Depois, digite novamente as senhas que estavam salvas e os endereços que mostram ***.</string>
+    <string name="setup_need_password">Faltam os dados de login, então ainda não foi carregada: <xliff:g id="names">%1$s</xliff:g>. Abra a lista de reprodução em Configurações e digite a senha dela, ou o endereço completo se ele mostrar ***.</string>
     <string name="setup_name_numbered"><xliff:g id="name">%1$s</xliff:g> <xliff:g id="number">%2$d</xliff:g></string>
     <plurals name="setup_skipped_sources">
         <item quantity="one"><xliff:g id="count">%1$d</xliff:g> fonte foi ignorada porque esta versão não é compatível com o tipo da lista de reprodução dela.</item>

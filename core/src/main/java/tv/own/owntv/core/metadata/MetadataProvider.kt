@@ -1,5 +1,7 @@
 package tv.own.owntv.core.metadata
 
+import tv.own.owntv.core.model.HomeRow
+
 /**
  * TMDB metadata enrichment.
  *
@@ -111,7 +113,8 @@ enum class MetadataMode {
  * Resolved access configuration for the metadata provider. Precedence (highest first):
  *  1. [customServerUrl] set  → Tier 3 self-host (TMDB-shaped proxy/mirror; no key sent).
  *  2. [tmdbApiKey] set       → Tier 2 advanced (calls api.themoviedb.org directly with the user's key).
- *  3. neither                → Tier 0 default caching Cloudflare Worker (key injected server-side).
+ *  3. neither                → the built-in service: TMDB directly with OwnTV's own key, the shared
+ *                              Worker only when TMDB cannot be reached (see [TmdbRoutes]).
  *
  * [mode] is the source mode; [enabled] is derived from it (enrichment runs unless mode is Provider).
  */
@@ -147,11 +150,11 @@ data class MetadataConfig(
         get() = when {
             customServerUrl.isNotBlank() -> Tier.SELF_HOST
             tmdbApiKey.isNotBlank() -> Tier.OWN_KEY
-            else -> Tier.DEFAULT_WORKER
+            else -> Tier.BUILT_IN
         }
 
     enum class Tier {
-        DEFAULT_WORKER,
+        BUILT_IN,
         OWN_KEY,
         SELF_HOST,
     }
@@ -200,14 +203,34 @@ data class EpisodeDetails(
  */
 data class SeasonEpisode(val seasonNumber: Int, val episodeNumber: Int, val details: EpisodeDetails)
 
+/**
+ * The TMDB lists beside Trending. [feed] is the name a list is stored under, so it never changes;
+ * [moviePath] and [tvPath] are its addresses.
+ */
+enum class TmdbList(val feed: String, val row: HomeRow, val moviePath: String, val tvPath: String) {
+    POPULAR("popular", HomeRow.TMDB_POPULAR, "movie/popular", "tv/popular"),
+    TOP_RATED("top_rated", HomeRow.TMDB_TOP_RATED, "movie/top_rated", "tv/top_rated"),
+    NEW("new", HomeRow.TMDB_NEW, "movie/now_playing", "tv/on_the_air"),
+}
+
 /** Enrichment source abstraction. Only [TmdbProvider] exists today; fanart.tv could be added later. */
 interface MetadataProvider {
 
     /**
+     * False while lookups go through the shared Worker, whose quota is for details and Now Trending only. The waits
+     * that save that quota count only then; with direct access, a key or a server of the user's own there are none.
+     */
+    suspend fun canLoadExtraRows(): Boolean
+
+    /**
      * One page of the current daily Trending feed for [type] (MOVIE or TV), or null when
      * transport/auth/parsing fails. Pages are one-based; merge them with [TrendingFeedPage.merge].
+     * Without [allowWorker] a TMDB that cannot be reached directly is a failure too.
      */
-    suspend fun trendingPage(type: MetadataType, page: Int): TrendingFeedPage?
+    suspend fun trendingPage(type: MetadataType, page: Int, allowWorker: Boolean = true): TrendingFeedPage?
+
+    /** One page of another TMDB [list], ranked as TMDB ranks it. Same contract as [trendingPage]. */
+    suspend fun listPage(list: TmdbList, type: MetadataType, page: Int): TrendingFeedPage?
 
     /**
      * Search movies by cleaned [title] (+ optional [year]). Best matches first.

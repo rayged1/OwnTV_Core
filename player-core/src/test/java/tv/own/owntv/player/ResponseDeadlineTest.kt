@@ -21,7 +21,7 @@ class ResponseDeadlineTest {
 
     private val client = OkHttpClient.Builder()
         .readTimeout(10, TimeUnit.SECONDS)
-        .addNetworkInterceptor(ResponseDeadline(300, { missed.incrementAndGet() }, { answered.incrementAndGet() }))
+        .addNetworkInterceptor(ResponseDeadline({ 300L }, { _, _ -> missed.incrementAndGet() }, { answered.incrementAndGet() }))
         .build()
 
     private val url get() = "http://127.0.0.1:${server.localPort}/live/1.ts"
@@ -133,7 +133,7 @@ class ResponseDeadlineTest {
         val inactive = OkHttpClient.Builder()
             .readTimeout(10, TimeUnit.SECONDS)
             .addNetworkInterceptor(
-                ResponseDeadline(300, { missed.incrementAndGet() }, { answered.incrementAndGet() }, active = { false }),
+                ResponseDeadline({ 300L }, { _, _ -> missed.incrementAndGet() }, { answered.incrementAndGet() }, active = { false }),
             )
             .build()
         serve(delayMs = 800)
@@ -142,5 +142,37 @@ class ResponseDeadlineTest {
         }
         assertEquals(0, missed.get())
         assertEquals(0, answered.get())
+    }
+
+    @Test
+    fun `each miss gives the next request longer, up to twelve seconds`() {
+        assertEquals(listOf(4_000L, 8_000L, 12_000L, 12_000L), (0..3).map { ResponseDeadline.deadlineMsAfter(it) })
+        assertEquals(12_000L, ResponseDeadline.MAX_DEADLINE_MS)
+    }
+
+    @Test
+    fun `it says while a request is waiting, and the deadline is read per request`() {
+        var allowedMs = 200L
+        val waits = mutableListOf<Long>()
+        val deadline = ResponseDeadline({ allowedMs }, { _, ms -> waits += ms }, { answered.incrementAndGet() })
+        val slow = OkHttpClient.Builder().readTimeout(10, TimeUnit.SECONDS).addNetworkInterceptor(deadline).build()
+        serve(delayMs = 700)
+        try {
+            slow.newCall(Request.Builder().url(url).build()).execute().close()
+            fail("expected a timeout")
+        } catch (expected: SocketTimeoutException) {
+        }
+        assertEquals(listOf(200L), waits)
+        assertEquals(false, deadline.waiting)
+
+        allowedMs = 5_000L
+        serve(delayMs = 700)
+        val call = thread { slow.newCall(Request.Builder().url(url).build()).execute().close() }
+        val end = System.nanoTime() + 5_000_000_000L
+        while (!deadline.waiting && System.nanoTime() < end) Thread.sleep(5)
+        assertEquals(true, deadline.waiting)
+        call.join()
+        assertEquals(1, answered.get())
+        assertEquals(false, deadline.waiting)
     }
 }

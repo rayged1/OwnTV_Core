@@ -66,6 +66,7 @@
     <string name="player_subtitle_folder_auto_description">Azpititulu propiorik ez duen film edo atal batek bere izenarekin bat datorren hemengo fitxategi bakarra jasotzen du. Hainbat bat badatoz, ez da bat ere kargatzen.</string>
     <string name="player_no_tracks">Ez dago pistarik eskuragarri.</string>
     <string name="player_image_track"><xliff:g id="label">%1$s</xliff:g> · irudia</string>
+    <string name="player_teletext_track"><xliff:g id="label">%1$s</xliff:g> · teletestua</string>
     <string name="player_av_sync">A/B sinkronizazioa</string>
     <string name="player_av_sync_remember">Gogoratu atzerapen hau</string>
     <string name="player_av_sync_tunneled">Tunela aktibo dagoenean ez da <xliff:g id="delay">%1$s</xliff:g> audio-atzerapena aplikatzen.</string>
@@ -100,7 +101,9 @@
     <string name="player_smoothness_hint">Kate honek fotogramak galtzen ditu. Erreproduzigailua MPVra aldatuz gero, leunago ikus daiteke.</string>
     <string name="player_error_image_subtitle_audio">Irudi-azpitituluak ez daude erabilgarri bideo honen audio-formaturako.</string>
     <string name="player_error_both_engines_exo_first">Erreprodukzioak huts egin du bideo-motor biekin (ExoPlayer, gero mpv). Baliteke fitxategia hondatuta egotea edo telebista honek erreproduzitu ezin duen formatu bat erabiltzea.</string>
+    <string name="player_error_both_engines_exo_first_mobile">Erreprodukzioak huts egin du bideo-motor biekin (ExoPlayer, gero mpv). Baliteke fitxategia hondatuta egotea edo gailu honek erreproduzitu ezin duen formatu bat erabiltzea.</string>
     <string name="player_error_both_engines_mpv_first">Erreprodukzioak huts egin du bideo-motor biekin (mpv eta ExoPlayer). Baliteke fitxategia hondatuta egotea edo telebista honek erreproduzitu ezin duen formatu bat erabiltzea. (<xliff:g id="error">%1$s</xliff:g>)</string>
+    <string name="player_error_both_engines_mpv_first_mobile">Erreprodukzioak huts egin du bideo-motor biekin (mpv eta ExoPlayer). Baliteke fitxategia hondatuta egotea edo gailu honek erreproduzitu ezin duen formatu bat erabiltzea. (<xliff:g id="error">%1$s</xliff:g>)</string>
     <string name="player_error_stream_link">Ezin izan da jario-estekarik lortu atariatik. Egiaztatu konexioa eta saiatu berriro.</string>
     <string name="player_error_not_streaming">Bideo hau ez dago streaming-erako formatuta. Eskatu hornitzaileari fast-start bidez berriro kodetzeko, edo deskargatu lehenik.</string>
     <string name="player_error_lost_connection">Kanal honekiko konexioa galdu da.</string>
@@ -115,6 +118,7 @@
     <string name="player_error_file_corrupt">Bideo honen fitxategia gaizki osatuta edo hondatuta dago eta ezin da erreproduzitu.</string>
     <string name="player_error_multiple_videos">Hainbat bideok huts egin dute erreproduzitzean. Baliteke iturburua ez egotea erabilgarri edo fitxategiak hondatuta egotea.</string>
     <string name="player_error_decoder_busy">Telebista honen bideo-deskodetzailea lanpetuta dago. Saiatu berriro une batean.</string>
+    <string name="player_error_decoder_busy_mobile">Gailu honen bideo-deskodetzailea lanpetuta dago. Saiatu berriro une batean.</string>
     <string name="player_error_no_internet">Ez dago Interneteko konexiorik. Egiaztatu sarea eta saiatu berriro.</string>
     <string name="player_error_stream_unavailable">Ezin izan da jario hau erreproduzitu. Baliteke iturburua lineaz kanpo egotea edo onartzen ez den formatu bat erabiltzea. <xliff:g id="hint">%1$s</xliff:g></string>
     <string name="player_error_account_in_use">Kontu hau beste gailu edo aplikazio batean ari da erreproduzitzen. Gelditu han, eta sakatu Saiatu berriro.</string>
@@ -123,6 +127,7 @@
     <string name="player_error_fairplay">Jario hau Apple FairPlay bidez babestuta dago, eta Android gailuek ezin dute erreproduzitu. Zerrenda Apple gailuetarako egina dago.</string>
     <string name="player_error_surround">Audio-irteera honek ezin du surround erabili — estereora aldatu da.</string>
     <string name="player_error_hardware_fallback">Jario honen formatua ezin izan da hardware bidez deskodetu telebista honetan, beraz software bidezko deskodetzera itzuli da — eta honek ezin du <xliff:g id="resolution">%1$s</xliff:g> mantendu telebista gainkargatu gabe. Baliteke telebistak beste 4K eduki batzuk ondo erreproduzitzea; jario honen formatua da arazoa.</string>
+    <string name="player_error_hardware_fallback_mobile">Jario honen formatua ezin izan da hardware bidez deskodetu gailu honetan, beraz software bidezko deskodetzera itzuli da — eta honek ezin du <xliff:g id="resolution">%1$s</xliff:g> mantendu gailua gainkargatu gabe. Baliteke gailuak beste 4K eduki batzuk ondo erreproduzitzea; jario honen formatua da arazoa.</string>
     <string name="player_error_hardware_disabled">Hardware bidezko deskodetzea desaktibatuta dago — software bidezko deskodetzeak ezin du <xliff:g id="resolution">%1$s</xliff:g> bideoa kudeatu. Aktibatu Ezarpenak → Bideo-erreproduzigailua atalean.</string>
     <string name="player_error_custom_user_agent">Baliteke hornitzaile honek User-Agent pertsonalizatu bat behar izatea iturburuaren ezarpenetan.</string>
     <string name="player_reason_decoder_busy">Hardware bidezko bideo-deskodetzailea lanpetuta dago edo ezin du jario hau kudeatu</string>
@@ -276,6 +281,7 @@
     <string name="player_stream_readahead">aurrerako irakurketa <xliff:g id="seconds">%1$s</xliff:g>s</string>
     <string name="player_stream_playlist_override">erreprodukzio-zerrendaren gainidazketa</string>
     <string name="player_error_hardware_format">Telebista honen bideo-hardwareak ezin du <xliff:g id="resolution">%1$s</xliff:g> <xliff:g id="codec">%2$s</xliff:g> deskodetu. Fitxategia ondo dago, baina telebistak ezin du formatu hau bereizmen honetan erreproduzitu.</string>
+    <string name="player_error_hardware_format_mobile">Gailu honen bideo-hardwareak ezin du <xliff:g id="resolution">%1$s</xliff:g> <xliff:g id="codec">%2$s</xliff:g> deskodetu. Fitxategia ondo dago, baina gailuak ezin du formatu hau bereizmen honetan erreproduzitu.</string>
     <string name="player_report_saved">Jarioaren txostena erreprodukzio-egunkarian gorde da</string>
     <string name="player_subtitles_filter_title">Iragazi hizkuntzaren arabera</string>
     <string name="player_subtitles_filter_description">Desaktibatuta, OpenSubtitles-ek izenburu batentzat dituen hizkuntza guztiak erakusten dira, zerrenda osotik aukeratzeko. Aktibatuta, aukeratutako hizkuntza soilik erakusten da.</string>

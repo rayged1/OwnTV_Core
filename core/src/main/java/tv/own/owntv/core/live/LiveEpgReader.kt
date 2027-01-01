@@ -1,6 +1,9 @@
 package tv.own.owntv.core.live
 
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
 import tv.own.owntv.core.CorePerf
@@ -14,6 +17,7 @@ import tv.own.owntv.core.epg.EpgSourceStore
 import tv.own.owntv.core.model.SourceType
 import tv.own.owntv.core.parser.XtEpgEntry
 import tv.own.owntv.core.parser.XtreamClient
+import tv.own.owntv.core.repository.EpgRepository
 import tv.own.owntv.core.stalker.StreamUrlResolver
 
 /** Archive window assumed when the playlist doesn't say how many days it keeps. One shared value:
@@ -58,6 +62,9 @@ private const val SHORT_EPG_LIMIT = 8
  */
 private const val UPCOMING_LIMIT = 18
 
+/** A provider whose guide fails is asked again after this long, not at every look at the row. */
+private const val FAILED_PAUSE_MS = 60_000L
+
 /**
  * Every guide read Live TV performs: now/next for the focused channel, the batched "what's on now" for a
  * list of channels, the catch-up programme list, and the "Match EPG" picker.
@@ -74,6 +81,9 @@ class LiveEpgReader(
     private val xtreamClient: XtreamClient,
     private val streamUrlResolver: StreamUrlResolver,
 ) {
+    /** Set by tests. Not a constructor parameter: the apps let Koin fill those in, and it knows no clock. */
+    internal var clock: () -> Long = System::currentTimeMillis
+
     private data class CachedEpg(val at: Long, val data: EpgNowNext)
 
     /** Written from the IO dispatcher (the now/next fetch) and cleared from Main (EPG mapping/shift
@@ -86,21 +96,28 @@ class LiveEpgReader(
     /** Provider-fetched guide rows per channel, so the grid and the preview share one request. */
     private val providerRows = java.util.concurrent.ConcurrentHashMap<Long, CachedRows>()
 
-    /** Drop every cached now/next — the global guide offset moved, so all of them are stale. */
+    /** When the provider's guide last failed for a channel: it is left alone for [FAILED_PAUSE_MS] after that. */
+    private val failedAt = java.util.concurrent.ConcurrentHashMap<Long, Long>()
+
+    /** Drop everything cached — the global guide offset moved, and both caches hold shifted times. */
     fun clearCache() {
         cache.clear()
+        providerRows.clear()
+        failedAt.clear()
     }
 
-    /** Drop one channel's cached now/next (its EPG match or per-channel shift changed). */
+    /** Drop what is cached for one channel (its EPG match or per-channel shift changed). */
     fun invalidate(channelId: Long) {
         cache.remove(channelId)
+        providerRows.remove(channelId)
+        failedAt.remove(channelId)
     }
 
     /** Now/next for [ch], cached ~5 min. Prefers a manual EPG match / stored bulk guide, then falls
      *  back to Xtream's short EPG API. */
     suspend fun nowNext(ch: ChannelEntity, cust: SectionCustomizations, globalShiftMinutes: Int): EpgNowNext? =
         withContext(Dispatchers.IO) {
-            val now = System.currentTimeMillis()
+            val now = clock()
             cache[ch.id]?.takeIf { cachedNowNextUsable(it.at, it.data, now) }?.let { return@withContext it.data }
 
             // 1) Bulk guide via the effective EPG id (manual match overrides the channel's own id).
@@ -131,7 +148,8 @@ class LiveEpgReader(
             }
 
             // 2) Provider short-EPG API fallback (Xtream get_short_epg / Stalker get_short_epg).
-            val entries = providerEntries(ch, shift) ?: return@withContext null
+            val entries = providerEntries(ch, shift) ?: return@withContext cache[ch.id]?.data
+                ?.takeIf { it.now == null || it.now.stopMs > now }
             // A gap in the provider's own guide data around "now" (nothing covers this instant) must leave
             // current null — picking the next entry that simply hasn't ended yet would mislabel an upcoming
             // programme as live. "Next"/"Later" are computed independently below, so a genuine
@@ -153,25 +171,31 @@ class LiveEpgReader(
      * live and are never written to `epg_programmes`, so anything reading only the table sees nothing.
      * Pulled out of [nowNext] so the guide grid and the channel rows can read exactly the same answer.
      *
-     * Null — as distinct from empty — means there is no provider guide to ask for at all: no stream
-     * id, no source, or a source type with no short-EPG endpoint. Callers use that to tell "the
-     * provider says nothing is on" from "there was nobody to ask".
+     * Null means no answer was available. Only a successful request can establish an empty guide.
      *
      * **It is only ever a few hours.** `get_short_epg` returns about eight entries, so this fills now
      * and the rest of the evening, never a whole scrollable day.
      */
     private suspend fun providerEntries(ch: ChannelEntity, shift: Int): List<XtEpgEntry>? {
         val streamId = ch.remoteId ?: return null
+        failedAt[ch.id]?.let { if (clock() - it in 0 until FAILED_PAUSE_MS) return null }
         val source = sourceDao.getById(ch.sourceId) ?: return null
-        val raw = when (source.type) {
-            SourceType.XTREAM -> runCatching { xtreamClient.getShortEpg(source, streamId, limit = SHORT_EPG_LIMIT) }
-                .getOrNull().orEmpty()
-            SourceType.STALKER -> runCatching {
-                streamUrlResolver.shortEpg(source, streamId)
+        val raw = try {
+            when (source.type) {
+                SourceType.XTREAM -> xtreamClient.getShortEpg(source, streamId, limit = SHORT_EPG_LIMIT)
+                SourceType.STALKER -> streamUrlResolver.shortEpg(source, streamId)
                     .map { XtEpgEntry(title = it.title, description = it.description, startMs = it.startMs, stopMs = it.stopMs) }
-            }.getOrNull().orEmpty()
-            else -> return null
+                else -> return null
+            }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            currentCoroutineContext().ensureActive()
+            failedAt[ch.id] = clock()
+            return null
         }
+        currentCoroutineContext().ensureActive()
+        failedAt.remove(ch.id)
         // The provider's own guide needs the same shift as the stored one — same channel, same clock.
         return if (shift == 0) raw else raw.map {
             it.copy(startMs = it.startMs + shift * 60_000L, stopMs = it.stopMs + shift * 60_000L)
@@ -199,12 +223,13 @@ class LiveEpgReader(
         cust: SectionCustomizations,
         globalShiftMinutes: Int,
     ): List<EpgProgrammeEntity> = withContext(Dispatchers.IO) {
-        val now = System.currentTimeMillis()
+        val now = clock()
         providerRows[channel.id]?.takeIf { now - it.at < CACHE_TTL_MS }?.let { return@withContext it.rows }
         val shift = EpgShift.minutesFor(cust, channel, globalShiftMinutes)
         val key = (cust.epgMatchResolver.epgIdFor(channel) ?: channel.epgChannelId)
             ?.trim()?.lowercase()?.takeIf { it.isNotEmpty() } ?: channel.streamUrl
-        val rows = providerEntries(channel, shift).orEmpty().map {
+        val entries = providerEntries(channel, shift) ?: return@withContext providerRows[channel.id]?.rows.orEmpty()
+        val answer = entries.map {
             EpgProgrammeEntity(
                 id = -it.startMs,
                 sourceId = channel.sourceId,
@@ -214,7 +239,8 @@ class LiveEpgReader(
                 title = it.title,
                 description = it.description,
             )
-        }.sortedBy { it.startMs }
+        }
+        val rows = mergeProviderRows(providerRows[channel.id]?.rows.orEmpty(), answer, now, channel.catchup)
         providerRows[channel.id] = CachedRows(now, rows)
         rows
     }
@@ -256,7 +282,7 @@ class LiveEpgReader(
         globalShiftMinutes: Int,
     ): Map<Long, XtEpgEntry> = withContext(Dispatchers.IO) {
         if (channels.isEmpty()) return@withContext emptyMap()
-        val now = System.currentTimeMillis()
+        val now = clock()
         // Every playlist plus every EPG feed — NOT just the sources the visible page happens to come
         // from. Guide rows are keyed by epgChannelId and routinely live under a different source than
         // the channel showing them (one playlist's xmltv.php covering another's channels), and
@@ -381,9 +407,8 @@ class LiveEpgReader(
         if (!ch.catchup) return@withContext emptyList()
         val epgKey = (cust.epgMatchResolver.epgIdFor(ch) ?: ch.epgChannelId)
             ?.trim()?.lowercase()?.takeIf { it.isNotEmpty() } ?: return@withContext emptyList()
-        val now = System.currentTimeMillis()
-        val days = ch.catchupDays.takeIf { it > 0 } ?: DEFAULT_CATCHUP_DAYS
-        val windowMs = (days * 24L * 60 * 60 * 1000).coerceAtMost(CATCHUP_LOOKBACK_CAP_MS)
+        val now = clock()
+        val windowMs = (CatchupWindow.days(ch.catchupDays) * 24L * 60 * 60 * 1000).coerceAtMost(CATCHUP_LOOKBACK_CAP_MS)
         val ids = liveSourceIds + epgSourceStore.getAll().map { it.id }
         // Shifted guide → shifted window, and the rows come back on the corrected clock, so the
         // archive URL built from the picked programme asks for the time it really aired.
@@ -436,6 +461,21 @@ class LiveEpgReader(
     /** The programme airing at [at] in start-ordered rows: the latest to have started, if two overlap. */
     private fun List<EpgProgrammeEntity>.onAirAt(at: Long): EpgProgrammeEntity? =
         lastOrNull { it.startMs <= at && it.stopMs > at }
+}
+
+/** A short guide replaces the schedule from its first start, but may omit the entire past. */
+internal fun mergeProviderRows(
+    remembered: List<EpgProgrammeEntity>,
+    answer: List<EpgProgrammeEntity>,
+    now: Long,
+    catchup: Boolean,
+): List<EpgProgrammeEntity> {
+    val cutoff = now - (if (catchup) EpgRepository.WINDOW_BACK_MS else EpgRepository.RECENT_PAST_MS)
+    val first = answer.minOfOrNull { it.startMs }
+    val history = remembered.filter {
+        it.stopMs >= cutoff && (if (first == null) it.startMs <= now else it.stopMs <= first)
+    }
+    return (history + answer).distinctBy { it.startMs }.sortedBy { it.startMs }
 }
 
 /** A stored programme as a schedule row; its id lets a screen open the full programme (details, synopsis). */

@@ -4,6 +4,7 @@ import android.content.Context
 import android.util.Log
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
+import kotlinx.coroutines.CancellationException
 import tv.own.owntv.core.trending.TrendingRefreshOutcome
 import tv.own.owntv.core.trending.TrendingRefreshProgress
 import tv.own.owntv.core.trending.TrendingRepository
@@ -21,6 +22,10 @@ class TrendingRefreshWorker(
     override suspend fun doWork(): Result {
         val sourceId = inputData.getLong(KEY_SOURCE_ID, -1L)
         if (sourceId < 0) return Result.success()
+        if (inputData.getBoolean(KEY_LISTS_ONLY, false)) {
+            refreshLists(sourceId)
+            return Result.success()
+        }
         val force = inputData.getBoolean(KEY_FORCE, false)
         val sourceName = sourceDao.getById(sourceId)?.name ?: "Playlist"
         activityTracker.started(sourceId, sourceName)
@@ -43,7 +48,15 @@ class TrendingRefreshWorker(
                 preservedFailure = outcome is TrendingRefreshOutcome.PreservedFailure,
             )
         }
+        refreshLists(sourceId)
         return Result.success()
+    }
+
+    private suspend fun refreshLists(sourceId: Long) {
+        runCatching { repository.refreshLists(sourceId) }.onFailure {
+            if (it is CancellationException) throw it
+            Log.w(TAG, "TMDB lists not refreshed sourceId=$sourceId; keeping the rows as they are", it)
+        }
     }
 
     private fun reportProgress(sourceId: Long, progress: TrendingRefreshProgress) {
@@ -106,6 +119,7 @@ class TrendingRefreshWorker(
     companion object {
         private const val TAG = "TrendingRefreshWorker"
         const val KEY_SOURCE_ID = "sourceId"
+        const val KEY_LISTS_ONLY = "listsOnly"
         /** Maintainer-only: bypass the multi-day fetch timer (see `BuildConfig.DEV_TOOLS`). */
         const val KEY_FORCE = "force"
         const val WORK_TAG = "trending-refresh"

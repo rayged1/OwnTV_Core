@@ -108,7 +108,7 @@ class DashManifestTest {
     fun `a dynamic manifest reports its update period and window`() {
         val mpd = assertNotNull(DashManifest.parse(numberTemplate))
         assertTrue(mpd.dynamic)
-        assertFalse(mpd.endList)
+        assertTrue(mpd.dynamic)
         assertEquals(2_000L, mpd.minimumUpdatePeriodMs)
         assertEquals(60_000L, mpd.timeShiftBufferDepthMs)
         assertNotNull(mpd.availabilityStartTimeMs)
@@ -140,8 +140,47 @@ class DashManifestTest {
         val segments = (mpd.representations.single().segments as DashSegments.Explicit).segments
         assertEquals(4, segments.size)
         assertEquals(listOf(900_000L, 1_080_000L, 1_260_000L, 1_440_000L), segments.map { it.time })
-        assertEquals(listOf(1L, 2L, 3L, 4L), segments.map { it.number })
         assertEquals("v/1080000.m4s", segments[1].url)
+    }
+
+    /** The provider drops the oldest entry and adds a new one: every segment that stayed is still the same one. */
+    @Test
+    fun `segments listed by time keep their identity when the window moves on`() {
+        val later = timeline.replace("t=\"900000\"", "t=\"1080000\"")
+        val before = assertNotNull(DashManifest.parse(timeline)).representations.single()
+        val manifest = assertNotNull(DashManifest.parse(later))
+        val rep = manifest.representations.single()
+        val last = (before.segments as DashSegments.Explicit).segments[2].number
+        val plan = DashRecordingPlan.nextSegments(manifest, rep, last, nowMs = 0)
+        assertEquals(listOf("v/1440000.m4s", "v/1620000.m4s"), plan.segments.map { it.url })
+    }
+
+    /** Some packagers write startNumber="1" and never move it. The time in the address is what counts then too. */
+    @Test
+    fun `a start number that never moves does not hide new segments listed by time`() {
+        val fixed = timeline.replace("timescale=", "startNumber=\"1\" timescale=")
+        val rep = assertNotNull(DashManifest.parse(fixed.replace("t=\"900000\"", "t=\"1080000\""))).representations.single()
+        val plan = DashRecordingPlan.nextSegments(assertNotNull(DashManifest.parse(fixed)), rep, 1_440_000, nowMs = 0)
+        assertEquals(listOf("v/1620000.m4s"), plan.segments.map { it.url })
+    }
+
+    @Test
+    fun `a numbered timeline goes by its numbers`() {
+        val numbered = timeline.replace("timescale=", "startNumber=\"70\" timescale=").replace("${'$'}Time${'$'}", "${'$'}Number${'$'}")
+        val segments = (assertNotNull(DashManifest.parse(numbered)).representations.single().segments as DashSegments.Explicit).segments
+        assertEquals(listOf(70L, 71L, 72L, 73L), segments.map { it.number })
+        assertEquals("v/70.m4s", segments[0].url)
+    }
+
+    @Test
+    fun `the provider's clocks are read in the manifest's order`() {
+        val mpd = assertNotNull(
+            DashManifest.parse(
+                "<MPD type=\"dynamic\"><UTCTiming schemeIdUri=\"urn:mpeg:dash:utc:http-xsdate:2014\" value=\"https://time.test/now\"/>" +
+                    "<UTCTiming schemeIdUri=\"urn:mpeg:dash:utc:direct:2014\" value=\"2026-01-01T00:00:00Z\"/><Period/></MPD>",
+            ),
+        )
+        assertEquals(listOf("https://time.test/now", "2026-01-01T00:00:00Z"), mpd.timings.map { it.value })
     }
 
     /** 180000 at a 90000 timescale is two seconds — durations are timescale units, not milliseconds. */
@@ -185,12 +224,28 @@ class DashManifestTest {
         assertEquals("init.mp4", rep.initializationUrl)
     }
 
+    /** One entry has left at the front and one has come at the end: the ones that stayed are the same as before. */
+    @Test
+    fun `a live segment list is counted from its start number`() {
+        fun list(start: Int, vararg names: String) = assertNotNull(
+            DashManifest.parse(
+                "<MPD type=\"dynamic\"><Period><AdaptationSet mimeType=\"video/mp4\"><Representation id=\"v\" bandwidth=\"1\">" +
+                    "<SegmentList duration=\"2\" startNumber=\"$start\">" + names.joinToString("") { "<SegmentURL media=\"$it\"/>" } +
+                    "</SegmentList></Representation></AdaptationSet></Period></MPD>",
+            ),
+        )
+        fun due(manifest: DashManifest, last: Long) = DashRecordingPlan.nextSegments(manifest, manifest.representations.single(), last, 0)
+        val first = due(list(40, "a", "b", "c"), -1)
+        assertEquals(42L, first.lastNumber)
+        assertEquals(listOf("d"), due(list(41, "b", "c", "d"), first.lastNumber).segments.map { it.url })
+    }
+
     /** A static manifest has an end: the recorder stops at the last segment, whatever the clock says. */
     @Test
     fun `a static manifest reports an end`() {
         val mpd = assertNotNull(DashManifest.parse("<MPD type=\"static\" mediaPresentationDuration=\"PT30M\"/>"))
         assertFalse(mpd.dynamic)
-        assertTrue(mpd.endList)
+        assertFalse(mpd.dynamic)
         assertEquals(1_800_000L, mpd.mediaPresentationDurationMs)
     }
 

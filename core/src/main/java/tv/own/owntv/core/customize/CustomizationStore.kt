@@ -17,6 +17,7 @@ import tv.own.owntv.core.database.entity.ChannelEntity
 import tv.own.owntv.core.database.entity.MovieEntity
 import tv.own.owntv.core.database.entity.matchName
 import tv.own.owntv.core.database.entity.SeriesEntity
+import tv.own.owntv.core.live.LiveKey
 import tv.own.owntv.core.model.MediaType
 
 private val Context.customizeStore: DataStore<Preferences> by preferencesDataStore(name = "owntv_customizations")
@@ -113,6 +114,9 @@ data class CustomCategory(
     val name: String,
     /** Reserved for a future icon picker; always null for now. */
     val icon: String? = null,
+    /** The provider folders linked to it, as category keys ("<sourceId>:<remoteId>"): whatever they hold is
+     *  in the category too. A key whose folder the provider dropped is kept and works again on its return. */
+    val folders: Set<String> = emptySet(),
 )
 
 /** One browse section's customizations (categories + items) for a profile. */
@@ -149,7 +153,23 @@ data class SectionCustomizations(
     val sealHidden: Set<String> = emptySet(),
     /** Derived, never stored: DB ids of the provider folders among [sealedCategories]. */
     val sealedCategoryIds: Set<Long> = emptySet(),
+    /** Derived, never stored: custom category id → DB ids of its linked provider folders that may be shown,
+     *  in playlist and provider order (see [CategoryLockView]). */
+    val linkedFolderIds: Map<String, List<Long>> = emptyMap(),
 ) {
+    /** The linked folders of custom category [customId] whose items it shows now: a locked folder is left
+     *  out until the PIN opens it, a hidden one is not. */
+    fun foldersOf(customId: String): List<Long> = linkedFolderIds[customId].orEmpty()
+
+    /** Whether the list [key] is a custom category that shows all of the provider folder [categoryId]: hiding
+     *  that folder does not take its items out of this list. */
+    fun follows(key: LiveKey?, categoryId: Long?): Boolean =
+        key is LiveKey.Custom && categoryId != null && categoryId in foldersOf(key.id)
+
+    /** Provider folders linked to a custom category the user can see. */
+    val shownLinkedFolderIds: Set<Long>
+        get() = linkedFolderIds.filterKeys { it !in hiddenCategories }.values.flatten().toSet()
+
     /**
      * The match lookup for this snapshot, built once and reused.
      *
@@ -308,6 +328,27 @@ class CustomizationStore(private val context: Context, private val locks: Catego
         return cat
     }
 
+    /** Links provider folder [folderKey] to custom category [customId], or drops the link. */
+    suspend fun setFolderLinked(profileId: Long, type: MediaType, customId: String, folderKey: String, linked: Boolean) =
+        update(profileId, type) { c ->
+            c.copy(
+                customCategories = c.customCategories.map {
+                    if (it.id != customId) it else it.copy(folders = if (linked) it.folders + folderKey else it.folders - folderKey)
+                },
+            )
+        }
+
+    /** Drops the links of every profile's custom categories to the folders of a deleted playlist. */
+    suspend fun unlinkSource(sourceId: Long) {
+        context.customizeStore.edit { prefs ->
+            prefs.asMap().forEach { (key, value) ->
+                val c = CustomizationJson.parse(value as? String)
+                val next = c.withoutLinksTo(sourceId)
+                if (next != c) prefs[stringPreferencesKey(key.name)] = CustomizationJson.serialize(next)
+            }
+        }
+    }
+
     /**
      * Records or clears a "moved out of provider category [originKey]" mark for [itemKey].
      * The browse pager for [originKey]'s folder drops the item; All/search/recent keep it.
@@ -383,6 +424,10 @@ class CustomizationStore(private val context: Context, private val locks: Catego
  */
 fun mergeCategoryPositions(stored: Map<String, Int>, onScreen: List<String>, carried: Set<String>): Map<String, Int> =
     stored.filterKeys { it !in onScreen } + pinnedAfterMove(onScreen, stored.keys, carried)
+
+/** Without the linked folders of playlist [sourceId]. */
+fun SectionCustomizations.withoutLinksTo(sourceId: Long): SectionCustomizations =
+    copy(customCategories = customCategories.map { it.copy(folders = it.folders.filterNotTo(LinkedHashSet()) { k -> k.startsWith("$sourceId:") }) })
 
 /** One rail entry after customizations are applied: a provider folder ([categoryId] set) or a user
  *  custom combined category ([customId] set). */

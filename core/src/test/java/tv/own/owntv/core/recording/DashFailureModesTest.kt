@@ -111,11 +111,11 @@ class DashFailureModesTest {
 
     // ---- disk ----
 
-    /** Out of room stays a failure however much was captured, because the user must know it is short. */
+    /** Out of room keeps its reason however much was captured, because the user must know it is short. */
     @Test
     fun `running out of room is reported even with bytes on disk`() {
         val (status, reason) = RecordingRules.outcomeOf(bytes = 900_000_000, failure = RecordingFailure.NO_SPACE)
-        assertEquals(RecordingStatus.FAILED, status)
+        assertEquals(RecordingStatus.COMPLETED, status)
         assertEquals(RecordingFailure.NO_SPACE, reason)
     }
 
@@ -157,8 +157,8 @@ class DashFailureModesTest {
 
     @Test
     fun `a static manifest reports that it has ended`() {
-        assertTrue(manifest(listOf(representation("v")), dynamic = false).endList)
-        assertFalse(manifest(listOf(representation("v"))).endList)
+        assertFalse(manifest(listOf(representation("v")), dynamic = false).dynamic)
+        assertTrue(manifest(listOf(representation("v"))).dynamic)
     }
 
     // ---- refusals ----

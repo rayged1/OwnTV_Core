@@ -5,10 +5,14 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.util.Calendar
+import java.util.TimeZone
 import tv.own.owntv.core.database.entity.RecordingEntity
+import tv.own.owntv.core.download.ServerDownloadTarget
+import tv.own.owntv.core.model.RecordingFailure
 import tv.own.owntv.core.model.RecordingStatus
 
-/** Pre-roll and post-roll arithmetic, and which recordings get in each other's way. */
+/** Pre-roll and post-roll arithmetic, and which recordings were missed or are due. */
 class RecordingScheduleTest {
 
     private val minute = 60_000L
@@ -39,7 +43,7 @@ class RecordingScheduleTest {
 
     @Test
     fun `a manual window longer than a day is refused`() {
-        assertNull(RecordingSchedule.manualWindow(ten, ten + 24 * 60 * minute + minute, now = nine))
+        assertNull(RecordingSchedule.manualWindow(ten, ten + 25 * 60 * minute + minute, now = nine))
     }
 
     @Test
@@ -50,6 +54,24 @@ class RecordingScheduleTest {
     @Test
     fun `a manual window that has already ended is refused`() {
         assertNull(RecordingSchedule.manualWindow(nine, ten, now = ten))
+    }
+
+    @Test
+    fun `the times typed are kept when the clocks change`() {
+        val zone = TimeZone.getDefault()
+        TimeZone.setDefault(TimeZone.getTimeZone("Europe/Berlin"))
+        try {
+            fun at(month: Int, day: Int, hour: Int) = Calendar.getInstance().apply { clear(); set(2027, month, day, hour, 0) }.timeInMillis
+            // Forward in the night to 28 March, back in the night to 31 October.
+            assertEquals(at(Calendar.MARCH, 28, 10) to at(Calendar.MARCH, 28, 11), RecordingSchedule.manualTimes(at(Calendar.MARCH, 27, 12), 1, 600, 660))
+            assertEquals(at(Calendar.MARCH, 27, 23) to at(Calendar.MARCH, 28, 5), RecordingSchedule.manualTimes(at(Calendar.MARCH, 27, 12), 0, 1380, 300))
+            // 02:30 does not exist in that night.
+            RecordingSchedule.manualTimes(at(Calendar.MARCH, 27, 12), 1, 150, 180).let { (start, stop) -> assertEquals(30 * minute, stop - start) }
+            val (start, stop) = RecordingSchedule.manualTimes(at(Calendar.OCTOBER, 30, 9), 0, 600, 600)
+            assertEquals(start..stop, RecordingSchedule.manualWindow(start, stop, now = start - minute))
+        } finally {
+            TimeZone.setDefault(zone)
+        }
     }
 
     // --- The recorded window ---
@@ -97,26 +119,6 @@ class RecordingScheduleTest {
         assertTrue(window.last > window.first)
     }
 
-    // --- Overlap ---
-
-    @Test
-    fun `two windows that share time overlap`() {
-        assertTrue(RecordingSchedule.overlaps(0, 100, 50, 150))
-        assertTrue(RecordingSchedule.overlaps(50, 150, 0, 100))
-        // One wholly inside the other.
-        assertTrue(RecordingSchedule.overlaps(0, 100, 10, 20))
-    }
-
-    @Test
-    fun `windows that merely touch do not clash`() {
-        // The 21:00 recording starting exactly as the 20:00 one stops is the normal case, not a
-        // conflict. Treating it as one would refuse half of an evening's viewing.
-        assertFalse(RecordingSchedule.overlaps(0, 100, 100, 200))
-        assertFalse(RecordingSchedule.overlaps(100, 200, 0, 100))
-    }
-
-    // --- Clashes against real rows ---
-
     private fun row(
         id: Long,
         sourceId: Long = 1,
@@ -137,44 +139,6 @@ class RecordingScheduleTest {
         stopMs = stop,
         status = status,
     )
-
-    @Test
-    fun `a clash is reported before the user commits to anything`() {
-        val clashes = RecordingSchedule.clashesAmong(listOf(row(1)), sourceId = 1, startMs = nine + minute, stopMs = ten)
-        assertEquals(listOf(1L), clashes.map { it.id })
-    }
-
-    @Test
-    fun `a different playlist is not a clash — each has its own connections`() {
-        // Two playlists with one connection each can record two programmes at once.
-        val clashes = RecordingSchedule.clashesAmong(listOf(row(1, sourceId = 2)), sourceId = 1, startMs = nine, stopMs = ten)
-        assertTrue(clashes.isEmpty())
-    }
-
-    @Test
-    fun `a finished or missed recording cannot clash with anything`() {
-        val done = listOf(
-            row(1, status = RecordingStatus.COMPLETED),
-            row(2, status = RecordingStatus.FAILED),
-            row(3, status = RecordingStatus.MISSED),
-            row(4, status = RecordingStatus.CANCELLED),
-        )
-        assertTrue(RecordingSchedule.clashesAmong(done, sourceId = 1, startMs = nine, stopMs = ten).isEmpty())
-    }
-
-    @Test
-    fun `something already recording clashes just as a scheduled one does`() {
-        val running = listOf(row(1, status = RecordingStatus.RECORDING))
-        assertEquals(1, RecordingSchedule.clashesAmong(running, sourceId = 1, startMs = nine, stopMs = ten).size)
-    }
-
-    @Test
-    fun `a recording being edited does not clash with itself`() {
-        val clashes = RecordingSchedule.clashesAmong(
-            listOf(row(7)), sourceId = 1, startMs = nine, stopMs = ten, excludeId = 7,
-        )
-        assertTrue(clashes.isEmpty())
-    }
 
     // --- Missed, and when to wake up ---
 
@@ -211,5 +175,18 @@ class RecordingScheduleTest {
         assertTrue(RecordingSchedule.canRetry(row(1, status = RecordingStatus.MISSED), now = ten - 1))
         assertFalse(RecordingSchedule.canRetry(row(1, status = RecordingStatus.FAILED), now = ten + 1))
         assertFalse(RecordingSchedule.canRetry(row(1, status = RecordingStatus.COMPLETED), now = ten - 1))
+    }
+
+    @Test
+    fun `one that could not be sent to its server can be sent at any time`() {
+        val unsent = row(1, status = RecordingStatus.FAILED).copy(
+            filePath = ServerDownloadTarget("nas", listOf("TV"), "News.ts", "TV").store(),
+            failure = RecordingFailure.SERVER_UNAVAILABLE, bytes = 80_000,
+        )
+        assertTrue(RecordingSchedule.canRetry(unsent, now = ten + 1))
+        assertTrue(RecordingSchedule.canRetry(unsent.copy(failure = RecordingFailure.NO_SPACE), now = ten + 1))
+        assertFalse(RecordingSchedule.canRetry(unsent.copy(bytes = 0), now = ten + 1))
+        assertFalse(RecordingSchedule.canRetry(unsent.copy(failure = RecordingFailure.NETWORK), now = ten + 1))
+        assertFalse(RecordingSchedule.canRetry(unsent.copy(filePath = "/storage/News.ts"), now = ten + 1))
     }
 }

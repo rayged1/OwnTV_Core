@@ -58,6 +58,7 @@ class SourceOverridesTest {
         assertEquals(mapOf("Cookie" to "a", "Referer" to "https://r/"), merged)
         assertEquals("Referer: https://own", SourceOverrides.headersWithReferer("Referer: https://own", source(referer = "https://r/")))
         assertEquals("Referer: https://r/", SourceOverrides.headersWithReferer(null, source(referer = "https://r/")))
+        assertEquals("Cookie: a", SourceOverrides.headersWithReferer("Cookie: a", source(referer = "https://r/?token=***")))
         assertNull(SourceOverrides.headersWithReferer(null, source(referer = "  ")))
     }
 }

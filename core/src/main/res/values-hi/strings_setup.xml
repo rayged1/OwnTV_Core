@@ -79,8 +79,8 @@
         <item quantity="one"><xliff:g id="items">%1$d</xliff:g> आइटम रीस्टोर किया गया। सामग्री लोड करने के लिए अपने स्रोतों को रीसिंक करें।</item>
         <item quantity="other"><xliff:g id="items">%1$d</xliff:g> आइटम रीस्टोर किए गए। सामग्री लोड करने के लिए अपने स्रोतों को रीसिंक करें।</item>
     </plurals>
-    <string name="setup_passwords_omitted">इसके बाद सहेजे गए पासवर्ड दोबारा दर्ज करें।</string>
-    <string name="setup_need_password">कोई पासवर्ड सहेजा नहीं गया, इसलिए अभी लोड नहीं हुआ: <xliff:g id="names">%1$s</xliff:g>। सेटिंग में प्लेलिस्ट खोलें और उसका पासवर्ड दर्ज करें।</string>
+    <string name="setup_passwords_omitted">इसके बाद सहेजे गए पासवर्ड और *** दिखाने वाले पते दोबारा दर्ज करें।</string>
+    <string name="setup_need_password">लॉगिन नहीं है, इसलिए अभी लोड नहीं हुआ: <xliff:g id="names">%1$s</xliff:g>। सेटिंग में प्लेलिस्ट खोलें और उसका पासवर्ड दर्ज करें, या *** दिखने पर उसका पूरा पता दर्ज करें।</string>
     <string name="setup_name_numbered"><xliff:g id="name">%1$s</xliff:g> <xliff:g id="number">%2$d</xliff:g></string>
     <plurals name="setup_skipped_sources">
         <item quantity="one"><xliff:g id="count">%1$d</xliff:g> स्रोत छोड़ दिया गया क्योंकि यह संस्करण उसके प्लेलिस्ट प्रकार का समर्थन नहीं करता।</item>

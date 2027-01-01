@@ -82,7 +82,7 @@
     <string name="settings_help_player_swap_channel_keys">Normalean CH+ eta Gora hurrengo kanalera doaz, eta CH− eta Behera aurrekora. Aktibatu ikusten ari zarela trukatzeko, pantaila osoan eta mini erreproduzigailuan. Arakatze-zerrendak ez dira aldatzen.</string>
     <string name="settings_player_number_keys_tune">Zenbaki-teklek kanala aldatzen dute</string>
     <string name="settings_player_number_keys_tune_description">Idatzi kanal-zenbaki bat zuzeneko erreproduzigailuan</string>
-    <string name="settings_help_player_number_keys_tune">Idatzi kanal-zenbaki bat urrutiko agintean pantaila osoko zuzeneko erreproduzigailuan kanal horretara joateko. Desaktibatu zenbaki-botoiak urrutiko aginteko lasterbideetarako libre uzteko. Zenbaki bat idazteko, Kanal-zenbakiak ere aktibatuta egon behar du Zuzeneko telebistaren ezarpenetan.</string>
+    <string name="settings_help_player_number_keys_tune">Idatzi kanal-zenbaki bat urrutiko agintean pantaila osoko zuzeneko erreproduzigailuan kanal horretara joateko. Desaktibatu zenbaki-botoiak urrutiko aginteko lasterbideetarako libre uzteko. Ados-ek berehala sintonizatzen du, Atzera-k bertan behera uzten du. Kanal-zenbakiak ezkutatuta ere badabil.</string>
     <string name="settings_player_dpad_up_down">Norabide-teklen Gora/Behera</string>
     <string name="settings_player_dpad_up_down_description">Zuzeneko erreproduzigailuan Gorak eta Beherak zer egiten duten</string>
     <string name="settings_help_player_dpad_up_down">Pantaila osoko zuzeneko erreproduzigailuan, Gorak eta Beherak katea aldatzen dute. Aukeratu Kontrolak eta azken ikusiak, Beherarekin kontrolak erakusteko eta Gorarekin azken ikusitako kateak irekitzeko, edo Desaktibatuta, bi botoiek ezer egin ez dezaten. CH+ eta CH− teklek beti aldatzen dute katea.</string>
@@ -146,10 +146,12 @@
         <item quantity="other"><xliff:g id="remaining">%1$d</xliff:g> / <xliff:g id="limit">%2$d</xliff:g> geratzen dira</item>
     </plurals>
     <string name="settings_metadata_active_source">Iturburu aktiboa</string>
-    <string name="settings_metadata_shared_worker_description">OwnTV Worker · konfiguraziorik gabe</string>
+    <string name="settings_metadata_direct_description">Zuzenean TMDBtik · ez da konfiguratu behar</string>
+    <string name="settings_metadata_worker_description">Ezin da TMDBra zuzenean konektatu · OwnTVren zerbitzariaren bidez</string>
+    <string name="settings_metadata_built_in">Barnekoa</string>
     <string name="settings_metadata_connection">Konexioa</string>
     <string name="settings_metadata_remote_advanced">Lortu TMDB informazio aurreratua</string>
-    <string name="settings_metadata_remote_advanced_description">Erabili zure TMDB API gakoa edo auto-ostatatutako Worker bat partekatutako lehenetsiaren ordez.</string>
+    <string name="settings_metadata_remote_advanced_description">Erabili zure TMDB API gakoa edo zure zerbitzaria barneko zerbitzuaren ordez.</string>
     <string name="settings_open_subtitles_advanced">Aukera aurreratuak</string>
     <string name="settings_open_subtitles_advanced_description">Erabili zure aplikazioaren API gakoa edo auto-ostatatutako OpenSubtitles Worker bat.</string>
     <string name="settings_open_subtitles_setup_title">Konfiguratu OpenSubtitles</string>
@@ -166,12 +168,12 @@
     <string name="settings_metadata_key_label">Gakoa</string>
     <string name="settings_metadata_server_label">Zerbitzaria</string>
     <string name="settings_metadata_clear_advanced_title">Zure gakoa erabiltzeari utzi?</string>
-    <string name="settings_metadata_clear_advanced_message">Zure TMDB API gakoa eta auto-ostatatutako zerbitzariaren helbidea gailu honetatik ezabatuko dira, eta OwnTV barneko zerbitzu partekatura itzuliko da bere eguneko kuotarekin.</string>
-    <string name="settings_metadata_fair_share">Barneko zerbitzua OwnTV erabiltzen duten guztien artean partekatzen da. Minutuko, orduko edo eguneko kuota agortzen bada, TMDB xehetasunak pausatu egiten dira leiho hori berrezarri arte; erreprodukzio-zerrendako informazioak funtzionatzen jarraitzen du. Zure gakoak edo Workerrak kuota hau kentzen du.</string>
-    <string name="settings_metadata_limit_reached">Eguneko metadatuen kuota agortu da — gehitu zure TMDB gakoa Ezarpenak → Metadatuak atalean muga hau kentzeko.</string>
+    <string name="settings_metadata_clear_advanced_message">Zure TMDB API gakoa eta zure zerbitzariaren helbidea gailu honetatik ezabatuko dira. OwnTVk barneko zerbitzua erabiliko du berriro.</string>
+    <string name="settings_metadata_fair_share">Sare honetan ezin da TMDBra zuzenean konektatu. Horregatik, OwnTVren zerbitzariak birbidaltzen ditu eskaerak. Denek zerbitzari bera erabiltzen dutenez, gailu bakoitzak minutuko, orduko eta eguneko mugak ditu. Mugaren bat lortuz gero, kuota berritu arte ez dira TMDBko xehetasunak eskuratuko. Erreprodukzio-zerrendetako informazioa eskuragarri egongo da beti bezala. TMDBra zuzenean konektatu ahal izatean, hasierako pantailako «Ezagunak», «Baloratuenak» eta «Berritasunak zineman eta telebistan» errenkadak berriro eguneratuko dira.</string>
+    <string name="settings_metadata_limit_reached">TMDBko xehetasunak eskuratzea eten da. Gailu honek OwnTVren zerbitzariko kuota agortu du. Erreprodukzio-zerrendetako informazioa eskuragarri dago oraindik.</string>
     <string name="settings_metadata_language">Metadatuen hizkuntza</string>
     <string name="settings_metadata_language_description">TMDBren sinopsien, generoen eta izenburuen hizkuntza. TMDBk itzuli ez dituen eremuak ingelesez geratzen dira. Xehetasunak hizkuntzako gordetzen dira cachean, beraz atzera aldatzea berehalakoa da.</string>
-    <string name="settings_metadata_server_description">Utzi bietan hutsik barneko zerbitzari partekatua erabiltzeko (konfiguraziorik gabe). Idatzi zure TMDB API gakoa TMDBri zuzenean deitzeko, edo auto-ostatatutako zerbitzari baten URLa zure proxy/ispilua erabiltzeko. URLak lehentasuna du gakoaren aurretik.</string>
+    <string name="settings_metadata_server_description">Utzi bi eremuak hutsik barneko zerbitzua erabiltzeko (konfiguraziorik gabe). Idatzi zure TMDB API gakoa TMDBri zuzenean deitzeko, edo auto-ostatatutako zerbitzari baten URLa zure proxy/ispilua erabiltzeko. URLak lehentasuna du gakoaren aurretik.</string>
     <string name="settings_metadata_key_from_phone">Lortu gakoa beste gailu batetik</string>
     <string name="settings_metadata_key_from_phone_desc">Eskaneatu kodea telefono, tableta edo ordenagailu batekin, hasi saioa TMDBn bertan eta bidali gakoa. Ez dago ezer idazterik urrutiko agintearekin.</string>
     <string name="settings_metadata_key_received">TMDB gakoa jaso da</string>
@@ -189,7 +191,7 @@
     <string name="settings_metadata_provider_only">Hornitzailea soilik</string>
     <string name="settings_metadata_provider_plus_tmdb">Hornitzailea + TMDB</string>
     <string name="settings_metadata_tmdb_only">TMDB soilik</string>
-    <string name="settings_tier_default">Partekatutako zerbitzu lehenetsia</string>
+    <string name="settings_tier_default">Barneko zerbitzua</string>
     <string name="settings_tier_key">Zure TMDB gakoa</string>
     <string name="settings_tier_self_host">Auto-ostatatua</string>
     <string name="settings_title">Ezarpenak</string>
@@ -198,6 +200,7 @@
     <string name="settings_quick_channel_numbers">Kanal-zenbakiak</string>
     <string name="settings_quick_prefer_sdr">Hobetsi SDR</string>
     <string name="settings_line_prefer_sdr">SDR, jarioak biak eskaintzen dituenean</string>
+    <string name="settings_line_prefer_sdr_mobile">SDR, jarioak biak eskaintzen dituenean. Hurrengo kate edo filmetik aurrera aplikatzen da.</string>
     <string name="settings_line_quick_autoplay">Hasi hurrengo atala bere kabuz</string>
     <string name="settings_line_live_engine">Zein motorrek irekitzen dituen kanalak, eta ordezkoa</string>
     <string name="settings_line_saved_live_choices">Eskuz aldatu dituzun kanalak</string>
@@ -312,7 +315,7 @@
     <string name="settings_mini_player_root_description">Ainguratutako mini erreproduzigailuaren tamaina eta kokalekua</string>
     <string name="settings_pip_on_leave">Irudi-barruko irudia aplikaziotik irtetean</string>
     <string name="settings_pip_on_leave_description">Bideoak leiho txiki batean jarraitzen du Hasiera sakatzean</string>
-    <string name="settings_prefer_sdr_description">Jario batek SDR eta HDR irudiak eskaintzen dituenean, SDR irudia erreproduzitzen da: HDRa margul edo ilunegi ikusten den telebistetarako. HDR soilik duen jarioa HDR geratzen da. ExoPlayer eta mpv erreproduzitzaileekin dabil.</string>
+    <string name="settings_prefer_sdr_description">Jario batek SDR eta HDR irudiak eskaintzen dituenean, SDR irudia erreproduzitzen da: HDRa margul edo ilunegi ikusten den telebistetarako. HDR soilik duen jarioa HDR geratzen da. ExoPlayer eta mpv erreproduzitzaileekin dabil. Hurrengo kate edo filmetik aurrera aplikatzen da.</string>
     <string name="settings_auto_frame_rate_films">Fotograma-maiztasun automatikoa filmetarako eta telesailetarako</string>
     <string name="settings_auto_frame_rate_films_description">Egokitu telebistaren freskatze-maiztasuna filmari edo atalari (24/25/50/60 fps) pantaila osoan, eta lehengoratu irtetean.</string>
     <string name="settings_auto_frame_rate_live">Fotograma-maiztasun automatikoa Zuzeneko telebistarako</string>
@@ -322,7 +325,7 @@
     <string name="settings_afr_resolution">Parekatu bereizmena</string>
     <string name="settings_afr_resolution_description">Filmetarako soilik. Pantaila-modua filmerako aldatzen denean, telebistak bere bereizmenera ere aldatzen du — 1080p HD film baterako 4K telebistan — inoiz hasierako bereizmena baino altuagora. Desaktibatuta, bereizmena ukitu gabe uzten da eta telebistak eskalatzen du, normalean irudi hobea ematen duena.</string>
     <string name="settings_free_frame_timing">Fotograma-denbora librea</string>
-    <string name="settings_free_frame_timing_description">ExoPlayer-en etenka baina mpv-n arin ikusten diren irudietarako. ExoPlayer-ek normalean fotograma bakoitza Android-ek pantailarako adierazten duen freskatze-maiztasunarekin lerrokatzen du. Telebista batzuek beste maiztasun batean erakusten dute bideoa — 50 Hz, Android-ek 60 Hz adierazten duen bitartean — eta han fotogramak denbora desberdinetan geratzen dira pantailan, mugimendua etenka joan dadin. Aktibatuta: ExoPlayer-ek fotograma bakoitza bere unean erakusten du. Ezer aldatzen ez bada, utzi desaktibatuta. Hurrengo kate edo filmetik aurrera aplikatzen da.</string>
+    <string name="settings_free_frame_timing_description">ExoPlayer-en etenka baina mpv-n arin ikusten diren irudietarako. ExoPlayer-ek normalean fotograma bakoitza Android-ek pantailarako adierazten duen freskatze-maiztasunarekin lerrokatzen du. Telebista batzuek beste maiztasun batean erakusten dute bideoa — 50 Hz, Android-ek 60 Hz adierazten duen bitartean — eta han fotogramak denbora desberdinetan geratzen dira pantailan, mugimendua etenka joan dadin. Aktibatuta: ExoPlayer-ek fotograma bakoitza bere unean erakusten du. Ezer aldatzen ez bada, utzi desaktibatuta. Zuzeneko telebistan berehala aplikatzen da; filmetan, hurrengo filmetik aurrera.</string>
     <string name="settings_auto_frame_rate_warning_suffix">Ez da gomendagarria telebista honetan: Android 12 baino lehenagoko bertsioetan maiztasuna ezin da leun aldatu.</string>
     <string name="settings_auto_frame_rate_warning_title">Ez da gomendagarria telebista honetan</string>
     <string name="settings_auto_frame_rate_warning_title_mobile">Ez da gomendagarria gailu honetan</string>
@@ -331,7 +334,7 @@
     <string name="settings_auto_frame_rate_keep_off">Mantendu desaktibatuta</string>
     <string name="settings_auto_frame_rate_turn_on_anyway">Aktibatu hala ere</string>
     <string name="settings_surround_sound">Surround soinua</string>
-    <string name="settings_surround_description_mobile">Deskodetu Dolby/DTS surround-era (5.1/7.1) gailu honetara konektatutako benetako 5.1/7.1 hartzaile baterako. Utzi DESAKTIBATUTA barneko bozgorailurako, aurikularretarako edo soinu-barra estereo baterako — kanal anitzek audioa bideoaren atzean utz dezakete. Desinkronizatzen bada, doitu erreproduzigailuaren Audio menua → A/B sinkronizazioa.</string>
+    <string name="settings_surround_description_mobile">Deskodetu Dolby/DTS surround-era (5.1/7.1) gailu honetara konektatutako benetako 5.1/7.1 hartzaile baterako. Automatikoa gomendatzen da: surround soinua erreproduzitzen ez denean, estereora itzultzen da. Aukeratu «Estereo soilik» soilik barneko bozgorailuan, aurikularretan edo soinu-barra estereo batean soinua irudiaren atzetik badoa. Desinkronizatzen bada, doitu erreproduzigailuaren Audio menua → A/B sinkronizazioa.</string>
     <string name="settings_audio_passthrough">Dolby eta DTS passthrough</string>
     <string name="settings_audio_passthrough_description">Aktibatuta: Dolby eta DTS deskodetu gabe doaz telebistara, soinu-barrara edo hartzailera hark erreproduzitu ditzakeela esaten duenean (ExoPlayer). Desaktibatuta: aplikazioak deskodetzen ditu, Surround soinuak onartzen duen tokian surround gisa. mpvk beti deskodetzen du. Ez da erabiltzen Gau modua edo Bolumenaren berdinketa aktibatuta daudenean.</string>
     <string name="settings_ffmpeg_audio">FFmpeg audioa ExoPlayer-entzat</string>
@@ -553,12 +556,16 @@
     <string name="settings_reset_saved_audio_delay_description">Profil guztiek partekatua. Erreproduzigailuan \'Gogoratu atzerapen hau\' aukeratzeak audio-sinkronizazioa gordetzen du kanal, film edo atal horretarako. Berrezartzeak dena goiko ezarpena berriro jarraitzera behartzen du.</string>
     <string name="settings_reset_saved_audio_delay_confirm">Berrezarri gordetako audio-sinkronizazioa?</string>
     <string name="settings_reset_saved_audio_delay_confirm_description">Profil guztiek partekatua. Kanal, film eta atal guztiak goiko audio-sinkronizaziora itzultzen dira. Gordetako zoom- eta bolumen-ezarpenak mantentzen dira. Banakako bat berriro ezar dezakezu edonoiz erreproduzigailutik.</string>
+    <string name="settings_reset_saved_tracks">Berrezarri gordetako pista-aukerak</string>
+    <string name="settings_reset_saved_tracks_description">Erreproduzigailuan audio-pista bat edo azpitituluak aukeratzean, hizkuntza hori kanal, film edo telesail osorako gordetzen da. Azpitituluak desaktibatzea ere gordetzen da. Berrezartzean, dena hizkuntza hobetsietara itzultzen da.</string>
+    <string name="settings_reset_saved_tracks_confirm">Berrezarri gordetako pista-aukerak?</string>
+    <string name="settings_reset_saved_tracks_confirm_description">Kanal, film eta telesail guztiak audio- eta azpititulu-hizkuntza hobetsietara itzultzen dira, baita azpitituluak desaktibatu zenituen lekuetan ere. Gordetako zooma, bolumena eta audio-sinkronizazioa mantentzen dira.</string>
     <string name="settings_seek_step">Bilaketa-urratsa</string>
     <string name="settings_seek_step_description">Film edo atal batean atzeratzeak eta aurreratzeak zenbat egiten duen salto.</string>
     <string name="settings_vod_buffer">Filmen bufferra</string>
-    <string name="settings_vod_buffer_description">Filmak, atalak eta berrikustea zenbat aurrera kargatzen diren. Automatikoak gailu honi egokitzen zaiona erabiltzen du. Buffer luzeago batek konexio txarra hobeto jasaten du; gailu honen memoriak mugak jartzen jarraitzen du, beraz bitrate altuko film batek aukeratutakoa baino gutxiago gorde dezake.</string>
+    <string name="settings_vod_buffer_description">Filmak, atalak eta berrikustea zenbat aurrera kargatzen diren. Automatikoak gailu honi egokitzen zaiona erabiltzen du. Buffer luzeago batek konexio txarra hobeto jasaten du; gailu honen memoriak mugak jartzen jarraitzen du, beraz bitrate altuko film batek aukeratutakoa baino gutxiago gorde dezake. Hurrengo film edo ataletik aurrera aplikatzen da.</string>
     <string name="settings_vod_network_timeout">Sare-denbora-muga</string>
-    <string name="settings_vod_network_timeout_description">Filmek, atalek eta berrikusteak zerbitzari isil baten zain zenbat egoten diren konexioa galdutzat jo aurretik. Automatikoak erreproduzigailu bakoitzaren itxaronaldia mantentzen du: 60 segundo mpv-n, 20 ExoPlayerren.</string>
+    <string name="settings_vod_network_timeout_description">Filmek, atalek eta berrikusteak zerbitzari isil baten zain zenbat egoten diren konexioa galdutzat jo aurretik. Automatikoak erreproduzigailu bakoitzaren itxaronaldia mantentzen du: 60 segundo mpv-n, 20 ExoPlayerren. Hurrengo film edo ataletik aurrera aplikatzen da.</string>
     <string name="settings_vod_reconnects">Birkonexio-saiakerak</string>
     <string name="settings_vod_reconnects_description">Konexioa galtzen duen film edo atal bat gelditu zen tokian zenbat aldiz berrireki behar den errore bat erakutsi aurretik. Minutu bateko erreprodukzio egonkorrak saiakerak berreskuratzen ditu.</string>
     <string name="settings_vod_network_auto">Automatikoa</string>
@@ -586,6 +593,7 @@
     <string name="settings_audio_output_other">Entzungailuak edo USB</string>
     <string name="settings_line_output_audio_delay">Uneko irteerarako atzerapen gehigarria</string>
     <string name="settings_line_saved_audio_sync">Profil guztiek partekatua</string>
+    <string name="settings_line_saved_tracks">Erreproduzigailuan aukeratutako audioa eta azpitituluak</string>
     <string name="settings_line_audio_lang">Pista hau erreproduzitzen du jarioak daukanean</string>
     <string name="settings_line_sub_lang">Aktibatu azpitituluak hizkuntza honetan</string>
     <string name="settings_line_sub_style">Tamaina, kolorea, kokalekua, atzealdea</string>
@@ -596,6 +604,7 @@
     <string name="settings_title_saved_zoom">Gordetako zooma</string>
     <string name="settings_title_saved_volume">Gordetako bolumena</string>
     <string name="settings_title_saved_audio_sync">Gordetako audio-sinkronizazioa</string>
+    <string name="settings_title_saved_tracks">Gordetako pista-aukerak</string>
     <string name="settings_line_channel_numbers">Hornitzailearen zenbakia izenaren ondoan</string>
     <string name="settings_line_live_preview">Erreproduzitu fokuan dagoen kanala</string>
     <string name="settings_line_timeshift">Berrikusterik gabeko kanalak, ikusten dituzun bitartean gordeta</string>
@@ -622,10 +631,10 @@
     <string name="settings_help_epg_sources">Gehitu XMLTV gida-jario bat bere estekaren bidez, freskatu, edo kendu. Jarioek Telebista-gida eta Zuzeneko telebistako programa-lerroak betetzen dituzte.</string>
     <string name="settings_help_guide_days">Gidak zenbat egunetako programak gordetzen dituen aurrera. Egun gutxiagok gida-freskatzeak azkarragoak eta datu-basea txikiagoa egiten ditu.</string>
     <string name="settings_live_tv">Zuzeneko telebista</string>
-    <string name="settings_live_latency_description">Zuzeneko emankizunetik zenbat gertu erreproduzitu. Txikiagoak zuzenekoarengandik gertuago esan nahi du baina buffer txikiagoarekin, beraz jario ahulek eten-etenka egin dezakete edo birkonektatu gehiago. Hurrengo irekiko duzun kanalari aplikatzen zaio.</string>
+    <string name="settings_live_latency_description">Zuzeneko emankizunetik zenbat gertu erreproduzitu. Txikiagoak zuzenekoarengandik gertuago esan nahi du baina buffer txikiagoarekin, beraz jario ahulek eten-etenka egin dezakete edo birkonektatu gehiago. Berehala aplikatzen da, orain erreproduzitzen ari den kanalari ere bai; erreprodukzio-zerrenda baten balio propioa irekiko duzun hurrengo kanaletik aurrera aplikatzen da.</string>
     <string name="settings_live_latency_bitrate_note">Bitrate oso altuko kanal batean — batez ere 4K — baliteke bufferrak eskatu baino denbora gutxiago gordetzea, memorian aldi berean gorde daitekeen bideo-kopurua mugatuta dagoelako.</string>
     <string name="settings_channel_numbers">Kanal-zenbakiak</string>
-    <string name="settings_channel_numbers_description">Erakutsi zure hornitzailearen kanal-zenbakia izenaren ondoan Zuzeneko telebistaren zerrendan, kanal-zerrendaren gainjartzean eta erreproduzigailuan — eta idatzi zenbaki bat urrutiko agintean pantaila osoko erreprodukzioan kanal horretara zuzenean saltatzeko (Ados-ek berehala sintonizatzen du, Atzera-k bertan behera uzten du). Desaktibatuta, zenbaki guztiak ezkutatzen dira eta zenbaki-teklak ez dira kontuan hartzen; ez da ezer galtzen, eta berriro aktibatzeak berrezartzen ditu.</string>
+    <string name="settings_channel_numbers_description">Erakutsi zure hornitzailearen kanal-zenbakia izenaren ondoan Zuzeneko telebistaren zerrendan, kanal-zerrendaren gainjartzean eta erreproduzigailuan. Desaktibatzeak zenbakiak ezkutatu baino ez du egiten; urrutiko agintean zenbaki bat idazteak funtzionatzen jarraitzen du.</string>
     <string name="settings_live_left_right_rewinds">Ezkerrak eta eskuinak zuzeneko telebista atzeratzen dute</string>
     <string name="settings_live_left_right_rewinds_description">Kontrolak ezkutatuta daudela, Ezkerrak eta Eskuinak atzeratzen eta aurreratzen dute atzera daitezkeen kanaletan (berrikustea, edo Pausatu eta atzeratu zuzeneko telebistak gordeta), kanal-zerrenda eta historia ireki beharrean.</string>
     <string name="settings_timeshift">Pausatu eta atzeratu zuzeneko telebista</string>
@@ -656,9 +665,9 @@
     <string name="settings_audio_delay"><xliff:g id="delay">%1$d</xliff:g> ms</string>
     <string name="settings_external_player_description">Aukeratu zein ataletan irekitzen den kanpoko aplikazio batean.</string>
     <string name="settings_audio_delay_value"><xliff:g id="delay">%1$d</xliff:g> ms</string>
-    <string name="settings_movies_player_description">mpv-k (gomendatua) formatu-euskarri zabalena du — DTS/TrueHD audioa, fitxategi bereziak. ExoPlayerrek mpv-k ezin dituen jario batzuk erreproduzitzen ditu telebista batzuetan, baina ezin du DTS/TrueHD audiorik deskodetu. Aukera konbinatuek beste erreproduzigailua automatikoki saiatzen dute lehenengoak huts egiten duenean; erreproduzigailu bakarreko aukerek ez dute inoiz egiten, eta horrek pantaila beltzeko segundo batzuk aurrezten ditu bigarren erreproduzigailuak zure telebistan inoiz funtzionatzen ez badu.</string>
-    <string name="settings_movies_player_description_mobile">mpv-k (gomendatua) formatu-euskarri zabalena du — DTS/TrueHD audioa, fitxategi bereziak. ExoPlayerrek mpv-k ezin dituen jario batzuk erreproduzitzen ditu gailu batzuetan, baina ezin du DTS/TrueHD audiorik deskodetu. Aukera konbinatuek beste erreproduzigailua automatikoki saiatzen dute lehenengoak huts egiten duenean; erreproduzigailu bakarreko aukerek ez dute inoiz egiten, eta horrek pantaila beltzeko segundo batzuk aurrezten ditu bigarren erreproduzigailuak zure gailuan inoiz funtzionatzen ez badu.</string>
-    <string name="settings_live_player_description">ExoPlayerrek (gomendatua) kanalak askoz azkarrago irekitzen ditu eta zuzeneko azpitituluak dituen bakarra da. mpv-k ExoPlayerrek ezin dituen kanalak erreproduzitzen ditu, audio bereziko batzuk barne. Aukera konbinatuek beste erreproduzigailua automatikoki saiatzen dute lehenengoak huts egiten duenean; erreproduzigailu bakarreko aukerek ez dute inoiz egiten, eta horrek pantaila beltzeko segundo batzuk aurrezten ditu bigarren erreproduzigailuak zure telebistan inoiz funtzionatzen ez badu. Erreproduzigailuan eskuz aldatzen duzun kanal batek zure aukera mantentzen du, nolanahi ere.</string>
+    <string name="settings_movies_player_description">mpv-k (gomendatua) formatu-euskarri zabalena du — DTS/TrueHD audioa, fitxategi bereziak. ExoPlayerrek mpv-k ezin dituen jario batzuk erreproduzitzen ditu telebista batzuetan, baina DTS/TrueHD audiorako «FFmpeg audioa ExoPlayer-entzat» aktibatuta edo hura deskodetzen duen hartzaile bat behar izan dezake. Aukera konbinatuek beste erreproduzigailua automatikoki saiatzen dute lehenengoak huts egiten duenean; erreproduzigailu bakarreko aukerek ez dute inoiz egiten, eta horrek pantaila beltzeko segundo batzuk aurrezten ditu bigarren erreproduzigailuak zure telebistan inoiz funtzionatzen ez badu. Hurrengo film edo ataletik aurrera aplikatzen da.</string>
+    <string name="settings_movies_player_description_mobile">mpv-k (gomendatua) formatu-euskarri zabalena du — DTS/TrueHD audioa, fitxategi bereziak. ExoPlayerrek mpv-k ezin dituen jario batzuk erreproduzitzen ditu gailu batzuetan, baina DTS/TrueHD audiorako «FFmpeg audioa ExoPlayer-entzat» aktibatuta edo hura deskodetzen duen hartzaile bat behar izan dezake. Aukera konbinatuek beste erreproduzigailua automatikoki saiatzen dute lehenengoak huts egiten duenean; erreproduzigailu bakarreko aukerek ez dute inoiz egiten, eta horrek pantaila beltzeko segundo batzuk aurrezten ditu bigarren erreproduzigailuak zure gailuan inoiz funtzionatzen ez badu. Hurrengo film edo ataletik aurrera aplikatzen da.</string>
+    <string name="settings_live_player_description">ExoPlayerrek (gomendatua) kanalak askoz azkarrago irekitzen ditu. mpv-k ExoPlayerrek ezin dituen kanalak erreproduzitzen ditu, audio bereziko batzuk barne. Biek erakusten dituzte zuzeneko azpitituluak; ezkutuko azpitituluak (CC), mpv-n normalean 1080p arte soilik. Aukera konbinatuek beste erreproduzigailua automatikoki saiatzen dute lehenengoak huts egiten duenean; erreproduzigailu bakarreko aukerek ez dute inoiz egiten, eta horrek pantaila beltzeko segundo batzuk aurrezten ditu bigarren erreproduzigailuak zure telebistan inoiz funtzionatzen ez badu. Erreproduzigailuan eskuz aldatzen duzun kanal batek zure aukera mantentzen du, nolanahi ere. Hurrengo irekiko duzun kanalari aplikatzen zaio.</string>
     <string name="settings_reset_player_choices_description">Film edo atal bakar bat mpv eta ExoPlayer artean aldatzeak aukera hori gordetzen du hurrengo aldirako. Berrezartzeak dena goiko ezarpena berriro jarraitzera behartzen du. Zuzeneko kanalen gordetako aukerak mantentzen dira.</string>
     <string name="settings_reset_player_choices_none">Ez dago ezer gordeta</string>
     <plurals name="settings_reset_player_choices_count">
@@ -704,7 +713,7 @@
     <string name="settings_preparing_backup">Babeskopia prestatzen…</string>
     <string name="settings_ui_zoom_range">Eskalatu interfaze osoa (<xliff:g id="min">%1$d</xliff:g>%%–<xliff:g id="max">%2$d</xliff:g>%%).</string>
     <string name="settings_low_zoom_warning_title">⚠️ Zoom baxuaren abisua</string>
-    <string name="settings_low_zoom_warning"><xliff:g id="zoom">%1$d</xliff:g>%%ko zoomak elementu askoz gehiago erakusten ditu pantailan aldi berean. Memoria mugatua duten gailuetan (adibidez, 2 GBko telebista-makilak) honek aplikazioa ezegonkor bihur dezake edo kraskatu, batez ere erreprodukzio-zerrenda eta EPG datu handiekin.\n\nSakatu Ados jarraitzeko, edo Atzera <xliff:g id="safe_zoom">%2$d</xliff:g>%% mailan geratzeko.</string>
+    <string name="settings_low_zoom_warning"><xliff:g id="zoom">%1$d</xliff:g>%%ko zoomak elementu askoz gehiago erakusten ditu pantailan aldi berean. Memoria mugatua duten gailuetan (adibidez, 2 GBko telebista-makilak) honek aplikazioa ezegonkor bihur dezake edo kraskatu, batez ere erreprodukzio-zerrenda eta EPG datu handiekin.</string>
     <string name="settings_low_zoom_warning_mobile"><xliff:g id="zoom">%1$d</xliff:g>%%ko zoomak elementu askoz gehiago erakusten ditu pantailan aldi berean. Memoria mugatua duten gailuetan honek aplikazioa ezegonkor bihur dezake edo kraskatu, batez ere erreprodukzio-zerrenda eta EPG datu handiekin.\n\nAukeratu Utzi <xliff:g id="safe_zoom">%2$d</xliff:g>%% mailan geratzeko.</string>
     <string name="settings_low_zoom_accept">Ulertzen dut eta arriskua onartzen dut</string>
     <string name="settings_surface_transparency"><xliff:g id="percent">%1$d</xliff:g>%%</string>
@@ -826,7 +835,8 @@
     <string name="settings_sources_deleting">EZABATZEN…</string>
     <string name="settings_sources_resync">Birsinkronizatu</string>
     <string name="settings_sources_delete_title">Ezabatu “<xliff:g id="name">%1$s</xliff:g>”?</string>
-    <string name="settings_sources_delete_message">Honek iturburua eta bere kanal, film eta telesail guztiak kentzen ditu profil guztietatik.</string>
+    <string name="settings_sources_place">Erreprodukzio-zerrenda: <xliff:g id="position">%1$d</xliff:g>/<xliff:g id="total">%2$d</xliff:g>. Hainbat erreprodukzio-zerrenda batera erakustean, ordena horri jarraitzen zaio.</string>
+    <string name="settings_sources_delete_message">Honek iturburua eta bere kanal, film eta telesail guztiak kentzen ditu profil guztietatik. Haien gogokoak, ikusitakoen historia eta gordetako posizioak ere ezabatuko dira. Deskargak eta grabazioak ez dira ezabatuko.</string>
     <string name="settings_sources_type_m3u">M3U · <xliff:g id="url">%1$s</xliff:g></string>
     <string name="settings_sources_type_xtream">Xtream · <xliff:g id="url">%1$s</xliff:g></string>
     <string name="settings_sources_type_stalker">Stalker · <xliff:g id="url">%1$s</xliff:g></string>
@@ -944,7 +954,7 @@
     <string name="settings_backup_what_backup">Zer egin babeskopia</string>
     <string name="settings_backup_what_restore">Zer leheneratu</string>
     <string name="settings_backup_encrypt_title">Babeskopia hau enkriptatu?</string>
-    <string name="settings_backup_encrypt_message">Babeskopia-pasahitz batekin, fitxategi osoa enkriptatzen da — erreprodukzio-zerrendak, profilak eta gordetako pasahitzak barne — eta bertako ezer ezin da irakurri pasahitz hori gabe. Gorde ondo: galtzen baduzu, babeskopia ezin da inola ere ireki. Pasahitzik gabe fitxategia ez dago enkriptatuta, eta gordetako pasahitzak eta PINak kanpoan uzten dira.</string>
+    <string name="settings_backup_encrypt_message">Babeskopia-pasahitz batekin, fitxategi osoa enkriptatzen da — erreprodukzio-zerrendak, profilak eta gordetako pasahitzak barne — eta bertako ezer ezin da irakurri pasahitz hori gabe. Gorde ondo: galtzen baduzu, babeskopia ezin da inola ere ireki. Pasahitzik gabe fitxategia ez da enkriptatzen. Gordetako pasahitzak eta PINak kanpoan uzten dira, eta erreprodukzio-zerrenda edo gida baten helbideko saio-hasierako datuen ordez *** jartzen da.</string>
     <string name="settings_backup_export_title">Esportatu babeskopia</string>
     <string name="settings_backup_restore_title">Leheneratu babeskopia</string>
     <string name="settings_backup_password">Babeskopiaren pasahitza</string>
@@ -988,19 +998,20 @@
     <string name="settings_backup_section_settings">Aplikazioaren ezarpenak</string>
     <string name="settings_backup_section_settings_desc">Gaia, azentua, erreproduzigailuaren eta diseinuaren hobespenak</string>
     <string name="settings_backup_device_settings">Beste gailuko hardware-ezarpenak</string>
-    <string name="settings_backup_device_settings_desc">Erreproduzigailu-motorra, hardware bidezko deskodetzea, fotograma-maiztasuna, HDR eta surround. Hartu soilik bi gailuek hardware bera badute.</string>
+    <string name="settings_backup_device_settings_desc">Erreproduzigailu-motorra, hardware bidezko deskodetzea, fotograma-maiztasuna, HDR, surround, audio-sinkronizazioa, gehieneko bideo-kalitatea, filmen bufferra eta zuzeneko telebista pausatzea. Hartu soilik bi gailuek hardware bera badute.</string>
     <string name="settings_backup_saved_to"><xliff:g id="path">%1$s</xliff:g> helbidean gorde da.</string>
-    <string name="settings_backup_saved_to_without_passwords"><xliff:g id="path">%1$s</xliff:g> helbidean gorde da. Pasahitzak eta PINak ez dira sartu.</string>
+    <string name="settings_backup_saved_to_without_passwords"><xliff:g id="path">%1$s</xliff:g> helbidean gorde da. Pasahitzak, PINak eta helbideetako saio-hasierako datuak ez dira sartu.</string>
     <plurals name="settings_backup_restored">
         <item quantity="one"><xliff:g id="items">%1$d</xliff:g> elementu leheneratu da.</item>
         <item quantity="other"><xliff:g id="items">%1$d</xliff:g> elementu leheneratu dira.</item>
     </plurals>
     <string name="settings_backup_restore_resync">Birsinkronizatu zure iturburuak edukia kargatzeko.</string>
-    <string name="settings_backup_restore_password_note">Idatzi berriro gordetako pasahitzak Iturburuak/Proxya atalean, eta profilen PINak.</string>
+    <string name="settings_backup_restore_password_note">Idatzi berriro gordetako pasahitzak Iturburuak/Proxya atalean, *** erakusten duten helbideak eta profilen PINak.</string>
     <plurals name="settings_backup_skipped_sources">
         <item quantity="one"><xliff:g id="count">%1$d</xliff:g> iturburu saltatu da bere erreprodukzio-zerrenda mota onartzen ez delako.</item>
         <item quantity="other"><xliff:g id="count">%1$d</xliff:g> iturburu saltatu dira beren erreprodukzio-zerrenda motak onartzen ez direlako.</item>
     </plurals>
+    <string name="settings_backup_skipped_profiles">Profil batzuk kanpoan utzi dira, gailu honek ez duelako bat datorren profilik.</string>
     <string name="settings_backup_export_error">Esportazioak huts egin du.</string>
     <string name="settings_backup_no_file_app">Telefono honetako aplikazio batek ere ezin du fitxategia gorde. Erabili Partekatu horren ordez.</string>
     <string name="settings_backup_read_error">Ezin izan da babeskopia-fitxategia irakurri.</string>
@@ -1103,6 +1114,10 @@
     <string name="settings_move_category_new">＋ Kategoria berria…</string>
     <string name="settings_move_category_keep">Mantendu “<xliff:g id="name">%1$s</xliff:g>” kategorian ere</string>
     <string name="settings_move_category_action">Mugitu</string>
+    <string name="settings_linked_folders">Lotutako karpetak</string>
+    <string name="settings_linked_folders_description">Markatutako karpetetako eduki guztia “<xliff:g id="name">%1$s</xliff:g>” kategorian ere agertuko da, hornitzaileak gero gehitzen duena barne. Blokeatutako karpetek blokeatuta jarraituko dute.</string>
+    <string name="settings_link_folder">Gehitu nire kategoria bati</string>
+    <string name="settings_link_folder_description">“<xliff:g id="name">%1$s</xliff:g>” karpeta bere lekuan geratuko da. Eduki guztia aukeratzen duzun kategorian ere agertuko da, hornitzaileak gero gehitzen duena barne.</string>
     <string name="settings_dns_description">Erabili DNS zerbitzari pertsonalizatu bat domeinu-bilaketetarako</string>
     <string name="settings_dns_toggle_description">Erabili DNS pertsonalizatua OwnTV eta ExoPlayer aplikazioetan. mpv-k sistemaren DNSa erabiltzen du.</string>
     <string name="settings_dns_use_custom">Erabili DNS pertsonalizatua</string>
@@ -1250,6 +1265,8 @@
     <string name="settings_swipe_sideways_live_description">Atzera egin Berrikusi atalean, edo aldatu aurreko edo hurrengo kanalera</string>
     <string name="settings_swipe_sideways_seek">Atzeratu eta aurreratu</string>
     <string name="settings_swipe_sideways_channel">Aurreko edo hurrengo kanala</string>
+    <string name="settings_swipe_seek_vod">Irristatu ezkerrera edo eskuinera film eta serieetan</string>
+    <string name="settings_swipe_seek_vod_description">Atzeratu eta aurreratu filmak, atalak eta Berrikusi irristatuz</string>
     <string name="settings_swipe_down">Irristatu behera</string>
     <string name="settings_swipe_down_description">Txikitu erreproduzigailua, edo ireki kanal-zerrenda zuzeneko telebistan</string>
     <string name="settings_swipe_down_mini_player">Mini erreproduzigailua</string>
@@ -1495,7 +1512,6 @@
     <string name="settings_line_quick_live_preview">Erreproduzitu fokuan dagoen kanala Zuzeneko telebistan</string>
     <string name="settings_line_preview_sound">Zuzeneko aurrebistaren soinua</string>
     <string name="settings_line_preview_on_ok">Lehenik aurrebista, gero pantaila osoa</string>
-    <string name="settings_line_quick_channel_numbers">Idatzi zenbaki bat urrutiko agintean sintonizatzeko</string>
     <string name="more_backup_never_body_mobile"><xliff:g id="playlists">%1$s</xliff:g>, <xliff:g id="favorites">%2$s</xliff:g>, <xliff:g id="history">%3$s</xliff:g> eta pertsonalizazio guztiak telefono honetan bakarrik daude.</string>
     <string name="more_backup_now">Egin babeskopia orain</string>
     <string name="more_backup_now_body">Gorde fitxategi bat telebista honetan, edo bidali Urrutikoa bidez beste gailu batera</string>
@@ -1593,7 +1609,6 @@
         <item quantity="other"><xliff:g id="count">%1$d</xliff:g> kategoria</item>
     </plurals>
     <string name="settings_customize_hold_note_mobile">Eutsi sakatuta errenkada bat: Aldatu izena · Mugitu · Ezkutatu · edo hasi tarte bat asko batera aldatzeko.</string>
-    <string name="settings_line_quick_channel_numbers_mobile">Idatzi zenbaki bat katea aldatzeko</string>
     <string name="settings_line_playlists_mobile">Gehitu, berriro sinkronizatu edo kendu M3U / Xtream / Stalker / Jellyfin</string>
     <string name="settings_line_accent_mobile">Botoiak, nabarmentzeak eta barrak koloreztatzen ditu nonahi</string>
     <string name="settings_line_glass_bg_mobile">Barra eta panel izoztuak, atzeko irudia</string>
@@ -1676,10 +1691,10 @@
     <string name="settings_help_auto_start_boot">OwnTV bere kabuz irekitzen du telebista abiarazi ondoren, Aplikazioaren abioa ezarpenean aukeratutako pantailan. Android-ek aplikazio bati bere kabuz irekitzen uzten dio beste aplikazioen gainean bistara badaiteke soilik; beraz, hau aktibatzean baimen horren pantaila irekitzen da. Telebista batzuek ez dute eskaintzen, eta haietan abiarazte automatikoak ezin du funtzionatu.</string>
     <string name="settings_help_auto_start_wake">OwnTV irekitzen du telebista lo-egoeratik esnatzen den bakoitzean, beste aplikazio baterako esnatu baduzu ere. Aplikazioaren abioak kanal bat irekitzen badu, esnatze bakoitzak jario hori abiarazten du. Aktibatuta dagoen bitartean, OwnTV-k atzeko planoko zerbitzu txiki bat mantentzen du jakinarazpen isil batekin. Piztean abiaraztea bezala, beste aplikazioen gainean bistaratzeko baimena behar du.</string>
     <string name="settings_help_dns">Zure hornitzailearen helbideak zuk aukeratutako DNS zerbitzari batekin bilatzen ditu zure sarearen berberaren ordez — baliagarria zure sareak blokeatu edo birbideratzen dituenean.</string>
-    <string name="settings_help_live_engine">ExoPlayerrek kanalak askoz azkarrago irekitzen ditu eta zuzeneko azpitituluak dituen bakarra da. mpv-k ExoPlayerrek ezin dituen kanalak erreproduzitzen ditu, audio bereziko batzuk barne. Aukera konbinatuek beste erreproduzigailua saiatzen dute lehenengoak huts egiten duenean.</string>
+    <string name="settings_help_live_engine">ExoPlayerrek kanalak askoz azkarrago irekitzen ditu. mpv-k ExoPlayerrek ezin dituen kanalak erreproduzitzen ditu, audio bereziko batzuk barne. Biek erakusten dituzte zuzeneko azpitituluak; ezkutuko azpitituluak (CC), mpv-n normalean 1080p arte soilik. Aukera konbinatuek beste erreproduzigailua saiatzen dute lehenengoak huts egiten duenean. Hurrengo irekiko duzun kanalari aplikatzen zaio.</string>
     <string name="settings_help_hw">Telebistaren hardware-deskodetzailea erabiltzen du: 4K leuna eta bero gutxiago. Desaktibatu soilik jario batzuk eten-etenka badabiltza edo blokeak erakusten badituzte; orduan software bidezko deskodetzaileak egiten du lana.</string>
     <string name="settings_help_volume">Kanal, film eta atal guztiak zein bolumenetan hasten diren. 100%% gainetik jario isilak anplifikatzen dira. Erreproduzigailuan aldatzen duzun bolumena izenburu horretarako gordetzen da berrezarri arte.</string>
-    <string name="settings_help_channel_numbers">Zure hornitzailearen kanal-zenbakia izenaren ondoan erakusten du Zuzeneko telebistaren zerrendan, kanal-zerrendaren gainjartzean eta erreproduzigailuan, eta pantaila osoan urrutiko agintean zenbaki bat idazten uzten du kanal horretara saltatzeko.</string>
+    <string name="settings_help_channel_numbers">Zure hornitzailearen kanal-zenbakia izenaren ondoan erakusten du Zuzeneko telebistaren zerrendan, kanal-zerrendaren gainjartzean eta erreproduzigailuan. Urrutiko agintean zenbaki bat idazteak bere etengailua du: Urrutiko aginteko lasterbideak, «Zenbaki-teklek kanala aldatzen dute».</string>
     <string name="settings_help_seek_step">Zenbat saltatzen duten atzeratzeak eta aurreratzeak film edo atal batean sakatze bakarrarekin. Tekla sakatuta mantentzeak saltatzen jarraitzen du.</string>
     <string name="settings_help_zoom_mode">Irudiak pantaila nola betetzen duen erreprodukzioa hasten denean. Egokitzeak irudi osoa erakusten du; beste aukerek betetzen, luzatzen edo forma bat behartzen dute. Erreproduzigailuan aldatutako zooma izenburu horretarako gordetzen da.</string>
     <string name="settings_help_sub_lang">Hizkuntza honetako azpitituluak bere kabuz aktibatzen dira jarioak dituenean. Bestela azpitituluak desaktibatuta geratzen dira erreproduzigailuan pista bat aukeratu arte.</string>
@@ -1825,4 +1840,6 @@
     <string name="settings_theintrodb_root_description">Saltatu sarrera, laburpena eta kredituak</string>
     <string name="settings_theintrodb_contribute">TheIntroDBk ez ditu film eta serie guztiak: ikusleek gehitzen dituzte denborak. Bat falta bada, zuk zeuk gehi dezakezu: hasi saioa theintrodb.org gunean eta bidali denborak, eta denek izango dute saltatzeko botoia.</string>
     <string name="settings_verify_mpv_certificates">Egiaztatu ziurtagiriak mpv-n</string>
+    <string name="settings_verify_mpv_certificates_description">Hurrengo jariotik aurrera aplikatzen da. Aktibatuta dagoenean, bere ziurtagiria (autosinatua) duen hornitzaile bat ez da mpv-n erreproduzituko.</string>
+    <string name="settings_line_verify_mpv_certificates">Ziurtagiri fidagarririk gabeko zerbitzariak baztertu</string>
 </resources>

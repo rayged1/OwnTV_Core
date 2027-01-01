@@ -66,6 +66,7 @@
     <string name="player_subtitle_folder_auto_description">Kendi altyazısı olmayan bir film ya da bölüm, buradaki adıyla eşleşen tek dosyayı alır. Birden fazla dosya eşleşirse hiçbiri yüklenmez.</string>
     <string name="player_no_tracks">Kullanılabilir parça yok.</string>
     <string name="player_image_track"><xliff:g id="label">%1$s</xliff:g> · görsel</string>
+    <string name="player_teletext_track"><xliff:g id="label">%1$s</xliff:g> · teletekst</string>
     <string name="player_av_sync">Ses/görüntü eşitleme</string>
     <string name="player_av_sync_remember">Bu gecikmeyi hatırla</string>
     <string name="player_av_sync_tunneled">Tünelleme açıkken <xliff:g id="delay">%1$s</xliff:g> ses gecikmesi uygulanmaz.</string>
@@ -100,7 +101,9 @@
     <string name="player_smoothness_hint">Bu kanal kare kaybediyor. Oynatıcıyı mpv\'ye geçirmek daha akıcı oynatılmasını sağlayabilir.</string>
     <string name="player_error_image_subtitle_audio">Görsel tabanlı altyazılar bu videonun ses biçiminde kullanılamaz.</string>
     <string name="player_error_both_engines_exo_first">Her iki video motorunda da oynatma başarısız oldu (önce ExoPlayer, ardından mpv). Dosya bozuk olabilir veya bu TV\'nin oynatamadığı bir biçim kullanıyor olabilir.</string>
+    <string name="player_error_both_engines_exo_first_mobile">Her iki video motorunda da oynatma başarısız oldu (önce ExoPlayer, ardından mpv). Dosya bozuk olabilir veya bu cihazın oynatamadığı bir biçim kullanıyor olabilir.</string>
     <string name="player_error_both_engines_mpv_first">Her iki video motorunda da oynatma başarısız oldu (mpv ve ExoPlayer). Dosya bozuk olabilir veya bu TV\'nin oynatamadığı bir biçim kullanıyor olabilir. (<xliff:g id="error">%1$s</xliff:g>)</string>
+    <string name="player_error_both_engines_mpv_first_mobile">Her iki video motorunda da oynatma başarısız oldu (mpv ve ExoPlayer). Dosya bozuk olabilir veya bu cihazın oynatamadığı bir biçim kullanıyor olabilir. (<xliff:g id="error">%1$s</xliff:g>)</string>
     <string name="player_error_stream_link">Portaldan akış bağlantısı alınamadı. Bağlantıyı kontrol edip tekrar deneyin.</string>
     <string name="player_error_not_streaming">Bu video, akış için biçimlendirilmemiş. Sağlayıcıdan videoyu hızlı başlatma özelliğiyle yeniden kodlamasını isteyin veya önce videoyu indirin.</string>
     <string name="player_error_lost_connection">Bu kanalla bağlantı kesildi.</string>
@@ -115,6 +118,7 @@
     <string name="player_error_file_corrupt">Bu videonun dosyası hatalı biçimlendirilmiş veya bozuk olduğundan oynatılamıyor.</string>
     <string name="player_error_multiple_videos">Birden fazla video oynatılamadı. Kaynak kullanılamıyor veya dosyalar bozuk olabilir.</string>
     <string name="player_error_decoder_busy">Bu TV\'nin video kod çözücüsü meşgul. Biraz sonra tekrar deneyin.</string>
+    <string name="player_error_decoder_busy_mobile">Bu cihazın video kod çözücüsü meşgul. Biraz sonra tekrar deneyin.</string>
     <string name="player_error_no_internet">İnternet bağlantısı yok. Ağınızı kontrol edip tekrar deneyin.</string>
     <string name="player_error_stream_unavailable">Bu akış oynatılamadı. Kaynak çevrimdışı olabilir veya desteklenmeyen bir biçim kullanıyor olabilir. <xliff:g id="hint">%1$s</xliff:g></string>
     <string name="player_error_account_in_use">Bu hesap zaten başka bir cihazda veya uygulamada oynatılıyor. Orada durdurun, ardından Yeniden dene düğmesine basın.</string>
@@ -123,6 +127,7 @@
     <string name="player_error_fairplay">Bu akış Apple FairPlay ile korunuyor ve Android cihazlar bunu oynatamaz. Liste Apple cihazları için hazırlanmış.</string>
     <string name="player_error_surround">Bu ses çıkışı çevresel sesi desteklemiyor — stereoya geçildi.</string>
     <string name="player_error_hardware_fallback">Bu akışın biçimi bu TV\'de donanımla çözülemediği için yazılımla kod çözmeye geçildi ancak bu yöntem TV\'yi aşırı yüklemeden <xliff:g id="resolution">%1$s</xliff:g> çözünürlüğünü sürdüremiyor. TV diğer 4K içerikleri sorunsuz oynatabilir; sorun bu akışın biçiminden kaynaklanıyor.</string>
+    <string name="player_error_hardware_fallback_mobile">Bu akışın biçimi bu cihazda donanımla çözülemediği için yazılımla kod çözmeye geçildi ancak bu yöntem cihazı aşırı yüklemeden <xliff:g id="resolution">%1$s</xliff:g> çözünürlüğünü sürdüremiyor. Cihaz diğer 4K içerikleri sorunsuz oynatabilir; sorun bu akışın biçiminden kaynaklanıyor.</string>
     <string name="player_error_hardware_disabled">Donanımla kod çözme kapalı — yazılımla kod çözme <xliff:g id="resolution">%1$s</xliff:g> videoyu işleyemiyor. Ayarlar → Video oynatıcı bölümünden etkinleştirin.</string>
     <string name="player_error_custom_user_agent">Bu sağlayıcı, kaynak ayarlarında özel bir User-Agent kullanılmasını gerektirebilir.</string>
     <string name="player_reason_decoder_busy">Donanım video kod çözücüsü meşgul veya bu akışı işleyemiyor</string>
@@ -274,6 +279,7 @@
     <string name="player_stream_readahead">önden okuma <xliff:g id="seconds">%1$s</xliff:g> sn</string>
     <string name="player_stream_playlist_override">yayın listesi geçersiz kılma</string>
     <string name="player_error_hardware_format">Bu TV\'nin video donanımı <xliff:g id="resolution">%1$s</xliff:g> <xliff:g id="codec">%2$s</xliff:g> çözemiyor. Dosya sorunsuz, ancak TV bu formatı bu çözünürlükte oynatamıyor.</string>
+    <string name="player_error_hardware_format_mobile">Bu cihazın video donanımı <xliff:g id="resolution">%1$s</xliff:g> <xliff:g id="codec">%2$s</xliff:g> çözemiyor. Dosya sorunsuz, ancak cihaz bu formatı bu çözünürlükte oynatamıyor.</string>
     <string name="player_report_saved">Yayın raporu oynatma günlüğüne kaydedildi</string>
     <string name="player_subtitles_filter_title">Dile göre filtrele</string>
     <string name="player_subtitles_filter_description">Kapalıyken OpenSubtitles\'ın bir başlık için sahip olduğu tüm diller gösterilir; böylece tam listeden seçim yapabilirsiniz. Açıkken yalnızca seçtiğiniz dil gösterilir.</string>

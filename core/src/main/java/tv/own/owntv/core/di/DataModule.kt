@@ -8,6 +8,8 @@ import org.koin.dsl.module
 import tv.own.owntv.core.backup.BackupManager
 import tv.own.owntv.core.database.BulkInsertHelper
 import tv.own.owntv.core.backup.UserDataResolver
+import kotlinx.coroutines.flow.first
+import tv.own.owntv.core.model.MediaType
 import tv.own.owntv.core.customize.CustomizationStore
 import tv.own.owntv.core.download.DownloadEngine
 import tv.own.owntv.core.download.DownloadManager
@@ -95,7 +97,7 @@ val dataModule = module {
     // session, categoryDao).
     single { tv.own.owntv.core.customize.CategoryUnlockSession() }
     single { tv.own.owntv.core.categorylock.MenuChangeGuard(get(), get(), kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + kotlinx.coroutines.Dispatchers.Default)) }
-    single { tv.own.owntv.core.customize.CategoryLockView(get(), get(), get()) }
+    single { tv.own.owntv.core.customize.CategoryLockView(get(), get(), get(), get()) }
     // One count of wrong PINs per lock (profile, category, Settings) for the whole app, so moving to
     // another category or section does not start a fresh run of guesses, and guessing at one lock never
     // makes another wait. Monotonic clock: changing the time cannot end a wait.
@@ -104,7 +106,7 @@ val dataModule = module {
     single { tv.own.owntv.core.categorylock.PlayingFileCategory() }
     single { CustomizationStore(androidContext(), get()) }
     single { tv.own.owntv.core.customize.LockedNotificationTitles(get(), get(), get(), get(), get(), get()) }
-    single { tv.own.owntv.core.epg.EpgSourceStore(androidContext()) }
+    single { tv.own.owntv.core.epg.EpgSourceStore(androidContext(), get<tv.own.owntv.core.settings.SettingsRepository>()::forgetEpgSource) }
     single { tv.own.owntv.core.player.ForceMpvStore(androidContext(), get()) }
     // Per-channel "watched without a picture" memory, for the mobile audio-only mode.
     single { tv.own.owntv.core.player.AudioOnlyStore(androidContext(), get()) }
@@ -135,11 +137,31 @@ val dataModule = module {
     // Opaque per-install id sent to the default Worker only, so one abusive install can be capped
     // without blocking the IP address a whole household/carrier NAT shares.
     single { tv.own.owntv.core.metadata.OwnTVClientId(androidContext()) }
-    // Per-install allowance for the shared default Worker (40/min, 150/hr, 400/day). Own key and
-    // self-hosted server are never metered.
+    // Per-install allowance for the shared Worker (40/min, 150/hr, 400/day). TMDB asked directly, an own
+    // key and a self-hosted server are never metered.
     single { tv.own.owntv.core.metadata.MetadataBudget(androidContext()) }
+    // The built-in service's way to TMDB. Shorter waits than the catalogue client: an address that cannot
+    // be reached must give way to the next one while the detail page is still open.
+    single {
+        val http = HttpClient(
+            get<OkHttpClient>().newBuilder()
+                .connectTimeout(6, TimeUnit.SECONDS).readTimeout(10, TimeUnit.SECONDS).callTimeout(15, TimeUnit.SECONDS)
+                .build(),
+        )
+        val key = tv.own.owntv.core.metadata.TmdbAppKey(androidContext()) {
+            http.getText(tv.own.owntv.core.metadata.TmdbAppKey.FILE_URL, headers = mapOf("Cache-Control" to "no-cache"))
+        }
+        val clientId = get<tv.own.owntv.core.metadata.OwnTVClientId>()
+        val budget = get<tv.own.owntv.core.metadata.MetadataBudget>()
+        tv.own.owntv.core.metadata.TmdbRoutes(
+            keys = key,
+            get = { url, headers -> http.getText(url, headers = headers) },
+            worker = { tv.own.owntv.core.metadata.TmdbRoutes.sharedWorker(clientId) },
+            spendWorkerShare = budget::tryConsume,
+        )
+    }
     single<tv.own.owntv.core.metadata.MetadataProvider> {
-        tv.own.owntv.core.metadata.TmdbProvider(get(), get(), get(), get())
+        tv.own.owntv.core.metadata.TmdbProvider(get(), get(), get())
     }
     // provider, metadataDao, settings, overrideStore — the on-demand resolve + cache orchestrator.
     single { tv.own.owntv.core.metadata.MetadataRepository(get(), get(), get(), get(), get(), get(), get()) }
@@ -243,6 +265,7 @@ val dataModule = module {
             autoServer = get(),
             settings = get(),
             profileDao = get(),
+            fetchPlaylists = { tv.own.owntv.core.setup.fetchEmptyPlaylists(get(), get(), get()) },
         )
     }
     // Automatic sync with paired devices: its agreements, the paired-only listener on its own port,
@@ -284,6 +307,7 @@ val dataModule = module {
             bulkInsertHelper = get(),
             metadataDao = get(),
             epgSourceStore = get(),
+            subtitles = get(),
         )
     }
     // context, channelDao, movieDao, seriesDao, profileDao, favoriteDao, historyDao, progressDao,
@@ -293,9 +317,9 @@ val dataModule = module {
     // the delete in the same transaction. db, favoriteDao, historyDao, progressDao, customCategoryDao, userData
     single { tv.own.owntv.core.backup.UserDataWriter(get(), get(), get(), get(), get(), get()) }
     // sourceDao, syncManager, userDataResolver, channelDao, movieDao, seriesDao, categoryDao
-    single { SourceRepository(get(), get(), get(), get(), get(), get(), get(), playbackQuirkDao = get(), playbackPrefsDao = get()) }
+    single { SourceRepository(get(), get(), get(), get(), get(), get(), get(), playbackQuirkDao = get(), playbackPrefsDao = get(), customize = get()) }
     // sourceDao, stalkerAuthManager, catalogSyncScheduler, importFinalizer
-    single { tv.own.owntv.core.repository.SourceEditor(get(), get(), get(), get(), get()) }
+    single { tv.own.owntv.core.repository.SourceEditor(get(), get(), get(), get(), get(), get()) }
     // settings, sourceRepository, channelDao, movieDao, seriesDao
     single { tv.own.owntv.core.nav.NavVisibility(get(), get(), get(), get(), get()) }
     single {
@@ -427,8 +451,10 @@ val dataModule = module {
     // Safe for a cold start: the constructor sets a flag and launches one background coroutine; the
     // only database read is `recordings` — a handful of rows — and it happens off the main thread.
     single(createdAtStart = true) {
+        val customize = get<CustomizationStore>()
         tv.own.owntv.core.recording.RecordingManager(
             androidContext(), get(), get(), get(), get(), get(), get(), get(), get(),
+            liveSettings = { customize.observe(it, MediaType.LIVE).first() },
         )
     }
     // Programme reminders: context, reminderDao — then reminderDao, scheduler. Eager for the
@@ -453,9 +479,11 @@ val dataModule = module {
     // editing, switching and deleting a profile, shared by both apps' profile gates.
     single { tv.own.owntv.core.profile.ProfileAvatarStore(androidContext()) }
     single { tv.own.owntv.core.profile.ProfileProtection(get(), get(), get(), get()) }
-    single { tv.own.owntv.core.profile.ProfileManager(get(), get(), get(), get(), get(), get(), get()) }
+    single { tv.own.owntv.core.profile.ProfileManager(get(), get(), get(), get(), get(), get(), get(), get(), get()) }
     // context, okHttpClient — in-app updates from GitHub Releases
     single { UpdateManager(androidContext(), get(), get()) }
+    // context, updateManager, backupManager
+    single { tv.own.owntv.core.goback.GoBackManager(androidContext(), get(), get()) }
     single { CatalogSyncScheduler(androidContext()) }
     single { EpgSyncScheduler(androidContext()) }
     // customize, epgRepository, epgDao, epgSourceStore, epgSyncScheduler — every guide match, both apps.

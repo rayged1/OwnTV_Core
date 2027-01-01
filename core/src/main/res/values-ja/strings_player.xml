@@ -66,6 +66,7 @@
     <string name="player_subtitle_folder_auto_description">字幕のない映画やエピソードには、名前が一致するこのフォルダー内の唯一のファイルが読み込まれます。複数が一致する場合は読み込まれません。</string>
     <string name="player_no_tracks">利用可能なトラックはありません。</string>
     <string name="player_image_track"><xliff:g id="label">%1$s</xliff:g> · 画像形式</string>
+    <string name="player_teletext_track"><xliff:g id="label">%1$s</xliff:g> · 文字多重放送</string>
     <string name="player_av_sync">A/V同期</string>
     <string name="player_av_sync_remember">この遅延を記憶する</string>
     <string name="player_av_sync_tunneled">トンネリング中は音声の遅延 <xliff:g id="delay">%1$s</xliff:g> は適用されません。</string>
@@ -100,7 +101,9 @@
     <string name="player_smoothness_hint">このチャンネルではフレーム落ちが発生しています。プレーヤーをmpvに切り替えると、より滑らかに再生できる場合があります。</string>
     <string name="player_error_image_subtitle_audio">このビデオの音声形式では、画像形式の字幕を利用できません。</string>
     <string name="player_error_both_engines_exo_first">両方のビデオエンジンで再生に失敗しました（ExoPlayer、次にmpv）。ファイルが破損しているか、このテレビで再生できない形式が使用されている可能性があります。</string>
+    <string name="player_error_both_engines_exo_first_mobile">両方のビデオエンジンで再生に失敗しました（ExoPlayer、次にmpv）。ファイルが破損しているか、この端末で再生できない形式が使用されている可能性があります。</string>
     <string name="player_error_both_engines_mpv_first">両方のビデオエンジンで再生に失敗しました（mpvとExoPlayer）。ファイルが破損しているか、このテレビで再生できない形式が使用されている可能性があります。（<xliff:g id="error">%1$s</xliff:g>）</string>
+    <string name="player_error_both_engines_mpv_first_mobile">両方のビデオエンジンで再生に失敗しました（mpvとExoPlayer）。ファイルが破損しているか、この端末で再生できない形式が使用されている可能性があります。（<xliff:g id="error">%1$s</xliff:g>）</string>
     <string name="player_error_stream_link">ポータルからストリームリンクを取得できませんでした。接続を確認して、もう一度お試しください。</string>
     <string name="player_error_not_streaming">このビデオはストリーミング用にフォーマットされていません。プロバイダーにfast-startを使用した再エンコードを依頼するか、先にダウンロードしてください。</string>
     <string name="player_error_lost_connection">このチャンネルとの接続が切断されました。</string>
@@ -115,6 +118,7 @@
     <string name="player_error_file_corrupt">このビデオのファイルは形式が不正か破損しているため、再生できません。</string>
     <string name="player_error_multiple_videos">複数のビデオを再生できませんでした。ソースが利用できないか、ファイルが破損している可能性があります。</string>
     <string name="player_error_decoder_busy">このテレビのビデオデコーダーは使用中です。しばらくしてからもう一度お試しください。</string>
+    <string name="player_error_decoder_busy_mobile">このデバイスのビデオデコーダーは使用中です。しばらくしてからもう一度お試しください。</string>
     <string name="player_error_no_internet">インターネットに接続されていません。ネットワークを確認して、もう一度お試しください。</string>
     <string name="player_error_stream_unavailable">このストリームを再生できませんでした。ソースがオフラインか、未対応の形式が使用されている可能性があります。<xliff:g id="hint">%1$s</xliff:g></string>
     <string name="player_error_account_in_use">このアカウントは別のデバイスまたはアプリですでに再生中です。そちらで停止してから、再試行を押してください。</string>
@@ -123,6 +127,7 @@
     <string name="player_error_fairplay">このストリームは Apple FairPlay で保護されているため、Android 端末では再生できません。このプレイリストは Apple 端末向けです。</string>
     <string name="player_error_surround">この音声出力ではサラウンドを利用できないため、ステレオに切り替えました。</string>
     <string name="player_error_hardware_fallback">このストリームの形式は、このテレビでハードウェアデコードできなかったため、ソフトウェアデコードに切り替えましたが、テレビに過剰な負荷をかけずに<xliff:g id="resolution">%1$s</xliff:g>を処理することはできません。このテレビでも他の4Kコンテンツは正常に再生できる可能性があり、問題はこのストリーム固有の形式にあります。</string>
+    <string name="player_error_hardware_fallback_mobile">このストリームの形式は、この端末でハードウェアデコードできなかったため、ソフトウェアデコードに切り替えましたが、端末に過剰な負荷をかけずに<xliff:g id="resolution">%1$s</xliff:g>を処理することはできません。この端末でも他の4Kコンテンツは正常に再生できる可能性があり、問題はこのストリーム固有の形式にあります。</string>
     <string name="player_error_hardware_disabled">ハードウェアデコードがオフになっているため、ソフトウェアデコードでは<xliff:g id="resolution">%1$s</xliff:g>ビデオを処理できません。「設定」→「ビデオプレーヤー」で有効にしてください。</string>
     <string name="player_error_custom_user_agent">このプロバイダーでは、ソース設定にカスタムUser-Agentが必要な場合があります。</string>
     <string name="player_reason_decoder_busy">ハードウェアビデオデコーダーが使用中か、このストリームを処理できません</string>
@@ -267,6 +272,7 @@
     <string name="player_stream_readahead">先読み <xliff:g id="seconds">%1$s</xliff:g>秒</string>
     <string name="player_stream_playlist_override">プレイリストオーバーライド</string>
     <string name="player_error_hardware_format">このTVのビデオハードウェアは <xliff:g id="resolution">%1$s</xliff:g> <xliff:g id="codec">%2$s</xliff:g> をデコードできません。ファイル自体は正常ですが、この解像度ではこのTVはこの形式を再生できません。</string>
+    <string name="player_error_hardware_format_mobile">この端末のビデオハードウェアは <xliff:g id="resolution">%1$s</xliff:g> <xliff:g id="codec">%2$s</xliff:g> をデコードできません。ファイル自体は正常ですが、この解像度ではこの端末はこの形式を再生できません。</string>
     <string name="player_report_saved">ストリームレポートを再生ログに保存しました</string>
     <string name="player_subtitles_filter_title">言語でフィルタ</string>
     <string name="player_subtitles_filter_description">オフにすると、タイトルにOpenSubtitlesが持つすべての言語が表示され、全リストから選べます。オンにすると、選択した言語のみが表示されます。</string>

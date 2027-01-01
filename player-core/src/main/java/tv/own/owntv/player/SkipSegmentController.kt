@@ -123,7 +123,7 @@ class SkipSegmentController(
             if (choices.value.allOff) return@launch
             // The context is set right after the load starts: wait for this item's own length.
             val (meta, duration) = combine(player.currentMeta, player.duration) { meta, d -> meta to d }
-                .first { (meta, d) -> d > 0 && matches(ctx, meta) }
+                .first { (meta, d) -> !player.fetchingLink && d > 0 && matches(ctx, meta) }
             if (player.isLiveContent || player.isArchiveItem) return@launch
             // Without a TMDB id only a Jellyfin item has times of its own to offer.
             if (tmdbId == null && !player.playingJellyfinItem) return@launch

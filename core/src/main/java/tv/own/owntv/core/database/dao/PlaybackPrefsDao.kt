@@ -77,7 +77,7 @@ interface PlaybackPrefsDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertAll(rows: List<PlaybackPrefsEntity>)
 
-    // --- The two Settings escape hatches. Zoom and volume are reset independently: a user who wants
+    // --- The Settings escape hatches. Zoom, volume and tracks are reset independently: a user who wants
     // every film back at the default aspect has not asked to lose the levels they set on quiet ones.
     // Each clear nulls only its own column, then drops rows that no longer remember anything.
 
@@ -86,6 +86,9 @@ interface PlaybackPrefsDao {
 
     @Query("UPDATE playback_prefs SET volumeBoost = NULL WHERE profileId = :profileId")
     suspend fun clearVolumeColumn(profileId: Long)
+
+    @Query("UPDATE playback_prefs SET audioLang = NULL, subtitleLang = NULL WHERE profileId = :profileId")
+    suspend fun clearTrackColumns(profileId: Long)
 
     @Query(
         "DELETE FROM playback_prefs WHERE profileId = :profileId AND zoomMode IS NULL AND volumeBoost IS NULL " +
@@ -107,10 +110,21 @@ interface PlaybackPrefsDao {
         dropEmptyRows(profileId)
     }
 
+    /** Forget every remembered audio and subtitle choice, keeping the zoom modes and volumes. */
+    @Transaction
+    suspend fun clearTracks(profileId: Long) {
+        clearTrackColumns(profileId)
+        dropEmptyRows(profileId)
+    }
+
     /** Live counts for the Settings rows' chips ("3 saved" / "None saved"). */
     @Query("SELECT COUNT(*) FROM playback_prefs WHERE profileId = :profileId AND zoomMode IS NOT NULL")
     fun observeZoomCount(profileId: Long): Flow<Int>
 
     @Query("SELECT COUNT(*) FROM playback_prefs WHERE profileId = :profileId AND volumeBoost IS NOT NULL")
     fun observeVolumeCount(profileId: Long): Flow<Int>
+
+    /** Titles and channels with a remembered audio or subtitle choice; both on one of them count once. */
+    @Query("SELECT COUNT(*) FROM playback_prefs WHERE profileId = :profileId AND (audioLang IS NOT NULL OR subtitleLang IS NOT NULL)")
+    fun observeTrackCount(profileId: Long): Flow<Int>
 }

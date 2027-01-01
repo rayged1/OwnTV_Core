@@ -69,6 +69,7 @@
     <string name="player_subtitle_folder_auto_description">Фільм чи серія без власних субтитрів отримує єдиний файл звідси, що збігається з назвою. Якщо збігаються кілька, жоден не завантажується.</string>
     <string name="player_no_tracks">Доріжок немає.</string>
     <string name="player_image_track"><xliff:g id="label">%1$s</xliff:g> · зображення</string>
+    <string name="player_teletext_track"><xliff:g id="label">%1$s</xliff:g> · телетекст</string>
     <string name="player_av_sync">Синхронізація аудіо/відео</string>
     <string name="player_av_sync_remember">Запам’ятати цю затримку</string>
     <string name="player_av_sync_tunneled">У тунельному режимі затримка звуку <xliff:g id="delay">%1$s</xliff:g> не застосовується.</string>
@@ -103,7 +104,9 @@
     <string name="player_smoothness_hint">Цей канал пропускає кадри. Перемикання плеєра на MPV може покращити плавність відтворення.</string>
     <string name="player_error_image_subtitle_audio">Графічні субтитри недоступні для аудіоформату цього відео.</string>
     <string name="player_error_both_engines_exo_first">Не вдалося відтворити в обох плеєрах (спочатку ExoPlayer, потім mpv). Файл може бути пошкоджений або мати формат, який цей телевізор не підтримує.</string>
+    <string name="player_error_both_engines_exo_first_mobile">Не вдалося відтворити в обох плеєрах (спочатку ExoPlayer, потім mpv). Файл може бути пошкоджений або мати формат, який цей пристрій не підтримує.</string>
     <string name="player_error_both_engines_mpv_first">Не вдалося відтворити в обох плеєрах (mpv і ExoPlayer). Файл може бути пошкоджений або мати формат, який цей телевізор не підтримує. (<xliff:g id="error">%1$s</xliff:g>)</string>
+    <string name="player_error_both_engines_mpv_first_mobile">Не вдалося відтворити в обох плеєрах (mpv і ExoPlayer). Файл може бути пошкоджений або мати формат, який цей пристрій не підтримує. (<xliff:g id="error">%1$s</xliff:g>)</string>
     <string name="player_error_stream_link">Не вдалося отримати посилання на потік від порталу. Перевірте з’єднання й спробуйте ще раз.</string>
     <string name="player_error_not_streaming">Це відео не підготовлене для потокового відтворення. Попросіть провайдера перекодувати його з fast-start або спершу завантажте його.</string>
     <string name="player_error_lost_connection">З’єднання з цим каналом втрачено.</string>
@@ -118,6 +121,7 @@
     <string name="player_error_file_corrupt">Файл цього відео пошкоджений або має неправильну структуру й не може бути відтворений.</string>
     <string name="player_error_multiple_videos">Не вдалося відтворити кілька відео. Джерело може бути недоступним, або файли пошкоджені.</string>
     <string name="player_error_decoder_busy">Відеодекодер цього телевізора зайнятий. Спробуйте ще раз трохи пізніше.</string>
+    <string name="player_error_decoder_busy_mobile">Відеодекодер цього пристрою зайнятий. Спробуйте ще раз трохи пізніше.</string>
     <string name="player_error_no_internet">Немає підключення до інтернету. Перевірте мережу й спробуйте ще раз.</string>
     <string name="player_error_stream_unavailable">Не вдалося відтворити цей потік. Джерело може бути вимкнене або мати непідтримуваний формат. <xliff:g id="hint">%1$s</xliff:g></string>
     <string name="player_error_account_in_use">Цей обліковий запис уже використовується на іншому пристрої або в іншому застосунку. Зупиніть відтворення там і натисніть «Повторити».</string>
@@ -126,6 +130,7 @@
     <string name="player_error_fairplay">Цей потік захищений Apple FairPlay, який пристрої Android не можуть відтворити. Плейлист створений для пристроїв Apple.</string>
     <string name="player_error_surround">Цей аудіовихід не підтримує об\'ємний звук, тому увімкнено стерео.</string>
     <string name="player_error_hardware_fallback">Формат цього потоку не вдалося декодувати апаратно на цьому телевізорі, тому застосовано програмне декодування, а воно не витягує <xliff:g id="resolution">%1$s</xliff:g> без перевантаження телевізора. Інший контент 4K телевізор може відтворювати нормально, проблема саме у форматі цього потоку.</string>
+    <string name="player_error_hardware_fallback_mobile">Формат цього потоку не вдалося декодувати апаратно на цьому пристрої, тому застосовано програмне декодування, а воно не витягує <xliff:g id="resolution">%1$s</xliff:g> без перевантаження пристрою. Інший контент 4K пристрій може відтворювати нормально, проблема саме у форматі цього потоку.</string>
     <string name="player_error_hardware_disabled">Апаратне декодування вимкнено, а програмне не справляється з відео <xliff:g id="resolution">%1$s</xliff:g>. Увімкніть його в Налаштування › Відеоплеєр.</string>
     <string name="player_error_custom_user_agent">Цей провайдер може вимагати власний User-Agent у налаштуваннях джерела.</string>
     <string name="player_reason_decoder_busy">Апаратний відеодекодер зайнятий або не може обробити цей потік</string>
@@ -293,6 +298,7 @@
     <string name="player_stream_readahead">випереджальне читання <xliff:g id="seconds">%1$s</xliff:g>с</string>
     <string name="player_stream_playlist_override">перевизначення плейлиста</string>
     <string name="player_error_hardware_format">Відеообладнання цього телевізора не може декодувати <xliff:g id="resolution">%1$s</xliff:g> <xliff:g id="codec">%2$s</xliff:g>. З файлом усе гаразд, але телевізор не може відтворити цей формат у такій роздільній здатності.</string>
+    <string name="player_error_hardware_format_mobile">Відеообладнання цього пристрою не може декодувати <xliff:g id="resolution">%1$s</xliff:g> <xliff:g id="codec">%2$s</xliff:g>. З файлом усе гаразд, але пристрій не може відтворити цей формат у такій роздільній здатності.</string>
     <string name="player_report_saved">Звіт про потік збережено в журналі відтворення</string>
     <string name="player_subtitles_filter_title">Фільтрувати за мовою</string>
     <string name="player_subtitles_filter_description">Вимкнено: показуються всі мови, які OpenSubtitles має для назви, тож ви можете вибрати з повного списку. Увімкнено: показується лише вибрана вами мова.</string>

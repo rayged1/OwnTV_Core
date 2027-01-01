@@ -26,13 +26,16 @@ import tv.own.owntv.core.database.dao.MovieDao
 import tv.own.owntv.core.database.dao.SeriesDao
 import tv.own.owntv.core.database.dao.SourceDao
 import tv.own.owntv.core.database.entity.DownloadEntity
+import tv.own.owntv.core.database.entity.SourceEntity
 import tv.own.owntv.core.live.OpenStreamRegistry
 import tv.own.owntv.core.live.WatchSession
 import tv.own.owntv.core.model.DownloadReason
 import tv.own.owntv.core.model.DownloadStatus
 import tv.own.owntv.core.model.MediaType
 import tv.own.owntv.core.network.HttpClient
+import tv.own.owntv.core.network.StreamHeaders
 import tv.own.owntv.core.settings.SettingsRepository
+import tv.own.owntv.core.settings.SourceOverrides
 import tv.own.owntv.core.stalker.StalkerClient
 import tv.own.owntv.core.stalker.StreamUrlResolver
 import tv.own.owntv.core.storage.MediaTarget
@@ -43,6 +46,25 @@ import java.util.concurrent.ConcurrentHashMap
 
 /** What the foreground notification shows about the transfer currently running. */
 data class DownloadProgress(val id: Long, val title: String, val downloadedBytes: Long, val totalBytes: Long)
+
+/**
+ * What a download sends besides its byte range: the item's own headers, the playlist's Referer, and
+ * the User-Agent of the item, else the playlist, else [defaultAgent] — the same as playback, because a
+ * provider that checks any of them refuses the download of a film that plays.
+ */
+internal fun transferHeaders(itemHeaders: String?, source: SourceEntity?, defaultAgent: String): Map<String, String> {
+    val headers = StreamHeaders.decode(SourceOverrides.headersWithReferer(itemHeaders, source))
+    val agent = StreamHeaders.userAgentOf(headers) ?: source?.userAgent?.takeIf { it.isNotBlank() } ?: defaultAgent
+    return headers + ("User-Agent" to agent)
+}
+
+/** The request for bytes [from]..[to] (to the end when null): the same headers for the first, a resumed and every parallel one. */
+internal fun transferRequest(url: String, headers: Map<String, String>, from: Long, to: Long?): Request =
+    Request.Builder().url(url)
+        // OkHttp refuses a value it cannot send (an accent in a User-Agent, say). That one is left out.
+        .apply { headers.forEach { (name, value) -> runCatching { header(name, value) } } }
+        .header("Range", "bytes=$from-${to ?: ""}")
+        .build()
 
 /**
  * The transfer half of downloads, split out of [DownloadManager] so it can run inside
@@ -569,20 +591,18 @@ class DownloadEngine(
         resp.header("Content-Range")?.substringAfterLast('/')?.trim()?.toLongOrNull()?.takeIf { it > 0 }
 
     private fun request(resolved: Resolved, from: Long, to: Long?): Request =
-        Request.Builder().url(resolved.url).header("User-Agent", resolved.userAgent)
-            .header("Range", "bytes=$from-${to ?: ""}")
-            .apply { resolved.headers.forEach { (name, value) -> header(name, value) } }
-            .build()
+        transferRequest(resolved.url, resolved.headers, from, to)
 
-    private fun transferClient(resolved: Resolved): OkHttpClient = if (resolved.headers.isEmpty()) client else jellyfinDownloadClient
+    private fun transferClient(resolved: Resolved): OkHttpClient = if (resolved.jellyfin) jellyfinDownloadClient else client
 
-    private class Resolved(val url: String, val userAgent: String, val sourceId: Long?, val maxConnections: Int,
-                           val headers: Map<String, String> = emptyMap())
+    /** [headers] include the User-Agent. A [jellyfin] sign-in must not follow a redirect to another address. */
+    private class Resolved(val url: String, val headers: Map<String, String>, val sourceId: Long?, val maxConnections: Int,
+                           val jellyfin: Boolean = false)
 
     /**
-     * The URL + User-Agent this download should fetch. Non-Stalker rows return their stored
-     * `streamUrl` untouched (byte-identical to the pre-D-3 behavior). Stalker rows mint a playable
-     * URL via `create_link` from the stored cmd — episodes carry `series=<ep>` (the season cmd is
+     * The URL and headers this download should fetch, the headers being those playback sends for the
+     * same item ([transferHeaders]). Non-Stalker rows return their stored `streamUrl` untouched.
+     * Stalker rows mint a playable URL via `create_link` from the stored cmd — episodes carry `series=<ep>` (the season cmd is
      * shared, looked up from the episode row) — and fetch with the source's MAG-style User-Agent.
      * If the catalog item was pruned by a re-sync mid-queue, falls back to the stored URL (a Stalker
      * cmd will then fail → FAILED, which is the honest outcome).
@@ -590,27 +610,29 @@ class DownloadEngine(
     private suspend fun resolveTarget(d: DownloadEntity): Resolved {
         // A film's portal id, so a Stalker film links its file as playback does.
         var movieId: String? = null
+        var itemHeaders: String? = null
         val (sourceId, episode) = when (d.mediaType) {
             MediaType.EPISODE -> {
                 val ep = seriesDao.getEpisodeById(d.itemId)
+                itemHeaders = ep?.httpHeaders
                 val show = ep?.let { seriesDao.getSeriesById(it.seriesId) }
                 show?.sourceId to ep?.episodeNumber
             }
-            else -> movieDao.getById(d.itemId)?.also { movieId = it.remoteId }?.sourceId to null
+            else -> movieDao.getById(d.itemId)?.also { movieId = it.remoteId; itemHeaders = it.httpHeaders }?.sourceId to null
         }
         val source = sourceId?.let { sourceDao.getById(it) }
         val max = source?.maxConnections ?: 0
         if (source?.type == tv.own.owntv.core.model.SourceType.JELLYFIN) {
             val headers = tv.own.owntv.core.network.StreamHeaders.decode(jellyfin.playbackHeaders(source))
             if (headers.isEmpty()) throw DownloadFailure(DownloadReason.HTTP_ERROR, 401)
-            return Resolved(jellyfin.downloadUrl(source, d.streamUrl), HttpClient.DEFAULT_USER_AGENT, sourceId, 0, headers)
+            return Resolved(jellyfin.downloadUrl(source, d.streamUrl), mapOf("User-Agent" to HttpClient.DEFAULT_USER_AGENT) + headers, sourceId, 0, jellyfin = true)
         }
         if (source == null || !streamUrlResolver.needsResolve(source)) {
-            return Resolved(d.streamUrl, HttpClient.DEFAULT_USER_AGENT, sourceId, max)
+            return Resolved(d.streamUrl, transferHeaders(itemHeaders, source, HttpClient.DEFAULT_USER_AGENT), sourceId, max)
         }
-        val ua = source.userAgent?.takeIf { it.isNotBlank() } ?: StalkerClient.DEFAULT_MAG_USER_AGENT
+        val headers = transferHeaders(itemHeaders, source, StalkerClient.DEFAULT_MAG_USER_AGENT)
         val url = withContext(Dispatchers.IO) { streamUrlResolver.resolve(source, d.streamUrl, vod = true, episode = episode, movieId = movieId) }
-        return Resolved(url, ua, sourceId, max)
+        return Resolved(url, headers, sourceId, max)
     }
 
     /** Keep the real partial byte count — a 90%-then-failed download showing 0 bytes is misleading,

@@ -118,6 +118,7 @@
     <string name="sync_error_portal">पोर्टल तक नहीं पहुँचा जा सका। पोर्टल URL जाँचें — यह आम तौर पर /c/ पर समाप्त होता है।</string>
     <string name="sync_error_session">पोर्टल सत्र समाप्त हो गया। कृपया फिर कोशिश करें।</string>
     <string name="sync_error_auth">सर्वर ने आपका लॉगिन अस्वीकार कर दिया। अपना उपयोगकर्ता नाम और पासवर्ड जाँचें।</string>
+    <string name="sync_error_address_incomplete">इस पते में लॉगिन नहीं है (***), क्योंकि बैकअप में पासवर्ड नहीं था। इसे संपादित करें और पूरा पता दर्ज करें।</string>
     <string name="sync_error_not_found">सर्वर पर नहीं मिला। URL जाँचें।</string>
     <string name="sync_error_server">सर्वर में कोई समस्या हुई। कृपया बाद में फिर कोशिश करें।</string>
     <string name="sync_error_secure">सुरक्षित कनेक्शन विफल — सर्वर का प्रमाणपत्र अमान्य हो सकता है।</string>

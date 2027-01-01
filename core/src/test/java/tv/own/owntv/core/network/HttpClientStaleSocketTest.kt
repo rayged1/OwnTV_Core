@@ -1,5 +1,9 @@
 package tv.own.owntv.core.network
 
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import okhttp3.OkHttpClient
 import org.junit.After
@@ -40,7 +44,7 @@ class HttpClientStaleSocketTest {
 
     /** Answers every request on [socket] with a keep-alive 200; the first connection is closed right
      *  after its first answer, as an idle-timeout would. */
-    private fun serve(socket: Socket, closeAfterFirst: Boolean) = socket.use {
+    private fun serve(socket: Socket, closeAfterFirst: Boolean): Unit = socket.use {
         val reader = it.getInputStream().bufferedReader()
         val out = it.getOutputStream()
         while (true) {
@@ -64,6 +68,28 @@ class HttpClientStaleSocketTest {
 
     @After
     fun tearDown() = server.close()
+
+    @Test
+    fun `cancelling stops a body that has stalled`() = runBlocking {
+        ServerSocket(0, 1, InetAddress.getLoopbackAddress()).use { stalled ->
+            val accepted = CompletableDeferred<Socket>()
+            Thread {
+                val socket = stalled.accept()
+                accepted.complete(socket)
+                socket.getInputStream().bufferedReader().readLine()
+                socket.getOutputStream().apply { write("HTTP/1.1 200 OK\r\nContent-Length: 100\r\n\r\n#EXT".toByteArray()); flush() }
+            }.apply { isDaemon = true }.start()
+            val reading = CompletableDeferred<Unit>()
+            val job = launch(Dispatchers.IO) {
+                client.get("http://127.0.0.1:${stalled.localPort}/") { reading.complete(Unit); it.readBytes() }
+            }
+            reading.await()
+            val started = System.nanoTime()
+            job.cancelAndJoin()
+            assertTrue("waited for the read timeout", System.nanoTime() - started < TimeUnit.SECONDS.toNanos(5))
+            accepted.await().close()
+        }
+    }
 
     @Test
     fun `a single attempt fails on the socket the server closed`() {

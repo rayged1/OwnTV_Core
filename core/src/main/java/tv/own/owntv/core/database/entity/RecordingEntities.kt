@@ -6,6 +6,7 @@ import androidx.room.Index
 import androidx.room.PrimaryKey
 import tv.own.owntv.core.model.RecordingFailure
 import tv.own.owntv.core.model.RecordingStatus
+import tv.own.owntv.core.parser.EpgDetails
 
 /**
  * One live recording: scheduled, running, finished, or the reason it never happened.
@@ -36,7 +37,6 @@ import tv.own.owntv.core.model.RecordingStatus
         ForeignKey(entity = ProfileEntity::class, parentColumns = ["id"], childColumns = ["profileId"], onDelete = ForeignKey.CASCADE),
     ],
     indices = [
-        Index("profileId"),
         Index("status"),
         // The scheduler asks "what is due?" and the clash check asks "what overlaps?"; both walk the
         // recorded window, not the programme's.
@@ -74,7 +74,7 @@ data class RecordingEntity(
     val startMs: Long,
     val stopMs: Long,
     val status: RecordingStatus = RecordingStatus.SCHEDULED,
-    /** Why it failed or was missed. [RecordingFailure.NONE] whenever nothing went wrong. */
+    /** Why it failed, was missed or was cut short. [RecordingFailure.NONE] whenever nothing went wrong. */
     val failure: RecordingFailure = RecordingFailure.NONE,
     val filePath: String? = null,
     val bytes: Long = 0,
@@ -84,7 +84,20 @@ data class RecordingEntity(
     val ruleId: Long? = null,
     val createdAt: Long = System.currentTimeMillis(),
     val updatedAt: Long = System.currentTimeMillis(),
-)
+    // The programme's details line (v59), in the guide's own form (see [EpgProgrammeEntity]) and copied
+    // when the recording is made: the guide forgets a programme days later, the file stays. Null when the
+    // feed does not carry it.
+    val categories: String? = null,
+    val year: Int? = null,
+    val rating: String? = null,
+    val lengthMin: Int? = null,
+    val episode: String? = null,
+) {
+    val details: EpgDetails get() = EpgDetails(categories, year, rating, lengthMin, episode)
+
+    /** How long the recorder ran, waits for the network included. */
+    val ranMs: Long get() = (endedAt ?: stopMs) - (startedAt ?: startMs)
+}
 
 /**
  * "Record every showing of this title on this channel" — the standing instruction, not the
@@ -106,7 +119,6 @@ data class RecordingEntity(
         ForeignKey(entity = ProfileEntity::class, parentColumns = ["id"], childColumns = ["profileId"], onDelete = ForeignKey.CASCADE),
     ],
     indices = [
-        Index("profileId"),
         Index(value = ["profileId", "channelId", "titleKey"], unique = true),
     ],
 )

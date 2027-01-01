@@ -187,6 +187,8 @@
     <string name="content_storage_chosen_folder">Dossier choisi</string>
     <string name="content_storage_folder_lost">Ce dossier n’est plus disponible. Choisissez-le à nouveau ou sélectionnez-en un autre.</string>
     <string name="content_storage_folder_fallback">Votre dossier de téléchargement n’est pas disponible pour le moment : les téléchargements sont enregistrés dans le dossier d’OwnTV jusqu’à son retour.</string>
+    <string name="content_storage_app_folder_used">Sur cette version d’Android, OwnTV ne peut enregistrer que dans son propre dossier sur ce périphérique de stockage. Désinstaller OwnTV supprime ce dossier et tout son contenu.</string>
+    <string name="content_storage_folder_not_writable">OwnTV ne peut pas enregistrer de fichiers dans ce dossier. Choisissez-en un autre.</string>
     <string name="content_downloads_queued">En attente…</string>
     <string name="content_downloads_failed_group">Échoués</string>
     <string name="content_downloads_play">Lire</string>

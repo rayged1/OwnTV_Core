@@ -83,8 +83,8 @@
         <item quantity="many">Przywrócono <xliff:g id="items">%1$d</xliff:g> elementów. Ponownie zsynchronizuj źródła, aby wczytać treści.</item>
         <item quantity="other">Przywrócono <xliff:g id="items">%1$d</xliff:g> elementów. Ponownie zsynchronizuj źródła, aby wczytać treści.</item>
     </plurals>
-    <string name="setup_passwords_omitted">Później ponownie wpisz wszystkie zapisane hasła.</string>
-    <string name="setup_need_password">Brak zapisanego hasła, więc jeszcze nie wczytano: <xliff:g id="names">%1$s</xliff:g>. Otwórz listę odtwarzania w Ustawieniach i wpisz jej hasło.</string>
+    <string name="setup_passwords_omitted">Później ponownie wpisz wszystkie zapisane hasła i adresy zawierające ***.</string>
+    <string name="setup_need_password">Brak danych logowania, więc jeszcze nie wczytano: <xliff:g id="names">%1$s</xliff:g>. Otwórz listę odtwarzania w Ustawieniach i wpisz jej hasło albo pełny adres, jeśli zawiera ***.</string>
     <string name="setup_name_numbered"><xliff:g id="name">%1$s</xliff:g> <xliff:g id="number">%2$d</xliff:g></string>
     <plurals name="setup_skipped_sources">
         <item quantity="one">Pominięto <xliff:g id="count">%1$d</xliff:g> źródło, ponieważ ta wersja nie obsługuje typu jego listy odtwarzania.</item>

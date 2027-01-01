@@ -66,6 +66,7 @@
     <string name="player_subtitle_folder_auto_description">En film eller ett avsnitt utan egen undertext får den enda filen här som matchar namnet. Om flera matchar läses ingen in.</string>
     <string name="player_no_tracks">Inga spår tillgängliga.</string>
     <string name="player_image_track"><xliff:g id="label">%1$s</xliff:g> · bild</string>
+    <string name="player_teletext_track"><xliff:g id="label">%1$s</xliff:g> · text-tv</string>
     <string name="player_av_sync">A/V-synkronisering</string>
     <string name="player_av_sync_remember">Kom ihåg den här fördröjningen</string>
     <string name="player_av_sync_tunneled">Ljudfördröjningen på <xliff:g id="delay">%1$s</xliff:g> används inte när tunnling är aktiv.</string>
@@ -100,7 +101,9 @@
     <string name="player_smoothness_hint">Den här kanalen tappar bildrutor. Om du byter spelaren till mpv kan den spelas upp jämnare.</string>
     <string name="player_error_image_subtitle_audio">Bildbaserade undertexter är inte tillgängliga för videons ljudformat.</string>
     <string name="player_error_both_engines_exo_first">Uppspelningen misslyckades med båda videomotorerna (först ExoPlayer, sedan mpv). Filen kan vara skadad eller använda ett format som den här tv:n inte kan spela upp.</string>
+    <string name="player_error_both_engines_exo_first_mobile">Uppspelningen misslyckades med båda videomotorerna (först ExoPlayer, sedan mpv). Filen kan vara skadad eller använda ett format som den här enheten inte kan spela upp.</string>
     <string name="player_error_both_engines_mpv_first">Uppspelningen misslyckades med båda videomotorerna (mpv och ExoPlayer). Filen kan vara skadad eller använda ett format som den här tv:n inte kan spela upp. (<xliff:g id="error">%1$s</xliff:g>)</string>
+    <string name="player_error_both_engines_mpv_first_mobile">Uppspelningen misslyckades med båda videomotorerna (mpv och ExoPlayer). Filen kan vara skadad eller använda ett format som den här enheten inte kan spela upp. (<xliff:g id="error">%1$s</xliff:g>)</string>
     <string name="player_error_stream_link">Det gick inte att hämta en strömlänk från portalen. Kontrollera anslutningen och försök igen.</string>
     <string name="player_error_not_streaming">Den här videon är inte formaterad för strömning. Be leverantören att koda om den med snabbstart eller ladda ned den först.</string>
     <string name="player_error_lost_connection">Anslutningen till den här kanalen bröts.</string>
@@ -115,6 +118,7 @@
     <string name="player_error_file_corrupt">Videofilen är felaktig eller skadad och kan inte spelas upp.</string>
     <string name="player_error_multiple_videos">Flera videor kunde inte spelas upp. Källan kan vara otillgänglig eller filerna kan vara skadade.</string>
     <string name="player_error_decoder_busy">Tv:ns videoavkodare är upptagen. Försök igen om en stund.</string>
+    <string name="player_error_decoder_busy_mobile">Enhetens videoavkodare är upptagen. Försök igen om en stund.</string>
     <string name="player_error_no_internet">Ingen internetanslutning. Kontrollera nätverket och försök igen.</string>
     <string name="player_error_stream_unavailable">Det gick inte att spela upp den här strömmen. Källan kan vara offline eller använda ett format som inte stöds. <xliff:g id="hint">%1$s</xliff:g></string>
     <string name="player_error_account_in_use">Det här kontot spelar redan upp på en annan enhet eller app. Stoppa uppspelningen där och tryck sedan på Försök igen.</string>
@@ -123,6 +127,7 @@
     <string name="player_error_fairplay">Den här strömmen är skyddad med Apple FairPlay, som Android-enheter inte kan spela upp. Spellistan är gjord för Apple-enheter.</string>
     <string name="player_error_surround">Den här ljudutgången kan inte återge surroundljud – bytte till stereo.</string>
     <string name="player_error_hardware_fallback">Den här strömmens format kunde inte maskinvaruavkodas på tv:n, så programvaruavkodning användes i stället – och den klarar inte <xliff:g id="resolution">%1$s</xliff:g> utan att överbelasta tv:n. Tv:n kan ändå spela upp annat 4K-innehåll utan problem. Det är just den här strömmens format som är problemet.</string>
+    <string name="player_error_hardware_fallback_mobile">Den här strömmens format kunde inte maskinvaruavkodas på enheten, så programvaruavkodning användes i stället – och den klarar inte <xliff:g id="resolution">%1$s</xliff:g> utan att överbelasta enheten. Enheten kan ändå spela upp annat 4K-innehåll utan problem. Det är just den här strömmens format som är problemet.</string>
     <string name="player_error_hardware_disabled">Maskinvaruavkodning är avstängd – programvaruavkodning klarar inte video i <xliff:g id="resolution">%1$s</xliff:g>. Aktivera den under Inställningar → Videospelare.</string>
     <string name="player_error_custom_user_agent">Den här leverantören kan kräva en anpassad User-Agent i källans inställningar.</string>
     <string name="player_reason_decoder_busy">Maskinvaruavkodaren för video är upptagen eller kan inte hantera den här strömmen</string>
@@ -274,6 +279,7 @@
     <string name="player_stream_readahead">readahead <xliff:g id="seconds">%1$s</xliff:g>s</string>
     <string name="player_stream_playlist_override">åsidosättande av spellista</string>
     <string name="player_error_hardware_format">Den här TV:ns videohårdvara kan inte avkoda <xliff:g id="resolution">%1$s</xliff:g> <xliff:g id="codec">%2$s</xliff:g>. Filen är okej, men TV:n kan inte spela upp det här formatet i den här upplösningen.</string>
+    <string name="player_error_hardware_format_mobile">Den här enhetens videohårdvara kan inte avkoda <xliff:g id="resolution">%1$s</xliff:g> <xliff:g id="codec">%2$s</xliff:g>. Filen är okej, men enheten kan inte spela upp det här formatet i den här upplösningen.</string>
     <string name="player_report_saved">Strömningsrapporten har sparats i uppspelningsloggen.</string>
     <string name="player_subtitles_filter_title">Filtrera efter språk</string>
     <string name="player_subtitles_filter_description">Av visar alla språk som OpenSubtitles har för en titel, så att du kan välja från hela listan. På visar endast ditt valda språk.</string>

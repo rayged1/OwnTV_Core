@@ -50,6 +50,8 @@ class ProfileDisplaySettingsTest {
         assertTrue(backup.contains("put(\"profileDisplay\", filterByProfile(settings.exportProfileDisplay(), pidKeys))"))
         assertTrue(backup.contains("root.optJSONObject(\"profileDisplay\")?.let { settings.importProfileDisplay(remapProfileKeys(it, profileIdMap), pids) }"))
         val profiles = File("src/main/java/tv/own/owntv/core/profile/ProfileManager.kt").readText()
-        assertTrue(profiles.contains("settings.forgetProfileDisplay(profile.id)"))
+        assertTrue(profiles.contains("settings.forgetProfile(profile.id)"))
+        val settings = File("src/main/java/tv/own/owntv/core/settings/SettingsRepository.kt").readText()
+        assertTrue(settings.contains("        forgetProfileDisplay(profileId)"))
     }
 }

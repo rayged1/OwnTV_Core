@@ -22,7 +22,33 @@ data class LiveRequest(
      * fully at once instead of letting the start ladder time out first.
      */
     val expectVideo: Boolean = false,
+    /** Open the channel paused: the user pressed Pause while its tune was still waiting (see [WaitingTune]). */
+    val startPaused: Boolean = false,
 )
+
+/**
+ * A live tune that has not given its stream to an engine yet: it waits for the playlist, a portal's link,
+ * the first data of a saved copy, or the other engine's release. The engines are idle then, or still on the
+ * channel being left, so a Pause given to them would be lost and the channel would start by itself, even
+ * behind the launcher. While one is installed both engines answer and take Play and Pause for it.
+ */
+class WaitingTune(@Volatile var paused: Boolean = false) {
+    /** The Pause given to this tune also paused the channel being left. */
+    private var leftPaused = false
+
+    /**
+     * Play or Pause for this tune. True when the channel being left, playing now or not ([leftPlays]), is to be
+     * toggled as well: a Pause silences it, and Play brings back only what that Pause silenced, never a channel
+     * the user had paused before.
+     */
+    fun toggle(leftPlays: Boolean): Boolean {
+        paused = !paused
+        LiveDiagnosticsLog.event("play/pause while the tune is still waiting: paused=$paused")
+        val follows = if (paused) leftPlays else leftPaused && !leftPlays
+        leftPaused = paused && leftPlays
+        return follows
+    }
+}
 
 /**
  * Why a live engine let a channel go. [text] is for the log only; the ladder reads [httpStatus], so a
@@ -138,6 +164,7 @@ interface LiveEngines {
     fun exoStop()
     fun exoReleaseUhdDecoder()
     fun exoAbandon(reason: String)
+    fun waitForCopy(onExo: Boolean) {}
 
     /** Run [LiveExoWatchdog] on ExoPlayer until the outcome is settled. */
     suspend fun watchExo(
@@ -172,8 +199,27 @@ interface LiveEngines {
     /** The Stalker re-resolve hook, installed on both engines, or cleared with null. */
     fun setReconnectProvider(provider: ReconnectUrlProvider?)
 
+    /** Install the tune that is waiting to open on both engines, or null once an engine has the stream. */
+    fun setWaitingTune(tune: WaitingTune?) {}
+
+    /** Whether the user has paused what the live engine on screen holds. */
+    fun pausedByUser(onExo: Boolean): Boolean = false
+
+    /** Pause the stream ExoPlayer already holds: the preview being promoted by a tune the user paused. */
+    fun exoPause() {}
+
+    /** Playback is about to move to the other engine by itself: a session without its picture stays without it. */
+    fun carrySoundOnly(toMpv: Boolean) {}
+
     /** Whether ExoPlayer may give a slideshow up to another engine (see [LivePreviewEngine.slideshowHandOff]). */
     fun setSlideshowHandOff(check: () -> Boolean) {}
+
+    /** How far the live engine on screen is behind live, beyond the channel's normal delay; null when it is
+     *  not, or cannot tell (plain MPEG-TS on ExoPlayer). */
+    fun behindLiveMs(onExo: Boolean): Long? = null
+
+    /** Take the live engine on screen to the live edge of the stream it holds. */
+    fun goToLiveEdge(onExo: Boolean) {}
 
     /** How far into its current stream the live engine on screen is — for a saved copy's clock. */
     fun positionMs(onExo: Boolean): Long = 0L
@@ -198,6 +244,7 @@ internal fun LivePreviewEngine.play(url: String, muted: Boolean, request: LiveRe
     drmConfig = request.drmConfig,
     manifestType = request.manifestType,
     directSource = request.directSource,
+    startPaused = request.startPaused,
 )
 
 /** The real engines: the live ExoPlayer engine and the process-wide mpv player. */
@@ -222,6 +269,9 @@ class EnginePair(private val exo: LivePreviewEngine, private val mpv: OwnTVPlaye
 
     override fun exoSetMuted(muted: Boolean) = exo.setMuted(muted)
     override fun exoStop() = exo.stop()
+    override fun waitForCopy(onExo: Boolean) {
+        if (onExo) exo.waitForCopy() else mpv.waitForCopy()
+    }
     override fun exoReleaseUhdDecoder() = exo.releaseDecoderForUhd()
     override fun exoAbandon(reason: String) { exo.abandon(reason) }
 
@@ -242,7 +292,7 @@ class EnginePair(private val exo: LivePreviewEngine, private val mpv: OwnTVPlaye
         subtitle = request.meta.subtitle,
         logoUrl = request.meta.logoUrl,
         isLive = true,
-        muted = false,
+        startPaused = request.startPaused,
         userAgent = request.userAgent,
         httpHeaders = request.httpHeaders,
         // The same stable key ExoPlayer files this channel under, so a zoom or volume set on one
@@ -269,9 +319,30 @@ class EnginePair(private val exo: LivePreviewEngine, private val mpv: OwnTVPlaye
         mpv.reconnectUrlProvider = provider
     }
 
+    override fun setWaitingTune(tune: WaitingTune?) {
+        exo.waitingTune = tune
+        mpv.waitingTune = tune
+    }
+
+    override fun pausedByUser(onExo: Boolean): Boolean = if (onExo) exo.pausedByUser else mpv.pausedByUser
+
+    override fun exoPause() { if (exo.playRequested) exo.togglePlayPause() }
+
+    override fun carrySoundOnly(toMpv: Boolean) {
+        if (toMpv) {
+            if (exo.audioOnly.value) mpv.enterAudioOnly()
+        } else if (mpv.audioOnly.value) {
+            exo.enterAudioOnly()
+        }
+    }
+
     override fun setSlideshowHandOff(check: () -> Boolean) {
         exo.slideshowHandOff = check
     }
+
+    override fun behindLiveMs(onExo: Boolean): Long? = if (onExo) exo.behindLiveMs() else mpv.behindLiveMs()
+
+    override fun goToLiveEdge(onExo: Boolean) = if (onExo) exo.goToLiveEdge() else mpv.goToLiveEdge()
 
     override fun positionMs(onExo: Boolean): Long = if (onExo) exo.livePositionMs() else mpv.position.value
 

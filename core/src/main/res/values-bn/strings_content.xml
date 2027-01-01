@@ -179,6 +179,8 @@
     <string name="content_storage_chosen_folder">বেছে নেওয়া ফোল্ডার</string>
     <string name="content_storage_folder_lost">সেই ফোল্ডারটি আর পাওয়া যাচ্ছে না। এটি আবার বেছে নিন, বা অন্য একটি বেছে নিন।</string>
     <string name="content_storage_folder_fallback">আপনার ডাউনলোড ফোল্ডার এখন উপলব্ধ নেই, তাই সেটি ফিরে না আসা পর্যন্ত ডাউনলোডগুলো OwnTV-এর নিজস্ব ফোল্ডারে সংরক্ষিত হচ্ছে।</string>
+    <string name="content_storage_app_folder_used">এই Android সংস্করণে OwnTV এই ড্রাইভে শুধু নিজের ফোল্ডারেই সেভ করতে পারে। OwnTV আনইনস্টল করলে সেই ফোল্ডার ও তার ভেতরের সবকিছু মুছে যায়।</string>
+    <string name="content_storage_folder_not_writable">OwnTV এই ফোল্ডারে ফাইল সেভ করতে পারে না। অন্য একটি বেছে নিন।</string>
     <string name="content_downloads_queued">সারিতে আছে…</string>
     <string name="content_downloads_failed_group">ব্যর্থ</string>
     <string name="content_downloads_play">চালান</string>

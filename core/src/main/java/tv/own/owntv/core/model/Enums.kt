@@ -94,7 +94,7 @@ enum class RecordingStatus { SCHEDULED, RECORDING, COMPLETED, FAILED, MISSED, CA
 enum class RecordingFailure {
     NONE,
 
-    /** Free space reached the reserve floor. Whatever was captured is kept and playable. */
+    /** Free space reached the reserve floor. Whatever was captured is kept and playable, so a COMPLETED row can carry this. */
     NO_SPACE,
 
     /**
@@ -145,6 +145,15 @@ enum class RecordingFailure {
      * produce a file that cannot play — the outcome this refusal exists to prevent.
      */
     DRM_PROTECTED,
+
+    /** The folder recordings go to cannot be written: the drive is gone, or Android does not let us. */
+    FOLDER_UNAVAILABLE,
+
+    /** The recording was made, but the server it belongs on could not be reached or refused it. */
+    SERVER_UNAVAILABLE,
+
+    /** The sound comes separately, in a form that cannot be put together with the picture. */
+    SEPARATE_SOUND,
 
     UNKNOWN,
 }

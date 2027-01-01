@@ -8,9 +8,12 @@ import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
+import tv.own.owntv.core.network.HttpClient
+import tv.own.owntv.core.network.LearnedUserAgent
 import tv.own.owntv.core.player.EnginePreference
 
 /** The panel-wide lessons kept across app starts: their stored form, expiry, loading and forgetting. */
@@ -67,6 +70,19 @@ class ProviderLessonsTest {
         assertTrue(waiting.isCompleted)
         assertTrue(LiveStreamQuirks.isSingleSession(url))
         assertTrue(LiveStreamQuirks.distrustsCertificate(url))
+    }
+
+    @Test
+    fun `the recorder is told which User-Agent a panel needs, once the stored lessons are in`() = runTest {
+        LiveStreamQuirks.clock = { now }
+        val stored = CompletableDeferred<String>()
+        LiveStreamQuirks.startPersisting(backgroundScope, read = { stored.await() }, write = {})
+        val answer = backgroundScope.async { LearnedUserAgent.forUrl(url) }
+        runCurrent()
+        assertFalse("no answer from half the lessons", answer.isCompleted)
+        stored.complete("BLOCKS_DEFAULT_UA\t$host\t$now")
+        assertEquals(HttpClient.FALLBACK_USER_AGENT, answer.await())
+        assertNull(LearnedUserAgent.forUrl("http://another-panel.invalid/live/1.ts"))
     }
 
     @Test

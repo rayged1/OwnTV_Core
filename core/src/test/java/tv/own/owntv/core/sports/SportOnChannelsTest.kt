@@ -88,6 +88,26 @@ class SportOnChannelsTest {
         assertEquals(listOf(GuideSport.CYCLING), row.keys.toList())
     }
 
+    @Test fun `shows and placeholders are left out even with a sport category`() = runBlocking {
+        val titles = listOf(
+            "Football", "Football Match", "Live: Good Morning Football", "Morning Footy", "Sports News",
+            "Football Talk", "Bundesliga Studio", "Football - Highlights", "Fußball Nachrichten", "Live: Football",
+        )
+        val programmes = titles.mapIndexed { i, title -> p(i.toLong(), "dyn1", title, "Football") }
+        assertTrue(SportOnChannels(fake(*programmes.toTypedArray())) { now }.read().isEmpty())
+    }
+
+    @Test fun `plain events and named sides survive including studio words and upcoming starts`() = runBlocking {
+        val titles = listOf(
+            "Tour de France", "UFC 300", "Bundesliga Kiel Magdeburg", "Live: Kiel – Magdeburg",
+            "Live: Studio City vs. Newport", "News Cup: Barça – Veszprém", "Football Newcastle Newsome",
+            "Fútbol: Real Madrid contra Barcelona",
+        )
+        val programmes = titles.mapIndexed { i, title -> p(i.toLong(), "dyn1", title, start = now + 20 * 60_000) }
+        val row = SportOnChannels(fake(*programmes.toTypedArray())) { now }.read()
+        assertEquals(titles.toSet(), row.values.flatten().map { it.title }.toSet())
+    }
+
     @Test fun `observe emits at once`() = runBlocking {
         val first = SportOnChannels(fake(p(2, "dazn2", "Darts: European Championship"))) { now }.observe().first()
         assertTrue(GuideSport.DARTS in first)

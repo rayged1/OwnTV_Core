@@ -260,14 +260,15 @@ data class DailySync(val enabled: Boolean = false, val hour: Int = DEFAULT_HOUR)
     }
 }
 
-private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "owntv_settings")
+// Both internal only so a test can check which keys are stored.
+internal val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "owntv_settings")
 
 /**
  * The positions written while the user browses — last channel, last category per section — kept apart
  * from the settings file. Each one used to be a write to `owntv_settings`, and every write there
  * re-runs every settings collector in both engines and every screen. Copied over once, on first open.
  */
-private val Context.positionStore: DataStore<Preferences> by preferencesDataStore(
+internal val Context.positionStore: DataStore<Preferences> by preferencesDataStore(
     name = "owntv_positions",
     produceMigrations = { context -> listOf(PositionsFromSettings(context)) },
 )
@@ -414,6 +415,27 @@ class SettingsRepository(private val context: Context, private val localeStore: 
     private fun <T> profilePositionKey(shared: Preferences.Key<T>, profileId: Long): Preferences.Key<T> {
         val name = ProfilePositions.name(shared.name, profileId)
         return (if (shared == Keys.LAST_LIVE_CHANNEL) longPreferencesKey(name) else stringPreferencesKey(name)) as Preferences.Key<T>
+    }
+
+    /**
+     * Drops every setting kept for [profileId], for a profile being deleted: a restored profile can get
+     * the same id and would inherit them. A new per-profile key belongs here.
+     */
+    suspend fun forgetProfile(profileId: Long) {
+        context.dataStore.edit { prefs ->
+            listOf("startup_mode_", "startup_channel_").forEach { prefs.remove(stringPreferencesKey("$it$profileId")) }
+            prefs.remove(booleanPreferencesKey("hide_new_categories_$profileId"))
+            prefs.remove(downloadsAllowedKey(profileId))
+            tv.own.owntv.core.model.MediaType.entries.forEach { prefs.remove(historyEnabledKey(profileId, it)) }
+            prefs.remove(homeConfigKey(profileId))
+            prefs.remove(sportsConfigKey(profileId))
+            prefs.remove(filePlacesKey(profileId))
+            prefs.remove(stringPreferencesKey("$PREF_AUDIO_LANG_PREFIX$profileId"))
+            prefs.remove(stringPreferencesKey("$PREF_SUB_LANG_PREFIX$profileId"))
+        }
+        forgetProfilePositions(profileId)
+        forgetProfilePins(profileId)
+        forgetProfileDisplay(profileId)
     }
 
     /** Drops [profileId]'s remembered positions, for a profile being deleted. */
@@ -615,6 +637,7 @@ class SettingsRepository(private val context: Context, private val localeStore: 
         // What the player's swipes do on a touch screen. Every default is the behaviour the phone app
         // already had, so nobody's gestures change until they ask.
         val SWIPE_SIDEWAYS_LIVE = stringPreferencesKey("swipe_sideways_live")
+        val SWIPE_SEEK_VOD = booleanPreferencesKey("swipe_seek_vod")
         val SWIPE_DOWN_ACTION = stringPreferencesKey("swipe_down_action")
         val SWIPE_LEVELS = booleanPreferencesKey("swipe_levels")
         val DOWNLOADS_WIFI_ONLY = booleanPreferencesKey("downloads_wifi_only")
@@ -707,7 +730,9 @@ class SettingsRepository(private val context: Context, private val localeStore: 
         val PLAYER_HOLD_OK = stringPreferencesKey("player_hold_ok")
         val PLAYER_SHORT_OK = stringPreferencesKey("player_short_ok")
         val PLAYER_SWAP_CHANNEL_KEYS = booleanPreferencesKey("player_swap_channel_keys")
+        /** Legacy: typing needed this and [DIRECT_TUNE] both on. Read until [TYPE_CHANNEL_NUMBERS] is written. */
         val PLAYER_NUMBER_KEYS_TUNE = booleanPreferencesKey("player_number_keys_tune")
+        val TYPE_CHANNEL_NUMBERS = booleanPreferencesKey("type_channel_numbers")
         val PLAYER_DPAD_UP_DOWN = stringPreferencesKey("player_dpad_up_down")
         // Manual panel-width adjustment (v4.3.x): per section (Live/Movies/Series) a master toggle plus
         // one percentage per panel (category rail · item list/grid · preview). 100 = stock width; the
@@ -1706,6 +1731,12 @@ class SettingsRepository(private val context: Context, private val localeStore: 
         context.dataStore.edit { it[Keys.SWIPE_SIDEWAYS_LIVE] = mode.name }
     }
 
+    /** Whether a sideways swipe rewinds and fast-forwards a film, an episode or a catch-up programme. On by default. */
+    val swipeSeekVod: Flow<Boolean> = prefsFlow { it[Keys.SWIPE_SEEK_VOD] ?: true }
+    suspend fun setSwipeSeekVod(enabled: Boolean) {
+        context.dataStore.edit { it[Keys.SWIPE_SEEK_VOD] = enabled }
+    }
+
     /** What a swipe down the player does: shrink it into the mini player, or (Live TV) open the channel list. */
     enum class SwipeDownAction { MINI_PLAYER, CHANNELS }
 
@@ -1930,13 +1961,12 @@ class SettingsRepository(private val context: Context, private val localeStore: 
         context.dataStore.edit { it[Keys.DETAILED_DIAGNOSTICS] = enabled }
     }
 
-    /** Type a provider channel number on the remote during full-screen live playback to jump straight
-     *  to that channel. On (default). Off = number keys are ignored during playback, for anyone whose
-     *  remote sends digits accidentally or who doesn't want the keys captured. */
+    /** Show the provider's channel number beside the name in lists and the player. On by default. Typing a
+     *  number on the remote is a choice of its own, [PlayerRemoteOptions.numberKeysTune]. */
     val directTune: Flow<Boolean> = prefsFlow { it[Keys.DIRECT_TUNE] ?: true }
 
     suspend fun setDirectTune(enabled: Boolean) {
-        context.dataStore.edit { it[Keys.DIRECT_TUNE] = enabled }
+        context.dataStore.edit { writeShowChannelNumbers(it, enabled) }
     }
 
     /** With the TV player's controls hidden, Left/Right on a catch-up channel rewind and go
@@ -1978,9 +2008,12 @@ class SettingsRepository(private val context: Context, private val localeStore: 
     val externalPlayerSeries: Flow<Boolean> = prefsFlow { it[Keys.EXTERNAL_PLAYER_SERIES] ?: it[Keys.EXTERNAL_PLAYER] ?: false }
     val externalPlayerLive: Flow<Boolean> = prefsFlow { it[Keys.EXTERNAL_PLAYER_LIVE] ?: false }
 
-    /** A download is a movie or an episode, so it follows that section's setting. */
-    fun externalPlayerFor(mediaType: tv.own.owntv.core.model.MediaType): Flow<Boolean> =
-        if (mediaType == tv.own.owntv.core.model.MediaType.SERIES) externalPlayerSeries else externalPlayerMovies
+    /** A file on the drive follows the setting of the section it came from: a recording is Live TV, an episode Series. */
+    fun externalPlayerFor(mediaType: tv.own.owntv.core.model.MediaType): Flow<Boolean> = when (mediaType) {
+        tv.own.owntv.core.model.MediaType.LIVE -> externalPlayerLive
+        tv.own.owntv.core.model.MediaType.MOVIE -> externalPlayerMovies
+        tv.own.owntv.core.model.MediaType.SERIES, tv.own.owntv.core.model.MediaType.EPISODE -> externalPlayerSeries
+    }
 
     suspend fun setExternalPlayer(section: ExternalPlayerSection, enabled: Boolean) {
         val key = when (section) {
@@ -2598,6 +2631,16 @@ class SettingsRepository(private val context: Context, private val localeStore: 
     suspend fun setPlaylistAutoRefresh(sourceId: Long, refresh: PlaylistRefresh) {
         context.dataStore.edit { prefs ->
             prefs[Keys.PLAYLIST_AUTO_REFRESH] = writeRefreshMap(readRefreshMap(prefs[Keys.PLAYLIST_AUTO_REFRESH]), sourceId, refresh.serialize())
+        }
+    }
+
+    /** Drops a deleted guide's refresh and logo choices. */
+    suspend fun forgetEpgSource(sourceId: Long) {
+        context.dataStore.edit { prefs ->
+            listOf(Keys.EPG_AUTO_REFRESH, Keys.EPG_USE_LOGOS).forEach { key ->
+                val kept = parseRefreshMap(prefs[key]) - sourceId.toString()
+                prefs[key] = org.json.JSONObject(kept as Map<*, *>).toString()
+            }
         }
     }
 
@@ -3556,7 +3599,7 @@ class SettingsRepository(private val context: Context, private val localeStore: 
             Keys.LIVE_PREVIEW, Keys.LIVE_PREVIEW_AUDIO, Keys.GUIDE_PREVIEW_ON_OK, Keys.LIVE_PREVIEW_ON_OK, Keys.HERO_PREVIEW, Keys.VERIFY_MPV_CERTIFICATES, Keys.PREFER_SDR, Keys.AUTO_FRAME_RATE, Keys.AUTO_FRAME_RATE_LIVE, Keys.AFR_MATCH_RESOLUTION, Keys.AUTO_FRAME_RATE_PROMPTED, Keys.ANDROID_TV_HOME, Keys.HW_DECODING, Keys.SOFTWARE_DECODE_ABOVE_1080P,
             Keys.VOD_PREFER_EXO, Keys.MEASURED_STREAM_STATS, Keys.DETAILED_DIAGNOSTICS, Keys.DIRECT_TUNE, Keys.LIVE_LEFT_RIGHT_REWINDS, Keys.EXTERNAL_PLAYER,
             Keys.EXTERNAL_PLAYER_LIVE, Keys.EXTERNAL_PLAYER_MOVIES, Keys.EXTERNAL_PLAYER_SERIES, Keys.UPDATE_CHECK_ON_START, Keys.SURROUND_SOUND, Keys.AUTO_PLAY_NEXT, Keys.PROXY_ENABLED,
-            Keys.WEATHER_ENABLED, Keys.WEATHER_FAHRENHEIT, Keys.RESUME_LAST_CHANNEL, Keys.METADATA_ENABLED, Keys.CH_NAV_ENABLED, Keys.PLAYER_SWAP_CHANNEL_KEYS, Keys.PLAYER_NUMBER_KEYS_TUNE,
+            Keys.WEATHER_ENABLED, Keys.WEATHER_FAHRENHEIT, Keys.RESUME_LAST_CHANNEL, Keys.METADATA_ENABLED, Keys.CH_NAV_ENABLED, Keys.PLAYER_SWAP_CHANNEL_KEYS, Keys.PLAYER_NUMBER_KEYS_TUNE, Keys.TYPE_CHANNEL_NUMBERS,
             Keys.DNS_ENABLED,
             Keys.REMEMBER_LAST_LIVE, Keys.REMEMBER_LAST_MOVIES, Keys.REMEMBER_LAST_SERIES,
             Keys.REMEMBER_CAT_LIVE, Keys.REMEMBER_CAT_MOVIES, Keys.REMEMBER_CAT_SERIES, Keys.GUIDE_FOLLOWS_LIVE_CATEGORY,
@@ -3567,7 +3610,7 @@ class SettingsRepository(private val context: Context, private val localeStore: 
             Keys.BG_ACCENT_LIGHT, Keys.BRAND_ACCENT_TRIANGLE,
             // Touch-host settings. They travel even though a television has no row for them: a phone
             // restored from a phone must keep them, and a television simply ignores what it never reads.
-            Keys.BACKGROUND_PLAYBACK, Keys.PIP_ENABLED, Keys.DATA_SAVER, Keys.DOWNLOADS_WIFI_ONLY, Keys.SWIPE_LEVELS,
+            Keys.BACKGROUND_PLAYBACK, Keys.PIP_ENABLED, Keys.DATA_SAVER, Keys.DOWNLOADS_WIFI_ONLY, Keys.SWIPE_LEVELS, Keys.SWIPE_SEEK_VOD,
             Keys.PHONE_NAV_LABELS, Keys.PHONE_NAV_HIDE_ON_SCROLL, Keys.SHEET_COUNTS,
             Keys.PIP_ON_BACK, Keys.PIP_SNAP, Keys.AUDIO_ON_SCREEN_OFF, Keys.AUDIO_ON_MOBILE_DATA,
             Keys.AUDIO_PER_CHANNEL,
@@ -3588,6 +3631,7 @@ class SettingsRepository(private val context: Context, private val localeStore: 
             Keys.SURROUND_SOUND to listOf(Keys.SURROUND_MODE),
             Keys.EXTERNAL_PLAYER to listOf(Keys.EXTERNAL_PLAYER_MOVIES, Keys.EXTERNAL_PLAYER_SERIES),
             Keys.SUB_SCALE to listOf(Keys.SUB_SCALE_MPV, Keys.SUB_SCALE_EXO, Keys.SUB_STYLE_ENABLED),
+            Keys.PLAYER_NUMBER_KEYS_TUNE to listOf(Keys.TYPE_CHANNEL_NUMBERS),
         )
 
         /** Whether [k] goes into a new backup, given this device's stored [p]. */
@@ -3659,7 +3703,8 @@ class SettingsRepository(private val context: Context, private val localeStore: 
     /**
      * The settings that describe this device's hardware rather than the user's taste: which player
      * engine copes with its decoders, whether hardware decoding works on it, whether its display can
-     * switch frame rate, HDR, what its audio output accepts. Restored from another
+     * switch frame rate, HDR, what its audio output accepts and how late it plays, how large a picture it
+     * copes with, and how much memory and storage it can spare for buffering and pausing. Restored from another
      * device only when the user says so ([importSettings]'s `keepDeviceSettings`) — a phone's or an
      * Android 11 box's values were simply copied onto whatever the backup was restored to.
      */
@@ -3667,7 +3712,8 @@ class SettingsRepository(private val context: Context, private val localeStore: 
         Keys.LIVE_ENGINE, Keys.VOD_ENGINE, Keys.VOD_PREFER_EXO, Keys.HW_DECODING, Keys.SOFTWARE_DECODE_ABOVE_1080P, Keys.AUTO_FRAME_RATE, Keys.AUTO_FRAME_RATE_LIVE,
         Keys.AFR_PAUSE_SECS, Keys.AFR_MATCH_RESOLUTION,
         Keys.PREFER_SDR, Keys.SURROUND_MODE, Keys.SURROUND_SOUND, Keys.AUDIO_PASSTHROUGH,
-        Keys.TUNNELED_PLAYBACK, Keys.EXO_FREE_FRAME_TIMING, Keys.AUDIO_DELAY_BY_OUTPUT,
+        Keys.TUNNELED_PLAYBACK, Keys.EXO_FREE_FRAME_TIMING,
+        Keys.AUDIO_DELAY_MS, Keys.MAX_VIDEO_HEIGHT, Keys.VOD_BUFFER_SECS, Keys.TIMESHIFT_ENABLED,
     ).map { it.name }.toSet()
 
     /** Whether a backup's settings block holds any of the [deviceSpecificSettings]. */
@@ -3695,6 +3741,7 @@ class SettingsRepository(private val context: Context, private val localeStore: 
             backupIntKeys.forEach { k -> each(k) { SettingsImportRules.int(k.name, o.getInt(k.name))?.let { prefs[k] = it } } }
             backupBoolKeys.forEach { k -> each(k) { prefs[k] = o.getBoolean(k.name) } }
             backupFloatKeys.forEach { k -> each(k) { SettingsImportRules.float(o.getDouble(k.name))?.let { prefs[k] = it } } }
+            restoreNumberKeysTune(prefs, o)
             if (livePreviewPanelHidden(prefs)) {
                 prefs[Keys.LIVE_PREVIEW] = false
             }

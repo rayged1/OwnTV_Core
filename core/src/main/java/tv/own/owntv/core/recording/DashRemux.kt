@@ -8,7 +8,8 @@ import java.io.File
 import java.nio.ByteBuffer
 
 /**
- * Put a DASH recording's separate tracks back together into one playable file.
+ * Put a recording's separate tracks back together into one playable file. DASH names it; HLS with
+ * separate sound uses it as well (see [RecordingJoin]).
  *
  * DASH keeps video and audio in separate Representations, so a recording of one arrives as two
  * independent streams. Each temp file is a valid fragmented-MP4 stream on its own — an initialisation
@@ -31,9 +32,11 @@ internal object DashRemux {
      *
      * Inputs that are missing, empty, or hold nothing an extractor recognises are skipped rather than
      * failing the whole recording: a programme captured with its audio track broken is still worth
-     * having as video, and refusing it would throw away everything.
+     * having as video, and refusing it would throw away everything. The caller says whether that is enough.
+     *
+     * [goOn] is asked before every sample; false ends the work with no result.
      */
-    fun mux(inputs: List<File>, output: File): Boolean {
+    fun mux(inputs: List<File>, output: File, goOn: () -> Boolean = { true }): Boolean {
         val usable = inputs.filter { it.isFile && it.length() > 0L }
         if (usable.isEmpty()) return false
 
@@ -66,7 +69,10 @@ internal object DashRemux {
 
             muxer.start()
             started = true
-            copySamples(sources, muxer, maxSampleBytes.coerceAtMost(MAX_SAMPLE_BYTES))
+            if (!copySamples(sources, muxer, maxSampleBytes.coerceAtMost(MAX_SAMPLE_BYTES), goOn)) return false
+            // The index is written here. Without it nothing plays, so a full drive must not pass as success.
+            muxer.stop()
+            started = false
             return true
         } catch (e: Exception) {
             android.util.Log.w(TAG, "mux failed into ${output.name}: ${e.message}")
@@ -74,7 +80,7 @@ internal object DashRemux {
         } finally {
             sources.forEach { runCatching { it.extractor.release() } }
             muxer?.let { m ->
-                // stop() throws if nothing was ever written, which is not worth losing the tracks over.
+                // Only after a failure: it frees what the muxer holds, and there is no file to lose.
                 if (started) runCatching { m.stop() }
                 runCatching { m.release() }
             }
@@ -82,21 +88,21 @@ internal object DashRemux {
     }
 
     /**
-     * Copy every sample across, oldest first.
+     * Copy every sample across, oldest first. False when [goOn] ended it.
      *
      * **Interleaved by presentation time, not file by file.** Each temp file holds one track, so
      * writing one and then the other would produce a file whose audio arrives in a single block at
      * the end — technically muxed, unplayable in practice. Taking whichever track is furthest behind
      * keeps the two in step, which is what a player expects to find.
      */
-    private fun copySamples(sources: List<Source>, muxer: MediaMuxer, sampleBytes: Int) {
+    private fun copySamples(sources: List<Source>, muxer: MediaMuxer, sampleBytes: Int, goOn: () -> Boolean): Boolean {
         val buffer = ByteBuffer.allocate(sampleBytes)
         val info = MediaCodec.BufferInfo()
-        while (true) {
+        while (goOn()) {
             val next = sources
                 .filter { it.extractor.sampleTrackIndex >= 0 }
                 .minByOrNull { it.extractor.sampleTime }
-                ?: return
+                ?: return true
             val size = next.extractor.readSampleData(buffer, 0)
             if (size < 0) {
                 next.extractor.advance()
@@ -115,6 +121,7 @@ internal object DashRemux {
             muxer.writeSampleData(next.outputTrack, buffer, info)
             next.extractor.advance()
         }
+        return false
     }
 
     private class Source(val extractor: MediaExtractor, val outputTrack: Int)

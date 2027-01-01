@@ -173,41 +173,30 @@ class HlsMediaPlaylistTest {
         assertFalse(HlsMediaPlaylist.looksLikePlaylist(null, "binary rubbish"))
     }
 
-    // --- Master playlists: a list of qualities, not of segments ---
-
-    /** The shape the Australian 7/9/10 channels serve: qualities, each its own media playlist. */
-    private val master = """
-        #EXTM3U
-        #EXT-X-VERSION:3
-        #EXT-X-INDEPENDENT-SEGMENTS
-        #EXT-X-STREAM-INF:BANDWIDTH=1400000,RESOLUTION=960x540,CODECS="avc1.4d401f,mp4a.40.2"
-        540/index.m3u8?hdnts=exp=1~hmac=aa
-        #EXT-X-STREAM-INF:BANDWIDTH=5200000,RESOLUTION=1920x1080,CODECS="avc1.640028,mp4a.40.2"
-        1080/index.m3u8?hdnts=exp=1~hmac=bb
-        #EXT-X-STREAM-INF:BANDWIDTH=2800000,RESOLUTION=1280x720,CODECS="avc1.4d401f,mp4a.40.2"
-        720/index.m3u8?hdnts=exp=1~hmac=cc
-    """.trimIndent()
+    // --- Fragmented MP4 ---
 
     @Test
-    fun `a master playlist is recognised as one`() {
-        assertTrue(HlsMediaPlaylist.isMaster(master))
-        assertFalse(HlsMediaPlaylist.isMaster(live))
-    }
-
-    @Test
-    fun `the best quality of a master playlist is the one recorded`() {
-        assertEquals("1080/index.m3u8?hdnts=exp=1~hmac=bb", HlsMediaPlaylist.bestVariant(master))
-    }
-
-    @Test
-    fun `a master playlist without bandwidths still gives a quality, the first listed`() {
-        val bare = "#EXTM3U\n#EXT-X-STREAM-INF:PROGRAM-ID=1\nlow.m3u8\n#EXT-X-STREAM-INF:PROGRAM-ID=1\nhigh.m3u8"
-        assertEquals("low.m3u8", HlsMediaPlaylist.bestVariant(bare))
-    }
-
-    @Test
-    fun `a media playlist has no quality to choose`() {
-        assertNull(HlsMediaPlaylist.bestVariant(live))
+    fun `each segment names the init segment it needs, also after it changed`() {
+        val playlist = HlsMediaPlaylist.parse(
+            """
+            #EXTM3U
+            #EXT-X-MEDIA-SEQUENCE:5
+            #EXT-X-MAP:URI="init.mp4?x=1,2"
+            #EXTINF:2,
+            a.m4s
+            #EXT-X-DISCONTINUITY
+            #EXT-X-MAP:URI="other.mp4"
+            #EXTINF:2,
+            b.m4s
+            #EXTINF:2,
+            c.m4s
+            """.trimIndent(),
+        )
+        assertTrue(playlist.fragmented)
+        assertEquals(listOf("init.mp4?x=1,2", "other.mp4", "other.mp4"), playlist.segments.map { it.map })
+        assertEquals(listOf(false, true, false), playlist.segments.map { it.discontinuity })
+        assertFalse(HlsMediaPlaylist.parse(live).fragmented)
+        assertNull(HlsMediaPlaylist.parse(live).segments.first().map)
     }
 
     @Test

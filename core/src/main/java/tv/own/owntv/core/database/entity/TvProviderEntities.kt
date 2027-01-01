@@ -21,7 +21,6 @@ import tv.own.owntv.core.tv.TvProviderSurface
         ForeignKey(entity = ProfileEntity::class, parentColumns = ["id"], childColumns = ["profileId"], onDelete = ForeignKey.CASCADE),
     ],
     indices = [
-        Index("profileId"),
         Index(value = ["profileId", "surface", "mediaType", "groupId"], unique = true),
     ],
 )

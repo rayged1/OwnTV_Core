@@ -82,7 +82,7 @@
     <string name="settings_help_player_swap_channel_keys">Normalerweise wechseln CH+ und Steuerkreuz-Hoch zum nächsten Sender, CH− und Runter zum vorherigen. Schalten Sie dies ein, um beides beim Fernsehen zu tauschen, im Vollbild und im Mini-Player. Listen beim Stöbern sind nicht betroffen.</string>
     <string name="settings_player_number_keys_tune">Zifferntasten wählen Sender</string>
     <string name="settings_player_number_keys_tune_description">Eine Sendernummer im Live-Player eingeben</string>
-    <string name="settings_help_player_number_keys_tune">Geben Sie im Live-Player im Vollbild eine Sendernummer auf der Fernbedienung ein, um zu diesem Sender zu springen. Schalten Sie dies aus, um die Zifferntasten für Ihre Fernbedienungs-Kurzbefehle freizuhalten. Für die Eingabe muss außerdem Sendernummern in den Live-TV-Einstellungen eingeschaltet sein.</string>
+    <string name="settings_help_player_number_keys_tune">Geben Sie im Live-Player im Vollbild eine Sendernummer auf der Fernbedienung ein, um zu diesem Sender zu springen. Schalten Sie dies aus, um die Zifferntasten für Ihre Fernbedienungs-Kurzbefehle freizuhalten. OK schaltet sofort um, Zurück bricht ab. Das funktioniert auch bei ausgeblendeten Sendernummern.</string>
     <string name="settings_player_dpad_up_down">Steuerkreuz Hoch/Runter</string>
     <string name="settings_player_dpad_up_down_description">Was Hoch und Runter im Live-Player tun</string>
     <string name="settings_help_player_dpad_up_down">Im Live-Player im Vollbild wechseln Hoch und Runter den Sender. Wählen Sie Steuerung und zuletzt gesehen, damit Runter die Steuerung zeigt und Hoch Ihre zuletzt gesehenen Sender öffnet, oder Aus, damit beide Tasten nichts tun. CH+ und CH− wechseln immer den Sender.</string>
@@ -146,19 +146,21 @@
         <item quantity="other"><xliff:g id="remaining">%1$d</xliff:g> / <xliff:g id="limit">%2$d</xliff:g> übrig</item>
     </plurals>
     <string name="settings_metadata_active_source">Aktive Quelle</string>
-    <string name="settings_metadata_shared_worker_description">OwnTV Worker · keine Einrichtung</string>
+    <string name="settings_metadata_direct_description">Direkt von TMDB · keine Einrichtung nötig</string>
+    <string name="settings_metadata_worker_description">TMDB ist nicht direkt erreichbar · Verbindung über den OwnTV-Server</string>
+    <string name="settings_metadata_built_in">Integriert</string>
     <string name="settings_metadata_connection">Verbindung</string>
     <string name="settings_metadata_remote_advanced">Erweiterte TMDB-Daten abrufen</string>
-    <string name="settings_metadata_remote_advanced_description">Verwende deinen eigenen TMDB-API-Schlüssel oder einen selbst gehosteten Worker statt der gemeinsamen Standardeinstellung.</string>
+    <string name="settings_metadata_remote_advanced_description">Verwende statt des integrierten Dienstes deinen eigenen TMDB-API-Schlüssel oder deinen eigenen Server.</string>
     <string name="settings_metadata_key_label">Schlüssel</string>
     <string name="settings_metadata_server_label">Server</string>
     <string name="settings_metadata_clear_advanced_title">Eigenen Schlüssel nicht mehr verwenden?</string>
-    <string name="settings_metadata_clear_advanced_message">Ihr TMDB-API-Schlüssel und die Adresse Ihres eigenen Servers werden von diesem Gerät gelöscht, und OwnTV kehrt zum integrierten gemeinsamen Dienst mit seinem Tagesanteil zurück.</string>
-    <string name="settings_metadata_fair_share">Der integrierte Metadatendienst wird von allen OwnTV-Nutzern gemeinsam genutzt, daher erhält jedes Gerät täglich seinen eigenen Anteil. Wenn Ihr Anteil aufgebraucht ist, pausieren Poster und Beschreibungen, bis er wieder aufgefüllt wird — die Informationen aus Ihrer eigenen Playlist funktionieren weiterhin normal. Ein eigener TMDB-API-Schlüssel oder Server hebt diese Beschränkung auf: Er ist kostenlos, und ein persönlicher Schlüssel hat praktisch kein Limit.</string>
-    <string name="settings_metadata_limit_reached">Tagesanteil an Metadaten aufgebraucht — fügen Sie unter Einstellungen → Metadaten Ihren eigenen TMDB-Schlüssel hinzu, um diese Beschränkung aufzuheben.</string>
+    <string name="settings_metadata_clear_advanced_message">Dein TMDB-API-Schlüssel und die Adresse deines eigenen Servers werden von diesem Gerät gelöscht. OwnTV verwendet dann wieder den integrierten Dienst.</string>
+    <string name="settings_metadata_fair_share">In diesem Netzwerk ist TMDB nicht direkt erreichbar. Deshalb leitet der OwnTV-Server die Anfragen weiter. Da alle diesen Server nutzen, gilt für jedes Gerät ein Limit pro Minute, Stunde und Tag. Ist ein Limit erreicht, werden TMDB-Details erst im nächsten Zeitraum wieder abgerufen. Die Angaben aus deinen Wiedergabelisten bleiben verfügbar. Sobald TMDB wieder direkt erreichbar ist, werden die Reihen „Beliebt“, „Am besten bewertet“ und „Neu im Kino und im TV“ auf dem Startbildschirm wieder aktualisiert.</string>
+    <string name="settings_metadata_limit_reached">Abruf von TMDB-Details pausiert. Das Kontingent dieses Geräts auf dem OwnTV-Server ist aufgebraucht. Angaben aus deinen Wiedergabelisten bleiben verfügbar.</string>
     <string name="settings_metadata_language">Metadatensprache</string>
     <string name="settings_metadata_language_description">Sprache für Handlungen, Genres und Titel von TMDB. Felder, die TMDB nicht übersetzt hat, bleiben auf Englisch. Details werden pro Sprache zwischengespeichert, das Zurückwechseln erfolgt daher sofort.</string>
-    <string name="settings_metadata_server_description">Lassen Sie beide Felder leer, um den integrierten gemeinsamen Server zu verwenden (keine Einrichtung erforderlich). Geben Sie Ihren eigenen TMDB-API-Schlüssel ein, um TMDB direkt aufzurufen, oder die URL eines selbst gehosteten Servers, um Ihren eigenen Proxy/Spiegelserver zu verwenden. Eine URL hat Vorrang vor einem Schlüssel.</string>
+    <string name="settings_metadata_server_description">Lass beide Felder leer, um den integrierten Dienst ohne Einrichtung zu nutzen. Gib deinen eigenen TMDB-API-Schlüssel ein, um TMDB direkt aufzurufen, oder die URL deines eigenen Servers, um deinen Proxy oder Spiegelserver zu nutzen. Die URL hat Vorrang vor dem Schlüssel.</string>
     <string name="settings_metadata_key_from_phone">Schlüssel von einem anderen Gerät holen</string>
     <string name="settings_metadata_key_from_phone_desc">Öffnen Sie die Adresse im Browser eines beliebigen Geräts – Smartphone, Computer oder ein anderer Fernseher –, melden Sie sich dort bei TMDB an und senden Sie den Schlüssel herüber. Nichts mit der Fernbedienung zu tippen.</string>
     <string name="settings_metadata_key_received">TMDB-Schlüssel empfangen</string>
@@ -176,7 +178,7 @@
     <string name="settings_metadata_provider_only">Nur Anbieter</string>
     <string name="settings_metadata_provider_plus_tmdb">Anbieter + TMDB</string>
     <string name="settings_metadata_tmdb_only">Nur TMDB</string>
-    <string name="settings_tier_default">Standard (gemeinsam)</string>
+    <string name="settings_tier_default">Integrierter Dienst</string>
     <string name="settings_tier_key">Ihr TMDB-Schlüssel</string>
     <string name="settings_tier_self_host">Selbst gehostet</string>
     <string name="settings_title">Einstellungen</string>
@@ -243,7 +245,7 @@
     <string name="settings_mini_player_root_description">Größe und Position des angedockten Mini-Players</string>
     <string name="settings_pip_on_leave">Bild-im-Bild beim Verlassen der App</string>
     <string name="settings_pip_on_leave_description">Das Video läuft in einem kleinen Fenster weiter, wenn Sie Home drücken</string>
-    <string name="settings_prefer_sdr_description">Bietet ein Stream ein SDR- und ein HDR-Bild, wird das SDR-Bild abgespielt: für Fernseher, auf denen HDR blass oder zu dunkel aussieht. Ein Stream nur mit HDR bleibt HDR. Funktioniert mit ExoPlayer und mpv.</string>
+    <string name="settings_prefer_sdr_description">Bietet ein Stream ein SDR- und ein HDR-Bild, wird das SDR-Bild abgespielt: für Fernseher, auf denen HDR blass oder zu dunkel aussieht. Ein Stream nur mit HDR bleibt HDR. Funktioniert mit ExoPlayer und mpv. Gilt ab dem nächsten Sender oder Film.</string>
     <string name="settings_auto_frame_rate_films">Automatische Bildrate für Filme und Serien</string>
     <string name="settings_auto_frame_rate_films_description">Die Bildwiederholfrequenz des Fernsehers im Vollbild an den Film oder die Folge anpassen (24/25/50/60 Bilder/s) und beim Beenden wiederherstellen.</string>
     <string name="settings_auto_frame_rate_live">Automatische Bildrate für Live-TV</string>
@@ -253,9 +255,9 @@
     <string name="settings_afr_resolution">Auflösung anpassen</string>
     <string name="settings_afr_resolution_description">Nur Filme. Wechselt für einen Film der Anzeigemodus, schaltet der Fernseher auch auf dessen Auflösung um – 1080p für einen HD-Film auf einem 4K-Fernseher –, nie über die Auflösung beim Start hinaus. Aus lässt die Auflösung unverändert und den Fernseher hochskalieren, meist das bessere Bild.</string>
     <string name="settings_free_frame_timing">Freies Bild-Timing</string>
-    <string name="settings_free_frame_timing_description">Für Bilder, die mit ExoPlayer ruckeln, mit mpv aber flüssig laufen. ExoPlayer richtet jedes Bild normalerweise an der Bildwiederholrate aus, die Android für den Bildschirm meldet. Manche Fernseher zeigen Video mit einer anderen Rate – 50 Hz, während Android 60 Hz meldet – und dort bleiben die Bilder unterschiedlich lange stehen, sodass Bewegungen ruckeln. Ein: ExoPlayer zeigt jedes Bild stattdessen zu seiner eigenen Zeit. Ändert sich nichts, besser aus lassen. Gilt ab dem nächsten Sender oder Film.</string>
+    <string name="settings_free_frame_timing_description">Für Bilder, die mit ExoPlayer ruckeln, mit mpv aber flüssig laufen. ExoPlayer richtet jedes Bild normalerweise an der Bildwiederholrate aus, die Android für den Bildschirm meldet. Manche Fernseher zeigen Video mit einer anderen Rate – 50 Hz, während Android 60 Hz meldet – und dort bleiben die Bilder unterschiedlich lange stehen, sodass Bewegungen ruckeln. Ein: ExoPlayer zeigt jedes Bild stattdessen zu seiner eigenen Zeit. Ändert sich nichts, besser aus lassen. Gilt bei Live-TV sofort, bei Filmen ab dem nächsten Film.</string>
     <string name="settings_surround_sound">Surround-Sound</string>
-    <string name="settings_surround_description_mobile">Dolby/DTS für einen echten, mit diesem Gerät verbundenen 5.1-/7.1-Receiver als Surround-Sound (5.1/7.1) decodieren. Für den eingebauten Lautsprecher, Kopfhörer oder eine Stereo-Soundbar DEAKTIVIERT lassen — Mehrkanalton kann zu einer Verzögerung des Tons gegenüber dem Bild führen. Falls der Ton abdriftet, passen Sie ihn im Audiomenü des Players unter A/V-Synchronisierung an.</string>
+    <string name="settings_surround_description_mobile">Dolby/DTS für einen echten, mit diesem Gerät verbundenen 5.1-/7.1-Receiver als Surround-Sound (5.1/7.1) decodieren. Empfohlen ist „Automatisch“: Es wechselt zurück zu Stereo, wenn Surround nicht wiedergegeben wird. „Nur Stereo“ nur wählen, wenn der Ton über den eingebauten Lautsprecher, Kopfhörer oder eine Stereo-Soundbar dem Bild hinterherhinkt. Falls der Ton abdriftet, passen Sie ihn im Audiomenü des Players unter A/V-Synchronisierung an.</string>
     <string name="settings_audio_passthrough">Dolby- und DTS-Passthrough</string>
     <string name="settings_audio_passthrough_description">An: Dolby und DTS gehen undecodiert an Fernseher, Soundbar oder Receiver, wenn diese sie abspielen können (ExoPlayer). Aus: Die App decodiert sie, weiterhin als Surround, wo Surround-Sound es erlaubt. mpv decodiert immer. Nicht aktiv, solange Nachtmodus oder Lautstärkeangleichung an ist.</string>
     <string name="settings_ffmpeg_audio">FFmpeg-Audio für ExoPlayer</string>
@@ -477,12 +479,16 @@
     <string name="settings_reset_saved_audio_delay_description">Für alle Profile gemeinsam. Mit „Diese Verzögerung merken“ im Player wird die Audiosynchronisierung für diesen Sender, Film oder diese Folge gespeichert. Zurücksetzen lässt wieder alles der Einstellung oben folgen.</string>
     <string name="settings_reset_saved_audio_delay_confirm">Gespeicherte A/V-Synchronisierung zurücksetzen?</string>
     <string name="settings_reset_saved_audio_delay_confirm_description">Für alle Profile gemeinsam. Jeder Sender, Film und jede Folge kehrt zur Audiosynchronisierung oben zurück. Gespeicherter Zoom und gespeicherte Lautstärke bleiben erhalten. Einzelne Werte lassen sich jederzeit wieder im Player setzen.</string>
+    <string name="settings_reset_saved_tracks">Gespeicherte Spurauswahl zurücksetzen</string>
+    <string name="settings_reset_saved_tracks_description">Wenn du im Player eine Tonspur oder Untertitel wählst, wird diese Sprache für den Sender, den Film oder die ganze Serie gespeichert. Auch ausgeschaltete Untertitel werden gespeichert. Beim Zurücksetzen folgt wieder alles den bevorzugten Sprachen.</string>
+    <string name="settings_reset_saved_tracks_confirm">Gespeicherte Spurauswahl zurücksetzen?</string>
+    <string name="settings_reset_saved_tracks_confirm_description">Jeder Sender, jeder Film und jede Serie kehrt zu den bevorzugten Sprachen für Ton und Untertitel zurück, auch dort, wo du Untertitel ausgeschaltet hast. Gespeicherter Zoom, Lautstärke und Audio-Synchronisierung bleiben erhalten.</string>
     <string name="settings_seek_step">Sprungweite</string>
     <string name="settings_seek_step_description">Wie weit Rück- und Vorlauf in einem Film oder einer Folge springen.</string>
     <string name="settings_vod_buffer">Film-Puffer</string>
-    <string name="settings_vod_buffer_description">Wie weit Filme, Folgen und Catch-up im Voraus geladen werden. Auto nutzt, was zu diesem Gerät passt. Ein längerer Puffer überbrückt eine schlechte Verbindung besser; die Grenze setzt weiterhin der Speicher dieses Geräts, daher hält ein Film mit hoher Bitrate womöglich weniger als gewählt.</string>
+    <string name="settings_vod_buffer_description">Wie weit Filme, Folgen und Catch-up im Voraus geladen werden. Auto nutzt, was zu diesem Gerät passt. Ein längerer Puffer überbrückt eine schlechte Verbindung besser; die Grenze setzt weiterhin der Speicher dieses Geräts, daher hält ein Film mit hoher Bitrate womöglich weniger als gewählt. Gilt ab dem nächsten Film oder der nächsten Folge.</string>
     <string name="settings_vod_network_timeout">Netzwerk-Zeitlimit</string>
-    <string name="settings_vod_network_timeout_description">Wie lange Filme, Folgen und Catch-up auf einen stummen Server warten, bevor die Verbindung als verloren gilt. Auto behält die Wartezeit jedes Players bei: 60 Sekunden bei mpv, 20 bei ExoPlayer.</string>
+    <string name="settings_vod_network_timeout_description">Wie lange Filme, Folgen und Catch-up auf einen stummen Server warten, bevor die Verbindung als verloren gilt. Auto behält die Wartezeit jedes Players bei: 60 Sekunden bei mpv, 20 bei ExoPlayer. Gilt ab dem nächsten Film oder der nächsten Folge.</string>
     <string name="settings_vod_reconnects">Verbindungsversuche</string>
     <string name="settings_vod_reconnects_description">Wie oft ein Film oder eine Folge nach einem Verbindungsabbruch an der gleichen Stelle neu geöffnet wird, bevor ein Fehler erscheint. Eine Minute störungsfreie Wiedergabe gibt die Versuche zurück.</string>
     <string name="settings_vod_network_auto">Auto</string>
@@ -522,10 +528,10 @@
     <string name="settings_audio_output_speaker">Eingebaute Lautsprecher</string>
     <string name="settings_audio_output_other">Kopfhörer oder USB</string>
     <string name="settings_live_tv">Live-TV</string>
-    <string name="settings_live_latency_description">Legt fest, wie nah an der Live-Übertragung die Wiedergabe erfolgt. Ein niedrigerer Wert bedeutet eine geringere Verzögerung zur Live-Übertragung, aber auch einen kleineren Puffer, sodass schwache Streams häufiger stocken oder die Verbindung erneut herstellen können. Gilt für den nächsten Sender, den du öffnest.</string>
+    <string name="settings_live_latency_description">Legt fest, wie nah an der Live-Übertragung die Wiedergabe erfolgt. Ein niedrigerer Wert bedeutet eine geringere Verzögerung zur Live-Übertragung, aber auch einen kleineren Puffer, sodass schwache Streams häufiger stocken oder die Verbindung erneut herstellen können. Gilt sofort, auch für den laufenden Sender; der eigene Wert einer Wiedergabeliste gilt ab dem nächsten Sender, den du öffnest.</string>
     <string name="settings_live_latency_bitrate_note">Bei einem Sender mit sehr hoher Bitrate – besonders in 4K – kann der Puffer weniger Zeit fassen, als du eingestellt hast, denn es gibt eine Grenze dafür, wie viel Video gleichzeitig im Speicher gehalten werden kann.</string>
     <string name="settings_channel_numbers">Sendernummern</string>
-    <string name="settings_channel_numbers_description">Die Sendernummer deines Anbieters neben dem Namen in der Live-TV-Liste, in der Senderlisten-Einblendung und im Player anzeigen – und während der Wiedergabe im Vollbild eine Nummer über die Fernbedienung eingeben, um direkt zu diesem Sender zu wechseln (OK schaltet sofort um, Zurück bricht ab). Wenn diese Option ausgeschaltet ist, werden alle Nummern ausgeblendet und die Zifferntasten ignoriert; es geht nichts verloren, und nach dem erneuten Einschalten werden die Nummern wieder angezeigt.</string>
+    <string name="settings_channel_numbers_description">Die Sendernummer deines Anbieters neben dem Namen in der Live-TV-Liste, in der Senderlisten-Einblendung und im Player anzeigen. Aus blendet nur die Nummern aus; die Eingabe über die Fernbedienung funktioniert weiterhin.</string>
     <string name="settings_live_left_right_rewinds">Links/Rechts spult Live-TV zurück</string>
     <string name="settings_live_left_right_rewinds_description">Bei ausgeblendeter Steuerung spulen Links und Rechts auf Sendern, die sich zurückspulen lassen (Catch-up oder gespeichert von Live-TV anhalten und zurückspulen), zurück und vor, statt die Senderliste und den Verlauf zu öffnen.</string>
     <string name="settings_timeshift">Live-TV anhalten und zurückspulen</string>
@@ -556,9 +562,9 @@
     <string name="settings_audio_delay"><xliff:g id="delay">%1$d</xliff:g> ms</string>
     <string name="settings_external_player_description">Auswählen, welche Bereiche in einer externen App geöffnet werden.</string>
     <string name="settings_audio_delay_value"><xliff:g id="delay">%1$d</xliff:g> ms</string>
-    <string name="settings_movies_player_description">mpv (empfohlen) bietet die umfassendste Formatunterstützung — DTS/TrueHD-Audio, ungewöhnliche Dateien. ExoPlayer gibt auf bestimmten Fernsehern einige Streams wieder, die mpv nicht schafft, kann jedoch kein DTS/TrueHD-Audio decodieren. Die kombinierten Optionen probieren automatisch den anderen Player, wenn der erste scheitert; die Optionen mit nur einem Player tun das nie, was ein paar Sekunden Schwarzbild spart, falls der zweite Player auf deinem Fernseher ohnehin nicht funktioniert.</string>
-    <string name="settings_movies_player_description_mobile">mpv (empfohlen) bietet die umfassendste Formatunterstützung — DTS/TrueHD-Audio, ungewöhnliche Dateien. ExoPlayer gibt auf bestimmten Geräten einige Streams wieder, die mpv nicht schafft, kann jedoch kein DTS/TrueHD-Audio decodieren. Die kombinierten Optionen probieren automatisch den anderen Player, wenn der erste scheitert; die Optionen mit nur einem Player tun das nie, was ein paar Sekunden Schwarzbild spart, falls der zweite Player auf deinem Gerät ohnehin nicht funktioniert.</string>
-    <string name="settings_live_player_description">ExoPlayer (empfohlen) öffnet Sender deutlich schneller und ist der einzige mit Untertiteln im Live-TV. mpv gibt Sender wieder, die ExoPlayer nicht schafft, darunter manche mit ungewöhnlichem Ton. Die kombinierten Optionen probieren automatisch den anderen Player, wenn der erste scheitert; die Optionen mit nur einem Player tun das nie, was ein paar Sekunden Schwarzbild spart, falls der zweite Player auf deinem Fernseher ohnehin nicht funktioniert. Bei einem Sender, den du im Player von Hand umschaltest, bleibt deine Auswahl in beiden Fällen erhalten.</string>
+    <string name="settings_movies_player_description">mpv (empfohlen) bietet die umfassendste Formatunterstützung — DTS/TrueHD-Audio, ungewöhnliche Dateien. ExoPlayer gibt auf bestimmten Fernsehern einige Streams wieder, die mpv nicht schafft, braucht für DTS/TrueHD-Audio aber unter Umständen die Einstellung „FFmpeg-Audio für ExoPlayer“ oder einen Receiver, der es decodiert. Die kombinierten Optionen probieren automatisch den anderen Player, wenn der erste scheitert; die Optionen mit nur einem Player tun das nie, was ein paar Sekunden Schwarzbild spart, falls der zweite Player auf deinem Fernseher ohnehin nicht funktioniert. Gilt ab dem nächsten Film oder der nächsten Folge.</string>
+    <string name="settings_movies_player_description_mobile">mpv (empfohlen) bietet die umfassendste Formatunterstützung — DTS/TrueHD-Audio, ungewöhnliche Dateien. ExoPlayer gibt auf bestimmten Geräten einige Streams wieder, die mpv nicht schafft, braucht für DTS/TrueHD-Audio aber unter Umständen die Einstellung „FFmpeg-Audio für ExoPlayer“ oder einen Receiver, der es decodiert. Die kombinierten Optionen probieren automatisch den anderen Player, wenn der erste scheitert; die Optionen mit nur einem Player tun das nie, was ein paar Sekunden Schwarzbild spart, falls der zweite Player auf deinem Gerät ohnehin nicht funktioniert. Gilt ab dem nächsten Film oder der nächsten Folge.</string>
+    <string name="settings_live_player_description">ExoPlayer (empfohlen) öffnet Sender deutlich schneller. mpv gibt Sender wieder, die ExoPlayer nicht schafft, darunter manche mit ungewöhnlichem Ton. Beide zeigen Untertitel im Live-TV; eingebettete Untertitel (Closed Captions) zeigt mpv normalerweise nur bis 1080p. Die kombinierten Optionen probieren automatisch den anderen Player, wenn der erste scheitert; die Optionen mit nur einem Player tun das nie, was ein paar Sekunden Schwarzbild spart, falls der zweite Player auf deinem Fernseher ohnehin nicht funktioniert. Bei einem Sender, den du im Player von Hand umschaltest, bleibt deine Auswahl in beiden Fällen erhalten. Gilt für den nächsten Sender, den du öffnest.</string>
     <string name="settings_reset_player_choices_description">Wenn du einen einzelnen Film oder eine Folge im Player zwischen mpv und ExoPlayer umschaltest, wird diese Auswahl für das nächste Mal gespeichert. Beim Zurücksetzen folgt wieder alles der Einstellung oben. Gespeicherte Auswahlen für Live-Kanäle bleiben erhalten.</string>
     <string name="settings_reset_player_choices_none">Nichts gespeichert</string>
     <plurals name="settings_reset_player_choices_count">
@@ -604,7 +610,7 @@
     <string name="settings_preparing_backup">Sicherung wird vorbereitet…</string>
     <string name="settings_ui_zoom_range">Die gesamte Benutzeroberfläche skalieren (<xliff:g id="min">%1$d</xliff:g>%%–<xliff:g id="max">%2$d</xliff:g>%%).</string>
     <string name="settings_low_zoom_warning_title">⚠️ Warnung bei niedrigem Zoom</string>
-    <string name="settings_low_zoom_warning">Bei <xliff:g id="zoom">%1$d</xliff:g>%% Zoom werden deutlich mehr Elemente gleichzeitig auf dem Bildschirm angezeigt. Auf Geräten mit wenig Arbeitsspeicher (zum Beispiel TV-Sticks mit 2 GB) kann die App dadurch instabil werden oder abstürzen, insbesondere bei großen Wiedergabelisten und umfangreichen EPG-Daten.\n\nDrücke OK, um fortzufahren, oder Zurück, um bei <xliff:g id="safe_zoom">%2$d</xliff:g>%% zu bleiben.</string>
+    <string name="settings_low_zoom_warning">Bei <xliff:g id="zoom">%1$d</xliff:g>%% Zoom werden deutlich mehr Elemente gleichzeitig auf dem Bildschirm angezeigt. Auf Geräten mit wenig Arbeitsspeicher (zum Beispiel TV-Sticks mit 2 GB) kann die App dadurch instabil werden oder abstürzen, insbesondere bei großen Wiedergabelisten und umfangreichen EPG-Daten.</string>
     <string name="settings_low_zoom_warning_mobile">Bei <xliff:g id="zoom">%1$d</xliff:g>%% Zoom werden deutlich mehr Elemente gleichzeitig auf dem Bildschirm angezeigt. Auf Geräten mit wenig Arbeitsspeicher kann die App dadurch instabil werden oder abstürzen, insbesondere bei großen Wiedergabelisten und umfangreichen EPG-Daten.\n\nWähle Abbrechen, um bei <xliff:g id="safe_zoom">%2$d</xliff:g>%% zu bleiben.</string>
     <string name="settings_low_zoom_accept">Ich verstehe und akzeptiere das Risiko</string>
     <string name="settings_surface_transparency"><xliff:g id="percent">%1$d</xliff:g>%%</string>
@@ -726,7 +732,8 @@
     <string name="settings_sources_deleting">WIRD GELÖSCHT…</string>
     <string name="settings_sources_resync">Erneut synchronisieren</string>
     <string name="settings_sources_delete_title">„<xliff:g id="name">%1$s</xliff:g>“ löschen?</string>
-    <string name="settings_sources_delete_message">Dadurch werden die Quelle sowie alle zugehörigen Sender, Filme und Serien aus jedem Profil entfernt.</string>
+    <string name="settings_sources_place">Wiedergabeliste <xliff:g id="position">%1$d</xliff:g> von <xliff:g id="total">%2$d</xliff:g>. Werden mehrere Wiedergabelisten zusammen angezeigt, gilt diese Reihenfolge.</string>
+    <string name="settings_sources_delete_message">Dadurch werden die Quelle sowie alle zugehörigen Sender, Filme und Serien aus jedem Profil entfernt. Auch ihre Favoriten, ihr Wiedergabeverlauf und die gemerkten Positionen werden gelöscht. Downloads und Aufnahmen bleiben.</string>
     <string name="settings_sources_type_m3u">M3U · <xliff:g id="url">%1$s</xliff:g></string>
     <string name="settings_sources_type_xtream">Xtream · <xliff:g id="url">%1$s</xliff:g></string>
     <string name="settings_sources_type_stalker">Stalker · <xliff:g id="url">%1$s</xliff:g></string>
@@ -844,7 +851,7 @@
     <string name="settings_backup_what_backup">Zu sichernde Inhalte</string>
     <string name="settings_backup_what_restore">Wiederherzustellende Inhalte</string>
     <string name="settings_backup_encrypt_title">Diese Sicherung verschlüsseln?</string>
-    <string name="settings_backup_encrypt_message">Mit einem Sicherungskennwort wird die gesamte Datei verschlüsselt – einschließlich Wiedergabelisten, Profilen und gespeicherten Kennwörtern – und ohne dieses Kennwort kann nichts darin gelesen werden. Bewahre es sicher auf: Wenn du es verlierst, kann die Sicherung überhaupt nicht mehr geöffnet werden. Ohne Kennwort wird die Datei nicht verschlüsselt, und gespeicherte Kennwörter und PINs werden nicht aufgenommen.</string>
+    <string name="settings_backup_encrypt_message">Mit einem Sicherungskennwort wird die gesamte Datei verschlüsselt – einschließlich Wiedergabelisten, Profilen und gespeicherten Kennwörtern – und ohne dieses Kennwort kann nichts darin gelesen werden. Bewahre es sicher auf: Wenn du es verlierst, kann die Sicherung überhaupt nicht mehr geöffnet werden. Ohne Kennwort wird die Datei nicht verschlüsselt. Gespeicherte Kennwörter und PINs werden nicht aufgenommen, und die Anmeldedaten in der Adresse einer Wiedergabeliste oder eines Programmführers werden durch *** ersetzt.</string>
     <string name="settings_backup_export_title">Sicherung exportieren</string>
     <string name="settings_backup_restore_title">Sicherung wiederherstellen</string>
     <string name="settings_backup_password">Sicherungskennwort</string>
@@ -888,19 +895,20 @@
     <string name="settings_backup_section_settings">App-Einstellungen</string>
     <string name="settings_backup_section_settings_desc">Einstellungen für Design, Akzentfarbe, Player und Layout</string>
     <string name="settings_backup_device_settings">Hardware-Einstellungen des anderen Geräts</string>
-    <string name="settings_backup_device_settings_desc">Player-Engine, Hardware-Decodierung, Bildrate, HDR und Surround. Nur übernehmen, wenn beide Geräte dieselbe Hardware haben.</string>
+    <string name="settings_backup_device_settings_desc">Player-Engine, Hardware-Decodierung, Bildrate, HDR, Surround, Audio-Synchronisierung, maximale Videoqualität, Film-Puffer und Live-TV anhalten. Nur übernehmen, wenn beide Geräte dieselbe Hardware haben.</string>
     <string name="settings_backup_saved_to">Unter <xliff:g id="path">%1$s</xliff:g> gespeichert.</string>
-    <string name="settings_backup_saved_to_without_passwords">Unter <xliff:g id="path">%1$s</xliff:g> gespeichert. Kennwörter und PINs wurden nicht aufgenommen.</string>
+    <string name="settings_backup_saved_to_without_passwords">Unter <xliff:g id="path">%1$s</xliff:g> gespeichert. Kennwörter, PINs und Anmeldedaten in Adressen wurden nicht aufgenommen.</string>
     <plurals name="settings_backup_restored">
         <item quantity="one"><xliff:g id="items">%1$d</xliff:g> Element wiederhergestellt.</item>
         <item quantity="other"><xliff:g id="items">%1$d</xliff:g> Elemente wiederhergestellt.</item>
     </plurals>
     <string name="settings_backup_restore_resync">Synchronisiere deine Quellen erneut, um Inhalte zu laden.</string>
-    <string name="settings_backup_restore_password_note">Gib alle gespeicherten Kennwörter unter „Quellen/Proxy“ und alle Profil-PINs erneut ein.</string>
+    <string name="settings_backup_restore_password_note">Gib alle gespeicherten Kennwörter unter „Quellen/Proxy“, alle Adressen, die *** zeigen, und alle Profil-PINs erneut ein.</string>
     <plurals name="settings_backup_skipped_sources">
         <item quantity="one"><xliff:g id="count">%1$d</xliff:g> Quelle wurde übersprungen, weil ihr Wiedergabelistentyp nicht unterstützt wird.</item>
         <item quantity="other"><xliff:g id="count">%1$d</xliff:g> Quellen wurden übersprungen, weil ihre Wiedergabelistentypen nicht unterstützt werden.</item>
     </plurals>
+    <string name="settings_backup_skipped_profiles">Einige Profile wurden ausgelassen, weil es auf diesem Gerät kein passendes Profil gibt.</string>
     <string name="settings_backup_export_error">Export fehlgeschlagen.</string>
     <string name="settings_backup_no_file_app">Keine App auf diesem Telefon kann die Datei speichern. Nutze stattdessen „Teilen“.</string>
     <string name="settings_backup_read_error">Die Sicherungsdatei konnte nicht gelesen werden.</string>
@@ -1003,6 +1011,10 @@
     <string name="settings_move_category_new">＋ Neue Kategorie…</string>
     <string name="settings_move_category_keep">Auch in „<xliff:g id="name">%1$s</xliff:g>“ behalten</string>
     <string name="settings_move_category_action">Verschieben</string>
+    <string name="settings_linked_folders">Verknüpfte Ordner</string>
+    <string name="settings_linked_folders_description">Alle Inhalte der markierten Ordner erscheinen auch in „<xliff:g id="name">%1$s</xliff:g>“, auch alles, was dein Anbieter später hinzufügt. Gesperrte Ordner bleiben gesperrt.</string>
+    <string name="settings_link_folder">Zu eigener Kategorie hinzufügen</string>
+    <string name="settings_link_folder_description">„<xliff:g id="name">%1$s</xliff:g>“ bleibt an seinem Platz. Alle Inhalte des Ordners erscheinen auch in der gewählten Kategorie, auch alles, was dein Anbieter später hinzufügt.</string>
     <string name="settings_dns_description">Einen benutzerdefinierten DNS-Server für Domainabfragen verwenden</string>
     <string name="settings_dns_toggle_description">Eigenen DNS-Server für OwnTV und ExoPlayer verwenden. mpv nutzt den DNS-Server des Systems.</string>
     <string name="settings_dns_use_custom">Benutzerdefiniertes DNS verwenden</string>
@@ -1189,6 +1201,8 @@
     <string name="settings_swipe_sideways_live_description">Im Catch-up zurückspulen oder zum vorherigen bzw. nächsten Sender wechseln</string>
     <string name="settings_swipe_sideways_seek">Zurück- und Vorspulen</string>
     <string name="settings_swipe_sideways_channel">Vorheriger oder nächster Sender</string>
+    <string name="settings_swipe_seek_vod">In Filmen und Serien nach links oder rechts wischen</string>
+    <string name="settings_swipe_seek_vod_description">Filme, Folgen und Catch-up durch Wischen zurück- und vorspulen</string>
     <string name="settings_swipe_down">Nach unten wischen</string>
     <string name="settings_swipe_down_description">Player verkleinern oder in Live-TV die Senderliste öffnen</string>
     <string name="settings_swipe_down_mini_player">Mini-Player</string>
@@ -1494,8 +1508,8 @@
     <string name="settings_line_quick_live_preview">Den fokussierten Sender in Live-TV abspielen</string>
     <string name="settings_line_preview_sound">Ton in der Live-Vorschau</string>
     <string name="settings_line_preview_on_ok">Erst Vorschau, dann Vollbild</string>
-    <string name="settings_line_quick_channel_numbers">Zum Umschalten eine Nummer auf der Fernbedienung eingeben</string>
     <string name="settings_line_prefer_sdr">SDR, wenn ein Stream beides bietet</string>
+    <string name="settings_line_prefer_sdr_mobile">SDR, wenn ein Stream beides bietet. Gilt ab dem nächsten Sender oder Film.</string>
     <string name="settings_line_quick_autoplay">Die nächste Folge von selbst starten</string>
     <string name="settings_line_live_engine">Welcher Player Sender öffnet, und der Ersatz</string>
     <string name="settings_line_saved_live_choices">Sender, die Sie von Hand umgestellt haben</string>
@@ -1521,6 +1535,7 @@
     <string name="settings_line_audio_sync">Ton früher oder später verschieben</string>
     <string name="settings_line_output_audio_delay">Zusätzliche Verzögerung für den aktuellen Ausgang</string>
     <string name="settings_line_saved_audio_sync">Für alle Profile gemeinsam</string>
+    <string name="settings_line_saved_tracks">Im Player gewählter Ton und Untertitel</string>
     <string name="settings_line_audio_lang">Spielt diese Spur, wenn der Stream sie hat</string>
     <string name="settings_line_sub_lang">Untertitel in dieser Sprache einschalten</string>
     <string name="settings_line_sub_style">Größe, Farbe, Position, Hintergrund</string>
@@ -1531,6 +1546,7 @@
     <string name="settings_title_saved_zoom">Gespeicherter Zoom</string>
     <string name="settings_title_saved_volume">Gespeicherte Lautstärke</string>
     <string name="settings_title_saved_audio_sync">Gespeicherte Audiosynchronisation</string>
+    <string name="settings_title_saved_tracks">Gespeicherte Spurauswahl</string>
     <string name="settings_line_channel_numbers">Die Nummer des Anbieters neben dem Namen</string>
     <string name="settings_line_live_preview">Den fokussierten Sender abspielen</string>
     <string name="settings_line_timeshift">Sender ohne Catch-up, beim Ansehen gespeichert</string>
@@ -1578,10 +1594,10 @@
     <string name="settings_help_auto_start_boot">Öffnet OwnTV von selbst, sobald der Fernseher gestartet ist, auf dem unter App-Start gewählten Bildschirm. Android erlaubt einer App das selbstständige Öffnen nur, wenn sie über anderen Apps eingeblendet werden darf; beim Einschalten öffnet sich daher die Seite für diese Berechtigung. Manche Fernseher bieten sie nicht an, dann funktioniert der Autostart dort nicht.</string>
     <string name="settings_help_auto_start_wake">Öffnet OwnTV jedes Mal, wenn der Fernseher aus dem Standby aufwacht – auch wenn er für eine andere App geweckt wurde. Öffnet App-Start einen Sender, startet jedes Aufwachen diesen Stream. Solange dies an ist, läuft ein kleiner Hintergrunddienst mit einer stummen Benachrichtigung. Wie der Autostart beim Einschalten braucht er die Berechtigung, über anderen Apps eingeblendet zu werden.</string>
     <string name="settings_help_dns">Löst die Adressen Ihres Anbieters über einen DNS-Server Ihrer Wahl statt über den Ihres Netzes auf — hilfreich, wenn Ihr Netz sie sperrt oder umleitet.</string>
-    <string name="settings_help_live_engine">ExoPlayer öffnet Sender viel schneller und kann als einziger Live-Untertitel. mpv spielt Sender, die ExoPlayer nicht schafft, auch manche ungewöhnliche Tonspur. Die kombinierten Optionen versuchen den anderen Player, wenn der erste scheitert.</string>
+    <string name="settings_help_live_engine">ExoPlayer öffnet Sender viel schneller. mpv spielt Sender, die ExoPlayer nicht schafft, auch manche ungewöhnliche Tonspur. Beide zeigen Untertitel im Live-TV; eingebettete Untertitel (Closed Captions) zeigt mpv normalerweise nur bis 1080p. Die kombinierten Optionen versuchen den anderen Player, wenn der erste scheitert. Gilt für den nächsten Sender, den du öffnest.</string>
     <string name="settings_help_hw">Nutzt den Hardware-Decoder des Fernsehers: flüssiges 4K und weniger Wärme. Schalten Sie ihn nur aus, wenn Streams ruckeln oder Blöcke zeigen; dann übernimmt der Software-Decoder.</string>
     <string name="settings_help_volume">Die Lautstärke, mit der jeder Sender, Film und jede Folge startet. Über 100 %% werden leise Streams verstärkt. Eine im Player geänderte Lautstärke bleibt für diesen Titel, bis Sie sie zurücksetzen.</string>
-    <string name="settings_help_channel_numbers">Zeigt die Sendernummer Ihres Anbieters neben dem Namen in der Live-TV-Liste, der Senderliste im Player und im Player selbst, und Sie können im Vollbild eine Nummer auf der Fernbedienung eingeben, um zu diesem Sender zu springen.</string>
+    <string name="settings_help_channel_numbers">Zeigt die Sendernummer Ihres Anbieters neben dem Namen in der Live-TV-Liste, der Senderliste im Player und im Player selbst. Für die Eingabe einer Nummer über die Fernbedienung gibt es einen eigenen Schalter: Fernbedienungs-Kurzbefehle, „Zifferntasten wählen Sender“.</string>
     <string name="settings_help_seek_step">Wie weit Zurück und Vor in einem Film oder einer Folge pro Druck springen. Gedrückt halten springt weiter.</string>
     <string name="settings_help_zoom_mode">Wie das Bild beim Start den Bildschirm füllt. Einpassen zeigt das ganze Bild; die anderen Optionen füllen, strecken oder erzwingen ein Format. Ein im Player geänderter Zoom bleibt für diesen Titel.</string>
     <string name="settings_help_sub_lang">Untertitel in dieser Sprache werden von selbst eingeschaltet, wenn der Stream sie hat. Sonst bleiben sie aus, bis Sie im Player eine Spur wählen.</string>
@@ -1761,7 +1777,6 @@
         <item quantity="other"><xliff:g id="count">%1$d</xliff:g> Kategorien</item>
     </plurals>
     <string name="settings_customize_hold_note_mobile">Zeile halten: Umbenennen · Verschieben · Ausblenden · oder einen Bereich beginnen, um viele auf einmal zu ändern.</string>
-    <string name="settings_line_quick_channel_numbers_mobile">Eine Nummer eingeben, um umzuschalten</string>
     <string name="settings_line_playlists_mobile">M3U / Xtream / Stalker / Jellyfin hinzufügen, neu synchronisieren oder entfernen</string>
     <string name="settings_line_accent_mobile">Färbt Schaltflächen, Hervorhebungen und Leisten überall</string>
     <string name="settings_line_glass_bg_mobile">Mattierte Leisten und Blätter, Hintergrundbild</string>
@@ -1825,4 +1840,6 @@
     <string name="settings_theintrodb_root_description">Intro, Rückblick und Abspann überspringen</string>
     <string name="settings_theintrodb_contribute">TheIntroDB hat nicht jeden Film und jede Serie: Die Zeiten tragen Zuschauer ein. Fehlt einer, kannst du ihn selbst ergänzen – melde dich auf theintrodb.org an und trage die Zeiten ein, dann bekommt jeder die Überspringen-Schaltfläche.</string>
     <string name="settings_verify_mpv_certificates">Zertifikate in mpv prüfen</string>
+    <string name="settings_verify_mpv_certificates_description">Gilt ab dem nächsten Stream. Wenn eingeschaltet, läuft ein Anbieter mit eigenem (selbst signiertem) Zertifikat in mpv nicht mehr.</string>
+    <string name="settings_line_verify_mpv_certificates">Lehnt Server ohne gültiges Zertifikat ab</string>
 </resources>
